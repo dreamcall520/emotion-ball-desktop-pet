@@ -6,6 +6,14 @@ contextBridge.exposeInMainWorld('qiuqiuSettings', {
   saveShortcuts: config => ipcRenderer.invoke('pet:global-shortcuts-save', config),
   recordShortcuts: value => ipcRenderer.send('pet:global-shortcuts-record', value),
   get: () => ipcRenderer.invoke('pet:global-settings-get'),
+  hydrationGet: () => ipcRenderer.invoke('hydration:get-state'),
+  hydrationAction: (action, payload) => ipcRenderer.invoke('hydration:action', action, payload),
+  onHydrationState(callback) {
+    if (typeof callback !== 'function') return () => {};
+    const listener = (_event, state) => callback(state);
+    ipcRenderer.on('hydration:state', listener);
+    return () => ipcRenderer.removeListener('hydration:state', listener);
+  },
   zcodeConnection: action => ipcRenderer.invoke('pet:global-zcode-connection', action),
   workbuddyConnection: action => ipcRenderer.invoke('pet:global-workbuddy-connection', action),
   codexConnection: action => ipcRenderer.invoke('pet:global-codex-connection', action),

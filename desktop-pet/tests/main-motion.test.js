@@ -6,6 +6,9 @@ const vm = require('node:vm');
 const { createRequire } = require('node:module');
 const { EventEmitter } = require('node:events');
 const { setImmediate: flush } = require('node:timers/promises');
+const hydrationFixtureRoot = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'qiuqiu-main-hydration-'));
+let hydrationFixtureSequence = 0;
+test.after(() => fs.rmSync(hydrationFixtureRoot, { recursive: true, force: true }));
 const UPDATE_INSTALLER = { name: 'Qiuqiu-0.3.26-macOS-arm64.dmg',
   url: 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.3.26/Qiuqiu-0.3.26-macOS-arm64.dmg' };
 
@@ -27,6 +30,7 @@ async function fixture({ quotaCardPinned = ['codex','api','zcode','workbuddy'], 
   let now = 0;
   let serial = 0;
   const timers = new Map();
+  const intervals = new Map();
   const windows = [];
   const saved = [];
   const commands = [];
@@ -247,7 +251,17 @@ async function fixture({ quotaCardPinned = ['codex','api','zcode','workbuddy'], 
     Date: class extends Date { static now() { return 1800000000000 + now; } },
     setTimeout(callback, delay) { timers.set(++serial, { callback, at: now + delay }); return serial; },
     clearTimeout(id) { timers.delete(id); },
+    setInterval(callback, delay) { intervals.set(++serial, { callback, delay }); return serial; },
+    clearInterval(id) { intervals.delete(id); },
     require(name) {
+      if (name === './lib/hydration') return { ...realRequire(name), createHydration: (_file, options) => {
+        const service = realRequire(name).createHydration(path.join(hydrationFixtureRoot, `${++hydrationFixtureSequence}.json`), {
+          ...options, now: () => new Date(1800000000000 + now)
+        });
+        const configure = service.configure;
+        service.configure = patch => configure(JSON.parse(JSON.stringify(patch)));
+        return service;
+      } };
       if (name === './lib/feedback-reporting') return { ...require('../lib/feedback-reporting'), createFeedbackReporting: () => ({ context: () => ({diagnostic:{}}), getState: () => ({enabled:false,pending:0}), capture() {}, setEnabled() {}, dispose() {}, submit: async () => ({}) }) };
       if (name === './lib/weather-window') return {createWeatherWindow:options=>{weather.options=options;return weather;}};
       if (name === './lib/calendar-window') return { createCalendarWindow: options => { calendar.options = options; return calendar; } };
@@ -1282,7 +1296,7 @@ test('右键菜单保留聊天和定制直达，便签待办、球球互动各�
   const menu = f.call('menuTemplate()');
   const top = menu.filter(item => item.type !== 'separator');
   assert.deepEqual(Array.from(top, item => item.label), [
-    '设置中心', '意见反馈', '和球球聊聊', '启用 WorkBuddy 联动', '显示 WorkBuddy 积分卡', 'WorkBuddy 趣味游戏', 'API 余额', '定制球球', '专属皮肤  ✦ 定制', '便签与待办', '快捷键设置', '番茄钟', '日历', '球球与互动', 'Codex 与 API', 'ZCode 联动',
+    '设置中心', '意见反馈', '和球球聊聊', '启用 WorkBuddy 联动', '显示 WorkBuddy 积分卡', 'WorkBuddy 趣味游戏', 'API 余额', '定制球球', '专属皮肤  ✦ 定制', '便签与待办', '快捷键设置', '番茄钟', '日历', '球球与互动', '喝水', 'Codex 与 API', 'ZCode 联动',
     '贴边与显示', '球球尺寸', '界面配色', '常规设置', '关于球球', '检查更新', '退出球球'
   ]);
   const group = label => top.find(item => item.label === label).submenu.filter(item => item.type !== 'separator');
@@ -4414,10 +4428,10 @@ test('原生菜单保留核心联动开关与独立入口，完整偏好仍可�
   const f = await fixture(); t.after(() => f.app.emit('before-quit'));
   const menu = f.call('compactMenuTemplate()');
   assert.deepEqual(Array.from(menu.filter(item => item.type !== 'separator'), item => item.label),
-    ['和球球聊聊', '来定制球球', '专属皮肤  ✦ 定制', '便签与待办', '番茄钟', '日历', '启用 Codex 联动', '启用 ZCode 联动', '启用 WorkBuddy 联动', '联动样式管理', '设置中心', '意见反馈', '关于球球', '检查更新', '退出球球']);
+    ['和球球聊聊', '来定制球球', '专属皮肤  ✦ 定制', '便签与待办', '番茄钟', '日历', '喝水', '启用 Codex 联动', '启用 ZCode 联动', '启用 WorkBuddy 联动', '联动样式管理', '设置中心', '意见反馈', '关于球球', '检查更新', '退出球球']);
   const calendarMenu = findMenuItem(menu, 'calendar-menu');
   assert.ok(Array.isArray(calendarMenu.submenu));
-  assert.ok(menu.every(item => item === calendarMenu || !item.submenu), '既有三联动及其他入口仍保持直接操作，日历单独归组');
+  assert.ok(menu.every(item => item === calendarMenu || item.id === 'hydration' || !item.submenu), '既有三联动及其他入口仍保持直接操作，日历和喝水各自归组');
   assert.ok(findMenuItem(menu, 'workbuddy-enabled'));
   assert.equal(findMenuItem(menu, 'workbuddy-chat'), null);
   assert.equal(findMenuItem(menu, 'workbuddy-refresh'), null);
@@ -5415,4 +5429,61 @@ test('关于页隐私入口固定URL；非可信sender、子frame、隐藏、锁
  f.powerMonitor.emit('lock-screen');assert.equal(await f.invoke('pet:about-privacy',null,sender),false);
  f.powerMonitor.emit('unlock-screen');
  assert.deepEqual(f.external,['https://qiuqiu.pet/privacy/']);
+});
+
+
+test('喝水可信设置IPC、菜单和状态推送共用真实账本，重置偏好不清记录', async t => {
+  const f = await fixture(); t.after(() => f.app.emit('before-quit'));
+  assert.equal(await f.invoke('hydration:get-state'), null);
+  assert.equal((await f.invoke('hydration:action', 'add')).ok, false);
+  f.call('openGlobalSettings("/hydration")');
+  const window = f.call('globalSettingsWindow');
+  window.webContents.mainFrame = {};
+  window.emit('ready-to-show');
+  const get = () => f.invoke('hydration:get-state', undefined, window.webContents);
+  const act = (action, patch) => f.invoke('hydration:action', action, window.webContents, patch);
+  assert.equal((await get()).total, 0);
+  assert.equal((await act('configure', { cup: 330 })).ok, true);
+  assert.equal((await act('add')).state.total, 330);
+  const today = (await get()).days.at(-1);
+  assert.equal(today.entries.length, 1);
+  assert.match(today.entries[0].time, /^\d{2}:\d{2}$/);
+  assert.ok(window.messages.some(message => message.channel === 'hydration:state' && message.packet.total === 330));
+  const menu = f.call('hydrationMenu()');
+  menu.submenu.find(item => item.id === 'hydration-add').click();
+  assert.equal((await get()).total, 660);
+  assert.equal((await act('reset-preferences')).state.total, 660);
+  assert.equal((await get()).cup, 250);
+  assert.equal((await act('undo')).state.total, 330);
+  assert.equal((await act('configure', { entries: [] })).ok, false);
+  assert.equal((await get()).total, 330);
+  const wrongFrame = await f.invokeWithFrame('hydration:action', 'add', window.webContents, {});
+  assert.equal(wrongFrame.ok, false);
+  window.hide();
+  assert.equal((await act('add')).ok, false);
+  assert.equal((await get()).total, 330, '隐藏设置可初读，但不能修改账本');
+  f.powerMonitor.emit('lock-screen');
+  assert.equal(await get(), null);
+});
+
+test('喝水气泡使用显示时杯量，重复记录或撤销不再生效，稍后不增加总量', async t => {
+  const f = await fixture(); t.after(() => f.app.emit('before-quit'));
+  f.call('dialogue.dismiss(); hideBubble(); remindHydration()');
+  const offered = f.bubble.shows.at(-1);
+  assert.equal(offered.actions[0].id, 'hydration-add');
+  assert.equal(offered.actions[0].label, '记一杯 250 mL');
+  f.call('configureHydration({cup:330})');
+  const payload = { id: offered.id, action: 'hydration-add' };
+  f.send('pet:bubble-reply', payload, f.bubble);
+  assert.equal(f.call('hydration.view().total'), 250);
+  f.send('pet:bubble-reply', payload, f.bubble);
+  assert.equal(f.call('hydration.view().total'), 250);
+  const receipt = f.bubble.shows.at(-1);
+  f.send('pet:bubble-reply', { id: receipt.id, action: 'hydration-undo' }, f.bubble);
+  assert.equal(f.call('hydration.view().total'), 0);
+  f.send('pet:bubble-reply', { id: receipt.id, action: 'hydration-undo' }, f.bubble);
+  assert.equal(f.call('hydration.view().total'), 0);
+  f.call('dialogue.dismiss(); hideBubble(); remindHydration()');
+  f.send('pet:bubble-reply', { id: f.bubble.shows.at(-1).id, action: 'hydration-snooze' }, f.bubble);
+  assert.equal(f.call('hydration.view().total'), 0);
 });

@@ -1,0 +1,10 @@
+node --test --test-concurrency=4 desktop-pet/tests/*.test.js
+
+ℹ tests 4206
+ℹ suites 0
+ℹ pass 4206
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41196.595917

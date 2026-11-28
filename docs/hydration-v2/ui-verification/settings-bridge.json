@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "scope": "isolated Chromium native settings bridge, fixture API, no App or personal profile",
+  "checks": [
+    "sidebar hydration immediately follows pomodoro",
+    "common module starts at actual 0 mL",
+    "reminder toggle commits through shared API",
+    "failed preference save preserves previous toggle",
+    "failed preference save reports an error",
+    "external recording updates common total live",
+    "real child gets current record state",
+    "child action commits one cup once",
+    "wrong message source and unknown action are rejected",
+    "child height fits full records page",
+    "unbounded child height is ignored",
+    "theme updates propagate without frame reload",
+    "records menu route reaches existing child",
+    "hidden child cannot record water",
+    "leave and return preserves iframe instance",
+    "menu snapshot refresh preserves iframe and state",
+    "search shows actionable hydration module",
+    "browser has no page errors"
+  ],
+  "errors": []
+}

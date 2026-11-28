@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "label": "same-state push preserves scroll",
+      "scrollTop": 200
+    },
+    {
+      "label": "goal-only update preserves unchanged detail scroll",
+      "scrollTop": 200
+    },
+    {
+      "label": "chart switch preserves same day detail scroll",
+      "scrollTop": 200
+    },
+    {
+      "label": "periodic global snapshot keeps unchanged detail scroll",
+      "scrollTop": 200
+    },
+    {
+      "label": "actual entry change resets detail scroll",
+      "scrollTop": 0
+    },
+    {
+      "label": "switching selected date resets detail scroll",
+      "scrollTop": 0
+    }
+  ]
+}

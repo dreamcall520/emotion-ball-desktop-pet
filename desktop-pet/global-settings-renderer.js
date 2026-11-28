@@ -17,6 +17,14 @@
   let snapshot = null, selected = 'common', busy = false, last = '', request = 0, apiSectionRequested = false, codexTab = 'codex';
   let latestSleepState, quotaSectionRequested = false, workbuddyNotice = null, workbuddyTasksNotice = null, workbuddyNotificationsNotice = null;
   let zcodeNotice = null;
+  let hydrationRecordsRequested = false;
+  const hydrationSection = window.createHydrationSettingsSection?.({ api, notify: feedback, onState: state => {
+    if (snapshot) { request++; snapshot.hydration = state; last = JSON.stringify(snapshot); }
+  }, navigate: view => {
+    selected = '/hydration'; hydrationRecordsRequested = view === 'hydration-records';
+    $('search').value = ''; $('search-panel').hidden = true; $('search-toggle').setAttribute('aria-expanded', 'false');
+    render(); if (!hydrationRecordsRequested) document.querySelector('main').scrollTop = 0;
+  } });
   const quotaCardsView = () => 'quota-cards';
   const isApiView = view => ['api', 'openai-api', '/codex-menu/openai-api-menu'].includes(view);
   const descriptions = {
@@ -39,6 +47,7 @@
     '定制球球': '形象、配色、透明度、启动外观与额度展示样式。',
     '快捷键设置': '查看快捷键、修改组合键和快捷入口行为。',
     '番茄钟': '设置专注与休息时长、钟面和提醒。',
+    '喝水': '记录每日饮水量，设置提醒、桌面小组件并查看历史趋势。',
     '启用天气': '查询所选城市的天气预报与空气质量，关闭后停止后台刷新。',
     '显示天气卡': '与现有卡片一起排列，可排序、固定展示或收纳。',
     '天气与城市设置': '选择当前位置或固定城市，查看今天与未来7天预报。',
@@ -59,6 +68,7 @@
     '天气': ['M5 16a4 4 0 0 1 1-7.9A6 6 0 0 1 18 10a3 3 0 0 1 0 6H5Z', 'M18 3v2M22 7h-2M14 3l1 2'],
     '常用设置': ['m12 3 2.6 5.6 6.1.8-4.5 4.3 1.1 6.1-5.3-3-5.3 3 1.1-6.1-4.5-4.3 6.1-.8Z'],
     '番茄钟': ['M9 3h6M12 3v3M18 7l2-2', 'M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 10v4l-2 2'],
+    '喝水': ['M12 3C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-12Z', 'M8 14a4 4 0 0 0 1 4'],
     '快捷键': ['M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z', 'M7 9h.01M12 9h.01M17 9h.01M7 12h.01M12 12h.01M17 12h.01M8 16h8'],
     '球球与互动': ['M8 4h8a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5h-5l-5 3v-4a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5Z', 'M8 10h.01M16 10h.01M9 13q3 3 6 0'],
     '便签与待办': ['M7 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z', 'M8 8h8M8 12h5M8 16l2 2 5-5'],
@@ -229,6 +239,8 @@
   }
   function render() {
     if (!snapshot) return;
+    hydrationSection?.update(snapshot.hydration);
+    hydrationSection?.hide();
     const focusId = document.activeElement?.dataset?.action;
     $('version').textContent = `球球 v${snapshot.version} · 本地设置`;
     const categories = groups();
@@ -244,7 +256,7 @@
     };
     const navigationGroups = [
       ['', ['常用设置']],
-      ['日常陪伴', ['球球与互动', '和球球聊聊', '便签与待办', '番茄钟']],
+      ['日常陪伴', ['球球与互动', '和球球聊聊', '便签与待办', '番茄钟', '喝水']],
       ['外观与显示', ['定制球球', '球球尺寸', '贴边与显示', '界面配色']],
       ['应用与联动', ['天气', 'Codex', 'ZCode', 'WorkBuddy', 'API 余额', '联动样式管理']],
       ['快捷与常规', ['快捷键', '常规设置', '意见反馈']]
@@ -281,6 +293,12 @@
     }));
     const query = $('search').value.trim().toLocaleLowerCase();
     $('section-title').textContent = query ? '搜索结果' : nav.find(item => item.id === selected).label;
+    if (!query && selected === '/hydration' && hydrationSection) {
+      $('empty').hidden = true;
+      hydrationSection.show(hydrationRecordsRequested ? 'records' : 'settings');
+      hydrationRecordsRequested = false;
+      return;
+    }
     const sections = [];
     let count = 0;
     const allEntries = snapshot.entries.flatMap(entry => entry.children ? entry.children : []);
@@ -352,6 +370,7 @@
       count++;
     }
     for (const category of displayed) {
+      if (category.id === '/hydration' && hydrationSection) continue;
       if (!query && selected !== category.id) continue;
       const statusEntry = category.children.find(item => item.id.endsWith('/codex-status'));
       const items = category.children.filter(item => item !== statusEntry && !item.id.endsWith('/codex-tasks-open')).flatMap(item => leaves(item)).filter(item =>
@@ -441,6 +460,10 @@
     if (!query && selected === 'quota-cards') { sections.unshift(quotaCardSettings()); count++; }
     const quotaFun=publicQuotaFunEntry();
     if (quotaFun && (!query && selected === 'quota-cards' || query && '额度趣味互动 互动游戏 游戏'.includes(query))) { sections.push(publicQuotaFunSection(quotaFun)); count++; }
+    if (hydrationSection && (!query && selected === 'common' || query && '喝水 饮水 喝水记录 提醒间隔 每日目标 一杯容量 桌面小组件 历史 趋势'.includes(query))) {
+      const hydrationCommon = hydrationSection.commonSection(snapshot.hydration);
+      if (hydrationCommon) { sections.splice(!query && sections.length ? 1 : sections.length, 0, hydrationCommon); count++; }
+    }
     $('content').replaceChildren(...sections);
     if (panel) window.renderSettingsShortcuts(panel, snapshot.shortcuts, shortcutApi, 'panel');
     if (behaviors) window.renderSettingsShortcuts(behaviors, snapshot.shortcuts, shortcutApi, true);
@@ -879,6 +902,7 @@
         else if (!snapshot && value.initialView === 'feedback') selected = 'feedback';
         else if (!snapshot && value.initialView === 'shortcuts') selected = 'shortcuts';
         else if (!snapshot && value.initialView === '/api-balance-menu') selected = '/api-balance-menu';
+        else if (!snapshot && ['/hydration', 'hydration-records'].includes(value.initialView)) { selected = '/hydration'; hydrationRecordsRequested = value.initialView === 'hydration-records'; }
         else if (!snapshot && isApiView(value.initialView)) { selected = '/codex-menu'; codexTab = 'api'; apiSectionRequested = true; } snapshot = value; last = serialized; render(); if (reconnect) void connectStoreCodex('confirm'); if (authorizeTasks) void manageStoreWorkbuddyTasks(); if (authorizeChat) void connectStoreWorkbuddy(); }
     } catch (_) { $('feedback').textContent = '暂时无法读取设置，请重新打开窗口。'; }
   }
@@ -895,6 +919,12 @@
     if (event.key === 'Escape' && !$('search-panel').hidden) { event.preventDefault(); setSearchOpen(false); }
   });
   api.onNavigate(view => {
+    if (['/hydration', 'hydration-records'].includes(view)) {
+      selected = '/hydration'; hydrationRecordsRequested = view === 'hydration-records';
+      $('search').value = ''; $('search-panel').hidden = true; $('search-toggle').setAttribute('aria-expanded', 'false');
+      render(); if (view === '/hydration') document.querySelector('main').scrollTop = 0;
+      return;
+    }
     if (['workbuddy-settings','/workbuddy-enabled','workbuddy-tasks-authorization','workbuddy-chat-authorization'].includes(view)) { selected = 'workbuddy-settings'; setSearchOpen(false); document.querySelector('main').scrollTop = 0; if(view==='workbuddy-tasks-authorization')void manageStoreWorkbuddyTasks(); if(view==='workbuddy-chat-authorization')void connectStoreWorkbuddy(); return; }
     if (view === 'codex-reconnect') {
       selected = '/codex-menu'; setSearchOpen(false); void connectStoreCodex('confirm'); return;

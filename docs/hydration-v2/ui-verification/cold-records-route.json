@@ -1,0 +1,138 @@
+{
+  "passed": true,
+  "scope": "targeted isolated native settings cold initial records route; no App or personal data",
+  "results": [
+    {
+      "test": "records-script-delayed",
+      "initialScroll": 526,
+      "dateCount": 7,
+      "messageOrder": [
+        {
+          "type": "hydration-ui-ready",
+          "time": 55.79999999701977
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 58.19999999925494
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 65.59999999776483
+        },
+        {
+          "type": "hydration-ui-records-ready",
+          "time": 1253.7999999970198
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 1253.8999999985099
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 1267.2999999970198
+        },
+        {
+          "type": "hydration-ui-records-scroll",
+          "time": 1267.2999999970198
+        }
+      ],
+      "errors": []
+    },
+    {
+      "test": "state-delayed-after-records-ready",
+      "initialScroll": 526,
+      "dateCount": 7,
+      "messageOrder": [
+        {
+          "type": "hydration-ui-ready",
+          "time": 16.5
+        },
+        {
+          "type": "hydration-ui-records-ready",
+          "time": 44.30000000074506
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 44.5
+        },
+        {
+          "type": "hydration-ui-ready",
+          "time": 519.5
+        },
+        {
+          "type": "hydration-ui-ready",
+          "time": 1017.1999999992549
+        },
+        {
+          "type": "state-delivered",
+          "time": 1514
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 1533
+        },
+        {
+          "type": "hydration-ui-records-scroll",
+          "time": 1533.1000000014901
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 1533.5
+        }
+      ],
+      "errors": []
+    },
+    {
+      "test": "script-and-state-delayed",
+      "initialScroll": 526,
+      "dateCount": 7,
+      "messageOrder": [
+        {
+          "type": "hydration-ui-ready",
+          "time": 45.399999998509884
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 47
+        },
+        {
+          "type": "hydration-ui-ready",
+          "time": 532.5999999977648
+        },
+        {
+          "type": "hydration-ui-records-ready",
+          "time": 731.5999999977648
+        },
+        {
+          "type": "hydration-ui-ready",
+          "time": 1030.8999999985099
+        },
+        {
+          "type": "hydration-ui-ready",
+          "time": 1531.5
+        },
+        {
+          "type": "hydration-ui-ready",
+          "time": 2030.0999999977648
+        },
+        {
+          "type": "state-delivered",
+          "time": 2213.89999999851
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 2234.599999997765
+        },
+        {
+          "type": "hydration-ui-records-scroll",
+          "time": 2234.699999999255
+        },
+        {
+          "type": "hydration-ui-height",
+          "time": 2235.199999999255
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

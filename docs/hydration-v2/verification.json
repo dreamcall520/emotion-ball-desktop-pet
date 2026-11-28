@@ -1,0 +1,24 @@
+{
+  "branch": "feature/hydration-v2-20261128",
+  "base": "8a86e115c3cc6d8f8bce65f6e25459df443f4daf",
+  "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+  "bundleId": "local.xiaokun.qiuqiu.hydration-development",
+  "version": "1.0.4",
+  "executable": "QiuqiuHydrationDev",
+  "asarSha256": "71151d8eba2afcc32348135bcdd28473c3f4633b49b9963d526955a957f6f49e",
+  "strictSignature": true,
+  "nodeTests": {
+    "tests": 4206,
+    "pass": 4206,
+    "fail": 0
+  },
+  "packagedChecks": 27,
+  "restartChecks": 3,
+  "packageSourceFiles": 36,
+  "defaultProfileVerified": true,
+  "installed": false,
+  "merged": false,
+  "published": false,
+  "widgetKitHydrationType": false,
+  "independentReview": "passed after cold route and scroll fixes"
+}

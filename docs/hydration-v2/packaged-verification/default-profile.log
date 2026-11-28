@@ -1,0 +1,5 @@
+[2026-11-28T15:37:22.796Z] 无法打开桌宠页面: Error: ERR_FAILED (-2) loading 'file:///Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app/Contents/Resources/app.asar/desktop-pet/index.html'
+    at rejectAndCleanup (node:electron/js2c/browser_init:2:94962)
+    at finishListener (node:electron/js2c/browser_init:2:95124)
+    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:95511)
+    at WebContents.emit (node:events:521:24)

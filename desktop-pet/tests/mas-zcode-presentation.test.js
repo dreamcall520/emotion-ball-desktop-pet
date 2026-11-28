@@ -153,11 +153,12 @@ test('actual first-release native ZCode toggle opens settings without changing t
       click: item => directToggles.push(item.checked) };
     const noop = () => {};
     const items = vm.runInNewContext(declaration(main, 'menuTemplate') + '\nmenuTemplate();', {
-      FIRST_RELEASE: true, IS_STORE_BUILD: true, FirstRelease: require('../lib/mas-first-release'), process: { mas: true },
+      FIRST_RELEASE: true, IS_STORE_BUILD: true, IS_HYDRATION_DEV: false, FirstRelease: require('../lib/mas-first-release'), process: { mas: true },
       availableUpdate: null, updateCheck: false, settings: normalizeSettings({}), app: { isPackaged: false, quit: noop },
       calendarWindow: { menu: () => ({ id: 'calendar-menu', label: '日历', submenu: [] }) },
       zcodeLink: { isEnabled: () => enabled, menu: () => ({ id: 'zcode-menu', submenu: [original] }) },
-      openGlobalSettings: view => destinations.push(view), codexMenu: () => ({ id: 'codex-menu', submenu: [] }), sizeMenu: () => [],
+      openGlobalSettings: view => destinations.push(view), codexMenu: () => ({ id: 'codex-menu', submenu: [] }),
+      hydrationMenu: () => ({ id: 'hydration', label: '喝水', submenu: [] }), sizeMenu: () => [],
       storeLoginItems: () => ({ getState: () => ({ supported: false }) }), loginItemEnabled: () => false, edgeTuck: null,
       openStoreConnections: noop, openChat: noop, openCustomization: noop, openPomodoro: noop, restorePet: noop,
       resetPosition: noop, setAlwaysOnTop: noop, setOpenAtLogin: noop, setAutoUpdateCheck: noop });

@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "file": "main.js",
+      "sha256": "a8bef3350c7d48784cf1ae0ee044e32259aec32208a84f50c588edfdf1555583"
+    },
+    {
+      "file": "bubble-preload.js",
+      "sha256": "f8bcbe8e899e998b24848e677cf37fe43d9413d8b938c16f82daddd583ae1230"
+    },
+    {
+      "file": "bubble-renderer.js",
+      "sha256": "84041277ea3eb57d47894d8567df80c3b6f15f9515b49fc645a27c9d33a4851d"
+    },
+    {
+      "file": "lib/dialogue.js",
+      "sha256": "3c59b909b874a5e39d24582b9aa141e617e025749a589eda40d8f6546988938b"
+    },
+    {
+      "file": "lib/hydration.js",
+      "sha256": "1dea2810d53a248f36473f361d3e686d71614eed3592f0cea554014582e3e28b"
+    },
+    {
+      "file": "lib/hydration-window.js",
+      "sha256": "afce1df452fff418c7933471fcf64073fc678fbb0f69bd9b8c1adfb15b467592"
+    },
+    {
+      "file": "hydration-card-preload.js",
+      "sha256": "ee92575fe9d519c25d7ce09cb2ce838071f598393c33eb26fa2c283f8f6e9b5a"
+    },
+    {
+      "file": "global-settings.html",
+      "sha256": "dd53d86ad596fa26ee70847882352b52ca310bc095e1f9f2df961a4d29e570d7"
+    },
+    {
+      "file": "global-settings-renderer.js",
+      "sha256": "bd37ab15d37eccc5b415d2d46c7e42eed9f1ca3d152a12050b11a7603f73dbc2"
+    },
+    {
+      "file": "global-settings-preload.js",
+      "sha256": "c59e64291923ff7a1bcc581735c56e08c4d6931494b6a4595d3ff578a35bdf8f"
+    },
+    {
+      "file": "global-hydration.js",
+      "sha256": "d232b701112571942195ab1d862cdcf6768f97d88bb23185fe0d1e31b6b1bd4b"
+    },
+    {
+      "file": "global-hydration.css",
+      "sha256": "40f1fe1871f4de1c1ddb5b71a8c0162eb0ae4f95b945ee031b0331f548dca126"
+    },
+    {
+      "file": "scripts/verify-hydration-v2.js",
+      "sha256": "22a1058df1d11b68fcb1d8d933dc69675b2b6bf8fbc591071bfa9d95241a3262"
+    },
+    {
+      "file": "hydration-ui/ball.js",
+      "sha256": "1ba543765219b684244b2134e524a4bc40ea581cefddfc88a13e803554e7ab9f"
+    },
+    {
+      "file": "hydration-ui/bridge.js",
+      "sha256": "b06103bb96026643bc08473f7e4e01562c05854a0849216ba6dd2db3de78daa4"
+    },
+    {
+      "file": "hydration-ui/character.css",
+      "sha256": "d45965ded97e59448b1f5fabb120bf6ab6fa9b93711e832970146987c4d2c04c"
+    },
+    {
+      "file": "hydration-ui/common.css",
+      "sha256": "b3f33ae7422414e1e539f4635624763e8873e689376801c6f128b16944601b04"
+    },
+    {
+      "file": "hydration-ui/controls.css",
+      "sha256": "1fc96761e9b78c9f9bc8d883a2dd774690026a2d0690f92178a8ae05c2056179"
+    },
+    {
+      "file": "hydration-ui/controls.js",
+      "sha256": "cd60352eb05d1bf6528f5dec763d09d8cb0f074aee5a533bd8c2a45b032f4fc4"
+    },
+    {
+      "file": "hydration-ui/embed.css",
+      "sha256": "1e883366b7d6526d2ebd334ea710abecdb8d4ae98195014c7cfbd8714e49ca45"
+    },
+    {
+      "file": "hydration-ui/embed.js",
+      "sha256": "efb7f590242fb03d15ab1713781e35a7df43fa5c88a92a93147bf3df7be7a483"
+    },
+    {
+      "file": "hydration-ui/emotions.js",
+      "sha256": "c938eb9601ba4b37c67e78fa0e4c1294d1882b498111600b83a8ebfe2aeb8d77"
+    },
+    {
+      "file": "hydration-ui/engine.js",
+      "sha256": "0e9067b373ea7de69cd0cba546bccd3fdfcbf55e897c5a4f6a0c904c98e7dd08"
+    },
+    {
+      "file": "hydration-ui/gallery.css",
+      "sha256": "68a585a4ca19cded14a7fa356da4f047ab01742cfb6ec2fc8925e2440c45de97"
+    },
+    {
+      "file": "hydration-ui/gallery.js",
+      "sha256": "1162d10d8cfae597672f970f1144370a7bca32e60baffa8e388f0a07ed70d242"
+    },
+    {
+      "file": "hydration-ui/glass.css",
+      "sha256": "1abf9185e44deff68950a02c385233ff7e366591349fa1dfe72291994e0ad924"
+    },
+    {
+      "file": "hydration-ui/menu.css",
+      "sha256": "17f2c30b32458de1acf22f003267c692a46ca0d62329e18f62ae9c5e47ab82f4"
+    },
+    {
+      "file": "hydration-ui/menu.js",
+      "sha256": "9330498a5b2a1a4109a464756ae74ab613f25374f417d4a9c57b9abff8d43883"
+    },
+    {
+      "file": "hydration-ui/panel.html",
+      "sha256": "2b336a9b7912f2ff72ff60e89d35036d65016cb8b24fd68e537fb9b2eeaf8f44"
+    },
+    {
+      "file": "hydration-ui/production.css",
+      "sha256": "f7e03996a27d6fafe75a69e74dac724db8ebf21336f9bfcd5b56df9f0540a1f4"
+    },
+    {
+      "file": "hydration-ui/records.css",
+      "sha256": "e3ef6301a7582814115a19da7f4064b3e0b10fcfaa63e5a9e4057ac073d6e8c7"
+    },
+    {
+      "file": "hydration-ui/records.js",
+      "sha256": "083024e7da9679a66eb0874f7d08a59b95454bdb7dc13ff41dbf9f556915f0ae"
+    },
+    {
+      "file": "hydration-ui/rings.js",
+      "sha256": "7fd196046650b8273d87c9b85a899554d90f35c62d676eea1c681630e721ec20"
+    },
+    {
+      "file": "hydration-ui/segmented.css",
+      "sha256": "9783751eeec30b09d032be2e284222676010e94a428f1e4ce95919fda83fc360"
+    },
+    {
+      "file": "hydration-ui/segmented.js",
+      "sha256": "32b25032fcd8945866abed207899ae5310223c655ad7733bed90dbc4dd643e12"
+    },
+    {
+      "file": "hydration-ui/widget.html",
+      "sha256": "ac5cbce02f13787f0483577b8a9e617beb74da77403210bd7fb2dea443a3f03a"
+    }
+  ],
+  "developmentFlag": true
+}

@@ -1,0 +1,15 @@
+{
+  "pid": 80839,
+  "explicitUserDataSwitch": false,
+  "expectedProfile": "/Users/owen/Library/Application Support/球球喝水开发版",
+  "observedProfile": true,
+  "sampleHandles": [
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/index",
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/data_0",
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/data_1",
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/data_2",
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/data_3"
+  ],
+  "hydrationFileExists": true,
+  "noDemoEntriesInDefaultProfile": true
+}
