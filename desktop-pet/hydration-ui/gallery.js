@@ -337,6 +337,7 @@
     const readouts = shape === 'panel' ? [...card.querySelectorAll('.value, .unit, .goal, h2, .add')].map(node => ({
       node,
       y: node.getBoundingClientRect().top - cardTop + node.getBoundingClientRect().height / 2,
+      light: (getComputedStyle(node).color.match(/[\d.]+/g) || ['29', '42', '61']).slice(0, 3).map(Number),
       original: node.classList.contains('value') ? [237, 240, 244]
         : node.classList.contains('add') ? [237, 245, 252] : [192, 199, 210]
     })) : [];
@@ -362,6 +363,19 @@
   }
 
   const scenes = [...document.querySelectorAll('.card')].map(createScene);
+  function measureReadouts() {
+    for (const scene of scenes) {
+      if (!scene.readouts.length) continue;
+      const cardBounds = scene.card.getBoundingClientRect();
+      if (!cardBounds.height) continue;
+      for (const readout of scene.readouts) {
+        const bounds = readout.node.getBoundingClientRect();
+        readout.y = (bounds.top - cardBounds.top + bounds.height / 2) * 264 / cardBounds.height;
+      }
+    }
+  }
+  const layouts = new ResizeObserver(measureReadouts);
+  scenes.forEach(scene => layouts.observe(scene.card));
   // CSS-hidden settings and cards do not emit visibilitychange; observe their viewport intersection too.
   const intersections = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -638,12 +652,13 @@
           node.setAttribute(attribute, `rgb(${light.map((channel,index)=>Math.round(channel+(dark[index]-channel)*submerged)).join(' ')})`);
         }
       }
-      for (const { node, y, original } of scene.readouts) {
+      for (const { node, y, original, light } of scene.readouts) {
         const weight = 1 - smoothstep(y - 7, y + 7, level);
         const ink = [25, 52, 74];
+        const lightInk = node.classList.contains('value') ? [20, 48, 69] : [44, 73, 93];
         node.style.color = card.classList.contains('dark')
           ? `rgb(${original.map((channel, index) => Math.round(channel + (ink[index] - channel) * weight)).join(' ')})`
-          : '';
+          : `rgb(${light.map((channel, index) => Math.round(channel + (lightInk[index] - channel) * weight)).join(' ')})`;
       }
       const depth = Math.max(0, box.y + box.height - level - 12);
       for (const bubble of bubbles) {
@@ -706,6 +721,7 @@
       add.setAttribute('aria-label', `记录 ${cup} mL`);
       card.dataset.amount = String(amount);
     }
+    measureReadouts();
     document.dispatchEvent(new CustomEvent('hydration:change', { detail: snapshot() }));
   }
 
@@ -760,6 +776,7 @@
   window.addEventListener('pagehide', () => {
     stopDrawing();
     intersections.disconnect();
+    layouts.disconnect();
     selection.disconnect();
     scenes.forEach(scene => scene.engine?.destroy());
   }, { once: true });

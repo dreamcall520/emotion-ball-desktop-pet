@@ -1,0 +1,19 @@
+{
+  "comparedTo": "before-delivery-update.json",
+  "ledgerBytesPreserved": true,
+  "entryCount": 17,
+  "preferencesPreserved": true,
+  "native": {
+    "state": "ready",
+    "style": "whale",
+    "color": "original",
+    "cup": 250,
+    "goal": 2000,
+    "days": [
+      {
+        "day": "2026-11-29",
+        "total": 4250
+      }
+    ]
+  }
+}

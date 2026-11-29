@@ -30,6 +30,9 @@
     document.body.dataset.readError = String(Boolean(state.readError));
     document.body.dataset.appearance = state.appearance === 'dark' ? 'dark' : 'light';
     document.body.dataset.uiTheme = state.uiTheme || 'blue';
+    document.body.dataset.cardSize = ['small', 'medium', 'large'].includes(state.cardSize) ? state.cardSize : 'small';
+    for (const axis of ['x', 'y']) document.documentElement.style.setProperty(`--card-offset-${axis}`,
+      `${Number.isFinite(state.cardWindowOffset?.[axis]) ? state.cardWindowOffset[axis] : 0}px`);
     document.documentElement.style.colorScheme = state.appearance === 'dark' ? 'dark' : 'light';
     const status = document.getElementById('loading-state');
     if (status) {

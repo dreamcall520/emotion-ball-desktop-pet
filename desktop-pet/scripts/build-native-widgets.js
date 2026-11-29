@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const childProcess = require('node:child_process');
+const { HYDRATION_WIDGET_SCHEME } = require('../lib/native-widget-links');
 
 function normalizeNativeWidgetOptions(options = {}) {
   const { bundleId, teamId, version, buildVersion, targetArch = 'arm64' } = options;
@@ -14,19 +15,23 @@ function normalizeNativeWidgetOptions(options = {}) {
   if (targetArch !== 'arm64') throw new Error('Native widgets currently require arm64');
   const appGroup = options.appGroup ?? `${teamId}.${bundleId}`;
   if (typeof appGroup !== 'string' || !appGroup.startsWith(`${teamId}.`) || !/^[A-Z0-9]{10}\.[A-Za-z0-9][A-Za-z0-9.-]{1,200}$/.test(appGroup)) throw new Error('Invalid native widget app group');
-  return { bundleId, teamId, version, buildVersion: build, targetArch, appGroup, widgetBundleId: `${bundleId}.widgets`, urlScheme: 'qiuqiu-widget' };
+  if (options.hydrationOnly !== undefined && typeof options.hydrationOnly !== 'boolean') throw new Error('Invalid hydration-only widget mode');
+  const hydrationOnly = options.hydrationOnly === true;
+  const urlScheme = options.urlScheme ?? (hydrationOnly ? HYDRATION_WIDGET_SCHEME : 'qiuqiu-widget');
+  if (!['qiuqiu-widget', HYDRATION_WIDGET_SCHEME].includes(urlScheme) || (hydrationOnly && urlScheme !== HYDRATION_WIDGET_SCHEME)) throw new Error('Invalid native widget URL scheme');
+  return { bundleId, teamId, version, buildVersion: build, targetArch, appGroup, widgetBundleId: `${bundleId}.widgets`, urlScheme, hydrationOnly };
 }
 function xml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c])); }
 function plist(values) {
   const encode = value => typeof value === 'object' ? `<dict>${Object.entries(value).map(([k,v])=>`<key>${xml(k)}</key>${encode(v)}`).join('')}</dict>` : `<string>${xml(value)}</string>`;
   return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">${encode(values)}</plist>\n`;
 }
-function buildWidgetCenter(root, { targetArch = 'arm64' } = {}) {
+function buildWidgetCenter(root, { targetArch = 'arm64', hydrationOnly = false } = {}) {
   if (process.platform !== 'darwin') throw new Error('The widget refresh module must be built on macOS.');
   if (!path.isAbsolute(root)) throw new Error('Native widget root must be absolute');
   if (targetArch !== 'arm64') throw new Error('Native widgets currently require arm64');
   const source = path.join(root, 'desktop-pet', 'native-widgets');
-  const outputDirectory = path.join(root, 'desktop-pet', 'build', 'native-widgets');
+  const outputDirectory = path.join(root, 'desktop-pet', 'build', hydrationOnly ? 'native-widgets-hydration' : 'native-widgets');
   fs.mkdirSync(outputDirectory, { recursive: true });
   const include = [process.env.WIDGET_NODE_INCLUDE, process.env.CALENDAR_NODE_INCLUDE, process.env.WEATHER_NODE_INCLUDE,
     path.resolve(process.execPath, '../../include/node'), '/opt/homebrew/include/node', '/usr/local/include/node']
@@ -53,29 +58,30 @@ function buildNativeWidgets(root, options) {
   const config = normalizeNativeWidgetOptions(options);
   if (!path.isAbsolute(root)) throw new Error('Native widget root must be absolute');
   const source = path.join(root, 'desktop-pet', 'native-widgets');
-  const outputDirectory = path.join(root, 'desktop-pet', 'build', 'native-widgets');
+  const outputDirectory = path.join(root, 'desktop-pet', 'build', config.hydrationOnly ? 'native-widgets-hydration' : 'native-widgets');
   const extensionPath = path.join(outputDirectory, 'QiuqiuWidgets.appex');
   const executableDirectory = path.join(extensionPath, 'Contents', 'MacOS');
   fs.mkdirSync(executableDirectory, { recursive: true });
   fs.writeFileSync(path.join(extensionPath, 'Contents', 'Info.plist'), plist({
-    CFBundleDevelopmentRegion: 'zh_CN', CFBundleDisplayName: '球球', CFBundleName: 'QiuqiuWidgets',
+    CFBundleDevelopmentRegion: 'zh_CN', CFBundleDisplayName: config.hydrationOnly ? '球球喝水开发版' : '球球', CFBundleName: 'QiuqiuWidgets',
     CFBundleIdentifier: config.widgetBundleId, CFBundleExecutable: 'QiuqiuWidgets', CFBundlePackageType: 'XPC!',
     CFBundleShortVersionString: config.version, CFBundleVersion: config.buildVersion,
     LSMinimumSystemVersion: '14.0', QiuqiuWidgetAppGroup: config.appGroup,
     QiuqiuWidgetURLScheme: config.urlScheme,
     NSExtension: { NSExtensionPointIdentifier: 'com.apple.widgetkit-extension' },
   }));
-  const shared = ['Shared.swift', 'TodoModel.swift', 'WeatherModel.swift'];
-  const widget = ['AccentModel.swift', 'MonthWidget.swift', 'TodoWidgets.swift', 'AccentWidgets.swift', 'WeatherWeekWidget.swift', 'DualClockWidget.swift', 'BrandedCalendarWidgets.swift'];
+  const shared = ['Shared.swift', 'TodoModel.swift', 'WeatherModel.swift', 'HydrationModel.swift'];
+  const widget = ['AccentModel.swift', 'MonthWidget.swift', 'TodoWidgets.swift', 'AccentWidgets.swift', 'WeatherWeekWidget.swift', 'DualClockWidget.swift', 'BrandedCalendarWidgets.swift', 'HydrationWidget.swift', 'HydrationShapes.swift'];
   const run = args => childProcess.execFileSync('xcrun', args, { cwd: source, stdio: 'inherit' });
   const flags = ['swiftc', '-parse-as-library', '-O', '-target', 'arm64-apple-macosx14.0'];
+  if (config.hydrationOnly) flags.push('-D', 'QIUQIU_HYDRATION_ONLY');
   run([...flags, '-application-extension', '-Xlinker', '-e', '-Xlinker', '_NSExtensionMain', ...shared, ...widget, '-o', path.join(executableDirectory, 'QiuqiuWidgets')]);
   const helperPath = path.join(outputDirectory, 'QiuqiuWidgetBridge');
   run([...flags, ...shared, 'WidgetBridgeSync.swift', 'WidgetBridgeMain.swift', '-o', helperPath]);
   const helperConfigPath = path.join(outputDirectory, 'QiuqiuWidgetBridge.json');
-  fs.writeFileSync(helperConfigPath, JSON.stringify({ schema: 1, appGroup: config.appGroup, urlScheme: config.urlScheme, containingBundleId: config.bundleId, widgetBundleId: config.widgetBundleId }, null, 2) + '\n');
+  fs.writeFileSync(helperConfigPath, JSON.stringify({ schema: 1, appGroup: config.appGroup, urlScheme: config.urlScheme, containingBundleId: config.bundleId, widgetBundleId: config.widgetBundleId, hydrationOnly: config.hydrationOnly }, null, 2) + '\n');
   const widgetCenterPath = buildWidgetCenter(root, config);
-  return { extensionPath, helperPath, helperConfigPath, widgetCenterPath, widgetBundleId: config.widgetBundleId, appGroup: config.appGroup, urlScheme: config.urlScheme };
+  return { extensionPath, helperPath, helperConfigPath, widgetCenterPath, widgetBundleId: config.widgetBundleId, appGroup: config.appGroup, urlScheme: config.urlScheme, hydrationOnly: config.hydrationOnly };
 }
 module.exports = { buildNativeWidgets, buildWidgetCenter, normalizeNativeWidgetOptions };
 if (require.main === module) {

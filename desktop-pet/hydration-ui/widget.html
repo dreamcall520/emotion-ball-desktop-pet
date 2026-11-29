@@ -88,8 +88,16 @@
             </figure>
             <button type="button" id="show-widget" class="show-widget" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M12 8v8m-4-4h8"/></svg><span>显示小组件</span></button>
           </div>
-          <div id="quick-menu" class="quick-menu" role="menu" aria-label="喝水组件菜单" hidden>
-            <p id="menu-total" class="menu-total">今日 0 mL</p>
+          <div id="quick-menu" class="quick-menu" role="menu" aria-labelledby="quick-menu-title" hidden>
+            <div class="quick-menu-header">
+              <h3 id="quick-menu-title">桌面卡片</h3>
+              <button type="button" id="quick-menu-close" class="quick-menu-close" aria-label="关闭菜单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg></button>
+            </div>
+            <div class="menu-size-row"><span>卡片尺寸</span><div class="card-size-options" role="group" aria-label="桌面卡片尺寸">
+              <button type="button" data-card-size="small" aria-pressed="true">小</button>
+              <button type="button" data-card-size="medium" aria-pressed="false">中</button>
+              <button type="button" data-card-size="large" aria-pressed="false">大</button>
+            </div></div>
             <div class="menu-group">
               <button type="button" role="menuitem" data-menu-action="add"><span>记一杯</span><span class="menu-detail" data-cup-label>250 mL</span></button>
               <button type="button" role="menuitem" data-menu-action="undo" hidden><span>撤销上一杯</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 3 9l4 4M3 9h8a5 5 0 0 1 5 5"/></svg></button>
@@ -98,7 +106,7 @@
             <div class="menu-group">
               <button type="button" role="menuitem" data-menu-action="records"><span>喝水记录</span><span class="menu-detail">查看趋势</span></button>
               <button type="button" role="menuitem" data-menu-action="settings"><span>喝水设置</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
-              <button type="button" role="menuitem" data-menu-action="hide"><span>隐藏小组件</span></button>
+              <button type="button" role="menuitem" data-menu-action="hide"><span>隐藏桌面卡片</span></button>
             </div>
           </div>
         </div>
@@ -161,7 +169,12 @@
           </div>
         </div>
         <div id="widget-panel" class="settings-tabpanel" data-settings-panel="widget" role="tabpanel" aria-labelledby="settings-tab-widget" hidden>
-          <div class="setting-row widget-setting"><h3 id="widget-label">显示小组件</h3><button type="button" id="widget-toggle" class="setting-switch" role="switch" aria-checked="true" aria-labelledby="widget-label"><span></span></button></div>
+          <div class="setting-row widget-setting"><h3 id="widget-label">桌面卡片</h3><button type="button" id="widget-toggle" class="setting-switch" role="switch" aria-checked="true" aria-labelledby="widget-label"><span></span></button></div>
+          <div class="setting-row card-size-setting"><h3 id="card-size-label">卡片尺寸</h3><div class="card-size-options" role="group" aria-labelledby="card-size-label">
+            <button type="button" data-card-size="small" aria-pressed="true">小</button>
+            <button type="button" data-card-size="medium" aria-pressed="false">中</button>
+            <button type="button" data-card-size="large" aria-pressed="false">大</button>
+          </div></div>
           <fieldset class="style-setting"><legend>组件样式</legend><div class="style-options">
             <button type="button" data-style="panel" aria-pressed="true"><span class="style-thumb"><svg viewBox="0 0 64 42" aria-hidden="true"><rect x="13" y="3" width="38" height="36" rx="9" fill="#eef8fe" stroke="#a8c6d8"/><path d="M14 23q9-4 18 0t18 0v8q0 7-8 7H22q-8 0-8-7Z" fill="#a2cde8"/></svg></span><span>整卡水面</span></button>
             <button type="button" data-style="ball" aria-pressed="false"><span class="style-thumb"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M13 25C11 8 22 3 32 3s21 8 19 23c-1 10-11 14-20 14S14 35 13 25Z" fill="#eceae4" stroke="#c5c7c5"/><path d="M14 25q9-3 18 0t18 0c-1 10-11 14-20 14S15 35 14 25Z" fill="#91bddc"/><path d="m28 12 2 5m7-6 1 5" fill="none" stroke="#3f4850" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>球球</span></button>
@@ -177,6 +190,10 @@
             <button type="button" data-settings-color="violet" aria-pressed="false" title="雾紫" aria-label="雾紫"><span class="color-sample color-violet"></span><span>雾紫</span></button>
             <button type="button" data-settings-color="peach" aria-pressed="false" title="蜜桃" aria-label="蜜桃"><span class="color-sample color-peach"></span><span>蜜桃</span></button>
           </div></fieldset>
+          <section id="system-widget-info" class="system-widget-info" aria-label="系统小组件" hidden>
+            <div class="system-widget-icon" aria-hidden="true"><svg viewBox="0 0 38 38" fill="none"><rect x="1" y="1" width="36" height="36" rx="9" fill="#eff8fe" stroke="#cddfeb"/><path d="M2 22c9-4 15 4 24 0 4-1.7 7-1.5 10 0v7a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7Z" fill="#a6d1ec"/><path d="M9 11h9m-9 5h5" stroke="#8aa7c4" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <div><h3>系统小组件<span>小号 / 中号</span></h3><p>右键桌面 → 编辑小组件<br>搜索「球球喝水开发版」，添加「喝水」。</p></div>
+          </section>
         </div>
       </section>
     </div>

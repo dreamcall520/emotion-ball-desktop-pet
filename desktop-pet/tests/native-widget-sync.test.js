@@ -119,7 +119,7 @@ test('initial snapshot hashes canonical profile, preserves source bytes and skip
   const records = await f.records();
   assert.equal(records.length, 1);
   const packet = records[0].packet;
-  assert.deepEqual(Object.keys(packet).sort(), ['schema', 'sourceID', 'todo', 'weatherCache', 'weatherConfig']);
+  assert.deepEqual(Object.keys(packet).sort(), ['hydration', 'schema', 'sourceID', 'todo', 'weatherCache', 'weatherConfig']);
   assert.equal(packet.sourceID, digest(await fs.promises.realpath(f.userData)));
   assert.equal(packet.schema, 1);
   assert.deepEqual(packet.todo, { state: 'data', value: { revision: 0 } });
@@ -157,6 +157,7 @@ test('missing, invalid root JSON and recovery publish explicit states without ch
   await f.instance.refresh();
   packet = (await f.records()).at(-1).packet;
   for (const key of ['todo', 'weatherConfig', 'weatherCache']) assert.equal(packet[key].state, 'data');
+  assert.equal(packet.hydration.state, 'missing');
 });
 
 test('rejects symlinks/directories and enforces exact 4 MiB source boundary', async t => {
@@ -189,7 +190,7 @@ test('realpath failure publishes only errors under temporary ID and recovers can
   await f.instance.start();
   let packet = (await f.records()).at(-1).packet;
   assert.equal(packet.sourceID, digest(`unavailable\0${path.resolve(f.userData)}`));
-  for (const key of ['todo', 'weatherConfig', 'weatherCache']) assert.deepEqual(packet[key], { state: 'error' });
+  for (const key of ['todo', 'weatherConfig', 'weatherCache', 'hydration']) assert.deepEqual(packet[key], { state: 'error' });
   await fs.promises.mkdir(f.userData);
   await f.write(sourceNames[0], { revision: 1 });
   await f.instance.refresh();
@@ -201,7 +202,7 @@ test('realpath failure publishes only errors under temporary ID and recovers can
   await f.instance.refresh();
   packet = (await f.records()).at(-1).packet;
   assert.equal(packet.sourceID, canonicalID);
-  for (const key of ['todo', 'weatherConfig', 'weatherCache']) assert.deepEqual(packet[key], { state: 'error' });
+  for (const key of ['todo', 'weatherConfig', 'weatherCache', 'hydration']) assert.deepEqual(packet[key], { state: 'error' });
   await fs.promises.rename(`${f.userData}.moved`, f.userData);
   await f.instance.refresh();
   assert.equal((await f.records()).at(-1).packet.todo.state, 'data');
@@ -290,7 +291,7 @@ test('unserializable deeply nested JSON fails closed rather than preserving anot
     '{"x":'.repeat(15000) + '0' + '}'.repeat(15000) + '}');
   await f.instance.start();
   const packet = (await f.records()).at(-1).packet;
-  for (const key of ['todo', 'weatherConfig', 'weatherCache']) assert.deepEqual(packet[key], { state: 'error' });
+  for (const key of ['todo', 'weatherConfig', 'weatherCache', 'hydration']) assert.deepEqual(packet[key], { state: 'error' });
   assert.equal(f.errors[0]?.code, 'SOURCE_ENCODING');
   assert.equal(packet.sourceID, digest(await fs.promises.realpath(f.userData)));
 });
@@ -350,4 +351,86 @@ test('successful report callback runs once after acknowledgement and never after
   await delay(30);
   assert.equal(reports.length, 1);
   assert.equal(f.errors.length, 1);
+});
+
+
+test('hydration changes synchronize selected appearance and daily amounts without IDs, timestamps or other preferences', async t => {
+  const f = await fixture(t);
+  const file = 'hydration.json';
+  const ledger = {version: 2, cup: 330, goal: 2400, interval: 60, reminders: true, card: true,
+    style: 'whale', colors: {whale: 'mint'}, widgetOperations: ['PRIVATE-OP'],
+    entries: [{id: 'PRIVATE-ID', day: '2026-11-29', ml: 330, at: 'PRIVATE-TIMESTAMP', time: 'PRIVATE-TIME'}]};
+  await f.write(file, ledger);
+  const before = await fs.promises.readFile(path.join(f.userData, file));
+  await f.instance.start();
+  const packet = (await f.records()).at(-1).packet;
+  assert.deepEqual(packet.hydration, {state:'data',value:{version:2,cup:330,goal:2400,entries:[{day:'2026-11-29',ml:330}],style:'whale',color:'mint'}});
+  assert.equal(JSON.stringify(packet.hydration).includes('PRIVATE'), false);
+  assert.deepEqual(await fs.promises.readFile(path.join(f.userData,file)), before);
+  const next = path.join(f.userData, 'hydration-tmp');
+  await fs.promises.writeFile(next, JSON.stringify({...ledger, entries: []}));
+  await fs.promises.rename(next,path.join(f.userData,file));
+  await until(async()=> (await f.records()).at(-1)?.packet.hydration.value?.entries.length === 0,'hydration atomic save was not published');
+  await fs.promises.writeFile(path.join(f.userData,file), '{invalid');
+  await f.instance.refresh();
+  assert.deepEqual((await f.records()).at(-1).packet.hydration, {state:'error'});
+  assert.equal(await fs.promises.readFile(path.join(f.userData,file),'utf8'), '{invalid');
+});
+
+test('hydration style and selected color publish independently, unselected colors and unrelated preferences do not', async t => {
+  const f = await fixture(t);
+  let ledger = { version: 2, cup: 250, goal: 2000, entries: [], style: 'ball', colors: { ball: 'mint', whale: 'peach' } };
+  await f.write('hydration.json', ledger);
+  await f.instance.start();
+  let records = await f.records();
+  assert.equal(records.at(-1).packet.hydration.value.style, 'ball');
+  assert.equal(records.at(-1).packet.hydration.value.color, 'mint');
+  const firstCount = records.length;
+  ledger = { ...ledger, style: 'whale' };
+  await f.write('hydration.json', ledger); await f.instance.refresh();
+  records = await f.records();
+  assert.equal(records.length, firstCount + 1);
+  assert.equal(records.at(-1).packet.hydration.value.style, 'whale');
+  assert.equal(records.at(-1).packet.hydration.value.color, 'peach');
+  ledger = { ...ledger, colors: { ...ledger.colors, whale: 'violet' } };
+  await f.write('hydration.json', ledger); await f.instance.refresh();
+  records = await f.records();
+  assert.equal(records.length, firstCount + 2);
+  assert.equal(records.at(-1).packet.hydration.value.color, 'violet');
+  const count = records.length;
+  ledger = { ...ledger, colors: { ...ledger.colors, ball: 'blue' }, interval: 45, reminders: true, card: true,
+    widgetOperations: ['PRIVATE-OPERATION'], dailyGoals: { PRIVATE: 1000 } };
+  await f.write('hydration.json', ledger); await f.instance.refresh();
+  records = await f.records();
+  assert.equal(records.length, count, 'nonselected colors and unrelated preferences are not exported');
+  assert.deepEqual(Object.keys(records.at(-1).packet.hydration.value).sort(), ['color', 'cup', 'entries', 'goal', 'style', 'version']);
+  assert.equal(JSON.stringify(records.at(-1).packet.hydration).includes('colors'), false);
+  assert.equal(JSON.stringify(records.at(-1).packet.hydration).includes('PRIVATE'), false);
+});
+
+test('hydration legacy aliases are explicit and invalid appearance publishes error without leaking or reusing a ready value', async t => {
+  const f = await fixture(t);
+  const ledger = { version: 2, cup: 250, goal: 2000, entries: [] };
+  await f.write('hydration.json', ledger); await f.instance.start();
+  let selected = (await f.records()).at(-1).packet.hydration.value;
+  assert.equal(selected.style, 'panel'); assert.equal(selected.color, 'original');
+  for (const [style, expected] of [['soft', 'original'], ['waterline', 'blue'], ['ring', 'violet']]) {
+    await f.write('hydration.json', { ...ledger, style }); await f.instance.refresh();
+    selected = (await f.records()).at(-1).packet.hydration.value;
+    assert.equal(selected.style, 'panel'); assert.equal(selected.color, expected);
+  }
+  await f.write('hydration.json', { ...ledger, style: 'waterline', colors: { panel: 'peach' } });
+  await f.instance.refresh();
+  assert.equal((await f.records()).at(-1).packet.hydration.value.color, 'peach');
+  for (const patch of [{ style: 'PRIVATE-UNKNOWN' }, { style: null }, { style: {} },
+    { colors: null }, { colors: [] }, { colors: { panel: 'PRIVATE-COLOR' } }, { colors: { unknown: 'mint' } }]) {
+    await f.write('hydration.json', { ...ledger, ...patch }); await f.instance.refresh();
+    const projected = (await f.records()).at(-1).packet.hydration;
+    assert.deepEqual(projected, { state: 'error' });
+    assert.equal(JSON.stringify(projected).includes('PRIVATE'), false);
+  }
+  await f.write('hydration.json', { ...ledger, style: 'sprout', colors: { sprout: 'mint' } });
+  await f.instance.refresh();
+  selected = (await f.records()).at(-1).packet.hydration.value;
+  assert.equal(selected.style, 'sprout'); assert.equal(selected.color, 'mint');
 });

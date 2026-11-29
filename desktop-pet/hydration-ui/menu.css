@@ -84,13 +84,49 @@ main.settings-preview {
 .color-violet { background: linear-gradient(145deg, #dfd6f3, #8877bb); }
 .color-peach { background: linear-gradient(145deg, #f6d8cc, #cb8a89); }
 
-.quick-menu { position: absolute; top: 28px; right: 0; z-index: 20; width: 219px; padding: 8px 7px; border: 1px solid #ffffffdb; border-radius: 14px; background: #fafffff0; color: var(--menu-ink); box-shadow: 0 8px 26px #38546a21; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
-.menu-total { margin: 0; padding: 6px 9px 10px; color: #80919e; font-size: 10.5px; font-variant-numeric: tabular-nums; }
-.menu-group + .menu-group { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--menu-edge); }
-.menu-group button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 31px; padding: 6px 9px; border: 0; border-radius: 7px; color: inherit; background: transparent; font-size: 11px; text-align: left; }
-.menu-group button:hover, .menu-group button:focus-visible { background: #e6f2fb; }
-.menu-detail { color: #8d9ca8; font-size: 10px; }
-.menu-group svg { width: 15px; height: 15px; fill: none; stroke: #98a7b3; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.settings-preview .widget-stage-shell .quick-menu {
+  --quick-ink: #354658;
+  --quick-muted: #7e8fa4;
+  --quick-edge: #a6bfd533;
+  --quick-track: #e7eef580;
+  --quick-selected: #ffffffed;
+  --quick-hover: #dcecfb80;
+  --quick-close: #e5edf440;
+  position: absolute;
+  top: 28px;
+  right: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: 228px;
+  padding: 8px;
+  border: 1px solid #fffffff0;
+  border-radius: 17px;
+  color: var(--quick-ink);
+  background: linear-gradient(145deg, #f5fbfff7, #f9f8fff7);
+  box-shadow: 0 10px 30px #283f6026, inset 0 1px 0 #fff;
+  backdrop-filter: blur(24px) saturate(1.12);
+  -webkit-backdrop-filter: blur(24px) saturate(1.12);
+  -webkit-app-region: no-drag;
+}
+.quick-menu .quick-menu-header { display: flex; align-items: center; justify-content: space-between; height: 28px; margin-bottom: 4px; padding-left: 8px; }
+.quick-menu-header h3 { margin: 0; font-size: 12px; font-weight: 550; line-height: 18px; letter-spacing: .01em; }
+.quick-menu .quick-menu-close { display: grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; color: var(--quick-muted); background: var(--quick-close); }
+.quick-menu-close svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; }
+.quick-menu .quick-menu-close:hover { color: var(--quick-ink); background: var(--quick-hover); }
+.settings-preview .quick-menu .menu-size-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 32px; margin: 0 0 5px; padding-left: 8px; color: var(--quick-muted); font-size: 11px; }
+.settings-preview .quick-menu .card-size-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 98px; height: 28px; padding: 2px; border: 1px solid var(--quick-edge); border-radius: 8px; background: var(--quick-track); }
+.settings-preview .quick-menu .card-size-options button { min-width: 0; width: auto; height: 22px; padding: 0; border: 0; border-radius: 5px; color: var(--quick-muted); background: transparent; font-size: 11px; font-weight: 400; line-height: 1; }
+.settings-preview .quick-menu .card-size-options button[aria-pressed="true"] { color: var(--quick-ink); background: var(--quick-selected); box-shadow: 0 1px 3px #304a6812; font-weight: 500; }
+.settings-preview .quick-menu .menu-group + .menu-group { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--quick-edge); }
+.settings-preview .widget-stage-shell .quick-menu .menu-group button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 30px; min-height: 30px; padding: 0 8px; border: 0; border-radius: 7px; color: var(--quick-ink); background: transparent; font-size: 12px; font-weight: 400; line-height: 1.3; text-align: left; white-space: nowrap; }
+.settings-preview .widget-stage-shell .quick-menu .menu-group button[hidden] { display: none; }
+.settings-preview .widget-stage-shell .quick-menu .menu-group button:hover,
+.settings-preview .widget-stage-shell .quick-menu .menu-group button:focus-visible { background: var(--quick-hover); }
+.quick-menu button:focus-visible { outline: 2px solid #7ca7d380; outline-offset: -2px; }
+.quick-menu .menu-detail { flex-shrink: 0; color: var(--quick-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.quick-menu .menu-group svg { flex: 0 0 14px; width: 14px; height: 14px; fill: none; stroke: var(--quick-muted); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+body[data-mode="widget"] .widget-stage-shell .quick-menu { position: fixed; top: 10px; right: 10px; width: 228px; max-height: calc(100vh - 20px); padding: 8px; overflow-y: auto; overscroll-behavior: contain; }
+body[data-appearance="dark"] .settings-preview .widget-stage-shell .quick-menu { --quick-ink: #dce5f0; --quick-muted: #91a2b9; --quick-edge: #abc0d628; --quick-track: #1524394d; --quick-selected: #829db22b; --quick-hover: #8daed321; --quick-close: #b3cce50a; border-color: #b8c9e32b; background: linear-gradient(145deg, #263447fa, #222c3dfa); box-shadow: 0 10px 30px #090e1c66, inset 0 1px 0 #ffffff0b; }
 
 .reminder-preview { display: flex; gap: 8px; align-items: flex-end; width: 300px; margin: 22px auto 0; }
 .reminder-pet { flex: 0 0 48px; width: 48px; height: 48px; }

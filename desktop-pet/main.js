@@ -45,7 +45,7 @@ const {
   bounceOffset
 } = require('./lib/window-bounce');
 const { createActivityMonitor, createPowerGuard } = require('./lib/activity-monitor');
-const { createHydration, CUPS, GOALS, INTERVALS, CARD_STYLES } = require('./lib/hydration');
+const { createHydration, CUPS, GOALS, INTERVALS, CARD_STYLES, CARD_SIZES } = require('./lib/hydration');
 const { createHydrationWindow } = require('./lib/hydration-window');
 const { DialogueDirector } = require('./lib/dialogue');
 const { createBubbleWindow } = require('./lib/bubble-window');
@@ -117,7 +117,30 @@ function weatherDialogue(event) {
 let weatherWindow = null;
 let nativeWidgetSync = null;
 let pendingNativeWidgetAction = null;
-function handleNativeWidgetURL(value) {
+let pendingHydrationWidgetURLs = [];
+const hydrationWidgetDeliveries = new Map();
+function handleNativeWidgetURL(value, source = 'argv', deliveryId) {
+  const hydrationAction = IS_HYDRATION_DEV ? require('./lib/native-widget-links').hydrationWidgetAction(value) : null;
+  if (hydrationAction) {
+    if (hydrationAction.action === 'add' && !deliveryId) {
+      const previous = hydrationWidgetDeliveries.get(hydrationAction.operationId), now = Date.now();
+      // One launch may deliver the same URL through both argv and open-url.
+      // A later click from the same OS source is a new cup, even before WidgetKit refreshes.
+      if (previous && previous.source !== source && now - previous.at < 2000) return true;
+      deliveryId = randomUUID();
+      hydrationWidgetDeliveries.set(hydrationAction.operationId, { source, at: now });
+      if (hydrationWidgetDeliveries.size > 128) hydrationWidgetDeliveries.delete(hydrationWidgetDeliveries.keys().next().value);
+    }
+    if (!hydration || !weatherWindow || !petWindow) {
+      if (pendingHydrationWidgetURLs.length < 16) pendingHydrationWidgetURLs.push({ value, source, deliveryId });
+      return true;
+    }
+    if (screenLocked || isQuitting) return true;
+    if (hydrationAction.action === 'add' && !hydration.view().readError && hydrationAction.cup === hydration.view().cup) {
+      if (!addHydration(hydrationAction.cup, deliveryId)) hydrationWidgetDeliveries.delete(hydrationAction.operationId);
+    } else openGlobalSettings('/hydration');
+    return true;
+  }
   const action = require('./lib/native-widget-links').nativeWidgetAction(value);
   if (!action) return false;
   if (!calendarWindow || !notesCompanion || !weatherWindow) { pendingNativeWidgetAction = action; return true; }
@@ -402,6 +425,7 @@ function openShortcutAction(id) {
     weatherWindow?.openDetails();
   }
   else if (id === 'calendar') calendarWindow?.open();
+  else if (id === 'hydration') openGlobalSettings('/hydration');
 }
 
 function saveShortcutConfig(config) {
@@ -3450,7 +3474,9 @@ function codexMenu() {
 function hydrationState() {
   if (!hydration) return null;
   return { ...hydration.view(), days: hydration.history(30), appearance: getNotesAppearance(),
-    uiTheme: settings?.uiTheme || 'blue', bubblesEnabled: settings?.bubblesEnabled !== false };
+    uiTheme: settings?.uiTheme || 'blue', bubblesEnabled: settings?.bubblesEnabled !== false,
+    nativeWidgetAvailable: process.platform === 'darwin' && app.isPackaged &&
+      fs.existsSync(path.join(process.resourcesPath, 'QiuqiuWidgetBridge.json')) };
 }
 
 function syncHydrationState() {
@@ -3486,8 +3512,8 @@ function remindHydration() {
   return offered;
 }
 
-function addHydration(ml = hydration?.view().cup) {
-  const id = hydration?.add(ml);
+function addHydration(ml = hydration?.view().cup, operationId) {
+  const id = hydration?.add(ml, operationId);
   if (!id) return false;
   if (dialogue?.dismissHydration()) hideBubble();
   hydrationUndoId = id;
@@ -3543,6 +3569,7 @@ function hydrationMenu() {
     { type: 'separator' },
     { id: 'hydration-card', label: '显示桌面小组件', type: 'checkbox', checked: state.card, enabled: !state.readError, click: item => hydrationMenuAction('configure', { card: item.checked }) },
     { id: 'hydration-style', label: '小组件样式', enabled: !state.readError, submenu: choices(Object.keys(CARD_STYLES), 'style', value => CARD_STYLES[value]) },
+    { id: 'hydration-size', label: '桌面卡片尺寸', enabled: !state.readError, submenu: choices(Object.keys(CARD_SIZES), 'cardSize', value => ({ small: '小', medium: '中', large: '大' })[value]) },
     { id: 'hydration-reminders', label: '球球提醒', type: 'checkbox', checked: state.reminders, enabled: !state.readError, click: item => hydrationMenuAction('configure', { reminders: item.checked }) },
     { id: 'hydration-try', label: '试一下提醒', enabled: !state.readError, click: () => hydrationMenuAction('try-reminder') },
     { label: '提醒间隔', enabled: !state.readError, submenu: choices(INTERVALS, 'interval', value => `${value} 分钟`) },
@@ -5119,6 +5146,9 @@ function registerIpc() {
     if (screenLocked || isQuitting || !(hydrationCard?.from(event) || fromGlobalSettings(event))) return { ok: false, error: '当前无法操作，请重新打开喝水设置。' };
     return performHydrationAction(action, payload);
   });
+  ipcMain.on('hydration:menu-visible', (event, visible) => {
+    if (typeof visible === 'boolean' && !screenLocked && !isQuitting && hydrationCard?.from(event)) hydrationCard.setMenuVisible(visible);
+  });
 
   ipcMain.on('pet:bubble-resize', (event, payload) => {
     const bubbleWindow = bubble?.getWindow();
@@ -5999,12 +6029,15 @@ async function bootstrap() {
     onLayout: () => { syncQuotaLabel(codexCompanion?.getSnapshot()); syncApiBalanceLabel(); syncQuotaFreeStack(); },
     onChange: packet => { calendarWindow?.updateWeather(); syncQuotaCardGroup(); syncQuotaFreeStack(); if (petWindow && !petWindow.isDestroyed()) petWindow.webContents.send('pet:weather', packet); },
     onError: (error, context) => writeError('天气', error, context) });
-  if (process.platform === 'darwin' && app.isPackaged && process.mas === true) {
+  if (process.platform === 'darwin' && app.isPackaged && (process.mas === true || IS_HYDRATION_DEV)) {
     nativeWidgetSync = require('./lib/native-widget-sync').createNativeWidgetSync({
       userData: app.getPath('userData'), resourcesPath: process.resourcesPath,
       onPublished: report => require('./lib/native-widget-reload').reloadNativeWidgetChanges(report),
       onError: error => writeError('系统小组件同步', { code: error?.code || 'NATIVE_WIDGET_SYNC_FAILED' }) });
-    nativeWidgetSync.start();
+    void Promise.resolve(nativeWidgetSync.start()).then(() => {
+      // App updates can change the widget view without changing the ledger.
+      if (IS_HYDRATION_DEV && !isQuitting) require('./lib/native-widget-reload').reloadNativeWidgetChanges({ ok: true, hydration: { changed: true } });
+    }).catch(() => writeError('系统小组件刷新', { code: 'NATIVE_WIDGET_STARTUP_REFRESH_FAILED' }));
     powerMonitor.on('resume', () => nativeWidgetSync?.refresh());
   }
   if (pendingNativeWidgetAction) {
@@ -6012,6 +6045,9 @@ async function bootstrap() {
     handleNativeWidgetURL('qiuqiu-widget://' + action);
   }
   for (const value of process.argv) handleNativeWidgetURL(value);
+  const pendingHydrationURLs = pendingHydrationWidgetURLs;
+  pendingHydrationWidgetURLs = [];
+  for (const pending of pendingHydrationURLs) handleNativeWidgetURL(pending.value, pending.source, pending.deliveryId);
   const weatherPetWindow = petWindow, initialWeatherWindow = weatherWindow;
   const isCurrentWeatherOwner = () => !isQuitting && petWindow === weatherPetWindow &&
     weatherWindow === initialWeatherWindow && !weatherPetWindow.isDestroyed() &&
@@ -6077,9 +6113,9 @@ const hasSingleInstanceLock = app.requestSingleInstanceLock();
 if (!hasSingleInstanceLock) {
   app.quit();
 } else {
-  app.on('open-url', (event, value) => { if (handleNativeWidgetURL(value)) event.preventDefault(); });
+  app.on('open-url', (event, value) => { if (handleNativeWidgetURL(value, 'open-url')) event.preventDefault(); });
   app.on('second-instance', (_event, argv) => {
-    for (const value of argv) handleNativeWidgetURL(value);
+    for (const value of argv) handleNativeWidgetURL(value, 'second-instance');
     if (settings) restorePet();
     if (argv.includes('--shortcuts-preview')) openShortcuts();
     if (argv.includes('--shortcut-settings-preview')) openShortcuts(true);

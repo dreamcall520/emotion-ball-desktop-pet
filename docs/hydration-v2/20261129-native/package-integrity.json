@@ -1,0 +1,16 @@
+{
+  "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+  "asarSha256": "b3e7dfce29bc68241903db394825a7f9eb9bee39b2ba75f70fa8c7ecc223fcf8",
+  "stagedFileMatches": 590,
+  "failures": [],
+  "manifestNormalizedByPackager": true,
+  "manifestNormalization": "Electron Packager removes package.json private; all other values match staging.",
+  "manifest": {
+    "version": "1.0.4",
+    "hydrationPreview": true,
+    "acceptance": "mas",
+    "releaseProfile": "mas-first",
+    "distribution": "mas-candidate"
+  },
+  "nativeModulesSignedSeparately": true
+}

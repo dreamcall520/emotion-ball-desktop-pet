@@ -99,8 +99,9 @@ test('喝水窗口加载失败或渲染崩溃后，下次操作可重新创建',
   assert.equal(f.windows[2].visible, true);
 });
 
-test('拔掉显示器后仅恢复喝水卡位置，仍保持264×264尺寸', async t => {
+test('拔掉显示器后仅恢复喝水卡位置，仍保留所选大档尺寸', async t => {
   const f = fixture(); t.after(() => f.card.destroy());
+  f.state.cardSize = 'large';
   f.card.show(); await flush();
   const win = f.windows[0];
   win.setBounds({ x: -2000, y: -1000, width: 264, height: 264 });
@@ -111,6 +112,47 @@ test('拔掉显示器后仅恢复喝水卡位置，仍保持264×264尺寸', asy
   assert.ok(win.bounds.y >= f.display.workArea.y);
   assert.ok(win.bounds.x + win.bounds.width <= f.display.workArea.x + f.display.workArea.width);
   assert.ok(win.bounds.y + win.bounds.height <= f.display.workArea.y + f.display.workArea.height);
+});
+
+test('桌面默认小档，切换三档即时调整原窗口且不会越出屏幕', async t => {
+  const f = fixture(); t.after(() => f.card.destroy());
+  f.card.show(); await flush();
+  const win = f.windows[0];
+  assert.deepEqual([win.bounds.width, win.bounds.height], [180, 180]);
+  win.setBounds({ x: 1255, y: 715, width: 180, height: 180 });
+  for (const [cardSize, edge] of [['large', 264], ['medium', 216], ['small', 180]]) {
+    f.state.cardSize = cardSize; f.card.sync();
+    assert.equal(f.windows.length, 1, '切尺寸不重建窗口或中断当前记录');
+    assert.deepEqual([win.bounds.width, win.bounds.height], [edge, edge]);
+    assert.ok(win.bounds.x >= 0 && win.bounds.y >= 25);
+    assert.ok(win.bounds.x + edge <= 1440 && win.bounds.y + edge <= 900);
+    assert.equal(f.sent.at(-1)[1].cardSize, cardSize);
+  }
+  f.suppress(true); f.card.hide();
+  f.state.cardSize = 'large'; f.card.sync();
+  assert.equal(win.visible, false, '后台改尺寸不突破锁屏隐藏规则');
+  assert.equal(win.bounds.width, 264);
+  f.suppress(false); f.card.sync();
+  assert.equal(win.visible, true);
+});
+
+test('小卡菜单临时扩展空间不裁切，关闭/失焦/锁屏恢复原卡尺寸和位置', async t => {
+  const f = fixture(); t.after(() => f.card.destroy());
+  f.card.show(); await flush();
+  const win = f.windows[0], original = win.getBounds();
+  assert.equal(f.card.setMenuVisible('true'), false);
+  assert.equal(f.card.setMenuVisible(true), true);
+  assert.deepEqual([win.bounds.width, win.bounds.height], [248, 310]);
+  assert(win.bounds.y + win.bounds.height <= f.display.workArea.y + f.display.workArea.height);
+  assert.equal(f.state.cardSize, undefined, '打开菜单不改偏好');
+  f.card.setMenuVisible(false);
+  assert.deepEqual(win.getBounds(), original);
+  f.card.setMenuVisible(true); win.emit('blur');
+  assert.deepEqual(win.getBounds(), original);
+  f.card.setMenuVisible(true); f.suppress(true); f.card.sync();
+  assert.deepEqual(win.getBounds(), original);
+  assert.equal(win.visible, false);
+  assert.equal(f.card.setMenuVisible(true), false);
 });
 
 test('喝水preload拒绝未知操作，订阅回调可解除且不泄露IPC事件', async () => {

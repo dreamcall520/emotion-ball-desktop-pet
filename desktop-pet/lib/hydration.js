@@ -9,6 +9,8 @@ const CARD_STYLES = Object.freeze({
   panel: '整卡水面', ball: '球球', drop: '水滴', glass: '玻璃杯', whale: '小鲸鱼', sprout: '小番茄'
 });
 const COLORS = Object.freeze(['original', 'blue', 'mint', 'violet', 'peach']);
+const CARD_SIZES = Object.freeze({ small: 180, medium: 216, large: 264 });
+const widgetOperation = value => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 const LEGACY_STYLES = Object.freeze({ soft: 'panel', waterline: 'panel', ring: 'panel' });
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 const plainObject = value => value !== null && typeof value === 'object' &&
@@ -58,6 +60,10 @@ function normalizeSaved(saved, defaults) {
     Object.assign(colors, saved.colors);
   }
   const ids = new Set();
+  const widgetOperations = saved.widgetOperations ?? [];
+  if (!Array.isArray(widgetOperations) || widgetOperations.length > 512 || widgetOperations.some(value => !widgetOperation(value))) {
+    throw new Error('小组件操作记录格式无效');
+  }
   const entries = saved.entries.map(entry => {
     const day = normalizeDay(entry?.day);
     if (!plainObject(entry) || typeof entry.id !== 'string' || !entry.id || ids.has(entry.id) ||
@@ -82,13 +88,14 @@ function normalizeSaved(saved, defaults) {
     }
   }
   return { version: 2, cup: saved.cup, goal: saved.goal, interval: saved.interval,
-    reminders: saved.reminders, card: saved.card, style, colors, entries, dailyGoals };
+    reminders: saved.reminders, card: saved.card, cardSize: own(CARD_SIZES, saved.cardSize) ? saved.cardSize : defaults.cardSize,
+    style, colors, entries, dailyGoals, widgetOperations: [...new Set(widgetOperations.map(value => value.toLowerCase()))] };
 }
 
 function createHydration(file, { now = () => new Date(), initialCard = false, onChange, onError } = {}) {
   const defaults = Object.freeze({ cup: 250, goal: 2000, interval: 60, reminders: false,
-    card: Boolean(initialCard), style: 'panel' });
-  let state = { version: 2, ...defaults, colors: defaultColors(), entries: [], dailyGoals: {} };
+    card: Boolean(initialCard), cardSize: 'small', style: 'panel' });
+  let state = { version: 2, ...defaults, colors: defaultColors(), entries: [], dailyGoals: {}, widgetOperations: [] };
   let readError = false;
   let nextReminder = null;
   let observedDay = null;
@@ -105,7 +112,7 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
     const day = localDay(date);
     const entries = state.entries.filter(entry => entry.day === day);
     return { day, cup: state.cup, goal: state.goal, interval: state.interval, reminders: state.reminders,
-      card: state.card, style: state.style, styleLabel: CARD_STYLES[state.style], colors: { ...state.colors },
+      card: state.card, cardSize: state.cardSize, style: state.style, styleLabel: CARD_STYLES[state.style], colors: { ...state.colors },
       color: state.colors[state.style], total: entries.reduce((sum, entry) => sum + entry.ml, 0),
       count: entries.length, lastId: entries.at(-1)?.id, readError };
   }
@@ -151,12 +158,13 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
 
   function configure(patch) {
     if (!plainObject(patch)) return false;
-    const allowed = ['cup', 'goal', 'interval', 'reminders', 'card', 'style', 'color', 'colors'];
+    const allowed = ['cup', 'goal', 'interval', 'reminders', 'card', 'cardSize', 'style', 'color', 'colors'];
     if (Object.keys(patch).some(key => !allowed.includes(key)) ||
         (own(patch, 'cup') && !integer(patch.cup, 1, 5000)) ||
         (own(patch, 'goal') && !integer(patch.goal, 0, 20000)) ||
         (own(patch, 'interval') && !integer(patch.interval, 1, 1440)) ||
         ['reminders', 'card'].some(key => own(patch, key) && typeof patch[key] !== 'boolean') ||
+        (own(patch, 'cardSize') && !own(CARD_SIZES, patch.cardSize)) ||
         (own(patch, 'style') && !own(CARD_STYLES, patch.style) && !own(LEGACY_STYLES, patch.style)) ||
         (own(patch, 'color') && !COLORS.includes(patch.color)) ||
         (own(patch, 'colors') && (!plainObject(patch.colors) ||
@@ -164,7 +172,7 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
     const date = checkedDate(now());
     const day = localDay(date);
     const next = { ...state, colors: { ...state.colors }, dailyGoals: { ...state.dailyGoals } };
-    for (const key of ['cup', 'goal', 'interval', 'reminders', 'card']) if (own(patch, key)) next[key] = patch[key];
+    for (const key of ['cup', 'goal', 'interval', 'reminders', 'card', 'cardSize']) if (own(patch, key)) next[key] = patch[key];
     if (own(patch, 'style')) next.style = LEGACY_STYLES[patch.style] || patch.style;
     if (own(patch, 'colors')) Object.assign(next.colors, patch.colors);
     if (own(patch, 'color')) next.colors[next.style] = patch.color;
@@ -210,13 +218,16 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
       const { total, goal } = view(date);
       return !readError && date.getHours() >= 8 && date.getHours() < 22 && (!goal || total < goal);
     },
-    add(ml = state.cup) {
-      if (!integer(ml, 1, 5000)) return null;
+    hasWidgetOperation(operationId) { return widgetOperation(operationId) && state.widgetOperations.includes(operationId.toLowerCase()); },
+    add(ml = state.cup, operationId) {
+      if (!integer(ml, 1, 5000) || operationId !== undefined &&
+          (!widgetOperation(operationId) || state.widgetOperations.includes(operationId.toLowerCase()))) return null;
       const date = checkedDate(now());
       const day = localDay(date);
       const id = randomUUID();
       const entry = { id, day, ml, at: date.toISOString(), time: localTime(date) };
       if (!save({ ...state, entries: [...state.entries, entry],
+        widgetOperations: operationId ? [...state.widgetOperations, operationId.toLowerCase()].slice(-512) : state.widgetOperations,
         dailyGoals: { ...state.dailyGoals, [day]: state.goal } })) return null;
       observedDay = day;
       schedule();
@@ -229,4 +240,4 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
   };
 }
 
-module.exports = { createHydration, CUPS, GOALS, INTERVALS, CARD_STYLES, COLORS, localDay };
+module.exports = { createHydration, CUPS, GOALS, INTERVALS, CARD_STYLES, CARD_SIZES, COLORS, localDay };

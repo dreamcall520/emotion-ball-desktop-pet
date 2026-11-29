@@ -5,6 +5,11 @@
   const widget = document.body.dataset.mode === 'widget';
   const quick = byId('quick-menu');
   const toggle = byId('widget-menu-toggle');
+  // Electron's native drag regions follow paint order: keep this no-drag
+  // control after the draggable card so the first mouse click reaches it.
+  if (widget) quick.before(toggle);
+  const close = byId('quick-menu-close');
+  document.body.dataset.menuOpen = 'false';
   const cards = [...document.querySelectorAll('.widget-stage .card')];
   const fields = Object.fromEntries([
     ['interval', [30, 60, 90, 120], 1440],
@@ -36,7 +41,6 @@
     toggle.hidden = !widget && !state.card;
     byId('reminders-toggle').setAttribute('aria-checked', String(state.reminders));
     byId('widget-toggle').setAttribute('aria-checked', String(state.card));
-    byId('menu-total').textContent = state.readError ? '暂时无法读取喝水记录' : `今日 ${state.total.toLocaleString('en-US')} mL`;
     for (const label of document.querySelectorAll('[data-cup-label]')) label.textContent = `${state.cup} mL`;
     quick.querySelector('[data-menu-action="undo"]').hidden = !state.lastId;
     for (const [kind, field] of Object.entries(fields)) {
@@ -47,10 +51,13 @@
     }
     for (const button of document.querySelectorAll('[data-interval]')) button.setAttribute('aria-pressed', String(button.dataset.interval === 'custom' ? fields.interval.active : !fields.interval.active && +button.dataset.interval === state.interval));
     for (const button of document.querySelectorAll('[data-style]')) button.setAttribute('aria-pressed', String(button.dataset.style === state.style));
+    for (const button of document.querySelectorAll('[data-card-size]')) button.setAttribute('aria-pressed', String(button.dataset.cardSize === (state.cardSize || 'small')));
+    const systemWidget = byId('system-widget-info');
+    if (systemWidget) systemWidget.hidden = state.nativeWidgetAvailable !== true;
     const color = state.colors?.[state.style] || state.color || 'original';
     for (const button of document.querySelectorAll('[data-settings-color]')) button.setAttribute('aria-pressed', String(button.dataset.settingsColor === color));
     const disabled = ui.isBusy() || state.readError;
-    for (const control of document.querySelectorAll('.add, .water-color-option, #settings-restore, .setting-switch, .settings-panel select, .settings-panel input, [data-style], [data-settings-color], [data-interval], #show-widget, [data-menu-action="add"], [data-menu-action="undo"], [data-menu-action="snooze"]')) control.disabled = disabled;
+    for (const control of document.querySelectorAll('.add, .water-color-option, #settings-restore, .setting-switch, .settings-panel select, .settings-panel input, [data-style], [data-settings-color], [data-card-size], [data-interval], #show-widget, [data-menu-action="add"], [data-menu-action="undo"], [data-menu-action="snooze"]')) control.disabled = disabled;
     byId('try-reminder').disabled = disabled || state.bubblesEnabled === false;
     byId('try-reminder').title = state.bubblesEnabled === false ? '请先在常用设置开启互动气泡' : '通过球球气泡试一下喝水提醒';
     document.querySelector('main').setAttribute('aria-busy', String(ui.isBusy()));
@@ -103,19 +110,29 @@
     for (const panel of document.querySelectorAll('[data-settings-panel]')) panel.hidden = panel.dataset.settingsPanel !== tab;
   }
 
+  function setMenuVisible(visible) {
+    const changed = document.body.dataset.menuOpen !== String(visible);
+    document.body.dataset.menuOpen = String(visible);
+    if (widget && changed) window.hydration?.menuVisible?.(visible)?.catch?.(() => {});
+  }
   function closeMenu(restore = false) {
     quick.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
+    setMenuVisible(false);
     if (restore) toggle.focus({ preventScroll: true });
   }
   function openMenu() {
     synchronize();
     quick.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
-    quick.querySelector('button:not([hidden])').focus({ preventScroll: true });
+    setMenuVisible(true);
+    close.focus({ preventScroll: true });
   }
   toggle.addEventListener('click', () => quick.hidden ? openMenu() : closeMenu(true));
+  close.addEventListener('click', () => closeMenu(true));
   document.addEventListener('hydration:open-menu', openMenu);
+  document.addEventListener('hydration:close-menu', () => closeMenu());
+  window.addEventListener('pagehide', () => closeMenu(), { once: true });
   for (const card of cards) card.addEventListener('contextmenu', event => { event.preventDefault(); openMenu(); });
   quick.addEventListener('click', async event => {
     const action = event.target.closest('[data-menu-action]')?.dataset.menuAction;
@@ -173,6 +190,10 @@
   }
   for (const button of document.querySelectorAll('[data-interval]')) button.addEventListener('click', () => choose('interval', button.dataset.interval));
   for (const button of document.querySelectorAll('[data-style]')) button.addEventListener('click', () => ui.action('configure', { style: button.dataset.style }));
+  for (const button of document.querySelectorAll('[data-card-size]')) button.addEventListener('click', () => {
+    if (quick.contains(button)) closeMenu();
+    void ui.action('configure', { cardSize: button.dataset.cardSize });
+  });
   for (const button of document.querySelectorAll('[data-settings-color]')) button.addEventListener('click', () => ui.action('configure', { color: button.dataset.settingsColor }));
   for (const button of document.querySelectorAll('[data-settings-tab]')) {
     button.addEventListener('click', () => selectTab(button.dataset.settingsTab));

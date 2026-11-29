@@ -39,7 +39,8 @@
       common.querySelector('[data-hydration-unit]').hidden = state.readError === true;
       const interval = state.interval % 60 === 0 ? `${state.interval / 60} 小时` : `${state.interval} 分钟`;
       common.querySelector('[data-hydration-reminder-summary]').textContent = `每 ${interval} · 08:00 – 22:00`;
-      common.querySelector('[data-hydration-widget-summary]').textContent = state.styleLabel || '整卡水面';
+      const sizeLabel = { small: '小', medium: '中', large: '大' }[state.cardSize] || '小';
+      common.querySelector('[data-hydration-widget-summary]').textContent = `${state.styleLabel || '整卡水面'} · ${sizeLabel}`;
       const goal = state.goal ? `目标 ${Number((state.goal / 1000).toFixed(3))} L` : '不设目标';
       common.querySelector('[data-hydration-target-summary]').textContent = `${goal} · 每杯 ${formatAmount(state.cup)} mL`;
       for (const button of common.querySelectorAll('[data-hydration-toggle]')) {

@@ -45,14 +45,14 @@ if (process.versions.electron && process.argv.includes('--shortcut-settings-dom-
     assert.equal(await run('config.enabled'), false);
     await run("control('启用快捷面板').click()"); await settle();
     assert.equal(await run('config.enabled'), true);
-    assert.equal(await run("document.querySelectorAll('[data-shortcut-panel]').length"), 8);
+    assert.equal(await run("document.querySelectorAll('[data-shortcut-panel]').length"), 9);
     assert.equal(await run("document.querySelectorAll('.shortcut-panel-settings input:checked').length"), 6);
     assert.equal(await run("control('快捷面板显示日历').disabled"), true, 'seventh entry cannot be enabled');
     await run("control('快捷面板显示定制球球').click()"); await settle();
     assert.equal(await run("control('快捷面板显示日历').disabled"), false);
     await run("control('快捷面板显示日历').click()"); await settle();
     assert.equal(await run("config.hidden.includes('custom')&&!config.hidden.includes('calendar')"), true);
-    assert.equal(await run("document.querySelectorAll('.binding-button').length"), 8, 'visibility never removes keyboard binding controls');
+    assert.equal(await run("document.querySelectorAll('.binding-button').length"), 9, 'visibility never removes keyboard binding controls');
     const limitedCount = await run('calls.length');
     await run("{const c=control('快捷面板显示天气');c.checked=true;c.dispatchEvent(new Event('change'));}"); await settle();
     assert.equal(await run('calls.length'), limitedCount, 'a synthetic seventh selection is also rejected');
@@ -160,8 +160,20 @@ if (process.versions.electron && process.argv.includes('--shortcut-settings-dom-
     assert.equal(await run('config.calendar'), 'Ctrl+Alt+L');
     await run("control('日历快捷键').click();key('Backspace','Backspace')");await settle();
     assert.equal(await run('config.calendar'), '', 'recording Backspace clears the calendar binding');
+    assert.equal(await run("control('喝水快捷键').textContent"), '设置快捷键', 'hydration starts without a default global key');
+    await run("control('喝水快捷键').click();key('h','KeyH',{metaKey:true})");await settle();
+    assert.equal(await run('config.hydration'), 'Meta+H');
+    const beforeDuplicateHydration = await run('calls.length');
+    await run("control('天气快捷键').click();key('h','KeyH',{metaKey:true})");await settle();
+    assert.equal(await run('calls.length'), beforeDuplicateHydration, 'hydration participates in duplicate detection');
+    await run("key('Escape','Escape');saveMode='conflict';control('喝水快捷键').click();key('i','KeyI',{metaKey:true})");await settle();
+    assert.equal(await run('config.hydration'), 'Meta+H', 'registration failure preserves hydration binding');
+    assert.match(await run("document.querySelector('.shortcut-settings-group [role=status]').textContent"), /占用/);
+    await run("saveMode='ok';control('删除喝水快捷键').click()");await settle();assert.equal(await run('config.hydration'), '');
+    await run("control('喝水快捷键').click();key('h','KeyH',{ctrlKey:true,altKey:true})");await settle();
+    assert.equal(await run('config.hydration'), 'Ctrl+Alt+H');
     const geometry = await run(`[...document.querySelectorAll('.binding-clear')].map(n=>({x:n.getBoundingClientRect().x,width:n.getBoundingClientRect().width,visibility:getComputedStyle(n).visibility}))`);
-    assert(geometry.length === 8 && geometry.every(r => r.width === 28 && Math.abs(r.x - geometry[0].x) < 1), JSON.stringify(geometry));
+    assert(geometry.length === 9 && geometry.every(r => r.width === 28 && Math.abs(r.x - geometry[0].x) < 1), JSON.stringify(geometry));
     assert(geometry.some(r => r.visibility === 'visible') && geometry.some(r => r.visibility === 'hidden'));
     await run("document.querySelector('.shortcut-panel-settings').scrollIntoView({block:'start'})"); await settle();
     assert.equal(await run("(()=>{const panel=document.querySelector('.shortcut-panel-settings').getBoundingClientRect(),count=document.querySelector('.shortcut-panel-count').getBoundingClientRect();return count.right>panel.left+panel.width*.7&&count.top>=panel.top&&count.bottom<panel.top+48})()"),true,'visible count is a badge at the upper right');
@@ -169,13 +181,13 @@ if (process.versions.electron && process.argv.includes('--shortcut-settings-dom-
     await capture('shortcut-panel-shape-controls.png');
     await run("document.querySelector('.shortcut-panel-settings').scrollIntoView({block:'start'})"); await settle();
     await capture('shortcut-panel-visibility-order.png');
-    const keyboardBeforeHidden = await run("JSON.stringify(Object.fromEntries(['launcher','chat','custom','note','todo','pomodoro','weather','calendar'].map(id=>[id,config[id]])))");
+    const keyboardBeforeHidden = await run("JSON.stringify(Object.fromEntries(['launcher','chat','custom','note','todo','pomodoro','weather','calendar','hydration'].map(id=>[id,config[id]])))");
     while (await run("document.querySelectorAll('.shortcut-panel-settings input:checked').length")) {
       await run("document.querySelector('.shortcut-panel-settings input:checked').click()"); await settle();
     }
     assert.equal(await run("document.querySelectorAll('.shortcut-panel-settings input:checked').length"), 0);
-    assert.equal(await run("JSON.stringify(Object.fromEntries(['launcher','chat','custom','note','todo','pomodoro','weather','calendar'].map(id=>[id,config[id]])))"), keyboardBeforeHidden, 'all hidden retains every keyboard binding');
-    for (const label of ['日历','和球球聊聊','便签','待办','番茄钟','设置中心']) {
+    assert.equal(await run("JSON.stringify(Object.fromEntries(['launcher','chat','custom','note','todo','pomodoro','weather','calendar','hydration'].map(id=>[id,config[id]])))"), keyboardBeforeHidden, 'all hidden retains every keyboard binding');
+    for (const label of ['喝水','日历','便签','待办','番茄钟','设置中心']) {
       await run(`control(${JSON.stringify('快捷面板显示'+label)}).click()`); await settle();
     }
     await run("document.querySelector('.shortcut-panel-settings').scrollIntoView({block:'start'})"); await settle();
@@ -190,9 +202,11 @@ if (process.versions.electron && process.argv.includes('--shortcut-settings-dom-
     process.stdout.write('SHORTCUT_SETTINGS_AUTOSAVE_DOM_OK\n'); app.exit(0);
   }).catch(error => { process.stderr.write(error.stack+'\n'); app.exit(1); });
 } else {
-  require('node:test')('settings shortcuts save each change immediately, rollback failures, ignore stale refreshes and align clear controls', { timeout:30000 }, () => {
+  require('node:test')('settings shortcuts save each change immediately, rollback failures, ignore stale refreshes and align clear controls', { timeout:30000 }, t => {
+    const profile = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'qiuqiu-global-shortcuts-dom-'));
+    t.after(() => fs.rmSync(profile, { recursive: true, force: true }));
     const env = {...process.env}; delete env.ELECTRON_RUN_AS_NODE;
-    const result = require('node:child_process').spawnSync(require('electron'), [__filename,'--shortcut-settings-dom-child'], {encoding:'utf8',timeout:25000,env});
+    const result = require('node:child_process').spawnSync(require('electron'), [__filename,'--shortcut-settings-dom-child',`--user-data-dir=${profile}`], {encoding:'utf8',timeout:25000,env});
     assert.equal(result.status,0,result.stdout+result.stderr); assert.match(result.stdout,/SHORTCUT_SETTINGS_AUTOSAVE_DOM_OK/);
   });
 }

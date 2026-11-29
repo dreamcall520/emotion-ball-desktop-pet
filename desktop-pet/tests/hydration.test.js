@@ -159,6 +159,52 @@ test('当天恢复默认不删除记录，撤销仍按原来的自定义杯量',
   assert.equal(tracker.view().total, 0);
 });
 
+test('桌面尺寸默认小档，旧账本补默认，三档持久化且恢复不丢记录', t => {
+  const { tracker, file, options } = setup(t);
+  assert.equal(tracker.view().cardSize, 'small');
+  const id = tracker.add();
+  for (const cardSize of ['medium', 'large', 'small']) {
+    assert.equal(tracker.configure({ cardSize }), true);
+    assert.equal(createHydration(file, options).view().cardSize, cardSize);
+    assert.equal(tracker.view().lastId, id);
+  }
+  const original = fs.readFileSync(file, 'utf8');
+  for (const cardSize of [0, 264, null, 'Large', '__proto__', 'huge']) {
+    assert.equal(tracker.configure({ cardSize }), false);
+    assert.equal(fs.readFileSync(file, 'utf8'), original);
+  }
+  const legacy = JSON.parse(original); delete legacy.cardSize;
+  fs.writeFileSync(file, JSON.stringify(legacy));
+  assert.equal(createHydration(file, options).view().cardSize, 'small');
+  tracker.configure({ cardSize: 'large' }); tracker.resetPreferences();
+  assert.equal(tracker.view().cardSize, 'small');
+  assert.equal(tracker.view().total, 250);
+});
+
+test('系统组件动作与一杯原子保存，重送、撤销后重送和重启都不重复记水', t => {
+  const { tracker, file, options } = setup(t);
+  const operation = 'bce8c811-f29d-47a1-ace8-28a44730b75b';
+  const first = tracker.add(250, operation);
+  assert.equal(typeof first, 'string');
+  assert.equal(tracker.hasWidgetOperation(operation.toUpperCase()), true);
+  assert.equal(tracker.add(250, operation), null);
+  const reloaded = createHydration(file, options);
+  assert.equal(reloaded.add(250, operation), null);
+  assert.equal(reloaded.view().total, 250);
+  assert.equal(reloaded.undo(), true);
+  assert.equal(createHydration(file, options).hasWidgetOperation(operation), true);
+  assert.equal(reloaded.add(250, operation), null);
+  assert.equal(reloaded.view().total, 0);
+  assert.equal(reloaded.add(250, 'invalid-token'), null);
+  const backup = fs.readFileSync(file, 'utf8');
+  fs.unlinkSync(file); fs.mkdirSync(file);
+  const failed = '309e0884-3bdc-460e-a915-10fd6b2f6473';
+  assert.equal(reloaded.add(250, failed), null);
+  assert.equal(reloaded.hasWidgetOperation(failed), false, '写失败不能先消费操作');
+  fs.rmdirSync(file); fs.writeFileSync(file, backup);
+  assert.equal(typeof reloaded.add(250, failed), 'string');
+});
+
 test('损坏或未来格式的文件不覆盖，不能把读取失败当作正常空记录', t => {
   const { file, options, errors } = setup(t);
   const invalidFiles = ['{broken', JSON.stringify({ version: 3 }), JSON.stringify({ cup: 250, goal: 2000, interval: 60,

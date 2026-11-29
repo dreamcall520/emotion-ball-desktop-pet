@@ -1,0 +1,70 @@
+{
+  "scope": "implementation, isolated JS process IO, pure Swift model/display-state transforms and compilation; no child-agent installation or real App Group IO",
+  "tests": {
+    "swiftModelAndDisplayState": {
+      "passed": 36,
+      "total": 36
+    },
+    "javascript": {
+      "passed": 29,
+      "total": 29
+    },
+    "nativeModule": {
+      "passed": 15,
+      "total": 15,
+      "systemReloadRequests": 0
+    }
+  },
+  "builds": {
+    "hydrationOnly": {
+      "completeCompileBeforeFinalErrorBoundaryFix": true,
+      "kinds": 1,
+      "families": [
+        "systemSmall",
+        "systemMedium"
+      ]
+    },
+    "default": {
+      "completeCompileBeforeFinalErrorBoundaryFix": true,
+      "kinds": 17,
+      "oldKindsRetained": 16,
+      "oldSizesRetained": 26
+    },
+    "afterErrorBoundaryFix": {
+      "applicationExtensionTypecheckMacOS14": true,
+      "swiftModelExecutableCompiledAndPassed": true,
+      "finalContainingAppRecompile": "parent agent"
+    }
+  },
+  "interaction": {
+    "scheme": "qiuqiu-hydration-development-widget",
+    "routes": [
+      "hydration",
+      "hydration-add?operation=<UUIDv4>&cup=<1..5000>"
+    ],
+    "writer": "containing App hydration service only",
+    "staticLink": "entry token must not permanently suppress repeated intentional clicks",
+    "appIntent": false,
+    "continuousWaveAnimation": false
+  },
+  "pendingSystemAcceptance": [
+    "installed gallery kind/family list",
+    "small and medium add Link versus background open hit targets",
+    "repeated clicks before refresh",
+    "native timeline refresh delivery and midnight display"
+  ],
+  "sourceHashes": {
+    "desktop-pet/native-widgets/HydrationModel.swift": "331685a5fd6a06b7a5b35813417fb566094d043de997639579e1022c413e40d1",
+    "desktop-pet/native-widgets/HydrationWidget.swift": "43f76f7df580464749449ac649efaa938edcf958d06515ac25d3d066a26559cb",
+    "desktop-pet/native-widgets/WidgetBridgeSync.swift": "3ddce273406e81c048e1eaa5e06d22256d4eb66397c450f9b7cdfaa318ff1a4a",
+    "desktop-pet/native-widgets/Shared.swift": "8807d8c9ea1ec8c3e173a121a6c62e74ada8f3e02d286358144a277a25046832",
+    "desktop-pet/native-widgets/MonthWidget.swift": "0a3c8963c67f29c23566eadfbce40aa055995495b92ff869f594f925922ec503",
+    "desktop-pet/native-widgets/WidgetCenter.swift": "19f9f458838a00ccfbea8c22846a37dda020a5c9b0e4d9009646424af03ebe6e",
+    "desktop-pet/native-widgets/widget-center.mm": "92036251682e719567b025abebcd860966434131367f5068b62d2a91385cefd7",
+    "desktop-pet/lib/native-widget-sync.js": "8bc274f185a89921416457f9feccf0cce6a5cec087933fc944e10eab3174c3ee",
+    "desktop-pet/lib/native-widget-reload.js": "2a66b74bcdd9b58dcae5c2e91d5bdc2ed00a35ba9ee164fa8bcc951755f46605",
+    "desktop-pet/lib/native-widget-links.js": "57d454e02f279f73fc1cf8cd40e2461b3c703c0d6de3421cd99a7df7b6ccf21d",
+    "desktop-pet/scripts/build-native-widgets.js": "b8c7764fcd056310862aea53c9ca08f7f943d69d561fe4993d88472f9d66a43a"
+  },
+  "nativeModuleTestRuntime": "temporary ad-hoc-signed copy of CUA Node; shared Node and module signatures unchanged; temporary Node removed"
+}

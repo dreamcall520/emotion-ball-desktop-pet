@@ -1,0 +1,23 @@
+✔ NAPI module exports only refresh and bundle identity (0.740875ms)
+✔ bundle identity reports current process context synchronously (1.610125ms)
+✔ empty refresh has no system requests (0.065583ms)
+✔ rejects missing array before any refresh (0.154625ms)
+✔ rejects extra argument before any refresh (0.03975ms)
+✔ rejects non-array before any refresh (0.033833ms)
+✔ rejects oversized array before any refresh (0.028291ms)
+✔ rejects unknown kind before any refresh (0.046875ms)
+✔ rejects mixed invalid types before any refresh (0.047166ms)
+✔ rejects sparse array before any refresh (0.072209ms)
+✔ rejects embedded zero before any refresh (0.036916ms)
+✔ rejects oversized string before any refresh (0.031ms)
+✔ bundle metadata rejects arguments (0.047041ms)
+✔ whitelist exactly matches the 17 configured kinds (1.203667ms)
+✔ short-lived helper no longer calls WidgetCenter (0.107625ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46.779916

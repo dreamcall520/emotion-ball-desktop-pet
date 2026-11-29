@@ -4,21 +4,79 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
+  "buildVersion": "1795927167",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "71151d8eba2afcc32348135bcdd28473c3f4633b49b9963d526955a957f6f49e",
-  "strictSignature": true,
-  "nodeTests": {
-    "tests": 4206,
-    "pass": 4206,
-    "fail": 0
+  "asarSha256": "b3e7dfce29bc68241903db394825a7f9eb9bee39b2ba75f70fa8c7ecc223fcf8",
+  "releaseProfile": "mas-first",
+  "acceptance": "mas",
+  "hydrationPreview": true,
+  "signature": {
+    "type": "Developer ID Application",
+    "teamId": "SUUX53KQQV",
+    "strictDeepVerified": true,
+    "signedCodeItems": 31,
+    "notarized": false
   },
-  "packagedChecks": 27,
-  "restartChecks": 3,
-  "packageSourceFiles": 36,
-  "defaultProfileVerified": true,
-  "installed": false,
+  "nodeTests": {
+    "tests": 4240,
+    "pass": 4240,
+    "fail": 0,
+    "phase": "Full regression before final startup-refresh and native mouse paint-order adjustments.",
+    "log": "/tmp/qiuqiu-hydration-all-final-20261129.log"
+  },
+  "postRefreshRelatedTests": {
+    "tests": 319,
+    "pass": 319,
+    "fail": 0,
+    "phase": "After startup-refresh adjustment; final native mouse fix separately verified in the actual App.",
+    "log": "/tmp/qiuqiu-hydration-startup-refresh-tests-20261129.log"
+  },
+  "pureSwiftModel": {
+    "total": 64,
+    "pass": 64,
+    "scope": "Synthetic model and transforms, not system rendering"
+  },
+  "layout": {
+    "electron": "Six shapes, three sizes, light/dark, goal separation, popup and close",
+    "swiftSamples": 41,
+    "swiftScope": "Offscreen branch/layout samples, not actual system compositing"
+  },
+  "packageStagingFiles": 590,
+  "manifestNormalizedByPackager": true,
+  "latestLiveChecks": {
+    "storeFirstRelease": true,
+    "apiBalanceInSidebar": false,
+    "nativeMouseOpensMenu": true,
+    "menuFullyVisible": true,
+    "closeButtonWorks": true,
+    "nativeDesktopSmallAndMedium": "Current whale shape and current total visible",
+    "recordAndPreferencesPreserved": true
+  },
+  "earlierPackagedChecks": {
+    "interactions": 27,
+    "restart": 3,
+    "scope": "Earlier 20261129 candidate in isolated QA profile, not rerun as a whole on final mas-first package."
+  },
+  "nativeHydration": {
+    "kind": "QiuqiuNativeHydrationWater",
+    "families": [
+      "systemSmall",
+      "systemMedium"
+    ],
+    "appGroup": "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development",
+    "urlScheme": "qiuqiu-hydration-development-widget",
+    "followsStyleAndColor": true,
+    "continuousWaveAnimation": false,
+    "dataUpdateTransitions": true
+  },
+  "localRegistration": true,
+  "openedForExperience": true,
+  "protectedAppsPreserved": true,
+  "replacedProduction": false,
   "merged": false,
+  "pushed": false,
+  "uploaded": false,
   "published": false,
-  "widgetKitHydrationType": false,
-  "independentReview": "passed after cold route and scroll fixes"
+  "userVisualAcceptance": "pending",
+  "evidence": "20261129-native/README.md"
 }

@@ -1,0 +1,26 @@
+{
+  "entryHash": "3cfffc721750c9893f6964cd2ceb451c902e619c22c6356469073fe4b461683b",
+  "ledgerHash": "2ddcb922694315c2da1ea1aba2d4c2b00fa221c1e181967f60311c920743b0e6",
+  "entryCount": 17,
+  "preferences": {
+    "cup": 250,
+    "goal": 2000,
+    "interval": 60,
+    "style": "whale",
+    "colors": {
+      "panel": "original",
+      "ball": "original",
+      "drop": "original",
+      "glass": "original",
+      "whale": "original",
+      "sprout": "original"
+    },
+    "card": true,
+    "cardSize": "small",
+    "reminders": false
+  },
+  "previousApp": {
+    "source": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+    "trash": "/Users/owen/.Trash/球球喝水开发版 12-41-39-815.app"
+  }
+}

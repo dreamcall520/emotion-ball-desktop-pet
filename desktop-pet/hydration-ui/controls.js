@@ -33,6 +33,13 @@
     const title = header?.querySelector('h2');
     const goal = card.querySelector('.goal');
     if (!header || !title || header.querySelector('.card-heading')) continue;
+    if (card.dataset.shape === 'panel') {
+      const empty = document.createElement('div');
+      empty.className = 'water-empty-state';
+      empty.hidden = true;
+      empty.innerHTML = '<svg viewBox="0 0 72 55" aria-hidden="true"><ellipse cx="36" cy="46" rx="27" ry="4.5"/><ellipse cx="36" cy="46" rx="17" ry="2.4"/><path d="M36 4C33 11 24 20 24 28a12 12 0 0 0 24 0C48 20 39 11 36 4Z"/><path d="M30 23q-3 5-1 9"/></svg><p>从第一杯开始</p>';
+      card.append(empty);
+    }
     const defaults = originalColors[card.dataset.shape] || originalColors.ball;
     card.style.setProperty('--original-water-start', defaults[0]);
     card.style.setProperty('--original-water-end', defaults[1]);
@@ -136,6 +143,23 @@
 
   function applyState(state) {
     for (const card of document.querySelectorAll('.card')) {
+      const compact = state.cardSize !== 'large';
+      card.classList.toggle('compact-card', compact);
+      card.classList.toggle('is-empty', card.dataset.shape === 'panel' && !state.readError && state.total === 0);
+      const empty = card.querySelector('.water-empty-state');
+      if (empty) empty.hidden = state.readError || state.total !== 0;
+      const goal = card.querySelector('.goal');
+      const heading = card.querySelector('.card-heading');
+      const reading = card.querySelector('.reading');
+      if (goal && heading && reading) {
+        goal.classList.toggle('header-goal', !compact);
+        const container = compact ? reading : heading;
+        if (goal.parentElement !== container) {
+          if (compact) container.append(goal);
+          else heading.insertBefore(goal, heading.querySelector('.water-palette'));
+        }
+        heading.querySelector('.header-divider').hidden = compact;
+      }
       const palette = palettes.find(item => item.id === state.colors?.[card.dataset.shape]) || palettes[0];
       properties.forEach(property => card.style.removeProperty(property));
       if (palette.colors) {

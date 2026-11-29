@@ -246,11 +246,16 @@ struct QiuqiuTodoWidgetGroup: WidgetBundle {
 }
 @main struct QiuqiuWidgetBundle: WidgetBundle {
     var body: some Widget {
+#if QIUQIU_HYDRATION_ONLY
+        QiuqiuHydrationWaterWidget()
+#else
         QiuqiuCalendarWidgetGroup().body
         QiuqiuTimeWidgetGroup().body
         QiuqiuWeatherWeekWidget()
         QiuqiuWeatherCardWidget()
         QiuqiuTodoWidgetGroup().body
         QiuqiuAccentOverviewWidget()
+        QiuqiuHydrationWaterWidget()
+#endif
     }
 }

@@ -9,13 +9,29 @@ const { spawn } = require('node:child_process');
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 const MAX_INPUT_BYTES = 16 * 1024 * 1024;
 const MAX_OUTPUT_BYTES = 64 * 1024;
-const FILES = ['notes-todos.json', 'weather.json', 'weather.json.cache'];
+const FILES = ['notes-todos.json', 'weather.json', 'weather.json.cache', 'hydration.json'];
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const errorSources = () => ({
-  todo: { state: 'error' }, weatherConfig: { state: 'error' }, weatherCache: { state: 'error' }
+  todo: { state: 'error' }, weatherConfig: { state: 'error' }, weatherCache: { state: 'error' }, hydration: { state: 'error' }
 });
 const TODO_FIELDS = ['id', 'title', 'dueDate', 'completed', 'archived', 'reminderAt', 'reminderState',
   'createdAt', 'updatedAt', 'occurrenceId', 'completedAt', 'deletedAt'];
+const HYDRATION_STYLES = new Set(['panel', 'ball', 'drop', 'glass', 'whale', 'sprout']);
+const HYDRATION_COLORS = new Set(['original', 'blue', 'mint', 'violet', 'peach']);
+const HYDRATION_ALIASES = Object.freeze({ soft: 'original', waterline: 'blue', ring: 'violet' });
+const owns = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+function hydrationAppearance(value) {
+  const raw = owns(value, 'style') ? value.style : 'panel';
+  if (typeof raw !== 'string' || !HYDRATION_STYLES.has(raw) && !owns(HYDRATION_ALIASES, raw)) return null;
+  const style = HYDRATION_STYLES.has(raw) ? raw : 'panel';
+  let color = owns(HYDRATION_ALIASES, raw) ? HYDRATION_ALIASES[raw] : 'original';
+  if (owns(value, 'colors')) {
+    if (!value.colors || typeof value.colors !== 'object' || Array.isArray(value.colors) ||
+        Object.entries(value.colors).some(([key, selected]) => !HYDRATION_STYLES.has(key) || !HYDRATION_COLORS.has(selected))) return null;
+    if (owns(value.colors, style)) color = value.colors[style];
+  }
+  return { style, color };
+}
 function pick(value, keys) {
   return Object.fromEntries(keys.filter(key => Object.prototype.hasOwnProperty.call(value, key))
     .map(key => [key, value[key]]));
@@ -23,13 +39,21 @@ function pick(value, keys) {
 function projectSource(source, index) {
   if (source.state !== 'data') return source;
   const fields = index === 0 ? ['schema', 'revision', 'todos'] :
-    index === 1 ? ['enabled', 'city'] : ['city', 'current', 'updatedAt', 'daily', 'timezone', 'utcOffsetSeconds'];
+    index === 1 ? ['enabled', 'city'] : index === 2 ? ['city', 'current', 'updatedAt', 'daily', 'timezone', 'utcOffsetSeconds'] : ['version', 'cup', 'goal', 'entries'];
   const value = pick(source.value, fields);
   if (index === 0 && Array.isArray(value.todos)) {
     // Keep invalid row types/field values so the native validator can reject
     // them, but notes, note bodies and unused task fields never leave the app.
     value.todos = value.todos.map(row => row && typeof row === 'object' && !Array.isArray(row)
       ? pick(row, TODO_FIELDS) : row);
+  }
+  if (index === 3 && Array.isArray(value.entries)) {
+    value.entries = value.entries.map(row => row && typeof row === 'object' && !Array.isArray(row) ? pick(row, ['day', 'ml']) : row);
+  }
+  if (index === 3) {
+    const appearance = hydrationAppearance(source.value);
+    if (!appearance) return { state: 'error' };
+    Object.assign(value, appearance);
   }
   return { state: 'data', value };
 }
@@ -164,7 +188,7 @@ function createNativeWidgetSync(options = {}, dependencies = {}) {
     }
     const values = (await Promise.all(FILES.map(name => readSource(path.join(canonicalRoot, name)))))
       .map(projectSource);
-    return { schema: 1, sourceID, todo: values[0], weatherConfig: values[1], weatherCache: values[2] };
+    return { schema: 1, sourceID, todo: values[0], weatherConfig: values[1], weatherCache: values[2], hydration: values[3] };
   }
 
   function publish(input) {
