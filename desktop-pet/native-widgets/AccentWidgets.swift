@@ -118,19 +118,35 @@ struct AccentTimeProgressView: View {
     @Environment(\.widgetFamily) var family
     var body: some View {
         let day=AccentTimeModel.fraction(.day,at:entry.date)
-        HStack(spacing:25) {
-            VStack(spacing:6) {
-                HStack {Text("TIME").font(.system(size:9,weight:.medium));Spacer();Text(entry.date,format:.dateTime.month().day()).font(.system(size:9))}.foregroundStyle(.secondary)
-                AccentClock(date:entry.date).font(.system(size:34,weight:.semibold,design:.rounded)).frame(maxWidth:.infinity)
-                AccentArc(fraction:day).frame(height:75)
-            }.frame(maxWidth:.infinity)
+        Group {
             if family == .systemMedium {
-                VStack(alignment:.leading,spacing:14) {
-                    Text("把时间留给重要的事").font(.system(size:10,weight:.medium)).foregroundStyle(.secondary)
-                    progressRow("本月",.month,AccentPalette.coral)
-                    progressRow("今年",.year,AccentPalette.gold)
-                    Text(DayModel.lunar(for:entry.date)).font(.system(size:9)).foregroundStyle(.secondary)
-                }.frame(maxWidth:.infinity,alignment:.leading)
+                HStack(alignment:.top,spacing:25) {
+                    VStack(spacing:6) {
+                        HStack(spacing:4) {
+                            Text("TIME")
+                            Rectangle().fill(Color.primary.opacity(0.14)).frame(width:1,height:9).accessibilityHidden(true)
+                            Text(entry.date,format:.dateTime.month().day())
+                            Rectangle().fill(Color.primary.opacity(0.14)).frame(width:1,height:9).accessibilityHidden(true)
+                            Text(DayModel.lunar(for:entry.date))
+                        }.font(.system(size:8,weight:.medium)).foregroundStyle(.secondary)
+                            .lineLimit(1).fixedSize(horizontal:true,vertical:false)
+                            .frame(maxWidth:.infinity,alignment:.leading)
+                        AccentClock(date:entry.date).font(.system(size:34,weight:.semibold,design:.rounded)).frame(maxWidth:.infinity)
+                        AccentArc(fraction:day).frame(height:75)
+                    }.frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top)
+                    VStack(alignment:.leading,spacing:14) {
+                        Text("把时间留给重要的事").font(.system(size:8,weight:.medium)).foregroundStyle(.secondary)
+                        progressRow("本月",.month,AccentPalette.coral)
+                        progressRow("今年",.year,AccentPalette.gold)
+                        Spacer(minLength:0)
+                    }.frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
+                }
+            } else {
+                VStack(spacing:6) {
+                    HStack {Text("TIME").font(.system(size:9,weight:.medium));Spacer();Text(entry.date,format:.dateTime.month().day()).font(.system(size:9))}.foregroundStyle(.secondary)
+                    AccentClock(date:entry.date).font(.system(size:34,weight:.semibold,design:.rounded)).frame(maxWidth:.infinity)
+                    AccentArc(fraction:day).frame(height:75)
+                }.frame(maxWidth:.infinity)
             }
         }.frame(maxWidth:.infinity,maxHeight:.infinity)
         .containerBackground(for:.widget){AccentSurface()}
@@ -147,12 +163,13 @@ struct AccentOverviewView: View {
     @Environment(\.widgetFamily) var family
     var body: some View {
         let week=DayModel.week(for:entry.date), c=MonthModel.calendar
-        VStack(alignment:.leading,spacing:7) {
-            HStack(alignment:.center,spacing:16) {
-                VStack(alignment:.leading,spacing:1) {
+        let relaxed = family == .systemMedium && entry.todo.state == "ready"
+        VStack(alignment:.leading,spacing:relaxed ? 10:7) {
+            HStack(alignment:.center,spacing:family == .systemMedium ? 24:16) {
+                VStack(alignment:.leading,spacing:relaxed ? 4:1) {
                     AccentClock(date:entry.date).font(.system(size:31,weight:.semibold,design:.rounded))
                     Text(entry.date,format:.dateTime.weekday(.wide)).font(.system(size:9,weight:.medium)).foregroundStyle(.secondary)
-                }.frame(width:118,alignment:.leading)
+                }.frame(width:family == .systemMedium ? 106:118,alignment:.leading)
                 HStack(spacing:0) {
                     ForEach(Array(week.enumerated()),id:\.offset) { index,date in
                         let today=c.isDate(date,inSameDayAs:entry.date)
@@ -165,7 +182,7 @@ struct AccentOverviewView: View {
                 }.frame(maxWidth:.infinity)
             }
             AccentRule()
-            HStack(alignment:.top,spacing:14) {
+            HStack(alignment:.top,spacing:family == .systemMedium ? 24:14) {
                 VStack(alignment:.leading,spacing:7) {
                     if entry.todo.connected {
                         ForEach(Array(entry.todo.rows.prefix(family == .systemLarge ? 4:2))) { item in
@@ -179,9 +196,9 @@ struct AccentOverviewView: View {
                         Link(entry.todo.state == "waiting" ? "等待待办数据" : "连接球球待办",destination:WidgetStore.link("todos")).font(.system(size:10)).foregroundStyle(AccentPalette.blue)
                     }
                 }.frame(maxWidth:.infinity,alignment:.leading)
-                VStack(alignment:.leading,spacing:10) {
-                    HStack(spacing:7) {VStack(alignment:.leading,spacing:3){Text("今日约剩 \(AccentTimeModel.remainingHours(at:entry.date)) 小时").font(.system(size:10,weight:.medium));Text("慢慢来，也来得及").font(.system(size:7)).foregroundStyle(.secondary)};Spacer(minLength:0);AccentRing(fraction:1-AccentTimeModel.fraction(.day,at:entry.date),color:AccentPalette.blue)}
-                    HStack(spacing:7) {VStack(alignment:.leading,spacing:3){Text("本月还有 \(AccentTimeModel.remainingMonthDays(at:entry.date)) 天").font(.system(size:10,weight:.medium));Text("留一点期待给明天").font(.system(size:7)).foregroundStyle(.secondary)};Spacer(minLength:0);AccentRing(fraction:1-AccentTimeModel.fraction(.month,at:entry.date),color:AccentPalette.coral)}
+                VStack(alignment:.leading,spacing:relaxed ? 12:10) {
+                    HStack(spacing:7) {VStack(alignment:.leading,spacing:relaxed ? 4:3){Text("今日约剩 \(AccentTimeModel.remainingHours(at:entry.date)) 小时").font(.system(size:10,weight:.medium));Text("慢慢来，也来得及").font(.system(size:7)).foregroundStyle(.secondary)};Spacer(minLength:0);AccentRing(fraction:1-AccentTimeModel.fraction(.day,at:entry.date),color:AccentPalette.blue)}
+                    HStack(spacing:7) {VStack(alignment:.leading,spacing:relaxed ? 4:3){Text("本月还有 \(AccentTimeModel.remainingMonthDays(at:entry.date)) 天").font(.system(size:10,weight:.medium));Text("留一点期待给明天").font(.system(size:7)).foregroundStyle(.secondary)};Spacer(minLength:0);AccentRing(fraction:1-AccentTimeModel.fraction(.month,at:entry.date),color:AccentPalette.coral)}
                 }.frame(maxWidth:.infinity,alignment:.leading)
             }
             if family == .systemLarge {
@@ -191,8 +208,8 @@ struct AccentOverviewView: View {
                 if !entry.todo.connected { Text(entry.todo.state == "waiting" ? "在球球保存事项后，会自动出现在这里。" : "连接后，把今天的计划放在这里。").font(.system(size:12)).foregroundStyle(.secondary).padding(.vertical,10) }
                 else {ForEach(Array(entry.todo.rows.dropFirst(4).prefix(3))) { item in HStack {Image(systemName:item.completed ? "checkmark.circle.fill":"circle").foregroundStyle(AccentPalette.blue);Text(item.title).lineLimit(1);Spacer()}.font(.system(size:12)).privacySensitive()}}
             }
-            Spacer(minLength:0)
-            AccentFootnote(todo:entry.todo)
+            if family == .systemLarge { Spacer(minLength:0) }
+            if entry.todo.state != "ready" { AccentFootnote(todo:entry.todo) }
         }.frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.leading)
         .containerBackground(for:.widget){AccentSurface()}
         .widgetURL(WidgetStore.link("calendar"))
