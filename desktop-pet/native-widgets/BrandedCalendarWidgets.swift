@@ -287,7 +287,7 @@ struct QiuqiuCompanionMonthWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeCompanionMonthProbe", provider: MonthProvider()) { CompanionMonthView(entry: $0) }
             .configurationDisplayName("日历 · 球球月历")
-            .description("让球球在月历一角安静陪伴，日期依然清楚。")
+            .description("球球陪你查看本月日期。")
             .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -295,7 +295,7 @@ struct QiuqiuCompanionDateWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeCompanionDateProbe", provider: MonthProvider()) { CompanionDateView(entry: $0) }
             .configurationDisplayName("日历 · 球球日期")
-            .description("居中的大字日期，和右下角的小球球。")
+            .description("球球陪你查看今天日期。")
             .supportedFamilies([.systemSmall])
     }
 }
@@ -303,7 +303,7 @@ struct QiuqiuCompanionPanelWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeCompanionPanelProbe", provider: AccentProvider()) { CompanionPanelView(entry: $0) }
             .configurationDisplayName("日历 · 球球面板")
-            .description("月历、今日日期与球球待办放在一起。")
+            .description("一起查看月历、日期和今日待办。")
             .supportedFamilies([.systemMedium, .systemLarge])
     }
 }

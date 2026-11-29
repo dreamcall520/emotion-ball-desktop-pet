@@ -172,13 +172,13 @@ struct QiuqiuWeatherCardWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeWeatherCardProbe", provider: WeatherWeekProvider()) { WeatherCardWidgetView(entry: $0) }
             .configurationDisplayName("天气 · 天气卡片")
-            .description("当前天气与当地今日高低温，沿用球球已选城市。天气数据由 Open-Meteo 提供。")
+            .description("查看当前天气和今日高低温。")
             .supportedFamilies([.systemSmall])
     }
 }
 struct QiuqiuWeatherWeekWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeWeatherWeekProbe", provider: WeatherWeekProvider()) { WeatherWeekWidgetView(entry: $0) }
-            .configurationDisplayName("天气 · 天气周历").description("沿用球球已选城市的天气，搭配一周日期。天气数据由 Open-Meteo 提供。").supportedFamilies([.systemMedium])
+            .configurationDisplayName("天气 · 天气周历").description("查看当前天气和一周日期。").supportedFamilies([.systemMedium])
     }
 }

@@ -169,18 +169,18 @@ struct NextReminderView: View {
 struct QiuqiuTodayTodoWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeTodoTodayProbe", provider: TodoProvider()) { TodayTodoView(entry: $0) }
-            .configurationDisplayName("待办 · 今日待办").description("今天还剩几项，一眼看到完成情况。").supportedFamilies([.systemSmall, .systemMedium])
+            .configurationDisplayName("待办 · 今日待办").description("查看今日待办和完成进度。").supportedFamilies([.systemSmall, .systemMedium])
     }
 }
 struct QiuqiuTodoListWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeTodoListProbe", provider: TodoProvider()) { TodoListView(entry: $0) }
-            .configurationDisplayName("待办 · 待办清单").description("把未完成的事项放在桌面，点击打开便签与待办。").supportedFamilies([.systemMedium, .systemLarge])
+            .configurationDisplayName("待办 · 待办清单").description("一眼查看尚未完成的待办。").supportedFamilies([.systemMedium, .systemLarge])
     }
 }
 struct QiuqiuNextReminderWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeNextReminderProbe", provider: TodoProvider()) { NextReminderView(entry: $0) }
-            .configurationDisplayName("待办 · 下一条提醒").description("最近的待办提醒，时间与事项一起看。").supportedFamilies([.systemSmall, .systemMedium])
+            .configurationDisplayName("待办 · 下一条提醒").description("查看下一条待办提醒。").supportedFamilies([.systemSmall, .systemMedium])
     }
 }

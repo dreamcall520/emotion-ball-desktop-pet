@@ -163,7 +163,7 @@ struct QiuqiuDualClockWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeDualClockProbe", provider: DualClockProvider()) { DualClockView(entry: $0) }
             .configurationDisplayName("时间 · 双时钟")
-            .description("数字与黑色表盘，一起查看时间、日期和农历。表盘按分钟更新。")
+            .description("同时查看数字时钟和指针时钟。")
             .supportedFamilies([.systemMedium])
     }
 }

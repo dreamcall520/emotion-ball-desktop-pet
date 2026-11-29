@@ -240,11 +240,11 @@ struct AccentTodoView: View {
     }
 }
 struct QiuqiuAccentOverviewWidget: Widget {
-    var body:some WidgetConfiguration {StaticConfiguration(kind:"QiuqiuNativeAccentOverviewProbe",provider:AccentProvider()){AccentOverviewView(entry:$0)}.configurationDisplayName("总览 · 轻彩总览").description("时间、一周与今日事项，轻轻放在一起。").supportedFamilies([.systemMedium,.systemLarge])}
+    var body:some WidgetConfiguration {StaticConfiguration(kind:"QiuqiuNativeAccentOverviewProbe",provider:AccentProvider()){AccentOverviewView(entry:$0)}.configurationDisplayName("总览 · 轻彩总览").description("一起查看时间、周历和今日待办。").supportedFamilies([.systemMedium,.systemLarge])}
 }
 struct QiuqiuTimeProgressWidget: Widget {
-    var body:some WidgetConfiguration {StaticConfiguration(kind:"QiuqiuNativeTimeProgressProbe",provider:AccentProvider()){AccentTimeProgressView(entry:$0)}.configurationDisplayName("时间 · 时光进度").description("看看今天、本月与今年走过了多少。").supportedFamilies([.systemSmall,.systemMedium])}
+    var body:some WidgetConfiguration {StaticConfiguration(kind:"QiuqiuNativeTimeProgressProbe",provider:AccentProvider()){AccentTimeProgressView(entry:$0)}.configurationDisplayName("时间 · 时光进度").description("查看今天、本月和今年的进度。").supportedFamilies([.systemSmall,.systemMedium])}
 }
 struct QiuqiuAccentTodoWidget: Widget {
-    var body:some WidgetConfiguration {StaticConfiguration(kind:"QiuqiuNativeAccentTodoProbe",provider:AccentProvider()){AccentTodoView(entry:$0)}.configurationDisplayName("待办 · 轻彩待办").description("细彩线与小胶囊，记录今日事项。").supportedFamilies([.systemSmall,.systemMedium])}
+    var body:some WidgetConfiguration {StaticConfiguration(kind:"QiuqiuNativeAccentTodoProbe",provider:AccentProvider()){AccentTodoView(entry:$0)}.configurationDisplayName("待办 · 轻彩待办").description("轻彩卡片，记录今日待办。").supportedFamilies([.systemSmall,.systemMedium])}
 }

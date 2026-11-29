@@ -80,7 +80,7 @@ struct QiuqiuMonthWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeMonthProbe", provider: MonthProvider()) { MonthWidgetView(entry: $0) }
             .configurationDisplayName("日历 · 月历")
-            .description("一眼查看本月日期，点击打开球球日历。")
+            .description("一眼查看本月日期。")
             .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -204,19 +204,19 @@ struct DaylightWidgetView: View {
 struct QiuqiuDateWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeDateProbe", provider: MonthProvider()) { DateWidgetView(entry: $0) }
-            .configurationDisplayName("日历 · 日期").description("大字日期，搭配星期与农历。").supportedFamilies([.systemSmall])
+            .configurationDisplayName("日历 · 日期").description("查看日期、星期和农历。").supportedFamilies([.systemSmall])
     }
 }
 struct QiuqiuWeekWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeWeekProbe", provider: MonthProvider()) { WeekWidgetView(entry: $0) }
-            .configurationDisplayName("日历 · 周历").description("一周七天，今天一眼可见。").supportedFamilies([.systemMedium])
+            .configurationDisplayName("日历 · 周历").description("一眼查看本周七天。").supportedFamilies([.systemMedium])
     }
 }
 struct QiuqiuDaylightWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "QiuqiuNativeDaylightProbe", provider: MonthProvider()) { DaylightWidgetView(entry: $0) }
-            .configurationDisplayName("时间 · 时钟").description("清晰的时间，搭配星期与农历。").supportedFamilies([.systemSmall, .systemMedium])
+            .configurationDisplayName("时间 · 时钟").description("查看时间、星期和农历。").supportedFamilies([.systemSmall, .systemMedium])
     }
 }
 struct QiuqiuCalendarWidgetGroup: WidgetBundle {
