@@ -5479,7 +5479,7 @@ test('关于页隐私入口固定URL；非可信sender、子frame、隐藏、锁
 });
 
 
-test('喝水可信设置IPC、菜单和状态推送共用真实账本，重置偏好不清记录', async t => {
+test('喝水精简菜单、可信设置IPC和状态推送共用真实账本，重置偏好不清记录', async t => {
   const f = await fixture(); t.after(() => f.app.emit('before-quit'));
   assert.equal(await f.invoke('hydration:get-state'), null);
   assert.equal((await f.invoke('hydration:action', 'add')).ok, false);
@@ -5497,6 +5497,15 @@ test('喝水可信设置IPC、菜单和状态推送共用真实账本，重置�
   assert.match(today.entries[0].time, /^\d{2}:\d{2}$/);
   assert.ok(window.messages.some(message => message.channel === 'hydration:state' && message.packet.total === 330));
   const menu = f.call('hydrationMenu()');
+  assert.deepEqual(Array.from(menu.submenu, item => item.id || item.type), [
+    'hydration-total', 'hydration-add', 'hydration-undo', 'hydration-snooze', 'separator', 'hydration-settings'
+  ], '原生菜单只保留今日水量、三项记录操作和设置入口');
+  assert.equal(menu.submenu[0].label, '今日 330 / 2,000 mL');
+  assert.equal(menu.submenu[0].enabled, false, '今日水量保持只读');
+  menu.submenu.find(item => item.id === 'hydration-snooze').click();
+  assert.equal((await get()).total, 330, '稍后提醒不增加喝水量');
+  menu.submenu.find(item => item.id === 'hydration-settings').click();
+  assert.ok(window.messages.some(message => message.channel === 'pet:global-settings-navigate' && message.packet === '/hydration'), '更多配置通过同一设置页进入');
   menu.submenu.find(item => item.id === 'hydration-add').click();
   assert.equal((await get()).total, 660);
   assert.equal((await act('reset-preferences')).state.total, 660);

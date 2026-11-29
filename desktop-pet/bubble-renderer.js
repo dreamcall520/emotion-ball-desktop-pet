@@ -44,6 +44,7 @@
   const unsubscribe = window.petBubble.onMessage(payload => {
     bubble.dataset.placement = payload.placement;
     bubble.dataset.tone = ['normal', 'strong', 'urgent'].includes(payload.tone) ? payload.tone : 'normal';
+    bubble.dataset.variant = payload.variant === 'hydration' ? 'hydration' : 'default';
     bubble.style.setProperty('--anchor-x', `${payload.anchorX}px`);
     message.textContent = payload.text;
     const allowed = ['again', 'rest', 'codex-open', 'codex-results', 'codex-dismiss', 'workbuddy-dismiss', 'zcode-dismiss', 'app-update-open', 'app-update-dismiss', 'hydration-add', 'hydration-snooze', 'hydration-undo'];

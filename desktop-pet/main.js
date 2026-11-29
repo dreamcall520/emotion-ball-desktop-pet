@@ -45,7 +45,7 @@ const {
   bounceOffset
 } = require('./lib/window-bounce');
 const { createActivityMonitor, createPowerGuard } = require('./lib/activity-monitor');
-const { createHydration, CUPS, GOALS, INTERVALS, CARD_STYLES, CARD_SIZES } = require('./lib/hydration');
+const { createHydration } = require('./lib/hydration');
 const { createHydrationWindow } = require('./lib/hydration-window');
 const { DialogueDirector } = require('./lib/dialogue');
 const { createBubbleWindow } = require('./lib/bubble-window');
@@ -3557,26 +3557,12 @@ function hydrationMenuAction(action, payload) {
 function hydrationMenu() {
   const state = hydration?.view();
   if (!state) return { id: 'hydration', label: '喝水', submenu: [] };
-  const choices = (values, key, label) => [...new Set([state[key], ...values])].map(value => ({
-    label: label(value), type: 'radio', checked: state[key] === value,
-    click: () => hydrationMenuAction('configure', { [key]: value })
-  }));
   return { id: 'hydration', label: '喝水', submenu: [
     { id: 'hydration-total', label: state.readError ? '暂时无法读取喝水记录' : `今日 ${state.total.toLocaleString('en-US')}${state.goal ? ` / ${state.goal.toLocaleString('en-US')}` : ''} mL`, enabled: false },
     { id: 'hydration-add', label: `记一杯 ${state.cup} mL`, enabled: !state.readError, click: () => hydrationMenuAction('add') },
     { id: 'hydration-undo', label: '撤销上一杯', enabled: Boolean(state.lastId) && !state.readError, click: () => hydrationMenuAction('undo') },
     { id: 'hydration-snooze', label: '10 分钟后提醒', enabled: !state.readError, click: () => hydrationMenuAction('snooze') },
     { type: 'separator' },
-    { id: 'hydration-card', label: '显示桌面小组件', type: 'checkbox', checked: state.card, enabled: !state.readError, click: item => hydrationMenuAction('configure', { card: item.checked }) },
-    { id: 'hydration-style', label: '小组件样式', enabled: !state.readError, submenu: choices(Object.keys(CARD_STYLES), 'style', value => CARD_STYLES[value]) },
-    { id: 'hydration-size', label: '桌面卡片尺寸', enabled: !state.readError, submenu: choices(Object.keys(CARD_SIZES), 'cardSize', value => ({ small: '小', medium: '中', large: '大' })[value]) },
-    { id: 'hydration-reminders', label: '球球提醒', type: 'checkbox', checked: state.reminders, enabled: !state.readError, click: item => hydrationMenuAction('configure', { reminders: item.checked }) },
-    { id: 'hydration-try', label: '试一下提醒', enabled: !state.readError, click: () => hydrationMenuAction('try-reminder') },
-    { label: '提醒间隔', enabled: !state.readError, submenu: choices(INTERVALS, 'interval', value => `${value} 分钟`) },
-    { label: '一杯容量', enabled: !state.readError, submenu: choices(CUPS, 'cup', value => `${value} mL`) },
-    { label: '每日目标', enabled: !state.readError, submenu: choices(GOALS, 'goal', value => value ? `${value} mL` : '不设目标') },
-    { type: 'separator' },
-    { id: 'hydration-records', label: '喝水记录', click: () => openGlobalSettings('hydration-records') },
     { id: 'hydration-settings', label: '喝水设置…', click: () => openGlobalSettings('/hydration') }
   ] };
 }

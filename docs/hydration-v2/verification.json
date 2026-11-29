@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1795931479",
+  "buildVersion": "1795952821",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "2e42b2158918eebc1fbed6645eb20eca295533aa697637f26ac6f871624c2fa9",
+  "asarSha256": "0b1155648c8e418b290c5d668003de2756e670e02d932d37bb2e3750a2a17210",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -78,7 +78,7 @@
   "uploaded": false,
   "published": false,
   "userVisualAcceptance": "pending",
-  "evidence": "20261129-copy-focus/README.md",
+  "evidence": "20261129-bubble-menu/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -93,9 +93,28 @@
     "cardPositionPreserved": true,
     "closeButton": "round raised glass",
     "threeFingerGesture": "pending user experience",
-    "evidence": "20261129-copy-focus/README.md"
+    "evidence": "20261129-copy-focus/README.md",
+    "phase": "Previous desktop card/menu refinement; retained, not rerun in this bubble/native-menu change."
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "80d890a"
+  "sourceParentCommit": "1ec0a1d",
+  "bubbleAndNativeMenuRefinement": {
+    "sourceBubbleAndBridgeTests": 21,
+    "sourceMainTests": 308,
+    "packagedBubbleTests": 1,
+    "hydrationLayouts": 16,
+    "nativeMenu": [
+      "today total",
+      "add",
+      "undo",
+      "snooze",
+      "separator",
+      "settings"
+    ],
+    "otherConfigurationInSettings": true,
+    "actualBubbleButtonsSingleLine": true,
+    "ledgerAndPreferencesPreserved": true,
+    "evidence": "20261129-bubble-menu/README.md"
+  }
 }

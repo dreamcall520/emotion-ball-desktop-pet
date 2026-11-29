@@ -119,3 +119,6 @@ button:hover { filter: brightness(.97); }
 button:active { transform: translateY(1px); }
 button:disabled { opacity: .5; pointer-events: none; }
 button:focus-visible { outline: 2px solid var(--bubble-button-text); outline-offset: 2px; }
+
+#bubble[data-variant="hydration"] #actions { width: 100%; flex-wrap: wrap; gap: 6px; }
+#bubble[data-variant="hydration"] #actions > button { flex: 0 0 auto; min-width: max-content; padding-inline: 6px; white-space: nowrap; overflow-wrap: normal; }

@@ -1,0 +1,18 @@
+{
+  "tryReminder": true,
+  "recordsWrittenByTest": false,
+  "width": 224,
+  "text": "喝口水吗？",
+  "buttons": [
+    {
+      "text": "记一杯 250 mL",
+      "lines": 1,
+      "height": 28
+    },
+    {
+      "text": "10 分钟后",
+      "lines": 1,
+      "height": 28
+    }
+  ]
+}
