@@ -24,9 +24,11 @@ function createHydrationWindow({ BrowserWindow, screen, getState, isSuppressed =
     const bounds = window.getBounds(), size = dimension(state);
     const width = menuOpen ? Math.max(size, 248) : size;
     const height = menuOpen ? Math.max(size, 310) : size;
-    if (bounds.width !== width || bounds.height !== height) {
-      window.setBounds(fit({ ...(menuOpen ? menuAnchor : bounds), width, height }));
-    }
+    const target = menuOpen ? fit({
+      x: Math.round(menuAnchor.x + (menuAnchor.width - width) / 2),
+      y: Math.round(menuAnchor.y + (menuAnchor.height - height) / 2), width, height
+    }) : bounds.width !== width || bounds.height !== height ? fit({ ...bounds, width, height }) : bounds;
+    if (['x', 'y', 'width', 'height'].some(key => bounds[key] !== target[key])) window.setBounds(target);
     if (ready) {
       const current = window.getBounds();
       window.webContents.send('hydration:state', { ...state, cardWindowOffset: menuOpen
@@ -97,8 +99,10 @@ function createHydrationWindow({ BrowserWindow, screen, getState, isSuppressed =
     hide() { closeMenu(); if (window && !window.isDestroyed()) window.hide(); },
     reposition() {
       if (!window || window.isDestroyed()) return;
-      window.setBounds(fit(window.getBounds()));
-      if (menuAnchor) menuAnchor = fit({ ...menuAnchor, width: dimension(getState()), height: dimension(getState()) });
+      if (menuAnchor) {
+        menuAnchor = fit({ ...menuAnchor, width: dimension(getState()), height: dimension(getState()) });
+        sync();
+      } else window.setBounds(fit(window.getBounds()));
     },
     destroy() { if (window && !window.isDestroyed()) window.destroy(); }
   };

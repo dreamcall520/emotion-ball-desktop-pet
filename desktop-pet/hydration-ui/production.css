@@ -31,7 +31,6 @@ body[data-card-size="large"] { --card-edge: 264px; --card-radius: 31px; --card-p
 .card.compact-card .goal-label { font-size: 9px; }
 .card.compact-card .goal-number { font-size: 10px; font-weight: 450; }
 .full-card .goal-label { opacity: .88; }
-.card.compact-card .goal.is-complete::after { content: '✓'; margin-left: 2px; font-size: 8px; }
 .card.compact-card .header-divider[hidden] { display: none; }
 .card.compact-card .add { flex-basis: 69px; width: 69px; height: 25px; gap: 2px; }
 .card.compact-card .add-quantity { font-size: 11px; }
@@ -90,6 +89,6 @@ body[data-mode="widget"] .quick-menu { top: 10px; right: 10px; width: calc(100% 
 body[data-mode="widget"] .quick-menu .menu-group button { min-height: 26px; padding-top: 4px; padding-bottom: 4px; }
 body[data-mode="widget"] .card { -webkit-app-region: drag; user-select: none; box-shadow: none; }
 body[data-mode="widget"] button, body[data-mode="widget"] input, body[data-mode="widget"] select, body[data-mode="widget"] .water-palette { -webkit-app-region: no-drag; }
-body[data-mode="widget"] .settings-toast { bottom: 9px; padding: 6px 9px; font-size: 10.5px; max-width: 240px; }
+body[data-mode="widget"] .settings-toast { bottom: 9px; z-index: 8; padding: 6px 9px; font-size: 10.5px; max-width: 240px; pointer-events: none; -webkit-app-region: drag; }
 body[data-mode="widget"][data-read-error="true"] #loading-state { position: absolute; z-index: 30; inset: 70px 18px auto; padding: 10px; background: #f9fcfff2; border-radius: 8px; }
 body[data-appearance="dark"] #loading-state { color: #bfc9d9; }

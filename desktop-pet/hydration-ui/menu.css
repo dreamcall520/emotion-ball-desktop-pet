@@ -110,9 +110,11 @@ main.settings-preview {
 }
 .quick-menu .quick-menu-header { display: flex; align-items: center; justify-content: space-between; height: 28px; margin-bottom: 4px; padding-left: 8px; }
 .quick-menu-header h3 { margin: 0; font-size: 12px; font-weight: 550; line-height: 18px; letter-spacing: .01em; }
-.quick-menu .quick-menu-close { display: grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 8px; color: var(--quick-muted); background: var(--quick-close); }
-.quick-menu-close svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; }
-.quick-menu .quick-menu-close:hover { color: var(--quick-ink); background: var(--quick-hover); }
+.quick-menu .quick-menu-close { position: relative; display: grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; padding: 0; border: 1px solid #ffffffed; border-radius: 50%; color: #526b83; background: radial-gradient(ellipse at 32% 12%, #fffffffa, transparent 65%), linear-gradient(155deg, #f6fcffd9, #dceaf4bf); box-shadow: 0 2px 5px #284f7026, 0 0 0 1px #aac1d142, inset 0 1px 1px #fff, inset 0 -1px 2px #769bbf24; backdrop-filter: blur(12px) saturate(1.25); -webkit-backdrop-filter: blur(12px) saturate(1.25); transition: transform 120ms, box-shadow 120ms; }
+.quick-menu-close svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; }
+.quick-menu .quick-menu-close:hover { color: #354f68; box-shadow: 0 3px 7px #284f7030, 0 0 0 1px #9ab8d25c, inset 0 1px 1px #fff, inset 0 -1px 2px #769bbf30; }
+.quick-menu .quick-menu-close:active { transform: scale(.94); box-shadow: 0 1px 3px #284f7020, inset 0 1px 3px #7e9db52b; }
+body[data-appearance="dark"] .quick-menu .quick-menu-close { color: #dbe8f4; border-color: #d9ecff68; background: radial-gradient(ellipse at 32% 12%, #d6e8ff45, transparent 65%), linear-gradient(155deg, #657f9b80, #293e56b3); box-shadow: 0 2px 6px #07101f4d, 0 0 0 1px #0c192e3d, inset 0 1px 1px #e0efff4d, inset 0 -1px 2px #07101f40; }
 .settings-preview .quick-menu .menu-size-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 32px; margin: 0 0 5px; padding-left: 8px; color: var(--quick-muted); font-size: 11px; }
 .settings-preview .quick-menu .card-size-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 98px; height: 28px; padding: 2px; border: 1px solid var(--quick-edge); border-radius: 8px; background: var(--quick-track); }
 .settings-preview .quick-menu .card-size-options button { min-width: 0; width: auto; height: 22px; padding: 0; border: 0; border-radius: 5px; color: var(--quick-muted); background: transparent; font-size: 11px; font-weight: 400; line-height: 1; }
@@ -125,7 +127,7 @@ main.settings-preview {
 .quick-menu button:focus-visible { outline: 2px solid #7ca7d380; outline-offset: -2px; }
 .quick-menu .menu-detail { flex-shrink: 0; color: var(--quick-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .quick-menu .menu-group svg { flex: 0 0 14px; width: 14px; height: 14px; fill: none; stroke: var(--quick-muted); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-body[data-mode="widget"] .widget-stage-shell .quick-menu { position: fixed; top: 10px; right: 10px; width: 228px; max-height: calc(100vh - 20px); padding: 8px; overflow-y: auto; overscroll-behavior: contain; }
+body[data-mode="widget"] .widget-stage-shell .quick-menu { position: fixed; top: 50%; left: 50%; right: auto; transform: translate(-50%, -50%); width: 228px; max-height: calc(100vh - 20px); padding: 8px; overflow-y: auto; overscroll-behavior: contain; }
 body[data-appearance="dark"] .settings-preview .widget-stage-shell .quick-menu { --quick-ink: #dce5f0; --quick-muted: #91a2b9; --quick-edge: #abc0d628; --quick-track: #1524394d; --quick-selected: #829db22b; --quick-hover: #8daed321; --quick-close: #b3cce50a; border-color: #b8c9e32b; background: linear-gradient(145deg, #263447fa, #222c3dfa); box-shadow: 0 10px 30px #090e1c66, inset 0 1px 0 #ffffff0b; }
 
 .reminder-preview { display: flex; gap: 8px; align-items: flex-end; width: 300px; margin: 22px auto 0; }
@@ -139,7 +141,7 @@ body[data-appearance="dark"] .settings-preview .widget-stage-shell .quick-menu {
 .reminder-buttons button { min-height: 23px; padding: 2px 0; border: 0; border-radius: 5px; background: transparent; color: #7891a3; font-size: 9.5px; }
 #reminder-add { color: #4e7fa3; }
 .reminder-buttons button span { font-size: 8.5px; opacity: .8; }
-.settings-toast { position: fixed; left: 50%; bottom: 27px; z-index: 50; max-width: calc(100% - 36px); padding: 9px 16px; transform: translateX(-50%); border: 1px solid #ffffffad; border-radius: 11px; background: #f9fcfff2; color: #526c80; box-shadow: 0 6px 20px #39546a20; font-size: 11px; text-align: center; }
+.settings-toast { position: fixed; left: 50%; bottom: 27px; z-index: 50; width: max-content; max-width: calc(100% - 36px); padding: 9px 16px; transform: translateX(-50%); border: 1px solid #ffffffad; border-radius: 11px; background: #f9fcfff2; color: #526c80; box-shadow: 0 6px 20px #39546a20; font-size: 11px; text-align: center; }
 .settings-preview .preview-tools { margin-top: 24px; gap: 12px; }
 .settings-preview .preview-tools button { font-size: 10.5px; }
 

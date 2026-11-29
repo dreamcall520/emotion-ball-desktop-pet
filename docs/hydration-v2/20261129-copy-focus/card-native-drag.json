@@ -1,0 +1,267 @@
+{
+  "scope": "Native CGEvent mouse movement in an isolated Electron small 180pt sprout window, synthetic 8250mL / 20000mL goal; no user ledger or App Group access.",
+  "method": "Real macOS mouseDown / mouseDragged / mouseUp; window bounds read from Electron. Cursor and prior frontmost app restored after each run.",
+  "active": {
+    "results": [
+      {
+        "name": "blank",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 700,
+          "y": 258,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      },
+      {
+        "name": "value",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      },
+      {
+        "name": "plant",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      },
+      {
+        "name": "header-text",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      },
+      {
+        "name": "middle",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      }
+    ]
+  },
+  "inactive": {
+    "results": [
+      {
+        "name": "blank",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 705,
+          "y": 261,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      },
+      {
+        "name": "value",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      },
+      {
+        "name": "plant",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      },
+      {
+        "name": "header-text",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      },
+      {
+        "name": "middle",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      }
+    ]
+  },
+  "toastBefore": {
+    "results": [
+      {
+        "name": "toast",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "moved": false
+      }
+    ]
+  },
+  "toastAfter": {
+    "results": [
+      {
+        "name": "toast",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      }
+    ]
+  },
+  "pointerEventsOnly": {
+    "results": [
+      {
+        "name": "toast",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "moved": false
+      }
+    ]
+  },
+  "longToastControlsAfter": {
+    "results": [
+      {
+        "name": "toast",
+        "before": {
+          "x": 666,
+          "y": 240,
+          "width": 180,
+          "height": 180
+        },
+        "after": {
+          "x": 718,
+          "y": 268,
+          "width": 180,
+          "height": 180
+        },
+        "moved": true
+      }
+    ],
+    "actions": [
+      "add"
+    ],
+    "menuOpenedWithToast": true
+  },
+  "fix": "Widget toast explicitly participates in native drag and ignores DOM pointer events; z-index 8 keeps the no-drag ellipsis (10) and menu (20) above it.",
+  "files": [
+    "desktop-pet/hydration-ui/production.css"
+  ],
+  "reproductionScripts": [
+    "/tmp/qiuqiu-card-drag.cjs",
+    "/tmp/qiuqiu-card-drag-toast.cjs",
+    "/tmp/qiuqiu-card-drag-toast-controls.cjs",
+    "/tmp/qiuqiu-card-drag.swift"
+  ],
+  "boundary": "Not a test of the actual running development App, trackpad three-finger gesture, or every display/shape/size. Root agent handles final packaged verification."
+}

@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1795927167",
+  "buildVersion": "1795931479",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "b3e7dfce29bc68241903db394825a7f9eb9bee39b2ba75f70fa8c7ecc223fcf8",
+  "asarSha256": "2e42b2158918eebc1fbed6645eb20eca295533aa697637f26ac6f871624c2fa9",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -21,14 +21,14 @@
     "tests": 4240,
     "pass": 4240,
     "fail": 0,
-    "phase": "Full regression before final startup-refresh and native mouse paint-order adjustments.",
+    "phase": "Previous functional candidate: 4240 tests passed; not rerun for this UI-only refinement.",
     "log": "/tmp/qiuqiu-hydration-all-final-20261129.log"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
     "pass": 319,
     "fail": 0,
-    "phase": "After startup-refresh adjustment; final native mouse fix separately verified in the actual App.",
+    "phase": "Previous startup-refresh candidate: 319 related tests passed; retained as historical evidence.",
     "log": "/tmp/qiuqiu-hydration-startup-refresh-tests-20261129.log"
   },
   "pureSwiftModel": {
@@ -49,7 +49,7 @@
     "nativeMouseOpensMenu": true,
     "menuFullyVisible": true,
     "closeButtonWorks": true,
-    "nativeDesktopSmallAndMedium": "Current whale shape and current total visible",
+    "nativeDesktopSmallAndMedium": "Earlier actual desktop verification retained; this UI refinement reuses native build 1795929615.",
     "recordAndPreferencesPreserved": true
   },
   "earlierPackagedChecks": {
@@ -67,16 +67,35 @@
     "urlScheme": "qiuqiu-hydration-development-widget",
     "followsStyleAndColor": true,
     "continuousWaveAnimation": false,
-    "dataUpdateTransitions": true
+    "dataUpdateTransitions": true,
+    "reusedNativeBuild": "1795929615"
   },
   "localRegistration": true,
   "openedForExperience": true,
-  "protectedAppsPreserved": true,
   "replacedProduction": false,
   "merged": false,
   "pushed": false,
   "uploaded": false,
   "published": false,
   "userVisualAcceptance": "pending",
-  "evidence": "20261129-native/README.md"
+  "evidence": "20261129-copy-focus/README.md",
+  "latestRefinement": {
+    "packagedRelatedTests": 10,
+    "passed": 10,
+    "failed": 0,
+    "copy": "小目标达成啦 with outline heart",
+    "dropletOutline": "none",
+    "snoozeToastSingleLine": true,
+    "settingsHeaderNativeMouse": "3 points and search passed",
+    "cardToastNativeMouse": "passed",
+    "nativeMediumGoalAtHeader": true,
+    "menuCentered": true,
+    "cardPositionPreserved": true,
+    "closeButton": "round raised glass",
+    "threeFingerGesture": "pending user experience",
+    "evidence": "20261129-copy-focus/README.md"
+  },
+  "installedStoreAsarPreserved": true,
+  "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
+  "sourceParentCommit": "80d890a"
 }

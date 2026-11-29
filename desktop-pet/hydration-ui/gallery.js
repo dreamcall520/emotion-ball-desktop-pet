@@ -709,12 +709,16 @@
       card.querySelector('.value').textContent = readError ? '—' : shape === 'panel' ? amount.toLocaleString('en-US') : (amount / 1000).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
       const target = card.querySelector('.goal');
       if (!target.querySelector('.goal-number')) {
-        target.innerHTML = '<span class="goal-label">目标</span> <span class="goal-number">2 L</span>';
+        target.innerHTML = '<span class="goal-label">目标</span> <span class="goal-number">2 L</span><span class="goal-status" hidden>小目标达成啦<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5 2.6 8.2C-.8 4.8 4.3.4 8 4c3.7-3.6 8.8.8 5.4 4.2Z"/></svg></span>';
       }
-      target.querySelector('.goal-label').hidden = !goal;
+      const complete = Boolean(!readError && goal && amount >= goal);
+      target.querySelector('.goal-label').hidden = !goal || complete;
       target.querySelector('.goal-number').textContent = goal ? `${goal / 1000} L` : '不设目标';
-      target.classList.toggle('is-complete', Boolean(goal && amount >= goal));
-      target.setAttribute('aria-label', !goal ? '不设置每日目标' : amount >= goal ? `今日已达到 ${goal} 毫升目标` : `每日目标 ${goal} 毫升`);
+      target.querySelector('.goal-number').hidden = complete;
+      target.querySelector('.goal-status').hidden = !complete;
+      target.classList.toggle('is-complete', complete);
+      target.title = goal ? `每日目标 ${goal.toLocaleString('en-US')} mL` : '不设置每日目标';
+      target.setAttribute('aria-label', !goal ? '不设置每日目标' : complete ? `小目标达成啦，每日目标 ${goal} 毫升` : `每日目标 ${goal} 毫升`);
       const add = card.querySelector('.add');
       const quantity = add.querySelector('.add-quantity');
       if (quantity) quantity.textContent = String(cup);

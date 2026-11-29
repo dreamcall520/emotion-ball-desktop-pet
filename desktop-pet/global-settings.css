@@ -220,8 +220,14 @@ footer { padding-top:22px; }
 .shortcut-settings-group .description { margin-top:10px; }
 
 /* The titlebar shares the same canvas as the settings, like the customization window. */
-.window-drag { position:fixed; z-index:5; inset:0 0 auto; height:34px; -webkit-app-region:drag; }
+.window-drag { position:fixed; z-index:5; inset:0 0 auto; height:38px; -webkit-app-region:drag; }
 body { padding-top:38px; }
+/* Include the title row's surrounding whitespace without moving its controls. */
+main > header { position:relative; -webkit-app-region:drag; user-select:none; }
+main > header::before { content:""; position:absolute; inset:-28px -30px -26px; -webkit-app-region:drag; }
+main > header .header-tools { position:relative; z-index:1; }
+main > header .header-tools, main > header .header-tools * { -webkit-app-region:no-drag; }
+@media(max-width:760px) { main > header::before { inset:-24px -20px -22px; } }
 .radio { padding:0; min-width:18px; min-height:18px; width:18px; height:18px; aspect-ratio:1; appearance:none; }
 #feedback { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); z-index:20; margin:0; padding:9px 16px; border-radius:10px; background:var(--control-selected); box-shadow:0 4px 22px #24394c18; pointer-events:none; }
 :root[data-color-mode=accessible] .group { border-color:var(--module-edge); }

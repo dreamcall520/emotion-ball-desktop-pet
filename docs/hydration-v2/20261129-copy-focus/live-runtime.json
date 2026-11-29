@@ -1,0 +1,28 @@
+{
+  "reading": {
+    "state": {
+      "total": 9250,
+      "goal": 20000,
+      "style": "panel",
+      "cardSize": "small"
+    },
+    "goal": "目标\n20 L",
+    "dropOutline": "none",
+    "window": {
+      "x": 20,
+      "y": 737,
+      "width": 180,
+      "height": 180
+    }
+  },
+  "regions": {
+    "window": {
+      "x": 532,
+      "y": 65,
+      "width": 980,
+      "height": 760
+    },
+    "header": "drag",
+    "tools": "no-drag"
+  }
+}

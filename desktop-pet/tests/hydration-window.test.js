@@ -155,6 +155,43 @@ test('小卡菜单临时扩展空间不裁切，关闭/失焦/锁屏恢复原卡
   assert.equal(f.card.setMenuVisible(true), false);
 });
 
+test('三档菜单围绕原卡中心展开，卡片视觉位置保持且关闭复位', async t => {
+  for (const [cardSize, edge] of [['small', 180], ['medium', 216], ['large', 264]]) {
+    const f = fixture(); t.after(() => f.card.destroy());
+    f.state.cardSize = cardSize;
+    f.card.show(); await flush();
+    const win = f.windows[0];
+    const original = { x: 500, y: 300, width: edge, height: edge };
+    win.setBounds(original);
+    f.card.setMenuVisible(true);
+    const expanded = win.getBounds(), offset = f.sent.at(-1)[1].cardWindowOffset;
+    assert.equal(expanded.x + expanded.width / 2, original.x + edge / 2, `${cardSize}水平居中`);
+    assert.equal(expanded.y + expanded.height / 2, original.y + edge / 2, `${cardSize}垂直居中`);
+    assert.deepEqual({ x: expanded.x + offset.x, y: expanded.y + offset.y }, { x: original.x, y: original.y });
+    f.card.setMenuVisible(false);
+    assert.deepEqual(win.getBounds(), original);
+    assert.deepEqual(f.sent.at(-1)[1].cardWindowOffset, { x: 0, y: 0 });
+  }
+});
+
+test('边缘卡片菜单约束在屏幕内，扩窗偏移不移动卡片且关闭保持原位', async t => {
+  const f = fixture(); t.after(() => f.card.destroy());
+  f.card.show(); await flush();
+  const win = f.windows[0], area = f.display.workArea;
+  for (const [x, y] of [[0, 25], [1260, 25], [0, 720], [1260, 720]]) {
+    const original = { x, y, width: 180, height: 180 };
+    win.setBounds(original);
+    f.card.setMenuVisible(true);
+    const expanded = win.getBounds(), offset = f.sent.at(-1)[1].cardWindowOffset;
+    assert(expanded.x >= area.x && expanded.y >= area.y);
+    assert(expanded.x + expanded.width <= area.x + area.width);
+    assert(expanded.y + expanded.height <= area.y + area.height);
+    assert.deepEqual({ x: expanded.x + offset.x, y: expanded.y + offset.y }, { x, y });
+    f.card.setMenuVisible(false);
+    assert.deepEqual(win.getBounds(), original);
+  }
+});
+
 test('喝水preload拒绝未知操作，订阅回调可解除且不泄露IPC事件', async () => {
   let bridge;
   const ipc = new EventEmitter(), invoked = [];

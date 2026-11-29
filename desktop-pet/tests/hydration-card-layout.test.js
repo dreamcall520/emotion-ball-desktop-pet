@@ -6,8 +6,11 @@ const os = require('node:os');
 
 if (process.versions.electron && process.argv.includes('--hydration-layout-child')) {
   const { app, BrowserWindow, ipcMain, screen } = require('electron');
-  const { createHydration, CARD_SIZES, CARD_STYLES } = require('../lib/hydration');
-  const { createHydrationWindow } = require('../lib/hydration-window');
+    const runtime = process.env.PET_HYDRATION_LAYOUT_APP
+      ? path.join(process.env.PET_HYDRATION_LAYOUT_APP, 'Contents/Resources/app.asar/desktop-pet/lib')
+      : path.resolve(__dirname, '../lib');
+    const { createHydration, CARD_SIZES, CARD_STYLES } = require(path.join(runtime, 'hydration'));
+    const { createHydrationWindow } = require(path.join(runtime, 'hydration-window'));
   app.whenReady().then(async () => {
     let controller, appearance = 'light';
     const tracker = createHydration(path.join(app.getPath('userData'), 'hydration.json'), {
@@ -50,9 +53,13 @@ if (process.versions.electron && process.argv.includes('--hydration-layout-child
       fs.mkdirSync(process.env.PET_HYDRATION_LAYOUT_EVIDENCE,{recursive:true});
       fs.writeFileSync(path.join(process.env.PET_HYDRATION_LAYOUT_EVIDENCE,'panel-small-empty.png'), (await win.webContents.capturePage(undefined,{stayHidden:true})).toPNG());
     }
-    tracker.add(1100);
+    tracker.add(2000);
     await new Promise(resolve => setTimeout(resolve, 1400));
     assert(await run("document.querySelector('.water-empty-state').hidden"), '记录后收起空态点缀');
+    assert(await run("[...document.querySelectorAll('.card .goal')].every(goal => !goal.querySelector('.goal-status').hidden && goal.querySelector('.goal-status').textContent === '小目标达成啦')"), '达标后六种容器显示统一陪伴文案');
+    tracker.configure({ goal: 3000 }); await settle();
+    assert(await run("[...document.querySelectorAll('.card .goal')].every(goal => goal.querySelector('.goal-status').hidden && !goal.querySelector('.goal-number').hidden)"), '调高目标后恢复目标数值，不残留达标文案');
+    tracker.configure({ goal: 2000 }); await settle();
     const evidence = process.env.PET_HYDRATION_LAYOUT_EVIDENCE;
     if (evidence) fs.mkdirSync(evidence, { recursive: true });
     for (const mode of ['light', 'dark']) {
@@ -81,14 +88,21 @@ if (process.versions.electron && process.argv.includes('--hydration-layout-child
           assert(geometry.add.height >= 24 && geometry.add.width >= 60, '小档保留清楚的操作区域');
           if (cardSize !== 'large') assert(geometry.amount.bottom <= geometry.goal.top + 1, '紧凑尺寸目标另行排列');
           if (geometry.character) assert(geometry.character.top >= geometry.goal.bottom + 2, `${cardSize}: 球球不能盖住目标文字`);
-          if (evidence && ['panel', 'sprout'].includes(style)) {
+          if (evidence && ['panel', 'sprout', 'whale'].includes(style)) {
             fs.writeFileSync(path.join(evidence, `${style}-${cardSize}-${mode}.png`), (await win.webContents.capturePage(undefined, { stayHidden: true })).toPNG());
           }
         }
+        const toast = await run("(()=>{window.HydrationUI.notice('10 分钟后再提醒');const n=document.querySelector('#settings-toast'),range=document.createRange();range.selectNodeContents(n);return {lines:range.getClientRects().length,rect:n.getBoundingClientRect().toJSON()}})()");
+        assert.equal(toast.lines, 1, `${cardSize}: 稍后提醒提示保持单行`);
+        assert(toast.rect.left >= 0 && toast.rect.right <= edge, '单行提示不超出卡片边缘');
+        await run("window.HydrationUI.notice('')");
         await run("document.dispatchEvent(new Event('hydration:open-menu'))"); await settle();
         await wait(() => win.getBounds().height === 310);
         assert(await run("(()=>{const m=document.querySelector('#quick-menu'),r=m.getBoundingClientRect();return !m.hidden&&r.x>=0&&r.y>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&m.scrollWidth<=m.clientWidth})()"), `${cardSize}: 右键菜单完整且可滚动`);
         assert(await run("(()=>{const m=document.querySelector('#quick-menu');return m.scrollHeight<=m.clientHeight+1})()"), '所有菜单项目完整展示，不被卡片高度裁切');
+        if (evidence && cardSize === 'small') {
+          fs.writeFileSync(path.join(evidence, `menu-${mode}.png`), (await win.webContents.capturePage(undefined, { stayHidden: true })).toPNG());
+        }
         await run("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))");
         await wait(() => win.getBounds().height === edge);
       }

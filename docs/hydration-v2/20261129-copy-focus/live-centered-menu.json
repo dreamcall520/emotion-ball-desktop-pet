@@ -1,0 +1,46 @@
+{
+  "before": {
+    "title": "球球喝水小组件",
+    "x": 63,
+    "y": -729
+  },
+  "expanded": {
+    "title": "球球喝水小组件",
+    "x": 29,
+    "y": -794
+  },
+  "viewport": {
+    "width": 248,
+    "height": 310
+  },
+  "menu": {
+    "x": 10,
+    "y": 16,
+    "width": 228,
+    "height": 278,
+    "top": 16,
+    "right": 238,
+    "bottom": 294,
+    "left": 10
+  },
+  "card": {
+    "x": 34,
+    "y": 65,
+    "width": 180,
+    "height": 180,
+    "top": 65,
+    "right": 214,
+    "bottom": 245,
+    "left": 34
+  },
+  "close": {
+    "x": 216,
+    "y": 39,
+    "radius": "50%"
+  },
+  "fits": true,
+  "viewportCentered": true,
+  "cardStayed": true,
+  "closeRestored": true,
+  "passed": true
+}

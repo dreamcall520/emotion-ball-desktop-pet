@@ -1,0 +1,11 @@
+{
+  "build": "1795931479",
+  "reusedNativeBuild": "1795929615",
+  "asarSha256": "2e42b2158918eebc1fbed6645eb20eca295533aa697637f26ac6f871624c2fa9",
+  "stagingFilesMatched": 590,
+  "manifestNormalizedOnlyPrivate": true,
+  "failures": [],
+  "releaseProfile": "mas-first",
+  "acceptance": "mas",
+  "strictSignature": true
+}

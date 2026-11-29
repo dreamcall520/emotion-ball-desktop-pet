@@ -141,9 +141,9 @@ struct HydrationNativeWaterContent: View {
             Image(systemName: "drop.fill").font(.system(size: compact ? 10 : 11))
                 .foregroundStyle(renderingMode == .fullColor ? HydrationWaterPalette(style:source.style,color:source.color,dark:colorScheme == .dark).middle : Color.primary.opacity(0.65))
             Text("喝水").font(.system(size: compact ? 11 : 12, weight: .medium)).foregroundStyle(headerInk)
-            if !usesContainer && !compact && displaysData && !showsZeroState {
+            if !compact && displaysData && !showsZeroState {
                 Rectangle().fill(headerInk.opacity(0.28)).frame(width: 1, height: 10).padding(.horizontal, 3)
-                Text(goalLabel).font(.system(size: 10)).foregroundStyle(headerInk)
+                Text(goalLabel).font(.system(size: 10)).foregroundStyle(headerInk).lineLimit(1)
             }
             Spacer(minLength: 3)
             if displaysData && source.state != "error" {
@@ -190,7 +190,6 @@ struct HydrationNativeWaterContent: View {
                 HStack(spacing:12) {
                     VStack(alignment:.leading,spacing:6) {
                         amountReadout
-                        goalReadout
                         status
                     }.frame(maxWidth:.infinity,alignment:.leading).layoutPriority(1)
                     HydrationContainerFigure(style:source.style,color:source.color,level:waterLevel).frame(width:130)

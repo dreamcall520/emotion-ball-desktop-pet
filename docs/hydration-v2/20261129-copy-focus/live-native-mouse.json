@@ -1,0 +1,50 @@
+{
+  "settingsDrag": [
+    {
+      "name": "topWhitespace",
+      "delta": {
+        "x": 0,
+        "y": 0
+      },
+      "moved": false
+    },
+    {
+      "name": "betweenHeadingAndTools",
+      "delta": {
+        "x": 0,
+        "y": 0
+      },
+      "moved": false
+    },
+    {
+      "name": "belowHeading",
+      "delta": {
+        "x": 0,
+        "y": 0
+      },
+      "moved": false
+    }
+  ],
+  "cardToastDrag": {
+    "x": 90,
+    "y": 156.125,
+    "lines": 1,
+    "region": "drag",
+    "delta": {
+      "x": 42,
+      "y": 22
+    },
+    "moved": true
+  },
+  "menu": {
+    "opened": true,
+    "complete": true,
+    "hasClose": true,
+    "closed": true
+  },
+  "state": {
+    "total": 9250,
+    "goal": 20000,
+    "style": "panel"
+  }
+}
