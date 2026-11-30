@@ -41,7 +41,7 @@ test('默认只plan，缺配置不声称profile或签名已通过；不输出ide
 });
 
 test('真实CLI --plan接受不存在profile路径且不读profile/钥匙串/下载runtime', () => {
-  const result = spawnSync(process.execPath, [path.join(__dirname, '../scripts/package-mas.js'), '--plan'], { encoding: 'utf8', env: { ...process.env, ...env } });
+  const result = spawnSync(process.execPath, [path.join(__dirname, '../scripts/package-mas.js'), '--plan'], { encoding: 'utf8', env: { ...process.env, ...env, MAS_WIDGET_PROFILE: '/synthetic/missing-widget.provisionprofile' } });
   assert.equal(result.status, 0); const value = JSON.parse(result.stdout);
   assert.equal(value.configurationReady, true); assert.equal(value.profileValidated, false);
   assert.equal(result.stderr, '');
@@ -135,6 +135,12 @@ test('缺配置或证书就明确停止，绝不降级Darwin/adhoc或先下载�
   h.dep.command = (name, args) => { h.calls.push([name, args]); return '0 valid identities found'; };
   await assert.rejects(buildMas({ root: h.root, env: h.env }, h.dep), { code: 'MAS_DISTRIBUTION_IDENTITY_UNAVAILABLE' });
   assert.equal(h.calls.some(([name]) => ['weather', 'icon', 'staging', 'packager', 'flat'].includes(name)), false);
+});
+test('原生组件默认缺专属profile或误给父profile时，正式构建在编译前停止',async t=>{
+ const h=buildFixture(t);fs.writeFileSync(path.join(h.root,'package.json'),JSON.stringify({...pkg,qiuqiuNativeWidgets:true}));
+ await assert.rejects(buildMas({root:h.root,env:h.env},h.dep),{code:'MAS_CONFIGURATION_REQUIRED'});assert.deepEqual(h.calls,[]);
+ await assert.rejects(buildMas({root:h.root,env:{...h.env,MAS_WIDGET_PROFILE:h.env.MAS_PROFILE}},h.dep),{code:'MAS_WIDGET_PROFILE_APP_ID_MISMATCH'});
+ assert.equal(h.calls.some(([name])=>['weather','calendar','plugin-native','staging','packager','sign','flat'].includes(name)),false);
 });
 
 test('正式MAS复用必需工具与SDK预检，不因只有CLT而强求Xcode版本', async t => {

@@ -8,7 +8,7 @@ const mas=require('./package-mas');
 const ROOT=path.resolve(__dirname,'../..');
 const BUNDLE_ID='local.xiaokun.emotionball.pet';
 const fail=code=>Object.assign(new Error(code),{code});
-function discoverDistributionEnvironment({home=os.homedir(),arch=process.arch,electronVersion='43.4.1',buildVersion=String(Math.floor(Date.now()/1000)),io=fs,
+function discoverDistributionEnvironment({home=os.homedir(),arch=process.arch,electronVersion='43.4.1',buildVersion=String(Math.floor(Date.now()/1000)),io=fs,environment=process.env,
  run=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8',timeout:30000,maxBuffer:8*1024*1024}),parse=require('plist').parse,validateCache=mas.validateMasRuntimeCache,now=Date.now()}={}){
  const applications=mas.identities(run('security',['find-identity','-v','-p','codesigning'])).filter(i=>/^(Apple Distribution|3rd Party Mac Developer Application|Mac App Distribution): /.test(i.name));
  const installers=mas.identities(run('security',['find-identity','-v','-p','basic'])).filter(i=>/^(Mac Installer Distribution|3rd Party Mac Developer Installer): /.test(i.name));
@@ -47,13 +47,15 @@ function discoverDistributionEnvironment({home=os.homedir(),arch=process.arch,el
   try{validateCache({electronVersion,arch,runtimeZipDir:dir},io);zipDir=dir;break;}catch(error){cacheError=error;}
  }
  if(!zipDir)throw cacheError||fail('MAS_FIRST_CACHED_RUNTIME_UNAVAILABLE');
- return{MAS_BUNDLE_ID:BUNDLE_ID,MAS_TEAM_ID:chosen.team,MAS_PROFILE:chosen.profile,MAS_SIGN_IDENTITY:chosen.application,MAS_INSTALLER_IDENTITY:chosen.installer,MAS_BUILD_VERSION:buildVersion,MAS_ELECTRON_ZIP_DIR:zipDir,MAS_ARCH:arch};
+ return{MAS_BUNDLE_ID:BUNDLE_ID,MAS_TEAM_ID:chosen.team,MAS_PROFILE:chosen.profile,MAS_SIGN_IDENTITY:chosen.application,MAS_INSTALLER_IDENTITY:chosen.installer,MAS_BUILD_VERSION:buildVersion,MAS_ELECTRON_ZIP_DIR:zipDir,MAS_ARCH:arch,
+  ...Object.fromEntries(['MAS_WIDGET_PROFILE','MAS_WIDGET_PROFILE_MODE'].filter(name=>environment[name]!==undefined).map(name=>[name,environment[name]]))};
 }
-async function runFirstDistribution(argv,{root=ROOT,io=fs,discover=discoverDistributionEnvironment,build=mas.buildMas}={}){
+async function runFirstDistribution(argv,{root=ROOT,io=fs,discover=discoverDistributionEnvironment,build=mas.buildMas,environment=process.env}={}){
  if(argv.some(x=>!['--plan','--build'].includes(x))||argv.length>1)throw fail('MAS_FIRST_ARGUMENT_INVALID');
  const pkg=JSON.parse(io.readFileSync(path.join(root,'package.json'),'utf8'));
  if(pkg.qiuqiuReleaseProfile!=='mas-first')throw fail('MAS_FIRST_PROFILE_REQUIRED');
- const env=discover({electronVersion:pkg.devDependencies?.electron});
+ const env={...discover({electronVersion:pkg.devDependencies?.electron}),...Object.fromEntries(
+  ['MAS_WIDGET_PROFILE','MAS_WIDGET_PROFILE_MODE'].filter(name=>environment[name]!==undefined).map(name=>[name,environment[name]]))};
  if(argv[0]==='--build')return build({root,env});
  return{...mas.planFor(pkg,env),publicDistributionConfigurationDiscovered:true,publicProfileAndCertificatesValidated:true,pinnedRuntimeCacheValidated:true,
   note:'Read-only discovery of existing public distribution certificates and exact Qiuqiu profile plus pinned MAS cache. No signing, account login, upload, submission, or ownership attestation.'};

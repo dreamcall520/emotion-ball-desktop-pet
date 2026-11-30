@@ -21,6 +21,11 @@ function fixture(){
 test('发现精确球球正式bundle且证书由profile公钥匹配；只返回内部构建env',()=>{
  const f=fixture(),env=discover(f.opts);assert.equal(env.MAS_BUNDLE_ID,BUNDLE_ID);assert.equal(env.MAS_TEAM_ID,'ABCDEF1234');assert.equal(env.MAS_SIGN_IDENTITY,appName);assert.equal(env.MAS_INSTALLER_IDENTITY,installerName);assert.equal(env.MAS_BUILD_VERSION,'25');assert.equal(env.MAS_ELECTRON_ZIP_DIR,path.join(cache,'cache-a'));assert.ok(f.events.every(([cmd])=>['security','cache'].includes(cmd)));
 });
+test('只读discovery原样保留显式widget profile设置，不用父profile冒充',()=>{
+ const f=fixture(),environment={MAS_WIDGET_PROFILE:'/explicit-widget.provisionprofile',MAS_WIDGET_PROFILE_MODE:'testflight'};
+ const value=discover({...f.opts,environment});assert.equal(value.MAS_WIDGET_PROFILE,environment.MAS_WIDGET_PROFILE);assert.equal(value.MAS_WIDGET_PROFILE_MODE,'testflight');assert.notEqual(value.MAS_WIDGET_PROFILE,value.MAS_PROFILE);
+ assert.ok(f.events.every(([command])=>['security','cache'].includes(command)));
+});
 test('拒绝其他bundle、开发profile、过期profile与符号链接文件',()=>{
  for(const mutate of [f=>f.profiles.get('store.provisionprofile').Entitlements['com.apple.application-identifier']='ABCDEF1234.com.other.app',f=>f.profiles.get('store.provisionprofile').ProvisionedDevices=['a-device'],f=>f.profiles.get('store.provisionprofile').ExpirationDate=new Date('2000-01-01'),f=>f.symlinks.add(path.join(base,'store.provisionprofile'))]){const f=fixture();mutate(f);assert.throws(()=>discover(f.opts),{code:'MAS_FIRST_DISTRIBUTION_PROFILE_UNAVAILABLE'});}
 });
@@ -46,4 +51,11 @@ test('只有显式build调用既有严格MAS分发流水线；无upload等旁路
  assert.equal((await runFirstDistribution(['--build'],deps)).signedDistributionPackage,true);assert.equal(calls,1);
  for(const argv of [['--upload'],['--build','--plan'],['--plan','--plan']])await assert.rejects(runFirstDistribution(argv,deps),{code:'MAS_FIRST_ARGUMENT_INVALID'});assert.equal(calls,1);
  await assert.rejects(runFirstDistribution([],{...deps,io:{readFileSync:()=>JSON.stringify({...pkg,qiuqiuReleaseProfile:undefined})}}),{code:'MAS_FIRST_PROFILE_REQUIRED'});
+});
+test('原生组件profile环境显式传递到plan和build，discover不能吞掉用户配置',async()=>{
+ const f=fixture(),env=discover(f.opts),environment={MAS_WIDGET_PROFILE:'/widget.provisionprofile',MAS_WIDGET_PROFILE_MODE:'testflight'};
+ let received;const deps={root:'/root',environment,io:{readFileSync:()=>JSON.stringify({...pkg,qiuqiuNativeWidgets:true})},discover:()=>env,build:async args=>{received=args;return{built:true};}};
+ const plan=await runFirstDistribution(['--plan'],deps);assert.equal(plan.nativeWidgets.extensionProfileConfigured,true);assert.equal(plan.nativeWidgets.provisioningMode,'testflight');assert.equal(plan.configurationReady,true);assert.ok(!JSON.stringify(plan).includes('/widget.provisionprofile'));
+ await runFirstDistribution(['--build'],deps);assert.equal(received.env.MAS_WIDGET_PROFILE,environment.MAS_WIDGET_PROFILE);assert.equal(received.env.MAS_WIDGET_PROFILE_MODE,'testflight');
+ const missing=await runFirstDistribution(['--plan'],{...deps,environment:{}});assert.equal(missing.configurationReady,false);assert(missing.missingConfiguration.includes('MAS_WIDGET_PROFILE'));
 });

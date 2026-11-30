@@ -48,3 +48,40 @@ center.reload(['QiuqiuNativeTodoListProbe']); // Number of distinct validated ki
 `reload` accepts only an array of at most 16 known kind identifiers. It validates all elements before any requests, removes duplicates and returns the number requested. Unknown kinds, nonstrings, sparse arrays and extra arguments are rejected. The caller must use it in the containing Electron process and verify its bundle ID during real integration acceptance. The return value describes requests sent to the public API; it does not claim a system timeline was accepted or a desktop view refreshed.
 
 Module-only checks: `node --test desktop-pet/native-widgets/tests/widget-center.test.js` after building. They load the real module, query current metadata, issue no system reloads (`reload([])` only), and reject malformed arguments. Real nonempty reload delivery is checked separately inside the containing app.
+
+## App Store distribution and TestFlight provisioning
+
+For `qiuqiuNativeWidgets: true`, the formal MAS pipeline now defaults to
+`MAS_WIDGET_PROFILE_MODE=testflight`. Supply `MAS_WIDGET_PROFILE` as an absolute
+path to the **extension's** App Store distribution profile. Its App ID must be
+`<teamId>.<bundleId>.widgets`; it must authorize the chosen signing certificate
+and the containing app's shared group `<teamId>.<bundleId>`. A parent-app profile
+cannot authorize the extension. Development/device/expired profiles and missing
+or conflicting groups are rejected before compilation.
+
+```sh
+MAS_WIDGET_PROFILE=/absolute/path/QiuqiuWidgets-AppStore.provisionprofile \
+  node desktop-pet/scripts/package-mas-first-distribution.js --plan
+```
+
+The validated CMS bytes are decoded through the build command's stdin, embedded
+at `Contents/PlugIns/QiuqiuCalendarWidgets.appex/Contents/embedded.provisionprofile`,
+and checked again by digest after signing. The extension gets its own
+`com.apple.application-identifier` and team entitlement, never `inherit`.
+The plan reports configuration separately from profile validation. A signed
+package still does not establish Apple processing, TestFlight, or review success.
+
+An explicitly selected `MAS_WIDGET_PROFILE_MODE=app-store-unrestricted` omits
+an extension profile and permits only the current sandbox and App Group rights.
+This is the direct App Store-only macOS route described by
+[Apple TN3125](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles#Entitlements-on-macOS).
+It is **not** a TestFlight route; its result always reports
+`testFlightProvisioningValidated: false`. Do not supply `MAS_WIDGET_PROFILE`
+with that opt-out. If restricted entitlements are ever introduced, this route
+must be removed or extended with proper provisioning. macOS supports the
+team-prefixed App Group format without registration, as documented in
+[App Groups Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.application-groups).
+
+Native widgets remain arm64/macOS 14 only. The formal plan rejects x64 when
+native widgets are enabled. Main-app compatibility below macOS 14 is separate
+from system-widget availability and needs its own runtime acceptance.

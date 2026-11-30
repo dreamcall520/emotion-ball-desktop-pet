@@ -29,6 +29,16 @@ function configFor(pkg, env = {}, arch = env.MAS_ARCH || 'arm64') {
   const config = { releaseProfile: pkg.qiuqiuReleaseProfile, arch, marketingVersion: version, electronVersion: pkg.devDependencies?.electron,
     bundleId: env.MAS_BUNDLE_ID, teamId: env.MAS_TEAM_ID, profile: env.MAS_PROFILE,
     signIdentity: env.MAS_SIGN_IDENTITY, installerIdentity: env.MAS_INSTALLER_IDENTITY, buildVersion: env.MAS_BUILD_VERSION, runtimeZipDir: env.MAS_ELECTRON_ZIP_DIR };
+  if (pkg.qiuqiuNativeWidgets === true) {
+    config.nativeWidgetsEnabled = true;
+    config.widgetProfile = env.MAS_WIDGET_PROFILE;
+    config.widgetProfileMode = env.MAS_WIDGET_PROFILE_MODE || 'testflight';
+    if (!['testflight', 'app-store-unrestricted'].includes(config.widgetProfileMode)) errors.push('MAS_WIDGET_PROFILE_MODE_INVALID');
+    if (config.widgetProfileMode === 'testflight' && (typeof config.widgetProfile !== 'string' || !config.widgetProfile.trim())) missing.push('MAS_WIDGET_PROFILE');
+    if (config.widgetProfile !== undefined && (typeof config.widgetProfile !== 'string' || !path.isAbsolute(config.widgetProfile) || /[\r\n\0]/.test(config.widgetProfile))) errors.push('MAS_WIDGET_PROFILE_PATH_INVALID');
+    if (config.widgetProfileMode === 'app-store-unrestricted' && config.widgetProfile !== undefined) errors.push('MAS_WIDGET_PROFILE_MODE_CONFLICT');
+    if (arch !== 'arm64') errors.push('MAS_WIDGET_ARCH_UNSUPPORTED');
+  }
   if (!['arm64', 'x64'].includes(arch)) errors.push('MAS_ARCH_INVALID');
   if (!/^\d+\.\d+\.\d+$/.test(config.electronVersion || '')) errors.push('MAS_ELECTRON_VERSION_INVALID');
   if (config.bundleId && !/^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(config.bundleId)) errors.push('MAS_BUNDLE_ID_INVALID');
@@ -48,6 +58,10 @@ function planFor(pkg, env = {}, arch) {
     marketingVersion: config.marketingVersion, buildVersion: config.buildVersion || null,
     electronVersion: config.electronVersion || null,
     configured: Object.fromEntries(REQUIRED.map(name => [name, !missing.includes(name)])),
+    ...(config.nativeWidgetsEnabled ? { nativeWidgets: { enabled: true, archSupported: config.arch === 'arm64',
+      provisioningMode: config.widgetProfileMode, extensionProfileConfigured: typeof config.widgetProfile === 'string' && !!config.widgetProfile.trim(),
+      extensionProfileRequired: config.widgetProfileMode === 'testflight', extensionProfileValidated: false,
+      testFlightProvisioningValidated: false } } : {}),
     missingConfiguration: missing, configurationErrors: errors,
     configurationReady: missing.length === 0 && errors.length === 0,
     runtimeSource: config.runtimeZipDir === undefined ? 'official-mas-download' : 'explicit-pinned-mas-cache',
@@ -77,7 +91,9 @@ function validateProfile(profile, config, fingerprint, now = Date.now()) {
     throw failure('MAS_APP_STORE_DISTRIBUTION_PROFILE_REQUIRED');
   }
   const groups = entitlements['com.apple.security.application-groups'];
-  if (!Array.isArray(groups) || !groups.includes(`${config.teamId}.${config.bundleId}`) && !groups.includes(`${config.teamId}.*`)) {
+  const expectedGroup = config.appGroup || `${config.teamId}.${config.bundleId}`;
+  if (typeof expectedGroup !== 'string' || !expectedGroup.startsWith(config.teamId + '.') ||
+      !Array.isArray(groups) || !groups.includes(expectedGroup) && !groups.includes(`${config.teamId}.*`)) {
     throw failure('MAS_PROFILE_APP_GROUP_MISMATCH');
   }
   const certificate = Array.isArray(profile.DeveloperCertificates) && profile.DeveloperCertificates.find(value =>
@@ -113,8 +129,9 @@ function entitlementsFor(config) {
   return rights;
 }
 function distributionEntry() { return "'use strict';\nif(process.mas!==true){process.stderr.write('MAS_RUNTIME_REQUIRED\\n');process.exit(2);}else require('./desktop-pet/main.js');\n"; }
-function command(commandName, args) {
-  try { return execFileSync(commandName, args, { encoding: 'utf8', timeout: 30000, maxBuffer: 8 * 1024 * 1024 }); }
+function command(commandName, args, { input } = {}) {
+  try { return execFileSync(commandName, args, { encoding: 'utf8', timeout: 30000, maxBuffer: 8 * 1024 * 1024,
+    ...(input === undefined ? {} : { input }) }); }
   catch (_) { throw failure(`MAS_TOOL_FAILED_${path.basename(commandName).toUpperCase().replace(/[^A-Z0-9]/g, '_')}`); }
 }
 function validateMasRuntimeCache(config, io = fs) {
@@ -180,6 +197,10 @@ async function buildMas({ root = DEFAULT_ROOT, env = process.env, arch } = {}, d
     profileInfo = parseProfile(decoded);
   } catch (_) { throw failure('MAS_PROFILE_INVALID'); }
   validateProfile(profileInfo, config, application.fingerprint, dependencies.now?.() ?? Date.now());
+  const widgetProvisioning = nativeWidgets.prepareWidgetDistributionSigning(config, application.fingerprint, {
+    io, run, parse: dependencies.parseProfile || require('plist').parse, validateProfile,
+    now: dependencies.now?.() ?? Date.now()
+  });
   validateCertificate(installerCertificate(run('security', ['find-certificate', '-a', '-c', config.installerIdentity, '-p']), installer.fingerprint), config.installerIdentity, config.teamId, 'installer');
   const runtimeCache = validateMasRuntimeCache(config, io);
   if (!release.isFirstRelease(config)) await (dependencies.validateResources || (async () => { const resourcesPath=path.join(root,'desktop-pet/build'); await require('../lib/mas-bundled-codex').resolveBundledCodex({resourcesPath,arch:config.arch}); if (!release.isFirstRelease(config)) await require('../lib/mas-bundled-workbuddy').resolveBundledWorkBuddy({resourcesPath}); }))();
@@ -219,7 +240,7 @@ async function buildMas({ root = DEFAULT_ROOT, env = process.env, arch } = {}, d
   const rights = entitlementsFor(config), signingDirectory = path.join(options.out,'signing'); io.mkdirSync(signingDirectory,{recursive:true,mode:0o700});
   const mainFile = path.join(signingDirectory,'main.entitlements.plist'), childFile = path.join(signingDirectory,'child.entitlements.plist');
   io.writeFileSync(mainFile,plist(rights.main)); io.writeFileSync(childFile,plist(rights.child));
-  const embeddedWidgets=nativeWidgets.embedNativeWidgets(appPath,widgetArtifacts,signingDirectory,io);
+  const embeddedWidgets=nativeWidgets.embedNativeWidgets(appPath,widgetArtifacts,signingDirectory,io,widgetProvisioning);
   if (release.isFirstRelease(config)) {
     const manifest = path.join(DEFAULT_ROOT, 'desktop-pet/native/PrivacyInfo.xcprivacy');
     io.copyFileSync(manifest, path.join(appPath, 'Contents/Resources/PrivacyInfo.xcprivacy'));
@@ -240,7 +261,7 @@ async function buildMas({ root = DEFAULT_ROOT, env = process.env, arch } = {}, d
     const expected=file===appPath?rights.main:rights.child;
     if(!actual||Object.keys(actual).length!==Object.keys(expected).length||Object.entries(expected).some(([key,value])=>JSON.stringify(actual?.[key])!==JSON.stringify(value))||['get-task-allow','com.apple.security.get-task-allow'].some(key=>actual?.[key]===true))throw failure('MAS_ENTITLEMENTS_UNVERIFIED');
   }
-  const widgetSigning=nativeWidgets.verifyNativeWidgets(embeddedWidgets,run,rights.child,parseSealed);
+  const widgetSigning=nativeWidgets.verifyNativeWidgets(embeddedWidgets,run,rights.child,parseSealed,io);
   const pkgPath = path.join(options.out, `Qiuqiu-${config.marketingVersion}-${config.buildVersion}-mas-${config.arch}.pkg`);
   await flatAsync({ app: appPath, pkg: pkgPath, platform: 'mas', identity: config.installerIdentity,
     identityValidation: true, install: '/Applications' });
@@ -271,4 +292,4 @@ if (require.main === module) {
     } else process.stdout.write(JSON.stringify(await buildMas({ arch }), null, 2) + '\n');
   })().catch(error => { process.stderr.write(`${error?.code?.startsWith('MAS_') ? error.code : 'MAS_BUILD_FAILED'}\n`); process.exitCode = 2; });
 }
-module.exports = { MAS_ASAR_UNPACK, marketingVersion, configFor, planFor, identities, validateProfile, validateCertificate, installerCertificate, entitlementsFor, distributionEntry, validateMasRuntimeCache, packagerOptions, buildMas, argumentsFor };
+module.exports = { MAS_ASAR_UNPACK, marketingVersion, configFor, planFor, identities, validateProfile, validateCertificate, installerCertificate, entitlementsFor, distributionEntry, validateMasRuntimeCache, packagerOptions, buildMas, argumentsFor, runBuildCommand: command };
