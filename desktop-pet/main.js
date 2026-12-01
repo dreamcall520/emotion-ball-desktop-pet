@@ -190,6 +190,7 @@ let dialogue = null;
 let hydration = null, hydrationCard = null, hydrationTimer = null, hydrationDay = null;
 let hydrationBubbleCup = null, hydrationUndoId = null;
 let hydrationRecordConfirmationPending = false;
+let hydrationRecordPrompt = null;
 let bubble = null;
 let thoughts = null, dogDream = null, dogSleepPose = 'sleep', dogSleepReady = null, dogDreamAvatar = 'chunye', dogDreamPetId = null, dogDreamSkinId = null, dogDreamSkinEnabled = false, dogSpriteDescriptor = null;
 let sheepOfferingWindow = null;
@@ -3528,6 +3529,31 @@ function undoHydration(id = hydration?.view().lastId, expectedDay) {
   return true;
 }
 
+function finishHydrationRecordPrompt(confirmed) {
+  const prompt = hydrationRecordPrompt;
+  if (!prompt) return;
+  hydrationRecordPrompt = null;
+  try {
+    if (!prompt.owner.isDestroyed() && !prompt.owner.webContents.isDestroyed()) {
+      prompt.owner.webContents.send('hydration:confirmation', { type: 'close', id: prompt.id });
+    }
+  } catch (_) {
+    // The owner may disappear between the lifetime check and the close event.
+  } finally {
+    prompt.release();
+    prompt.resolve({ response: confirmed ? 1 : 0 });
+  }
+}
+
+function showHydrationRecordPrompt(owner, content) {
+  return new Promise((resolve, reject) => {
+    const id = randomUUID();
+    hydrationRecordPrompt = { owner, id, resolve, release: quotaPopups.acquire() };
+    try { owner.webContents.send('hydration:confirmation', { type: 'open', id, ...content }); }
+    catch (error) { finishHydrationRecordPrompt(false); reject(error); }
+  });
+}
+
 async function confirmHydrationRecordAction(event, action) {
   if (!fromGlobalSettings(event) || !hydration) return { ok: false, error: '请从喝水设置管理今日记录。' };
   if (hydrationRecordConfirmationPending) return { ok: false, error: '请先处理当前的确认。' };
@@ -3541,7 +3567,10 @@ async function confirmHydrationRecordAction(event, action) {
   const last = today.entries.at(-1);
   const ids = today.entries.map(entry => entry.id);
   let invalidated = false;
-  const invalidate = () => { invalidated = true; };
+  const invalidate = () => {
+    invalidated = true;
+    if (hydrationRecordPrompt?.owner === owner) finishHydrationRecordPrompt(false);
+  };
   const invalidationEvents = [[owner, 'hide'], [owner, 'closed'], [owner, 'minimize'],
     [owner.webContents, 'render-process-gone'], [owner.webContents, 'did-start-navigation'],
     [powerMonitor, 'lock-screen'], [powerMonitor, 'suspend'], [app, 'before-quit']];
@@ -3549,14 +3578,21 @@ async function confirmHydrationRecordAction(event, action) {
   const stillCurrent = () => !invalidated && owner === globalSettingsWindow && fromGlobalSettings(event);
   hydrationRecordConfirmationPending = true;
   try {
-    const answer = await dialog.showMessageBox(owner, {
-      type: undo ? 'question' : 'warning',
+    const answer = await showHydrationRecordPrompt(owner, {
+      kind: undo ? 'undo' : 'clear',
       title: undo ? '撤销上一杯' : '清空今日记录',
-      message: undo ? `撤销上一杯 ${formatCup(last.ml)}？` : '清空今日饮水记录？',
-      detail: undo
-        ? `${last.time ? `记录于 ${last.time}。` : ''}今日饮水量将从 ${today.total.toLocaleString('en-US')} mL 变为 ${(today.total - last.ml).toLocaleString('en-US')} mL。`
-        : `将移除今天的 ${ids.length} 条记录，共 ${today.total.toLocaleString('en-US')} mL。其他日期的记录会保留。`,
-      buttons: ['取消', undo ? '确认撤销' : '清空今日记录'], defaultId: 0, cancelId: 0, noLink: true
+      description: undo ? '将移除上一杯的饮水记录。' : '将移除今天的全部饮水记录。',
+      details: undo ? [
+        { label: '记录时间', value: last.time ? `今天 ${last.time}` : '今天（时间未记录）' },
+        { label: '撤销杯量', value: formatCup(last.ml) }
+      ] : [
+        { label: '记录日期', value: `${Number(snapshot.day.slice(5, 7))}月${Number(snapshot.day.slice(8, 10))}日` },
+        { label: '记录数量', value: `${ids.length} 条` }
+      ],
+      change: { label: '今日总量', before: `${today.total.toLocaleString('en-US')} mL`,
+        after: `${(undo ? today.total - last.ml : 0).toLocaleString('en-US')} mL` },
+      note: undo ? '其他饮水记录和喝水设置将保留。' : '历史饮水记录和喝水设置将保留。',
+      confirmLabel: undo ? '确认撤销' : '确认清空'
     });
     if (!stillCurrent()) return { ok: false, cancelled: true };
     if (answer.response !== 1) return { ok: false, cancelled: true, state: hydrationState() };
@@ -3578,6 +3614,7 @@ async function confirmHydrationRecordAction(event, action) {
     return stillCurrent() ? { ok: false, state: hydrationState(), error: '暂时无法确认，请重试。' }
       : { ok: false, cancelled: true };
   } finally {
+    if (hydrationRecordPrompt?.owner === owner) finishHydrationRecordPrompt(false);
     for (const [emitter, name] of invalidationEvents) emitter.removeListener(name, invalidate);
     hydrationRecordConfirmationPending = false;
   }
@@ -5188,6 +5225,12 @@ function registerIpc() {
     if (screenLocked || isQuitting || !(hydrationCard?.from(event) || fromGlobalSettings(event))) return { ok: false, error: '当前无法操作，请重新打开喝水设置。' };
     if (action === 'undo-confirm' || action === 'clear-today') return confirmHydrationRecordAction(event, action);
     return performHydrationAction(action, payload);
+  });
+  ipcMain.on('hydration:confirmation-reply', (event, payload) => {
+    const prompt = hydrationRecordPrompt;
+    if (!prompt || !fromGlobalSettings(event) || prompt.owner !== globalSettingsWindow ||
+        typeof payload?.id !== 'string' || payload.id !== prompt.id || typeof payload.confirmed !== 'boolean') return;
+    finishHydrationRecordPrompt(payload.confirmed);
   });
   ipcMain.on('hydration:menu-visible', (event, visible) => {
     if (typeof visible === 'boolean' && !screenLocked && !isQuitting && hydrationCard?.from(event)) hydrationCard.setMenuVisible(visible);

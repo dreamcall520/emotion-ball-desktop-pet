@@ -276,6 +276,26 @@ test('四卡管理只使用专属保存IPC并保留真实返回结果', async ()
 });
 
 
+test('喝水确认桥只使用专用回包通道，监听可以正常解除', () => {
+  let settings;
+  const sent = [], listeners = new Map();
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../global-settings-preload.js'), 'utf8'), {
+    require: () => ({ contextBridge: { exposeInMainWorld(_name, api) { settings = api; } },
+      ipcRenderer: { send: (...args) => sent.push(args), on: (name, fn) => listeners.set(name, fn),
+        removeListener: (name, fn) => { if (listeners.get(name) === fn) listeners.delete(name); } } })
+  });
+  const packet = { type: 'open', id: 'current-confirmation', title: '撤销上一杯' };
+  let received;
+  const unsubscribe = settings.onHydrationConfirmation(value => { received = value; });
+  listeners.get('hydration:confirmation')({}, packet);
+  assert.equal(received, packet);
+  settings.hydrationConfirmReply(packet.id, false);
+  assert.equal(JSON.stringify(sent), JSON.stringify([['hydration:confirmation-reply', { id: packet.id, confirmed: false }]]));
+  unsubscribe();
+  assert.equal(listeners.has('hydration:confirmation'), false);
+  assert.equal(typeof settings.onHydrationConfirmation(null), 'function');
+});
+
 test('sprite mask aspect survives the real preload boundary and invalid ratios never reach main', () => {
   let desktop; const sent = [];
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '../preload.js'), 'utf8'), {

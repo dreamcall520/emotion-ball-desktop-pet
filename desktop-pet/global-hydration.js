@@ -21,6 +21,133 @@
     let pending = false;
     let common = null;
     let read = null;
+    let confirmation = null;
+    let confirmationTrigger = null;
+    let releaseFocus = null;
+    let stopped = false;
+
+    function replyConfirmation(id, confirmed) {
+      try { Promise.resolve(api.hydrationConfirmReply?.(id, confirmed)).catch(() => {}); }
+      catch (_) { /* A closing settings window may already have lost its bridge. */ }
+    }
+    function restoreConfirmationFocus(trigger) {
+      releaseFocus?.();
+      releaseFocus = null;
+      if (stopped || holder.hidden || !trigger?.isConnected) return;
+      const restore = () => {
+        releaseFocus?.();
+        releaseFocus = null;
+        if (stopped || holder.hidden || confirmation || !trigger.isConnected) return;
+        const target = trigger.disabled ? trigger.ownerDocument.getElementById('open-records') : trigger;
+        target?.focus({ preventScroll: true });
+      };
+      if (!trigger.disabled) return restore();
+      // Record buttons stay disabled until the original action receives its
+      // result. Restore focus after that result, without starting another action.
+      const doc = trigger.ownerDocument;
+      let focusFrame = null;
+      const settled = () => { focusFrame = requestAnimationFrame(restore); };
+      doc.addEventListener('hydration:busy', settled, { once: true });
+      releaseFocus = () => {
+        doc.removeEventListener('hydration:busy', settled);
+        if (focusFrame !== null) cancelAnimationFrame(focusFrame);
+      };
+    }
+    function dismissConfirmation(confirmed, reply = true) {
+      const current = confirmation;
+      if (!current) return;
+      confirmation = null;
+      current.dialog.close();
+      current.dialog.remove();
+      restoreConfirmationFocus(current.trigger);
+      if (reply) replyConfirmation(current.id, confirmed);
+    }
+    function receiveConfirmation(packet) {
+      if (!packet || !validRequestId(packet.id)) return;
+      if (packet.type === 'close') {
+        if (confirmation?.id === packet.id) dismissConfirmation(false, false);
+        return;
+      }
+      if (packet.type !== 'open' || !['undo', 'clear'].includes(packet.kind)) return;
+      if (confirmation?.id === packet.id) return;
+      if (confirmation) dismissConfirmation(false);
+      if (stopped || holder.hidden || typeof api.hydrationConfirmReply !== 'function') {
+        replyConfirmation(packet.id, false);
+        return;
+      }
+      releaseFocus?.();
+      releaseFocus = null;
+      const dialog = element('dialog', '', 'hydration-confirmation');
+      dialog.id = 'hydration-confirmation-dialog';
+      dialog.dataset.kind = packet.kind;
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.setAttribute('aria-labelledby', 'hydration-confirmation-title');
+      dialog.setAttribute('aria-describedby', 'hydration-confirmation-description hydration-confirmation-note');
+      const heading = element('div', '', 'hydration-confirmation-heading');
+      const mark = element('span', '', 'hydration-confirmation-mark');
+      mark.setAttribute('aria-hidden', 'true');
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      const drop = document.createElementNS(icon.namespaceURI, 'path');
+      drop.setAttribute('d', 'M12 3c-2 3.5-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-4-7.5-6-11Z');
+      const shine = document.createElementNS(icon.namespaceURI, 'path');
+      shine.setAttribute('d', 'M9 13a3 3 0 0 0 3 4');
+      icon.append(drop, shine); mark.append(icon);
+      const title = element('h2', typeof packet.title === 'string' ? packet.title : '确认更改');
+      title.id = 'hydration-confirmation-title'; heading.append(mark, title);
+      const description = element('p', typeof packet.description === 'string' ? packet.description : '', 'hydration-confirmation-description');
+      description.id = 'hydration-confirmation-description';
+      const details = element('dl', '', 'hydration-confirmation-details');
+      for (const detail of Array.isArray(packet.details) ? packet.details : []) {
+        if (!detail || typeof detail.label !== 'string' || typeof detail.value !== 'string') continue;
+        const row = element('div');
+        row.append(element('dt', detail.label), element('dd', detail.value));
+        details.append(row);
+      }
+      const summary = element('section', '', 'hydration-confirmation-summary');
+      const change = packet.change;
+      if (change && typeof change.label === 'string' && typeof change.before === 'string' && typeof change.after === 'string') {
+        summary.setAttribute('aria-label', `${change.label}：${change.before} → ${change.after}`);
+        const label = element('p', change.label, 'hydration-confirmation-summary-label');
+        const values = element('div', '', 'hydration-confirmation-values');
+        const before = element('span', change.before, 'hydration-confirmation-amount');
+        const result = element('span', '', 'hydration-confirmation-result');
+        const arrow = element('span', '→', 'hydration-confirmation-arrow'); arrow.setAttribute('aria-hidden', 'true');
+        const after = element('span', change.after, 'hydration-confirmation-amount is-after');
+        result.append(arrow, after); values.append(before, result); summary.append(label, values);
+      } else summary.hidden = true;
+      const note = element('p', typeof packet.note === 'string' ? packet.note : '', 'hydration-confirmation-note');
+      note.id = 'hydration-confirmation-note';
+      const buttons = element('div', '', 'hydration-confirmation-buttons');
+      const cancel = element('button', '取消', 'hydration-confirmation-cancel');
+      cancel.type = 'button'; cancel.autofocus = true;
+      cancel.setAttribute('aria-label', '取消本次记录更改');
+      const confirm = element('button', typeof packet.confirmLabel === 'string' ? packet.confirmLabel : '确认', 'hydration-confirmation-confirm');
+      confirm.type = 'button'; confirm.setAttribute('aria-label', confirm.textContent);
+      cancel.onclick = () => { if (confirmation?.dialog === dialog) dismissConfirmation(false); };
+      confirm.onclick = () => { if (confirmation?.dialog === dialog) dismissConfirmation(true); };
+      dialog.addEventListener('cancel', event => { event.preventDefault(); dismissConfirmation(false); });
+      dialog.addEventListener('close', () => { if (confirmation?.dialog === dialog) dismissConfirmation(false); });
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog || confirmation?.dialog !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dismissConfirmation(false);
+      });
+      dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          event.preventDefault(); event.stopPropagation(); dismissConfirmation(false); return;
+        }
+        if (event.key !== 'Tab') return;
+        event.preventDefault(); event.stopPropagation();
+        (document.activeElement === cancel ? confirm : cancel).focus();
+      });
+      buttons.append(cancel, confirm);
+      dialog.append(heading, description, details, summary, note, buttons);
+      confirmation = { id: packet.id, dialog, trigger: confirmationTrigger || document.activeElement };
+      document.body.append(dialog);
+      dialog.showModal();
+      cancel.focus({ preventScroll: true });
+    }
 
     function currentState() {
       return state && { ...state, appearance: document.documentElement.dataset.appearance || state.appearance,
@@ -101,6 +228,15 @@
     function hide() {
       content.hidden = false;
       if (holder) holder.hidden = true;
+      // Settings renders briefly hide and then show this same section. Only an
+      // actual navigation away cancels the dialog, not an appearance refresh.
+      queueMicrotask(() => {
+        if (!holder?.hidden) return;
+        dismissConfirmation(false);
+        releaseFocus?.();
+        releaseFocus = null;
+        confirmationTrigger = null;
+      });
     }
     function commonSection(next) {
       if (!next && !state) return null;
@@ -145,6 +281,9 @@
         openPendingRecords();
       } else if (message.type === 'hydration-ui-action') {
         if (holder.hidden || !validRequestId(message.requestId) || !actions.has(message.action)) return;
+        if (['undo-confirm', 'clear-today'].includes(message.action)) {
+          confirmationTrigger = frame.contentDocument?.querySelector(`[data-record-action="${message.action}"]`) || frame;
+        }
         const result = await act(message.action, message.payload);
         post({ type: 'hydration-ui-result', requestId: message.requestId, result });
       } else if (message.type === 'hydration-ui-height') {
@@ -153,9 +292,16 @@
     };
     window.addEventListener('message', onMessage);
     const unsubscribe = api.onHydrationState?.(accept);
+    const unsubscribeConfirmation = api.onHydrationConfirmation?.(receiveConfirmation);
     const appearance = new MutationObserver(() => post({ type: 'hydration-ui-state', state: currentState() }));
     appearance.observe(document.documentElement, { attributes: true, attributeFilter: ['data-appearance', 'data-ui-theme'] });
-    window.addEventListener('pagehide', () => { unsubscribe?.(); appearance.disconnect(); window.removeEventListener('message', onMessage); }, { once: true });
+    window.addEventListener('pagehide', () => {
+      stopped = true;
+      dismissConfirmation(false);
+      releaseFocus?.();
+      unsubscribe?.(); unsubscribeConfirmation?.();
+      appearance.disconnect(); window.removeEventListener('message', onMessage);
+    }, { once: true });
     return Object.freeze({ update, show, hide, commonSection });
   };
 })();
