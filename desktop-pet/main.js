@@ -3656,7 +3656,7 @@ function hydrationMenu() {
     { id: 'hydration-undo', label: '撤销上一杯', enabled: Boolean(state.lastId) && !state.readError, click: () => hydrationMenuAction('undo') },
     { id: 'hydration-snooze', label: '10 分钟后提醒', enabled: !state.readError, click: () => hydrationMenuAction('snooze') },
     { type: 'separator' },
-    { id: 'hydration-settings', label: '喝水设置…', click: () => openGlobalSettings('/hydration') }
+    { id: 'hydration-settings', label: '喝水设置', click: () => openGlobalSettings('/hydration') }
   ] };
 }
 
