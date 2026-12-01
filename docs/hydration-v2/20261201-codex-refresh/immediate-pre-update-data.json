@@ -1,0 +1,12 @@
+{
+  "hydration.json": {
+    "sha256": "92d04b8740e654f5e26e13cad2e721c729f1d380d378f599d16b4dcfee813035",
+    "size": 8692,
+    "entryCount": 62
+  },
+  "settings.json": {
+    "sha256": "a2288637149d9407563a2c7aaadbc78cec966ee4d019236f0fc55b00a5844c5f",
+    "size": 3348,
+    "entryCount": null
+  }
+}

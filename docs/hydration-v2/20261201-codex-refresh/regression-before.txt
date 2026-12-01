@@ -1,0 +1,116 @@
+✖ 正常额度刷新期间保留已连接状态与卡片数值，成功后替换新额度 (7.592208ms)
+✖ 任务后台刷新不重复进入connecting，首次连接和真实失败后的重试仍报告connecting (0.574875ms)
+✔ 额度实际超时仍报告断开，恢复时才重新报告connecting (0.240083ms)
+✖ 托管RPC的UNAUTHENTICATED保留明确错误类别，不当成普通断线 (0.268458ms)
+✖ 托管RPC的MISSING保留明确错误类别，不当成普通断线 (0.206708ms)
+✔ quota成功先报告账户再报告剩余额度，保留窗口跨度/重置时间和来源 (0.136459ms)
+✔ 同源余额与重置机会从托管reader完整传入companion，不泄漏原响应字段 (1.328917ms)
+✔ 缺失窗口不生成默认0，缺百分比保持null，空窗口报告unsupported (0.14ms)
+✔ 任务日志独立失败不破坏quota，也不会发出伪造任务 (0.099209ms)
+✔ 忽略任务不进入callback，消失任务仅降unknown一次而不是completed/idle (0.160417ms)
+✔ 并发refresh按频道复用未完成请求，结束后才允许下一轮 (0.107875ms)
+✔ close中止两频道signal并丢弃迟到的quota/task结果和状态，关闭后不再发请求 (0.0925ms)
+✔ close后的迟到拒绝被吸收，不报告错误状态或产生未处理拒绝 (0.044542ms)
+✔ 目录权限失效映射missing，重新授权后retry恢复；登录失效区分unauthenticated (0.114333ms)
+✔ 账户key变化在新quota前报告，安全key传递不暴露账号/凭据 (0.093583ms)
+✔ quota慢于本机任务日志时，首次账户回调不能清掉已读取任务 (0.668542ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 12
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.238917
+
+✖ failing tests:
+
+test at desktop-pet/tests/mas-codex-connection.test.js:30:1
+✖ 正常额度刷新期间保留已连接状态与卡片数值，成功后替换新额度 (7.592208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'connecting'
+  - 'connected'
+            ^
+  
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/mas-codex-connection.test.js:45:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'connecting',
+    expected: 'connected',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at desktop-pet/tests/mas-codex-connection.test.js:61:1
+✖ 任务后台刷新不重复进入connecting，首次连接和真实失败后的重试仍报告connecting (0.574875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'connecting',
+      'connected',
+  +   'connecting'
+    ]
+  
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/mas-codex-connection.test.js:76:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'connecting', 'connected', 'connecting' ],
+    expected: [ 'connecting', 'connected' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at desktop-pet/tests/mas-codex-connection.test.js:106:4
+✖ 托管RPC的UNAUTHENTICATED保留明确错误类别，不当成普通断线 (0.268458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      channel: 'quota',
+  +   code: 'DISCONNECTED',
+  +   state: 'disconnected'
+  -   code: 'UNAUTHENTICATED',
+  -   state: 'unauthenticated'
+    }
+  
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/mas-codex-connection.test.js:110:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { channel: 'quota', state: 'disconnected', code: 'DISCONNECTED' },
+    expected: { channel: 'quota', state: 'unauthenticated', code: 'UNAUTHENTICATED' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at desktop-pet/tests/mas-codex-connection.test.js:106:4
+✖ 托管RPC的MISSING保留明确错误类别，不当成普通断线 (0.206708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      channel: 'quota',
+  +   code: 'DISCONNECTED',
+  +   state: 'disconnected'
+  -   code: 'MISSING',
+  -   state: 'missing'
+    }
+  
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/mas-codex-connection.test.js:110:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { channel: 'quota', state: 'disconnected', code: 'DISCONNECTED' },
+    expected: { channel: 'quota', state: 'missing', code: 'MISSING' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

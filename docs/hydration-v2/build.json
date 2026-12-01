@@ -5,6 +5,7 @@
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "71151d8eba2afcc32348135bcdd28473c3f4633b49b9963d526955a957f6f49e",
-  "strictSignature": true
+  "asarSha256": "6bfadc0def71d516946feb31d85f0b38d1c601ff115847d1d267c317d45c5251",
+  "strictSignature": true,
+  "buildVersion": "1796093654"
 }

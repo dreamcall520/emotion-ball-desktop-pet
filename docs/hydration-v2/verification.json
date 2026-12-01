@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796086269",
+  "buildVersion": "1796093654",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "6afae4125fb2189575213a4bd4f015d91917313e110113bdd6b2be5aa87d80c4",
+  "asarSha256": "6bfadc0def71d516946feb31d85f0b38d1c601ff115847d1d267c317d45c5251",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,11 +18,11 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 326,
-    "pass": 326,
+    "tests": 1103,
+    "pass": 1103,
     "fail": 0,
-    "scope": "Current related hydration/main/bubble checks; not a full repository rerun",
-    "log": "20261201-cup-units/source-checks.txt"
+    "scope": "Codex connection/model/transport, managed and installed runtime, hydration and main related suites; not full repository",
+    "log": "20261201-codex-refresh/related-tests.txt"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -141,5 +141,32 @@
     "designPreviewAccepted": true,
     "developerAppUserAcceptance": "pending experience",
     "dataPreservationScope": "Immediate update/startup readback was byte-identical. Later runtime goal/card/style changes were retained; see post-check-runtime-observation.json."
+  },
+  "latestCodexRefreshFix": {
+    "buildVersion": "1796093654",
+    "behavior": "Normal background refresh preserves connection and last quota; first connect and genuine retries remain connecting",
+    "errorsMapped": [
+      "UNAUTHENTICATED",
+      "MISSING"
+    ],
+    "regressionBefore": {
+      "pass": 12,
+      "fail": 4
+    },
+    "regressionAfter": {
+      "pass": 16,
+      "fail": 0
+    },
+    "relatedTestsPassed": 1103,
+    "packagedElectronSamplesPassed": 10,
+    "readOnlyReview": "passed",
+    "newDataAfterRefreshDisplayed": true,
+    "staleHandlingPreserved": true,
+    "reusedNativeBuild": "1795929615",
+    "hydrationEntriesPreserved": 62,
+    "settingsHashMatches": true,
+    "actualDeveloperAccountRefreshRetested": false,
+    "accountTestBoundary": "Developer profile had Codex disabled; state retained. Packaged real preload/renderer verified with synthetic quota and zero network or real credentials.",
+    "evidence": "20261201-codex-refresh/README.md"
   }
 }

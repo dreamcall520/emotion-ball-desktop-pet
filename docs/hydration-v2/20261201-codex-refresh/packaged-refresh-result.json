@@ -1,0 +1,87 @@
+{
+  "profile": "/var/folders/lz/8l_gc1mj1bggh0ysgcl21mrr0000gn/T/qiuqiu-codex-refresh-oaAQnB",
+  "app": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app",
+  "syntheticData": true,
+  "realAccountAccess": false,
+  "realNetworkRequests": 0,
+  "actualPackagedPreloadAndRenderer": true,
+  "rendered": [
+    {
+      "name": "initial-success",
+      "state": "ready",
+      "text": "Codex\n周额度\n94%",
+      "values": [
+        "94%"
+      ]
+    },
+    {
+      "name": "background-refresh-0",
+      "state": "ready",
+      "text": "Codex\n周额度\n94%",
+      "values": [
+        "94%"
+      ]
+    },
+    {
+      "name": "background-refresh-1",
+      "state": "ready",
+      "text": "Codex\n周额度\n94%",
+      "values": [
+        "94%"
+      ]
+    },
+    {
+      "name": "background-refresh-2",
+      "state": "ready",
+      "text": "Codex\n周额度\n94%",
+      "values": [
+        "94%"
+      ]
+    },
+    {
+      "name": "background-refresh-3",
+      "state": "ready",
+      "text": "Codex\n周额度\n94%",
+      "values": [
+        "94%"
+      ]
+    },
+    {
+      "name": "background-refresh-4",
+      "state": "ready",
+      "text": "Codex\n周额度\n94%",
+      "values": [
+        "94%"
+      ]
+    },
+    {
+      "name": "new-success",
+      "state": "ready",
+      "text": "Codex\n周额度\n93%",
+      "values": [
+        "93%"
+      ]
+    },
+    {
+      "name": "real-failure",
+      "state": "disconnected",
+      "text": "Codex\nCodex 未连接",
+      "values": []
+    },
+    {
+      "name": "real-retry",
+      "state": "connecting",
+      "text": "Codex\n正在连接 Codex…",
+      "values": []
+    },
+    {
+      "name": "retry-success",
+      "state": "ready",
+      "text": "Codex\n周额度\n92%",
+      "values": [
+        "92%"
+      ]
+    }
+  ],
+  "passed": true
+}

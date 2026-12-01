@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: 正常额度刷新期间保留已连接状态与卡片数值，成功后替换新额度
+ok 1 - 正常额度刷新期间保留已连接状态与卡片数值，成功后替换新额度
+  ---
+  duration_ms: 5.836958
+  type: 'test'
+  ...
+# Subtest: 任务后台刷新不重复进入connecting，首次连接和真实失败后的重试仍报告connecting
+ok 2 - 任务后台刷新不重复进入connecting，首次连接和真实失败后的重试仍报告connecting
+  ---
+  duration_ms: 0.534541
+  type: 'test'
+  ...
+# Subtest: 额度实际超时仍报告断开，恢复时才重新报告connecting
+ok 3 - 额度实际超时仍报告断开，恢复时才重新报告connecting
+  ---
+  duration_ms: 0.230792
+  type: 'test'
+  ...
+# Subtest: 托管RPC的UNAUTHENTICATED保留明确错误类别，不当成普通断线
+ok 4 - 托管RPC的UNAUTHENTICATED保留明确错误类别，不当成普通断线
+  ---
+  duration_ms: 0.15025
+  type: 'test'
+  ...
+# Subtest: 托管RPC的MISSING保留明确错误类别，不当成普通断线
+ok 5 - 托管RPC的MISSING保留明确错误类别，不当成普通断线
+  ---
+  duration_ms: 0.126834
+  type: 'test'
+  ...
+# Subtest: quota成功先报告账户再报告剩余额度，保留窗口跨度/重置时间和来源
+ok 6 - quota成功先报告账户再报告剩余额度，保留窗口跨度/重置时间和来源
+  ---
+  duration_ms: 0.145041
+  type: 'test'
+  ...
+# Subtest: 同源余额与重置机会从托管reader完整传入companion，不泄漏原响应字段
+ok 7 - 同源余额与重置机会从托管reader完整传入companion，不泄漏原响应字段
+  ---
+  duration_ms: 1.015583
+  type: 'test'
+  ...
+# Subtest: 缺失窗口不生成默认0，缺百分比保持null，空窗口报告unsupported
+ok 8 - 缺失窗口不生成默认0，缺百分比保持null，空窗口报告unsupported
+  ---
+  duration_ms: 0.101583
+  type: 'test'
+  ...
+# Subtest: 任务日志独立失败不破坏quota，也不会发出伪造任务
+ok 9 - 任务日志独立失败不破坏quota，也不会发出伪造任务
+  ---
+  duration_ms: 0.100875
+  type: 'test'
+  ...
+# Subtest: 忽略任务不进入callback，消失任务仅降unknown一次而不是completed/idle
+ok 10 - 忽略任务不进入callback，消失任务仅降unknown一次而不是completed/idle
+  ---
+  duration_ms: 0.168125
+  type: 'test'
+  ...
+# Subtest: 并发refresh按频道复用未完成请求，结束后才允许下一轮
+ok 11 - 并发refresh按频道复用未完成请求，结束后才允许下一轮
+  ---
+  duration_ms: 0.091334
+  type: 'test'
+  ...
+# Subtest: close中止两频道signal并丢弃迟到的quota/task结果和状态，关闭后不再发请求
+ok 12 - close中止两频道signal并丢弃迟到的quota/task结果和状态，关闭后不再发请求
+  ---
+  duration_ms: 0.085
+  type: 'test'
+  ...
+# Subtest: close后的迟到拒绝被吸收，不报告错误状态或产生未处理拒绝
+ok 13 - close后的迟到拒绝被吸收，不报告错误状态或产生未处理拒绝
+  ---
+  duration_ms: 0.045333
+  type: 'test'
+  ...
+# Subtest: 目录权限失效映射missing，重新授权后retry恢复；登录失效区分unauthenticated
+ok 14 - 目录权限失效映射missing，重新授权后retry恢复；登录失效区分unauthenticated
+  ---
+  duration_ms: 0.112208
+  type: 'test'
+  ...
+# Subtest: 账户key变化在新quota前报告，安全key传递不暴露账号/凭据
+ok 15 - 账户key变化在新quota前报告，安全key传递不暴露账号/凭据
+  ---
+  duration_ms: 0.102084
+  type: 'test'
+  ...
+# Subtest: quota慢于本机任务日志时，首次账户回调不能清掉已读取任务
+ok 16 - quota慢于本机任务日志时，首次账户回调不能清掉已读取任务
+  ---
+  duration_ms: 0.7495
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45.240708

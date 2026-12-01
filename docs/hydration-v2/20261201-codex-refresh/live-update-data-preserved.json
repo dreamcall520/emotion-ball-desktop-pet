@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-01T02:57:52.937257+00:00",
+  "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+  "version": "1.0.4",
+  "build": "1796093654",
+  "pid": 60196,
+  "running": true,
+  "dataChecks": {
+    "hydration.json": {
+      "hashMatches": true,
+      "entryCount": 62
+    },
+    "settings.json": {
+      "hashMatches": true,
+      "entryCount": null
+    }
+  },
+  "actualUserCodexRefreshRetested": false,
+  "codexVerification": "Final packaged connection+model+IPC+preload+renderer with synthetic quota; existing developer-profile Codex disabled state retained",
+  "strictSignature": true,
+  "codexEnabled": false,
+  "codexEnabledStatePreserved": true
+}

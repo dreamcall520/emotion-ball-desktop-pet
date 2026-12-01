@@ -27,6 +27,90 @@ function harness(overrides = {}) {
 }
 const values = (events, channel) => events.filter(row => row[0] === channel).map(row => row[1]);
 
+test('正常额度刷新期间保留已连接状态与卡片数值，成功后替换新额度', async t => {
+  const { createCodexCompanion } = require('../lib/codex-companion');
+  const { buildQuotaLabelModel } = require('../lib/codex-quota-view');
+  const gate = deferred(); let read = async () => usage(), connection, clock = NOW;
+  const companion = createCodexCompanion({ now: () => clock,
+    createConnection: callbacks => (connection = createMasCodexConnection({ ...callbacks,
+      now: () => clock, readUsage: () => read(), createTasks: () => ({ read: async () => [] }) })) });
+  t.after(() => companion.close());
+  await companion.setEnabled(true);
+  const model = () => buildQuotaLabelModel(companion.getSnapshot(), { size: 'compact' }, clock);
+  assert.equal(model().items[0].remaining, 70);
+  read = () => gate.promise;
+  const refresh = connection.refresh({ tasks: false });
+  try {
+    await Promise.resolve();
+    assert.equal(companion.getSnapshot().quota.state, 'connected');
+    assert.equal(model().state, 'ready');
+    assert.equal(model().items[0].remaining, 70);
+    assert.equal(companion.getSnapshot().quota.updatedAt, NOW);
+    // 后台请求不能把旧快照伪装成新数据，也不能阻止原有过期提示。
+    clock += 300000;
+    assert.equal(model().state, 'stale');
+  } finally {
+    gate.resolve(usage({ updatedAt: clock, windows: [{ id: 'codex:primary', usedPercent: 35,
+      windowMinutes: 300, resetsAt: NOW + 3600000 }] }));
+    await refresh;
+  }
+  assert.equal(model().state, 'ready');
+  assert.equal(model().items[0].remaining, 65);
+});
+
+test('任务后台刷新不重复进入connecting，首次连接和真实失败后的重试仍报告connecting', async t => {
+  const gate = deferred(); let fail = false, blocked = false;
+  const f = harness({ createTasks: () => ({ read: async () => {
+    if (fail) throw Object.assign(new Error('synthetic timeout'), { code: 'TIMEOUT' });
+    if (blocked) await gate.promise;
+    return [];
+  } }) });
+  t.after(() => f.connection.close());
+  await f.connection.start();
+  const taskStates = () => values(f.events, 'status').filter(row => row.channel === 'tasks').map(row => row.state);
+  assert.deepEqual(taskStates(), ['connecting', 'connected']);
+  blocked = true;
+  const refresh = f.connection.refresh({ quota: false });
+  try {
+    await Promise.resolve();
+    assert.deepEqual(taskStates(), ['connecting', 'connected']);
+  } finally { gate.resolve(); await refresh; }
+  fail = true;
+  await f.connection.refresh({ quota: false });
+  assert.equal(taskStates().at(-1), 'disconnected');
+  fail = false;
+  await f.connection.retry({ quota: false });
+  assert.deepEqual(taskStates().slice(-2), ['connecting', 'connected']);
+});
+
+test('额度实际超时仍报告断开，恢复时才重新报告connecting', async t => {
+  let fail = false;
+  const f = harness({ readUsage: async () => {
+    if (fail) throw Object.assign(new Error('synthetic timeout'), { code: 'TIMEOUT' });
+    return usage();
+  } });
+  t.after(() => f.connection.close());
+  await f.connection.start();
+  fail = true;
+  await f.connection.refresh({ tasks: false });
+  const quotaStates = () => values(f.events, 'status').filter(row => row.channel === 'quota');
+  assert.deepEqual(quotaStates().at(-1), { channel: 'quota', state: 'disconnected', code: 'TIMEOUT' });
+  fail = false;
+  await f.connection.retry({ tasks: false });
+  assert.deepEqual(quotaStates().slice(-2).map(row => row.state), ['connecting', 'connected']);
+});
+
+for (const [code, state, expectedCode] of [
+  ['UNAUTHENTICATED', 'unauthenticated', 'UNAUTHENTICATED'],
+  ['MISSING', 'missing', 'MISSING']
+]) test(`托管RPC的${code}保留明确错误类别，不当成普通断线`, async t => {
+  const f = harness({ readUsage: async () => { throw Object.assign(new Error('synthetic'), { code }); } });
+  t.after(() => f.connection.close());
+  await f.connection.start();
+  assert.deepEqual(values(f.events, 'status').filter(row => row.channel === 'quota').at(-1),
+    { channel: 'quota', state, code: expectedCode });
+});
+
 test('quota成功先报告账户再报告剩余额度，保留窗口跨度/重置时间和来源', async () => {
   const f = harness();
   await f.connection.start();

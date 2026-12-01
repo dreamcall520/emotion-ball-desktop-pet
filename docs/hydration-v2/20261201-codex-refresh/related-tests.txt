@@ -1,0 +1,6634 @@
+TAP version 13
+# Subtest: 仅授权根auth.json和固定GET：安全输出单个真实周窗口，不补主窗口
+ok 1 - 仅授权根auth.json和固定GET：安全输出单个真实周窗口，不补主窗口
+  ---
+  duration_ms: 25.57325
+  type: 'test'
+  ...
+# Subtest: 忽略additional model pools；缺失或无效数值保持未知，真实0仍保留
+ok 2 - 忽略additional model pools；缺失或无效数值保持未知，真实0仍保留
+  ---
+  duration_ms: 0.344792
+  type: 'test'
+  ...
+# Subtest: API key、缺token、缺account id和非法header内容均不猜测、不请求
+    # Subtest: UNSUPPORTED_AUTH77
+    ok 1 - UNSUPPORTED_AUTH77
+      ---
+      duration_ms: 20.315667
+      type: 'test'
+      ...
+    # Subtest: UNSUPPORTED_AUTH56
+    ok 2 - UNSUPPORTED_AUTH56
+      ---
+      duration_ms: 3.727083
+      type: 'test'
+      ...
+    # Subtest: LOGIN_REQUIRED13
+    ok 3 - LOGIN_REQUIRED13
+      ---
+      duration_ms: 12.752375
+      type: 'test'
+      ...
+    # Subtest: INVALID_AUTH65
+    ok 4 - INVALID_AUTH65
+      ---
+      duration_ms: 3.800875
+      type: 'test'
+      ...
+    # Subtest: INVALID_AUTH126
+    ok 5 - INVALID_AUTH126
+      ---
+      duration_ms: 9.032
+      type: 'test'
+      ...
+    # Subtest: INVALID_AUTH111
+    ok 6 - INVALID_AUTH111
+      ---
+      duration_ms: 25.1135
+      type: 'test'
+      ...
+    1..6
+ok 3 - API key、缺token、缺account id和非法header内容均不猜测、不请求
+  ---
+  duration_ms: 76.373167
+  type: 'test'
+  ...
+# Subtest: 拒绝auth.json符号链接、目录与超过1MiB文件
+ok 4 - 拒绝auth.json符号链接、目录与超过1MiB文件
+  ---
+  duration_ms: 4.925459
+  type: 'test'
+  ...
+# Subtest: 打开时inode改变和读取过程中增长越界均拒绝且关闭句柄
+ok 5 - 打开时inode改变和读取过程中增长越界均拒绝且关闭句柄
+  ---
+  duration_ms: 2.420167
+  type: 'test'
+  ...
+# Subtest: 损坏auth、授权失效和fetch异常只返回固定错误，不泄漏secret
+ok 6 - 损坏auth、授权失效和fetch异常只返回固定错误，不泄漏secret
+  ---
+  duration_ms: 13.829875
+  type: 'test'
+  ...
+# Subtest: 401/403不refresh、429不自动重试、其他HTTP错误不解析响应正文
+    # Subtest: 401
+    ok 1 - 401
+      ---
+      duration_ms: 6.346709
+      type: 'test'
+      ...
+    # Subtest: 403
+    ok 2 - 403
+      ---
+      duration_ms: 4.437167
+      type: 'test'
+      ...
+    # Subtest: 429
+    ok 3 - 429
+      ---
+      duration_ms: 5.122625
+      type: 'test'
+      ...
+    # Subtest: 500
+    ok 4 - 500
+      ---
+      duration_ms: 1.433834
+      type: 'test'
+      ...
+    1..4
+ok 7 - 401/403不refresh、429不自动重试、其他HTTP错误不解析响应正文
+  ---
+  duration_ms: 17.989458
+  type: 'test'
+  ...
+# Subtest: 重定向不跟随，不向第二站转发任何凭据，伪装的最终URL也拒绝
+ok 8 - 重定向不跟随，不向第二站转发任何凭据，伪装的最终URL也拒绝
+  ---
+  duration_ms: 3.477334
+  type: 'test'
+  ...
+# Subtest: 响应content-length与流式累计上限都执行，不以response.json无限读取
+ok 9 - 响应content-length与流式累计上限都执行，不以response.json无限读取
+  ---
+  duration_ms: 4.222834
+  type: 'test'
+  ...
+# Subtest: 截止时间覆盖fetch和卡住的响应body，signal被传递并取消读取
+ok 10 - 截止时间覆盖fetch和卡住的响应body，signal被传递并取消读取
+  ---
+  duration_ms: 2006.308792
+  type: 'test'
+  ...
+# Subtest: 调用方取消覆盖读取响应阶段，取消reason中的secret不向外传播
+ok 11 - 调用方取消覆盖读取响应阶段，取消reason中的secret不向外传播
+  ---
+  duration_ms: 0.764042
+  type: 'test'
+  ...
+# Subtest: 超时后迟到的授权读不发网络请求，最终关闭文件作用域
+ok 12 - 超时后迟到的授权读不发网络请求，最终关闭文件作用域
+  ---
+  duration_ms: 11.98675
+  type: 'test'
+  ...
+# Subtest: history identity is stable across token rotation and changes across accounts without leaking credentials
+ok 13 - history identity is stable across token rotation and changes across accounts without leaking credentials
+  ---
+  duration_ms: 3.311416
+  type: 'test'
+  ...
+# Subtest: 显式包内binary只探测固定路径，不回退外部App，失败时不启动
+ok 14 - 显式包内binary只探测固定路径，不回退外部App，失败时不启动
+  ---
+  duration_ms: 4.313792
+  type: 'test'
+  ...
+# Subtest: 官方浏览器登录只返回允许域名URL，完成通知脱敏并取消仅自有登录
+ok 15 - 官方浏览器登录只返回允许域名URL，完成通知脱敏并取消仅自有登录
+  ---
+  duration_ms: 1.062208
+  type: 'test'
+  ...
+# Subtest: 登录拒绝非官方URL及用户信息/端口/fragment，不转发原始错误
+ok 16 - 登录拒绝非官方URL及用户信息/端口/fragment，不转发原始错误
+  ---
+  duration_ms: 2.029083
+  type: 'test'
+  ...
+# Subtest: 构造无探测，固定正式 App 的两种 Codex 路径，不搜索PATH或运行shell
+ok 17 - 构造无探测，固定正式 App 的两种 Codex 路径，不搜索PATH或运行shell
+  ---
+  duration_ms: 0.283625
+  type: 'test'
+  ...
+# Subtest: 聊天可连接新版 ChatGPT App 内置 CodexCLI
+ok 18 - 聊天可连接新版 ChatGPT App 内置 CodexCLI
+  ---
+  duration_ms: 0.665958
+  type: 'test'
+  ...
+# Subtest: start幂等，启动仅握手和只读config，关闭工具开关不改用户全局配置
+ok 19 - start幂等，启动仅握手和只读config，关闭工具开关不改用户全局配置
+  ---
+  duration_ms: 0.505084
+  type: 'test'
+  ...
+# Subtest: 仅允许Codex默认home内建全局偏好AGENTS.md，仍禁环境和执行
+ok 20 - 仅允许Codex默认home内建全局偏好AGENTS.md，仍禁环境和执行
+  ---
+  duration_ms: 2.950625
+  type: 'test'
+  ...
+# Subtest: 仅允许Codex默认home内建全局偏好AGENTS.override.md，仍禁环境和执行
+ok 21 - 仅允许Codex默认home内建全局偏好AGENTS.override.md，仍禁环境和执行
+  ---
+  duration_ms: 0.389875
+  type: 'test'
+  ...
+# Subtest: 显式默认CODEX_HOME可用，非默认home在探测和启动前拒绝
+ok 22 - 显式默认CODEX_HOME可用，非默认home在探测和启动前拒绝
+  ---
+  duration_ms: 0.338833
+  type: 'test'
+  ...
+# Subtest: 账号只返回稳定hash，不输出邮箱/API Key，身份不依赖套餐
+ok 23 - 账号只返回稳定hash，不输出邮箱/API Key，身份不依赖套餐
+  ---
+  duration_ms: 0.368667
+  type: 'test'
+  ...
+# Subtest: 未登录不创建thread，API Key账号不误认为可复用ChatGPT身份
+ok 24 - 未登录不创建thread，API Key账号不误认为可复用ChatGPT身份
+  ---
+  duration_ms: 0.285375
+  type: 'test'
+  ...
+# Subtest: 账号通知清身份并投影空参数，迟到旧账号响应必须另读确认且重读次数有界
+ok 25 - 账号通知清身份并投影空参数，迟到旧账号响应必须另读确认且重读次数有界
+  ---
+  duration_ms: 4.673292
+  type: 'test'
+  ...
+# Subtest: 首次读取先收到账号初始化通知时，重新只读确认一次，不假报切换或接受旧身份
+ok 26 - 首次读取先收到账号初始化通知时，重新只读确认一次，不假报切换或接受旧身份
+  ---
+  duration_ms: 0.826292
+  type: 'test'
+  ...
+# Subtest: 读取账号失败或切换身份都不能沿用旧thread授权
+ok 27 - 读取账号失败或切换身份都不能沿用旧thread授权
+  ---
+  duration_ms: 0.57175
+  type: 'test'
+  ...
+# Subtest: 命名独立于创建，命名超时不丢id也不关闭聊天连接
+ok 28 - 命名独立于创建，命名超时不丢id也不关闭聊天连接
+  ---
+  duration_ms: 26.526042
+  type: 'test'
+  ...
+# Subtest: 首次建一次thread，每句都复用同id；固定空环境、只读、逐项关闭继承MCP和输出schema
+ok 29 - 首次建一次thread，每句都复用同id；固定空环境、只读、逐项关闭继承MCP和输出schema
+  ---
+  duration_ms: 0.930541
+  type: 'test'
+  ...
+# Subtest: 重启只resume明确id，不取其他任务列表或全量历史
+ok 30 - 重启只resume明确id，不取其他任务列表或全量历史
+  ---
+  duration_ms: 0.515625
+  type: 'test'
+  ...
+# Subtest: 恢复仅允许唯一聊天local元数据；实际每轮输入前清空环境，完成后可只读核验
+ok 31 - 恢复仅允许唯一聊天local元数据；实际每轮输入前清空环境，完成后可只读核验
+  ---
+  duration_ms: 0.711625
+  type: 'test'
+  ...
+# Subtest: 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+ok 32 - 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+  ---
+  duration_ms: 0.379833
+  type: 'test'
+  ...
+# Subtest: 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+ok 33 - 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+  ---
+  duration_ms: 1.022917
+  type: 'test'
+  ...
+# Subtest: 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+ok 34 - 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+  ---
+  duration_ms: 0.456459
+  type: 'test'
+  ...
+# Subtest: 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+ok 35 - 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+  ---
+  duration_ms: 0.541458
+  type: 'test'
+  ...
+# Subtest: 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+ok 36 - 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+  ---
+  duration_ms: 0.349416
+  type: 'test'
+  ...
+# Subtest: 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+ok 37 - 恢复拒绝其他目录、远程、多环境或未知选择，未发送model turn
+  ---
+  duration_ms: 0.269208
+  type: 'test'
+  ...
+# Subtest: 恢复错误不自动新建、不重试turn；安全码不暴露服务器正文
+ok 38 - 恢复错误不自动新建、不重试turn；安全码不暴露服务器正文
+  ---
+  duration_ms: 0.443458
+  type: 'test'
+  ...
+# Subtest: 恢复仍在运行的thread明确返回active，阻止新turn混入
+ok 39 - 恢复仍在运行的thread明确返回active，阻止新turn混入
+  ---
+  duration_ms: 0.609625
+  type: 'test'
+  ...
+# Subtest: active但没有turn正文仍阻止发送，不假装已经完成
+ok 40 - active但没有turn正文仍阻止发送，不假装已经完成
+  ---
+  duration_ms: 0.420667
+  type: 'test'
+  ...
+# Subtest: 早于turn/start应答的流和完成事件即时交付，晚应答不会重新锁住已完成turn
+ok 41 - 早于turn/start应答的流和完成事件即时交付，晚应答不会重新锁住已完成turn
+  ---
+  duration_ms: 0.539042
+  type: 'test'
+  ...
+# Subtest: 忽略其他thread内容；错误通知只投影固定码，callback抛错不影响连接
+ok 42 - 忽略其他thread内容；错误通知只投影固定码，callback抛错不影响连接
+  ---
+  duration_ms: 0.424166
+  type: 'test'
+  ...
+# Subtest: thread/start超时关闭拥有的进程、不重发或新建替代thread
+ok 43 - thread/start超时关闭拥有的进程、不重发或新建替代thread
+  ---
+  duration_ms: 27.437666
+  type: 'test'
+  ...
+# Subtest: turn/start超时关闭拥有的进程、不重发或新建替代thread
+ok 44 - turn/start超时关闭拥有的进程、不重发或新建替代thread
+  ---
+  duration_ms: 27.044167
+  type: 'test'
+  ...
+# Subtest: 在途turn禁止重复发送，取消使用相同thread/turn
+ok 45 - 在途turn禁止重复发送，取消使用相同thread/turn
+  ---
+  duration_ms: 0.865417
+  type: 'test'
+  ...
+# Subtest: 工具或审批请求立即拒绝并终止独占连接：item/commandExecution/requestApproval
+ok 46 - 工具或审批请求立即拒绝并终止独占连接：item/commandExecution/requestApproval
+  ---
+  duration_ms: 0.390042
+  type: 'test'
+  ...
+# Subtest: 工具或审批请求立即拒绝并终止独占连接：item/started
+ok 47 - 工具或审批请求立即拒绝并终止独占连接：item/started
+  ---
+  duration_ms: 0.331
+  type: 'test'
+  ...
+# Subtest: 安全配置未生效则拒绝启动，不向模型发送任何消息
+ok 48 - 安全配置未生效则拒绝启动，不向模型发送任何消息
+  ---
+  duration_ms: 0.478333
+  type: 'test'
+  ...
+# Subtest: 安全配置未生效则拒绝启动，不向模型发送任何消息
+ok 49 - 安全配置未生效则拒绝启动，不向模型发送任何消息
+  ---
+  duration_ms: 0.233417
+  type: 'test'
+  ...
+# Subtest: 安全配置未生效则拒绝启动，不向模型发送任何消息
+ok 50 - 安全配置未生效则拒绝启动，不向模型发送任何消息
+  ---
+  duration_ms: 0.281
+  type: 'test'
+  ...
+# Subtest: thread返回实际权限或目录不符，禁止发turn
+ok 51 - thread返回实际权限或目录不符，禁止发turn
+  ---
+  duration_ms: 0.332833
+  type: 'test'
+  ...
+# Subtest: thread返回实际权限或目录不符，禁止发turn
+ok 52 - thread返回实际权限或目录不符，禁止发turn
+  ---
+  duration_ms: 0.200125
+  type: 'test'
+  ...
+# Subtest: thread返回实际权限或目录不符，禁止发turn
+ok 53 - thread返回实际权限或目录不符，禁止发turn
+  ---
+  duration_ms: 0.1765
+  type: 'test'
+  ...
+# Subtest: thread返回实际权限或目录不符，禁止发turn
+ok 54 - thread返回实际权限或目录不符，禁止发turn
+  ---
+  duration_ms: 0.189041
+  type: 'test'
+  ...
+# Subtest: thread返回实际权限或目录不符，禁止发turn
+ok 55 - thread返回实际权限或目录不符，禁止发turn
+  ---
+  duration_ms: 0.186833
+  type: 'test'
+  ...
+# Subtest: thread返回实际权限或目录不符，禁止发turn
+ok 56 - thread返回实际权限或目录不符，禁止发turn
+  ---
+  duration_ms: 0.188958
+  type: 'test'
+  ...
+# Subtest: thread返回实际权限或目录不符，禁止发turn
+ok 57 - thread返回实际权限或目录不符，禁止发turn
+  ---
+  duration_ms: 0.164667
+  type: 'test'
+  ...
+# Subtest: 损坏JSON、UTF8和超长帧有界关闭（9字节）
+ok 58 - 损坏JSON、UTF8和超长帧有界关闭（9字节）
+  ---
+  duration_ms: 0.111042
+  type: 'test'
+  ...
+# Subtest: 损坏JSON、UTF8和超长帧有界关闭（3字节）
+ok 59 - 损坏JSON、UTF8和超长帧有界关闭（3字节）
+  ---
+  duration_ms: 0.074583
+  type: 'test'
+  ...
+# Subtest: 损坏JSON、UTF8和超长帧有界关闭（1025字节）
+ok 60 - 损坏JSON、UTF8和超长帧有界关闭（1025字节）
+  ---
+  duration_ms: 0.066167
+  type: 'test'
+  ...
+# Subtest: 损坏JSON、UTF8和超长帧有界关闭（2字节）
+ok 61 - 损坏JSON、UTF8和超长帧有界关闭（2字节）
+  ---
+  duration_ms: 0.080792
+  type: 'test'
+  ...
+# Subtest: UTF8跨字节分片、多帧和空行正确解码
+ok 62 - UTF8跨字节分片、多帧和空行正确解码
+  ---
+  duration_ms: 0.238083
+  type: 'test'
+  ...
+# Subtest: 退出/关闭拒绝在途请求，stderr和晚到消息不进入回调，仅杀自身进程一次
+ok 63 - 退出/关闭拒绝在途请求，stderr和晚到消息不进入回调，仅杀自身进程一次
+  ---
+  duration_ms: 0.6485
+  type: 'test'
+  ...
+# Subtest: 关闭或启动超时发生于安装探测时，迟到探测不能拉起进程
+ok 64 - 关闭或启动超时发生于安装探测时，迟到探测不能拉起进程
+  ---
+  duration_ms: 0.193292
+  type: 'test'
+  ...
+# Subtest: 真实子进程在无模型调用下完成stdio握手、分片账号读取和关闭
+ok 65 - 真实子进程在无模型调用下完成stdio握手、分片账号读取和关闭
+  ---
+  duration_ms: 31.908042
+  type: 'test'
+  ...
+# Subtest: 正常关闭先发送EOF，等待自己进程退出，重复关闭复用完成Promise
+ok 66 - 正常关闭先发送EOF，等待自己进程退出，重复关闭复用完成Promise
+  ---
+  duration_ms: 0.4405
+  type: 'test'
+  ...
+# Subtest: 另一个连接占用同对话时返回明确码，不新建或暴露服务端正文
+ok 67 - 另一个连接占用同对话时返回明确码，不新建或暴露服务端正文
+  ---
+  duration_ms: 0.696792
+  type: 'test'
+  ...
+# Subtest: 模型目录只读分页，过滤隐藏项和不相关字段，不创建thread或模型轮次
+ok 68 - 模型目录只读分页，过滤隐藏项和不相关字段，不创建thread或模型轮次
+  ---
+  duration_ms: 0.719875
+  type: 'test'
+  ...
+# Subtest: 模型目录的并发读取合并，一次完成后显式读取会刷新
+ok 69 - 模型目录的并发读取合并，一次完成后显式读取会刷新
+  ---
+  duration_ms: 0.339083
+  type: 'test'
+  ...
+# Subtest: 同一thread切换目录内模型与支持的effort，保留其他隔离参数
+ok 70 - 同一thread切换目录内模型与支持的effort，保留其他隔离参数
+  ---
+  duration_ms: 0.4825
+  type: 'test'
+  ...
+# Subtest: 没有目录、恶意id、隐藏模型、未支持effort均在发送前拒绝
+ok 71 - 没有目录、恶意id、隐藏模型、未支持effort均在发送前拒绝
+  ---
+  duration_ms: 0.392167
+  type: 'test'
+  ...
+# Subtest: 刷新后过期模型不可发送，不替换为默认模型；刷新失败也不得用旧目录
+ok 72 - 刷新后过期模型不可发送，不替换为默认模型；刷新失败也不得用旧目录
+  ---
+  duration_ms: 0.43425
+  type: 'test'
+  ...
+# Subtest: 模型目录拒绝异常或无界分页：cycle
+ok 73 - 模型目录拒绝异常或无界分页：cycle
+  ---
+  duration_ms: 0.372917
+  type: 'test'
+  ...
+# Subtest: 模型目录拒绝异常或无界分页：pages
+ok 74 - 模型目录拒绝异常或无界分页：pages
+  ---
+  duration_ms: 0.44
+  type: 'test'
+  ...
+# Subtest: 模型目录拒绝异常或无界分页：count
+ok 75 - 模型目录拒绝异常或无界分页：count
+  ---
+  duration_ms: 1.189709
+  type: 'test'
+  ...
+# Subtest: 模型目录拒绝异常或无界分页：malformed
+ok 76 - 模型目录拒绝异常或无界分页：malformed
+  ---
+  duration_ms: 0.31525
+  type: 'test'
+  ...
+# Subtest: 模型目录拒绝异常或无界分页：duplicate
+ok 77 - 模型目录拒绝异常或无界分页：duplicate
+  ---
+  duration_ms: 0.227375
+  type: 'test'
+  ...
+# Subtest: 模型目录拒绝异常或无界分页：empty
+ok 78 - 模型目录拒绝异常或无界分页：empty
+  ---
+  duration_ms: 0.199291
+  type: 'test'
+  ...
+# Subtest: 账号通知或身份切换使模型目录失效，晚到目录不能重新授权
+ok 79 - 账号通知或身份切换使模型目录失效，晚到目录不能重新授权
+  ---
+  duration_ms: 0.377333
+  type: 'test'
+  ...
+# Subtest: 目录请求超时不重发、不建会话且保持只读连接
+ok 80 - 目录请求超时不重发、不建会话且保持只读连接
+  ---
+  duration_ms: 11.357833
+  type: 'test'
+  ...
+# Subtest: notes固定安全preset使用独立临时thread与纯title/body，不改变默认聊天
+ok 81 - notes固定安全preset使用独立临时thread与纯title/body，不改变默认聊天
+  ---
+  duration_ms: 1.262375
+  type: 'test'
+  ...
+# Subtest: notes接收20,000个补充平面字符的完整JSON转义响应而不截断
+ok 82 - notes接收20,000个补充平面字符的完整JSON转义响应而不截断
+  ---
+  duration_ms: 1.061584
+  type: 'test'
+  ...
+# Subtest: weather context is bounded, evaluated from original text and absent from unrelated default turns
+ok 83 - weather context is bounded, evaluated from original text and absent from unrelated default turns
+  ---
+  duration_ms: 0.547416
+  type: 'test'
+  ...
+# Subtest: 随包隐私模式只追加固定进程覆盖，核对有效配置后初始化，不调用模型/会话或写用户配置
+ok 84 - 随包隐私模式只追加固定进程覆盖，核对有效配置后初始化，不调用模型/会话或写用户配置
+  ---
+  duration_ms: 0.57475
+  type: 'test'
+  ...
+# Subtest: 随包隐私覆盖未能从有效配置证实时拒绝继续，选项不能变成任意远端配置接口
+ok 85 - 随包隐私覆盖未能从有效配置证实时拒绝继续，选项不能变成任意远端配置接口
+  ---
+  duration_ms: 0.298541
+  type: 'test'
+  ...
+# Subtest: 同聊天profile官方额度前后只读身份核验，独立计费桶不合并且不创建模型会话
+ok 86 - 同聊天profile官方额度前后只读身份核验，独立计费桶不合并且不创建模型会话
+  ---
+  duration_ms: 1.44675
+  type: 'test'
+  ...
+# Subtest: 同源额度缺窗口/缺字段保持未知，其他scope不能充当Codex主额度
+ok 87 - 同源额度缺窗口/缺字段保持未知，其他scope不能充当Codex主额度
+  ---
+  duration_ms: 0.739417
+  type: 'test'
+  ...
+# Subtest: 额度请求期间账号通知、静默账号变化和同邮箱工作区变化均丢弃结果
+ok 88 - 额度请求期间账号通知、静默账号变化和同邮箱工作区变化均丢弃结果
+  ---
+  duration_ms: 0.734
+  type: 'test'
+  ...
+# Subtest: 额度超时或撤销关闭不发表旧数据，未登录不请求额度也不自动登录
+ok 89 - 额度超时或撤销关闭不发表旧数据，未登录不请求额度也不自动登录
+  ---
+  duration_ms: 26.324667
+  type: 'test'
+  ...
+# Subtest: WS仅初始化一次：账号/模型/建会话/流式回复/中断复用安全RPC，不扫描或spawn
+ok 90 - WS仅初始化一次：账号/模型/建会话/流式回复/中断复用安全RPC，不扫描或spawn
+  ---
+  duration_ms: 19.260417
+  type: 'test'
+  ...
+# Subtest: WS启动必须核对服务禁工具配置，不能用连接成功绕过安全检查
+ok 91 - WS启动必须核对服务禁工具配置，不能用连接成功绕过安全检查
+  ---
+  duration_ms: 5.572958
+  type: 'test'
+  ...
+# Subtest: WS明确hostHome只验证global instruction path，其他目录仍不允许发turn
+ok 92 - WS明确hostHome只验证global instruction path，其他目录仍不允许发turn
+  ---
+  duration_ms: 3.558875
+  type: 'test'
+  ...
+# Subtest: WS仍拒绝服务端工具审批，并仅关闭自己socket而不停止服务
+ok 93 - WS仍拒绝服务端工具审批，并仅关闭自己socket而不停止服务
+  ---
+  duration_ms: 7.589458
+  type: 'test'
+  ...
+# Subtest: WS拒绝非聊天执行item；工具通知不泄漏给界面
+ok 94 - WS拒绝非聊天执行item；工具通知不泄漏给界面
+  ---
+  duration_ms: 3.308125
+  type: 'test'
+  ...
+# Subtest: WS迟到完成早于turn应答时仍能开启下一轮，不重发旧turn
+ok 95 - WS迟到完成早于turn应答时仍能开启下一轮，不重发旧turn
+  ---
+  duration_ms: 11.431583
+  type: 'test'
+  ...
+# Subtest: WS在途请求超时/主动close只关闭连接，provider继续可接新连接
+ok 96 - WS在途请求超时/主动close只关闭连接，provider继续可接新连接
+  ---
+  duration_ms: 58.450667
+  type: 'test'
+  ...
+# Subtest: WS主动close拒绝pending，重复close复用完成Promise
+ok 97 - WS主动close拒绝pending，重复close复用完成Promise
+  ---
+  duration_ms: 1.837292
+  type: 'test'
+  ...
+# Subtest: WS拒绝坏鉴权和非loopback端点，未扫描、spawn或发送模型请求
+ok 98 - WS拒绝坏鉴权和非loopback端点，未扫描、spawn或发送模型请求
+  ---
+  duration_ms: 1.531375
+  type: 'test'
+  ...
+# Subtest: WS缺真实hostHome或CODEX_HOME偏离默认根时拒绝，不能关闭身份检查
+ok 99 - WS缺真实hostHome或CODEX_HOME偏离默认根时拒绝，不能关闭身份检查
+  ---
+  duration_ms: 0.523834
+  type: 'test'
+  ...
+# Subtest: 实时额度接入先回填可信当前周期历史，再保留本次采样；重复回填不造点
+ok 100 - 实时额度接入先回填可信当前周期历史，再保留本次采样；重复回填不造点
+  ---
+  duration_ms: 11.299708
+  type: 'test'
+  ...
+# Subtest: 默认关闭：构造、快照、刷新和关闭均无连接或定时器
+ok 101 - 默认关闭：构造、快照、刷新和关闭均无连接或定时器
+  ---
+  duration_ms: 0.20625
+  type: 'test'
+  ...
+# Subtest: 球球自己的聊天不进入编程任务提醒，其他任务和额度照常更新
+ok 102 - 球球自己的聊天不进入编程任务提醒，其他任务和额度照常更新
+  ---
+  duration_ms: 0.6745
+  type: 'test'
+  ...
+# Subtest: 自家聊天过滤下传至连接，不能等订阅后才隐藏提醒
+ok 103 - 自家聊天过滤下传至连接，不能等订阅后才隐藏提醒
+  ---
+  duration_ms: 0.376125
+  type: 'test'
+  ...
+# Subtest: 快速开关只关闭自己连接，丢弃旧代次迟到结果
+ok 104 - 快速开关只关闭自己连接，丢弃旧代次迟到结果
+  ---
+  duration_ms: 0.321375
+  type: 'test'
+  ...
+# Subtest: 任务15秒轮询、额度120秒，互不额外读取另一项
+ok 105 - 任务15秒轮询、额度120秒，互不额外读取另一项
+  ---
+  duration_ms: 2.99375
+  type: 'test'
+  ...
+# Subtest: 手动刷新重建连接，十秒内及并发刷新不重复
+ok 106 - 手动刷新重建连接，十秒内及并发刷新不重复
+  ---
+  duration_ms: 0.318416
+  type: 'test'
+  ...
+# Subtest: 两路失败分别退避30/60/120秒，健康额度不重置任务失败计数
+ok 107 - 两路失败分别退避30/60/120秒，健康额度不重置任务失败计数
+  ---
+  duration_ms: 1.278417
+  type: 'test'
+  ...
+# Subtest: 缺失、未登录和不支持通道停止自动重试，另一项仍工作
+ok 108 - 缺失、未登录和不支持通道停止自动重试，另一项仍工作
+  ---
+  duration_ms: 0.69275
+  type: 'test'
+  ...
+# Subtest: 关闭取消进行中刷新，旧finally不重建定时器或覆盖新连接
+ok 109 - 关闭取消进行中刷新，旧finally不重建定时器或覆盖新连接
+  ---
+  duration_ms: 0.300541
+  type: 'test'
+  ...
+# Subtest: 额度五分钟未成功更新标过期；健康任务没有事件不被猜成完成
+ok 110 - 额度五分钟未成功更新标过期；健康任务没有事件不被猜成完成
+  ---
+  duration_ms: 0.484708
+  type: 'test'
+  ...
+# Subtest: 同状态增量只更新时间，不反复刷新菜单；状态和标题变化会通知
+ok 111 - 同状态增量只更新时间，不反复刷新菜单；状态和标题变化会通知
+  ---
+  duration_ms: 0.957125
+  type: 'test'
+  ...
+# Subtest: 切换账号清旧数据但同连接未来新账号回调仍可用
+ok 112 - 切换账号清旧数据但同连接未来新账号回调仍可用
+  ---
+  duration_ms: 0.293458
+  type: 'test'
+  ...
+# Subtest: 快照只留白名单字段且调用方修改快照不污染控制器
+ok 113 - 快照只留白名单字段且调用方修改快照不污染控制器
+  ---
+  duration_ms: 0.150542
+  type: 'test'
+  ...
+# Subtest: 额度阈值先合并五秒，同周期每档一次且一次跨档只报严重档
+ok 114 - 额度阈值先合并五秒，同周期每档一次且一次跨档只报严重档
+  ---
+  duration_ms: 3.584292
+  type: 'test'
+  ...
+# Subtest: 额度偏好默认值安全且只部分更新，非法或未提供字段保留原值
+ok 115 - 额度偏好默认值安全且只部分更新，非法或未提供字段保留原值
+  ---
+  duration_ms: 0.601916
+  type: 'test'
+  ...
+# Subtest: 严格按五小时周期提醒，轻强档使用各自动作、样式和展示时长
+ok 116 - 严格按五小时周期提醒，轻强档使用各自动作、样式和展示时长
+  ---
+  duration_ms: 0.955125
+  type: 'test'
+  ...
+# Subtest: 首次与新周期普通用量只建基线，首次高用量只提示最高档
+ok 117 - 首次与新周期普通用量只建基线，首次高用量只提示最高档
+  ---
+  duration_ms: 0.695791
+  type: 'test'
+  ...
+# Subtest: 同周期多个通用 Codex 窗口只合并一次，取最高严重度和最低实际剩余
+ok 118 - 同周期多个通用 Codex 窗口只合并一次，取最高严重度和最低实际剩余
+  ---
+  duration_ms: 0.554125
+  type: 'test'
+  ...
+# Subtest: 当前多项额度部分失效时立即更新文案和强弱表现，并缩短而不延长截止时间
+ok 119 - 当前多项额度部分失效时立即更新文案和强弱表现，并缩短而不延长截止时间
+  ---
+  duration_ms: 2.754584
+  type: 'test'
+  ...
+# Subtest: 当前额度按最早重置时刻降级并继续等待下一到期点
+ok 120 - 当前额度按最早重置时刻降级并继续等待下一到期点
+  ---
+  duration_ms: 1.194209
+  type: 'test'
+  ...
+# Subtest: 单项强额度展示后五秒重置时立即清除，不等十二秒展示期结束
+ok 121 - 单项强额度展示后五秒重置时立即清除，不等十二秒展示期结束
+  ---
+  duration_ms: 1.564875
+  type: 'test'
+  ...
+# Subtest: 排队额度在五秒合并窗口内重置时立即丢弃，不过期补播
+ok 122 - 排队额度在五秒合并窗口内重置时立即丢弃，不过期补播
+  ---
+  duration_ms: 0.328833
+  type: 'test'
+  ...
+# Subtest: 额度更新或到期回调内关闭控制器后不留定时器或过期状态
+ok 123 - 额度更新或到期回调内关闭控制器后不留定时器或过期状态
+  ---
+  duration_ms: 0.599917
+  type: 'test'
+  ...
+# Subtest: 手动周期不存在、数据过期和重置等待时都不提醒
+ok 124 - 手动周期不存在、数据过期和重置等待时都不提醒
+  ---
+  duration_ms: 0.16225
+  type: 'test'
+  ...
+# Subtest: 普通额度排队期间跨入强档只升级同一引用，不留两条
+ok 125 - 普通额度排队期间跨入强档只升级同一引用，不留两条
+  ---
+  duration_ms: 1.537542
+  type: 'test'
+  ...
+# Subtest: 切换额度周期只清理新范围外额度，任务不动并为新范围建基线
+ok 126 - 切换额度周期只清理新范围外额度，任务不动并为新范围建基线
+  ---
+  duration_ms: 0.477833
+  type: 'test'
+  ...
+# Subtest: 自动提醒忽略 Spark 专项额度，只按通用 Codex 周额度提醒
+ok 127 - 自动提醒忽略 Spark 专项额度，只按通用 Codex 周额度提醒
+  ---
+  duration_ms: 0.306792
+  type: 'test'
+  ...
+# Subtest: 切换周期时已在展示且仍属于新范围的强额度不重复排队
+ok 128 - 切换周期时已在展示且仍属于新范围的强额度不重复排队
+  ---
+  duration_ms: 0.749416
+  type: 'test'
+  ...
+# Subtest: 打开常驻取消普通额度但保留强额度和任务，关闭时不补报普通历史
+ok 129 - 打开常驻取消普通额度但保留强额度和任务，关闭时不补报普通历史
+  ---
+  duration_ms: 0.959292
+  type: 'test'
+  ...
+# Subtest: 从常驻切回临时提醒时用当前值建普通基线，只提醒之后的新档
+ok 130 - 从常驻切回临时提醒时用当前值建普通基线，只提醒之后的新档
+  ---
+  duration_ms: 0.293958
+  type: 'test'
+  ...
+# Subtest: 断连恢复和同账号手动刷新保留去重，恢复时不补普通历史
+ok 131 - 断连恢复和同账号手动刷新保留去重，恢复时不补普通历史
+  ---
+  duration_ms: 0.439417
+  type: 'test'
+  ...
+# Subtest: 恢复可靠数据时首次已达强档只提示当前最高档
+ok 132 - 恢复可靠数据时首次已达强档只提示当前最高档
+  ---
+  duration_ms: 0.221166
+  type: 'test'
+  ...
+# Subtest: 直接收到已过期或未来时间快照后，恢复可靠值不补报期间普通档
+ok 133 - 直接收到已过期或未来时间快照后，恢复可靠值不补报期间普通档
+  ---
+  duration_ms: 1.08775
+  type: 'test'
+  ...
+# Subtest: 额度引用按 id、周期和重置时刻严格校验，回升、过期或换周期即删除
+ok 134 - 额度引用按 id、周期和重置时刻严格校验，回升、过期或换周期即删除
+  ---
+  duration_ms: 2.321583
+  type: 'test'
+  ...
+# Subtest: 20%后降到10%可再提醒，新周期和不同通用 Codex 窗口独立去重
+ok 135 - 20%后降到10%可再提醒，新周期和不同通用 Codex 窗口独立去重
+  ---
+  duration_ms: 2.483125
+  type: 'test'
+  ...
+# Subtest: 未知、已过期和未来时间额度不生成预警或伪造周期
+ok 136 - 未知、已过期和未来时间额度不生成预警或伪造周期
+  ---
+  duration_ms: 0.249709
+  type: 'test'
+  ...
+# Subtest: 同账号重建连接保留额度去重，关闭重开后可再提醒
+ok 137 - 同账号重建连接保留额度去重，关闭重开后可再提醒
+  ---
+  duration_ms: 4.5675
+  type: 'test'
+  ...
+# Subtest: 切换账号清空额度提醒基线、当前提示及排队，新账号数据仍接收
+ok 138 - 切换账号清空额度提醒基线、当前提示及排队，新账号数据仍接收
+  ---
+  duration_ms: 0.7285
+  type: 'test'
+  ...
+# Subtest: 专注免打扰清除正在展示和待展示提示，退出不补发，之后的新事件仍提醒
+ok 139 - 专注免打扰清除正在展示和待展示提示，退出不补发，之后的新事件仍提醒
+  ---
+  duration_ms: 1.648042
+  type: 'test'
+  ...
+# Subtest: 免打扰继续轮询、完成历史、手动刷新和阈值观察，已静默事件不会重放
+ok 140 - 免打扰继续轮询、完成历史、手动刷新和阈值观察，已静默事件不会重放
+  ---
+  duration_ms: 1.13875
+  type: 'test'
+  ...
+# Subtest: 展示许可或菜单回调中开启免打扰，不再播放已选中的提示
+ok 141 - 展示许可或菜单回调中开启免打扰，不再播放已选中的提示
+  ---
+  duration_ms: 0.603583
+  type: 'test'
+  ...
+# Subtest: 首次与重连基线不回放历史完成、失败、等待和运行提示
+ok 142 - 首次与重连基线不回放历史完成、失败、等待和运行提示
+  ---
+  duration_ms: 0.243291
+  type: 'test'
+  ...
+# Subtest: 真实运行变化复用sway且无气泡，等待/完成/失败分别peek/hop/jelly
+ok 143 - 真实运行变化复用sway且无气泡，等待/完成/失败分别peek/hop/jelly
+  ---
+  duration_ms: 0.76125
+  type: 'test'
+  ...
+# Subtest: 真实完成在跳跃和彩带间等分随机，合并、排队与更新只用一次选择
+ok 144 - 真实完成在跳跃和彩带间等分随机，合并、排队与更新只用一次选择
+  ---
+  duration_ms: 1.454125
+  type: 'test'
+  ...
+# Subtest: 等待失败额度保持原动作且历史完成不消耗庆祝随机选择
+ok 145 - 等待失败额度保持原动作且历史完成不消耗庆祝随机选择
+  ---
+  duration_ms: 1.366708
+  type: 'test'
+  ...
+# Subtest: 完成提醒默认隐藏任务名称和正文，快照只保留纯标题
+ok 146 - 完成提醒默认隐藏任务名称和正文，快照只保留纯标题
+  ---
+  duration_ms: 0.38975
+  type: 'test'
+  ...
+# Subtest: 任务名称偏好只接受布尔值，非法值保留且变化时立即更新当前完成提醒
+ok 147 - 任务名称偏好只接受布尔值，非法值保留且变化时立即更新当前完成提醒
+  ---
+  duration_ms: 0.411125
+  type: 'test'
+  ...
+# Subtest: 开启名称后完成提醒使用最新清理标题，不信任旧引用或正文
+ok 148 - 开启名称后完成提醒使用最新清理标题，不信任旧引用或正文
+  ---
+  duration_ms: 0.350583
+  type: 'test'
+  ...
+# Subtest: 合并完成提醒按仍有效任务数和最新标题生成
+ok 149 - 合并完成提醒按仍有效任务数和最新标题生成
+  ---
+  duration_ms: 0.409583
+  type: 'test'
+  ...
+# Subtest: unknown、idle和interrupted不庆祝；unknown恢复旧终态也不误报
+ok 150 - unknown、idle和interrupted不庆祝；unknown恢复旧终态也不误报
+  ---
+  duration_ms: 0.192333
+  type: 'test'
+  ...
+# Subtest: 同轮运行或等待经过短暂idle后，真实完成或失败仍提醒且只提醒一次
+ok 151 - 同轮运行或等待经过短暂idle后，真实完成或失败仍提醒且只提醒一次
+  ---
+  duration_ms: 1.307875
+  type: 'test'
+  ...
+# Subtest: idle过渡只保留五秒，重复idle不续期；没有明确终态不提醒
+ok 152 - idle过渡只保留五秒，重复idle不续期；没有明确终态不提醒
+  ---
+  duration_ms: 2.008167
+  type: 'test'
+  ...
+# Subtest: idle过渡不跨越基线、未知、换轮次或中断，也不补报历史idle完成
+ok 153 - idle过渡不跨越基线、未知、换轮次或中断，也不补报历史idle完成
+  ---
+  duration_ms: 3.217833
+  type: 'test'
+  ...
+# Subtest: 同一轮任务处理中短暂断线，重连首帧已完成仍提醒；历史完成首帧不提醒
+ok 154 - 同一轮任务处理中短暂断线，重连首帧已完成仍提醒；历史完成首帧不提醒
+  ---
+  duration_ms: 0.645333
+  type: 'test'
+  ...
+# Subtest: idle过渡在断连、移除、刷新、换账号、开关和任务淘汰后立即失效
+ok 155 - idle过渡在断连、移除、刷新、换账号、开关和任务淘汰后立即失效
+  ---
+  duration_ms: 0.983209
+  type: 'test'
+  ...
+# Subtest: 两条任务各自经过idle后完成仍按五秒窗口合并
+ok 156 - 两条任务各自经过idle后完成仍按五秒窗口合并
+  ---
+  duration_ms: 0.350083
+  type: 'test'
+  ...
+# Subtest: 清理提醒回调重建基线或连接时，旧idle处理不恢复过渡证据
+ok 157 - 清理提醒回调重建基线或连接时，旧idle处理不恢复过渡证据
+  ---
+  duration_ms: 1.020417
+  type: 'test'
+  ...
+# Subtest: 同轮终态去重，未知后恢复同轮不重复；新轮次仍可提醒
+ok 158 - 同轮终态去重，未知后恢复同轮不重复；新轮次仍可提醒
+  ---
+  duration_ms: 0.267333
+  type: 'test'
+  ...
+# Subtest: 等待恢复运行后再次等待可提醒，但所有类型共享30秒间隔
+ok 159 - 等待恢复运行后再次等待可提醒，但所有类型共享30秒间隔
+  ---
+  duration_ms: 0.481084
+  type: 'test'
+  ...
+# Subtest: 五秒内同类任务合并，默认气泡不包含任务标题和正文
+ok 160 - 五秒内同类任务合并，默认气泡不包含任务标题和正文
+  ---
+  duration_ms: 0.183292
+  type: 'test'
+  ...
+# Subtest: 忙碌/睡眠时延后，60秒过期后仅留任务快照，不补播
+ok 161 - 忙碌/睡眠时延后，60秒过期后仅留任务快照，不补播
+  ---
+  duration_ms: 0.688584
+  type: 'test'
+  ...
+# Subtest: 忙碌解除且未过期时可显示，显示8秒后按钮失效
+ok 162 - 忙碌解除且未过期时可显示，显示8秒后按钮失效
+  ---
+  duration_ms: 0.261375
+  type: 'test'
+  ...
+# Subtest: 等待状态被取代后剔除合并提醒中的旧任务，新轮次不补播旧完成
+ok 163 - 等待状态被取代后剔除合并提醒中的旧任务，新轮次不补播旧完成
+  ---
+  duration_ms: 0.320834
+  type: 'test'
+  ...
+# Subtest: 低额度恢复或周期重置后不播放已经排队的旧预警
+ok 164 - 低额度恢复或周期重置后不播放已经排队的旧预警
+  ---
+  duration_ms: 0.60575
+  type: 'test'
+  ...
+# Subtest: 断连使待播及当前任务提醒失效
+ok 165 - 断连使待播及当前任务提醒失效
+  ---
+  duration_ms: 5.245583
+  type: 'test'
+  ...
+# Subtest: 不保留历史提醒，任务快照最多64条且额度数据有界
+ok 166 - 不保留历史提醒，任务快照最多64条且额度数据有界
+  ---
+  duration_ms: 5.445917
+  type: 'test'
+  ...
+# Subtest: 额度快照只保留可用重置机会数量，不保留重置凭据详情
+ok 167 - 额度快照只保留可用重置机会数量，不保留重置凭据详情
+  ---
+  duration_ms: 0.506542
+  type: 'test'
+  ...
+# Subtest: 账户历史仅透传已投影事件且独立复制；账户切换丢弃旧事件与凭据字段
+ok 168 - 账户历史仅透传已投影事件且独立复制；账户切换丢弃旧事件与凭据字段
+  ---
+  duration_ms: 0.550042
+  type: 'test'
+  ...
+# Subtest: 点数透过快照独立复制，Plus 可返回点数，缺失或账户更换不保留旧点数
+ok 169 - 点数透过快照独立复制，Plus 可返回点数，缺失或账户更换不保留旧点数
+  ---
+  duration_ms: 0.430375
+  type: 'test'
+  ...
+# Subtest: 手动关闭当前提醒校验id和代次，关闭联动使旧按钮永久无效
+ok 170 - 手动关闭当前提醒校验id和代次，关闭联动使旧按钮永久无效
+  ---
+  duration_ms: 0.363542
+  type: 'test'
+  ...
+# Subtest: 手动刷新失败后仍在旧额度满五分钟时主动通知菜单过期
+ok 171 - 手动刷新失败后仍在旧额度满五分钟时主动通知菜单过期
+  ---
+  duration_ms: 0.364083
+  type: 'test'
+  ...
+# Subtest: 同档额度排队时继续下降，首次弹出用最新可靠百分比
+ok 172 - 同档额度排队时继续下降，首次弹出用最新可靠百分比
+  ---
+  duration_ms: 0.297166
+  type: 'test'
+  ...
+# Subtest: 菜单更新回调中关闭联动，不会再发出过期提醒或残留定时器
+ok 173 - 菜单更新回调中关闭联动，不会再发出过期提醒或残留定时器
+  ---
+  duration_ms: 0.175167
+  type: 'test'
+  ...
+# Subtest: 展示许可检查时关闭联动，返回true也不能继续播放
+ok 174 - 展示许可检查时关闭联动，返回true也不能继续播放
+  ---
+  duration_ms: 0.142084
+  type: 'test'
+  ...
+# Subtest: close先建立终态，清理回调不能重新开启或遗留新连接
+ok 175 - close先建立终态，清理回调不能重新开启或遗留新连接
+  ---
+  duration_ms: 0.219917
+  type: 'test'
+  ...
+# Subtest: 许可回调把等待任务改成完成后，不播放空任务的旧等待提醒
+ok 176 - 许可回调把等待任务改成完成后，不播放空任务的旧等待提醒
+  ---
+  duration_ms: 0.416833
+  type: 'test'
+  ...
+# Subtest: 许可回调恢复额度后，已移出队列的旧额度提醒不再显示
+ok 177 - 许可回调恢复额度后，已移出队列的旧额度提醒不再显示
+  ---
+  duration_ms: 0.460542
+  type: 'test'
+  ...
+# Subtest: 许可回调改变合并提醒的同一对象时，只显示仍有效的任务子集
+ok 178 - 许可回调改变合并提醒的同一对象时，只显示仍有效的任务子集
+  ---
+  duration_ms: 0.548167
+  type: 'test'
+  ...
+# Subtest: 许可回调恢复部分额度且同档更新剩余项，采用有效子集最新比例
+ok 179 - 许可回调恢复部分额度且同档更新剩余项，采用有效子集最新比例
+  ---
+  duration_ms: 0.613542
+  type: 'test'
+  ...
+# Subtest: 展示前菜单回调替换任务状态，不再onAlert也不保留当前提醒
+ok 180 - 展示前菜单回调替换任务状态，不再onAlert也不保留当前提醒
+  ---
+  duration_ms: 1.656208
+  type: 'test'
+  ...
+# Subtest: 展示前菜单回调恢复额度，不再onAlert也不保留当前提示
+ok 181 - 展示前菜单回调恢复额度，不再onAlert也不保留当前提示
+  ---
+  duration_ms: 0.371917
+  type: 'test'
+  ...
+# Subtest: 展示前菜单回调同档更新额度，onAlert使用最终比例
+ok 182 - 展示前菜单回调同档更新额度，onAlert使用最终比例
+  ---
+  duration_ms: 0.30525
+  type: 'test'
+  ...
+# Subtest: 手动刷新清理回调重入关闭或重启时，不继续打开旧请求的连接
+ok 183 - 手动刷新清理回调重入关闭或重启时，不继续打开旧请求的连接
+  ---
+  duration_ms: 0.401458
+  type: 'test'
+  ...
+# Subtest: 额度清理回调重入刷新、禁用或换账号后，旧回包不再通知或提醒
+ok 184 - 额度清理回调重入刷新、禁用或换账号后，旧回包不再通知或提醒
+  ---
+  duration_ms: 1.234875
+  type: 'test'
+  ...
+# Subtest: 排队普通额度在第59秒升为强提醒时，同一事件从升级时重新获得有效期
+ok 185 - 排队普通额度在第59秒升为强提醒时，同一事件从升级时重新获得有效期
+  ---
+  duration_ms: 1.978958
+  type: 'test'
+  ...
+# Subtest: 排队额度在第59秒从80档升到90档时，该引用独立续期且urgent不丢失
+ok 186 - 排队额度在第59秒从80档升到90档时，该引用独立续期且urgent不丢失
+  ---
+  duration_ms: 4.873416
+  type: 'test'
+  ...
+# Subtest: 合并额度只续期升档引用，旧普通项到60秒即剔除
+ok 187 - 合并额度只续期升档引用，旧普通项到60秒即剔除
+  ---
+  duration_ms: 2.417416
+  type: 'test'
+  ...
+# Subtest: 排队额度在第59秒从90档升到100档时，只续期该引用并显示用完
+ok 188 - 排队额度在第59秒从90档升到100档时，只续期该引用并显示用完
+  ---
+  duration_ms: 1.173875
+  type: 'test'
+  ...
+# Subtest: 排队额度同档只更新可靠剩余值，不会反复续期
+ok 189 - 排队额度同档只更新可靠剩余值，不会反复续期
+  ---
+  duration_ms: 1.366917
+  type: 'test'
+  ...
+# Subtest: 账号清理回调重入禁用或新账号时，旧账号回调不覆盖最终状态
+ok 190 - 账号清理回调重入禁用或新账号时，旧账号回调不覆盖最终状态
+  ---
+  duration_ms: 0.363125
+  type: 'test'
+  ...
+# Subtest: 额度偏好每个字段只读一次，读取抛错时不改任何偏好
+ok 191 - 额度偏好每个字段只读一次，读取抛错时不改任何偏好
+  ---
+  duration_ms: 0.264875
+  type: 'test'
+  ...
+# Subtest: 同一额度键重复出现时，跟踪、引用校验和文案统一使用最后一个可靠值
+ok 192 - 同一额度键重复出现时，跟踪、引用校验和文案统一使用最后一个可靠值
+  ---
+  duration_ms: 0.363458
+  type: 'test'
+  ...
+# Subtest: 真实连接组合：账号切换后即使connected状态去重，后续额度轮询仍持续
+ok 193 - 真实连接组合：账号切换后即使connected状态去重，后续额度轮询仍持续
+  ---
+  duration_ms: 2.039458
+  type: 'test'
+  ...
+# Subtest: 小白三动作按三个等宽随机区间派发，默认宠物仍二选一
+ok 194 - 小白三动作按三个等宽随机区间派发，默认宠物仍二选一
+  ---
+  duration_ms: 1.332792
+  type: 'test'
+  ...
+# Subtest: 素材完成截止经过任务刷新仍有效，旧代次不能延长且明确取消立即生效
+ok 195 - 素材完成截止经过任务刷新仍有效，旧代次不能延长且明确取消立即生效
+  ---
+  duration_ms: 0.373416
+  type: 'test'
+  ...
+# Subtest: 导入与构造不读取或连接Codex；未start的refresh也零I/O
+ok 196 - 导入与构造不读取或连接Codex；未start的refresh也零I/O
+  ---
+  duration_ms: 6.2505
+  type: 'test'
+  ...
+# Subtest: start两路独立，额度已连接不冒充任务已收到snapshot
+ok 197 - start两路独立，额度已连接不冒充任务已收到snapshot
+  ---
+  duration_ms: 0.622459
+  type: 'test'
+  ...
+# Subtest: 已知自家聊天在最近列表和discovery订阅前排除，额度和外部任务照常
+ok 198 - 已知自家聊天在最近列表和discovery订阅前排除，额度和外部任务照常
+  ---
+  duration_ms: 2.659459
+  type: 'test'
+  ...
+# Subtest: 新聊天尚未登记ID时按精确workspace元数据排除，并向RPC传入同一过滤
+ok 199 - 新聊天尚未登记ID时按精确workspace元数据排除，并向RPC传入同一过滤
+  ---
+  duration_ms: 1.420625
+  type: 'test'
+  ...
+# Subtest: discovery元数据返回前成为自家聊天，不把晚到结果交给stream
+ok 200 - discovery元数据返回前成为自家聊天，不把晚到结果交给stream
+  ---
+  duration_ms: 4.129166
+  type: 'test'
+  ...
+# Subtest: task-only refresh不读账号和额度，只刷新最近元数据
+ok 201 - task-only refresh不读账号和额度，只刷新最近元数据
+  ---
+  duration_ms: 0.2075
+  type: 'test'
+  ...
+# Subtest: 额度出错不关闭有效任务流，错误不泄露原始日志
+ok 202 - 额度出错不关闭有效任务流，错误不泄露原始日志
+  ---
+  duration_ms: 0.18875
+  type: 'test'
+  ...
+# Subtest: 任务socket失败不影响额度读取
+ok 203 - 任务socket失败不影响额度读取
+  ---
+  duration_ms: 0.139792
+  type: 'test'
+  ...
+# Subtest: 首次无账号明确未登录；短暂读取错误不报告假账号切换
+ok 204 - 首次无账号明确未登录；短暂读取错误不报告假账号切换
+  ---
+  duration_ms: 0.2295
+  type: 'test'
+  ...
+# Subtest: 账号切换先关旧流与清基线，再接受新任务；旧流晚到回调被丢弃
+ok 205 - 账号切换先关旧流与清基线，再接受新任务；旧流晚到回调被丢弃
+  ---
+  duration_ms: 0.139583
+  type: 'test'
+  ...
+# Subtest: 成功确认不支持的账号类型时清旧身份和流，不能当临时错误或退出登录
+ok 206 - 成功确认不支持的账号类型时清旧身份和流，不能当临时错误或退出登录
+  ---
+  duration_ms: 3.296458
+  type: 'test'
+  ...
+# Subtest: 首次不支持的账号类型与明确退出登录分开报告，即使两者identity都是null
+ok 207 - 首次不支持的账号类型与明确退出登录分开报告，即使两者identity都是null
+  ---
+  duration_ms: 0.279375
+  type: 'test'
+  ...
+# Subtest: 损坏账号响应的读取错误不清空已知身份，也不关闭仍有效的任务通道
+ok 208 - 损坏账号响应的读取错误不清空已知身份，也不关闭仍有效的任务通道
+  ---
+  duration_ms: 0.377208
+  type: 'test'
+  ...
+# Subtest: 新following分页核验合规元数据后直接加入追踪，不再回查最近20条
+ok 209 - 新following分页核验合规元数据后直接加入追踪，不再回查最近20条
+  ---
+  duration_ms: 1.54475
+  type: 'test'
+  ...
+# Subtest: 新following未通过合规元数据核验时不加入追踪
+ok 210 - 新following未通过合规元数据核验时不加入追踪
+  ---
+  duration_ms: 0.626625
+  type: 'test'
+  ...
+# Subtest: 启动时先收到following、后准备好RPC也不丢新任务
+ok 211 - 启动时先收到following、后准备好RPC也不丢新任务
+  ---
+  duration_ms: 2.531916
+  type: 'test'
+  ...
+# Subtest: 账号身份未确认前新following只排队，确认登录后才核验追踪
+ok 212 - 账号身份未确认前新following只排队，确认登录后才核验追踪
+  ---
+  duration_ms: 0.618
+  type: 'test'
+  ...
+# Subtest: close立即停止两路并忽略所有未结束请求的迟到结果
+ok 213 - close立即停止两路并忽略所有未结束请求的迟到结果
+  ---
+  duration_ms: 0.896625
+  type: 'test'
+  ...
+# Subtest: 同一路刷新有在途工作时合并，防止堆积请求
+ok 214 - 同一路刷新有在途工作时合并，防止堆积请求
+  ---
+  duration_ms: 0.750291
+  type: 'test'
+  ...
+# Subtest: 账号切换立即创建独立metadata读取，旧finally不清掉新代次在途请求
+ok 215 - 账号切换立即创建独立metadata读取，旧finally不清掉新代次在途请求
+  ---
+  duration_ms: 3.268083
+  type: 'test'
+  ...
+# Subtest: 旧账号metadata失败不能覆盖新账号正在获取状态的通道
+ok 216 - 旧账号metadata失败不能覆盖新账号正在获取状态的通道
+  ---
+  duration_ms: 1.360625
+  type: 'test'
+  ...
+# Subtest: 部分任务过大的固定降级码透传，任务原因不影响额度通路
+ok 217 - 部分任务过大的固定降级码透传，任务原因不影响额度通路
+  ---
+  duration_ms: 0.281
+  type: 'test'
+  ...
+# Subtest: retry在start前或close后零I/O
+ok 218 - retry在start前或close后零I/O
+  ---
+  duration_ms: 0.582958
+  type: 'test'
+  ...
+# Subtest: quota-only retry保留任务通路connected/null，旧RPC迟到断连无效
+ok 219 - quota-only retry保留任务通路connected/null，旧RPC迟到断连无效
+  ---
+  duration_ms: 0.227709
+  type: 'test'
+  ...
+# Subtest: quota-only retry保留任务通路unsupported/UNSUPPORTED，旧RPC迟到断连无效
+ok 220 - quota-only retry保留任务通路unsupported/UNSUPPORTED，旧RPC迟到断连无效
+  ---
+  duration_ms: 0.10975
+  type: 'test'
+  ...
+# Subtest: quota-only retry保留任务通路connected/PARTIAL_STATE，旧RPC迟到断连无效
+ok 221 - quota-only retry保留任务通路connected/PARTIAL_STATE，旧RPC迟到断连无效
+  ---
+  duration_ms: 0.199625
+  type: 'test'
+  ...
+# Subtest: quota-only retry对仍ready的RPC只刷新账号额度，不重新建连接
+ok 222 - quota-only retry对仍ready的RPC只刷新账号额度，不重新建连接
+  ---
+  duration_ms: 0.241375
+  type: 'test'
+  ...
+# Subtest: account读取TIMEOUT后quota-only retry重建卡住的RPC，保留任务流和同账号身份
+ok 223 - account读取TIMEOUT后quota-only retry重建卡住的RPC，保留任务流和同账号身份
+  ---
+  duration_ms: 0.299792
+  type: 'test'
+  ...
+# Subtest: quota读取TIMEOUT后quota-only retry重建卡住的RPC，保留任务流和同账号身份
+ok 224 - quota读取TIMEOUT后quota-only retry重建卡住的RPC，保留任务流和同账号身份
+  ---
+  duration_ms: 0.133875
+  type: 'test'
+  ...
+# Subtest: quota TIMEOUT重连先确认账号one再发现线程，保留同账号流并隔离换号
+ok 225 - quota TIMEOUT重连先确认账号one再发现线程，保留同账号流并隔离换号
+  ---
+  duration_ms: 2.016625
+  type: 'test'
+  ...
+# Subtest: quota TIMEOUT重连先确认账号two再发现线程，保留同账号流并隔离换号
+ok 226 - quota TIMEOUT重连先确认账号two再发现线程，保留同账号流并隔离换号
+  ---
+  duration_ms: 4.281292
+  type: 'test'
+  ...
+# Subtest: 新RPC账号one未确认时并发tasks-only refresh和retry保留旧流且不读metadata
+ok 227 - 新RPC账号one未确认时并发tasks-only refresh和retry保留旧流且不读metadata
+  ---
+  duration_ms: 2.923167
+  type: 'test'
+  ...
+# Subtest: 新RPC账号two未确认时并发tasks-only refresh和retry保留旧流且不读metadata
+ok 228 - 新RPC账号two未确认时并发tasks-only refresh和retry保留旧流且不读metadata
+  ---
+  duration_ms: 2.55225
+  type: 'test'
+  ...
+# Subtest: tasks-only retry只重建stream和metadata，不触碰健康RPC或账号额度
+ok 229 - tasks-only retry只重建stream和metadata，不触碰健康RPC或账号额度
+  ---
+  duration_ms: 0.579916
+  type: 'test'
+  ...
+# Subtest: tasks-only retry在RPC不可用时明确断连，不擅自复活额度或停在connecting
+ok 230 - tasks-only retry在RPC不可用时明确断连，不擅自复活额度或停在connecting
+  ---
+  duration_ms: 0.194584
+  type: 'test'
+  ...
+# Subtest: 旧RPC的account迟到结果不能覆盖重连后的账号或额度
+ok 231 - 旧RPC的account迟到结果不能覆盖重连后的账号或额度
+  ---
+  duration_ms: 1.039083
+  type: 'test'
+  ...
+# Subtest: 旧RPC的quota迟到结果不能覆盖重连后的账号或额度
+ok 232 - 旧RPC的quota迟到结果不能覆盖重连后的账号或额度
+  ---
+  duration_ms: 1.097833
+  type: 'test'
+  ...
+# Subtest: quota重建在途合并，close后迟到初始化不读账号或产生回调
+ok 233 - quota重建在途合并，close后迟到初始化不读账号或产生回调
+  ---
+  duration_ms: 0.826042
+  type: 'test'
+  ...
+# Subtest: quota-only retry确认真账号变化时仍重建任务基线并获取新metadata
+ok 234 - quota-only retry确认真账号变化时仍重建任务基线并获取新metadata
+  ---
+  duration_ms: 0.383792
+  type: 'test'
+  ...
+# Subtest: 默认retry可恢复两条断开通路，任务仍须新snapshot才connected
+ok 235 - 默认retry可恢复两条断开通路，任务仍须新snapshot才connected
+  ---
+  duration_ms: 0.19325
+  type: 'test'
+  ...
+# Subtest: 混合retry在RPC初始化期间清空旧stream后，默认retry仍重建任务连接
+ok 236 - 混合retry在RPC初始化期间清空旧stream后，默认retry仍重建任务连接
+  ---
+  duration_ms: 0.327875
+  type: 'test'
+  ...
+# Subtest: 混合retry清空stream后确认unsupported账号，不意外创建任务连接
+ok 237 - 混合retry清空stream后确认unsupported账号，不意外创建任务连接
+  ---
+  duration_ms: 0.453083
+  type: 'test'
+  ...
+# Subtest: 混合retry清空stream后确认unauthenticated账号，不意外创建任务连接
+ok 238 - 混合retry清空stream后确认unauthenticated账号，不意外创建任务连接
+  ---
+  duration_ms: 0.837167
+  type: 'test'
+  ...
+# Subtest: tasks-only retry不复用旧stream的metadata在途结果
+ok 239 - tasks-only retry不复用旧stream的metadata在途结果
+  ---
+  duration_ms: 1.150459
+  type: 'test'
+  ...
+# Subtest: tasks重建在途合并，close后迟到握手不能恢复状态或影响RPC
+ok 240 - tasks重建在途合并，close后迟到握手不能恢复状态或影响RPC
+  ---
+  duration_ms: 1.654375
+  type: 'test'
+  ...
+# Subtest: 确认页保持完整披露与默认取消，复用关于页及真实球球资源，禁止远程内容
+ok 241 - 确认页保持完整披露与默认取消，复用关于页及真实球球资源，禁止远程内容
+  ---
+  duration_ms: 2.639291
+  type: 'test'
+  ...
+# Subtest: 收到可信形象后才能确认，真实外观传入现有头像，默认聚焦取消
+ok 242 - 收到可信形象后才能确认，真实外观传入现有头像，默认聚焦取消
+  ---
+  duration_ms: 6.335667
+  type: 'test'
+  ...
+# Subtest: 提交期间防重复确认，失败不冒充开启，隐藏及减少动态停止头像，卸载释放
+ok 243 - 提交期间防重复确认，失败不冒充开启，隐藏及减少动态停止头像，卸载释放
+  ---
+  duration_ms: 3.219792
+  type: 'test'
+  ...
+# Subtest: 确认预加载只暴露固定布尔回答和只读订阅，监听可释放
+ok 244 - 确认预加载只暴露固定布尔回答和只读订阅，监听可释放
+  ---
+  duration_ms: 0.787917
+  type: 'test'
+  ...
+# Subtest: ZCode 信息复用相同头像与控件，仅用文本替换完整授权事实
+ok 245 - ZCode 信息复用相同头像与控件，仅用文本替换完整授权事实
+  ---
+  duration_ms: 6.883
+  type: 'test'
+  ...
+# Subtest: 默认 Codex 披露不随来源扩展变化，onInfo 同样可更新 ZCode 授权文案
+ok 246 - 默认 Codex 披露不随来源扩展变化，onInfo 同样可更新 ZCode 授权文案
+  ---
+  duration_ms: 2.22925
+  type: 'test'
+  ...
+# Subtest: ZCode 预加载固定绑定独立频道，不能切到 Codex 授权频道
+ok 247 - ZCode 预加载固定绑定独立频道，不能切到 Codex 授权频道
+  ---
+  duration_ms: 0.706708
+  type: 'test'
+  ...
+# Subtest: ZCode 形象信息刷新不会覆盖提交失败反馈
+ok 248 - ZCode 形象信息刷新不会覆盖提交失败反馈
+  ---
+  duration_ms: 1.9725
+  type: 'test'
+  ...
+# Subtest: ZCode 本机状态和由你掌控复用隐私列表样式，保留原ID且重复更新不嵌套，Codex同样使用圆点
+ok 249 - ZCode 本机状态和由你掌控复用隐私列表样式，保留原ID且重复更新不嵌套，Codex同样使用圆点
+  ---
+  duration_ms: 1.347792
+  type: 'test'
+  ...
+# Subtest: ZCode team quota and trend empty states retain actionable reasons without changing Codex
+ok 250 - ZCode team quota and trend empty states retain actionable reasons without changing Codex
+  ---
+  duration_ms: 5.928792
+  type: 'test'
+  ...
+# Subtest: MAS ZCode device task details display latest terminal records instead of an empty in-progress list
+ok 251 - MAS ZCode device task details display latest terminal records instead of an empty in-progress list
+  ---
+  duration_ms: 6.336708
+  type: 'test'
+  ...
+# Subtest: device cache layout requires both the ZCode source and explicit MAS task scope
+ok 252 - device cache layout requires both the ZCode source and explicit MAS task scope
+  ---
+  duration_ms: 1.047208
+  type: 'test'
+  ...
+# Subtest: ZCode custom and failed quota states survive model, window, preload and details rendering
+ok 253 - ZCode custom and failed quota states survive model, window, preload and details rendering
+  ---
+  duration_ms: 3.104333
+  type: 'test'
+  ...
+# Subtest: ZCode retained quota is visibly pending update in quota and trend details
+ok 254 - ZCode retained quota is visibly pending update in quota and trend details
+  ---
+  duration_ms: 3.8865
+  type: 'test'
+  ...
+# Subtest: ZCode 团队卡的额度明细保留套餐、团队身份、独立周期和真实单位
+ok 255 - ZCode 团队卡的额度明细保留套餐、团队身份、独立周期和真实单位
+  ---
+  duration_ms: 9.007292
+  type: 'test'
+  ...
+# Subtest: R2 单周标题与指标顺序按认可稿，双周期仍提供切换
+ok 256 - R2 单周标题与指标顺序按认可稿，双周期仍提供切换
+  ---
+  duration_ms: 1.559458
+  type: 'test'
+  ...
+# Subtest: 趋势以走势启动，日用量切换同时更新图表、参考状态和说明
+ok 257 - 趋势以走势启动，日用量切换同时更新图表、参考状态和说明
+  ---
+  duration_ms: 5.677708
+  type: 'test'
+  ...
+# Subtest: 日用量选择在同周期刷新及重置机会返回后保留，各周期分别记住视图
+ok 258 - 日用量选择在同周期刷新及重置机会返回后保留，各周期分别记住视图
+  ---
+  duration_ms: 7.937334
+  type: 'test'
+  ...
+# Subtest: 空历史视图往返只保留当前的一个空态
+ok 259 - 空历史视图往返只保留当前的一个空态
+  ---
+  duration_ms: 1.178959
+  type: 'test'
+  ...
+# Subtest: 同周期刷新保留图表说明展开及键盘焦点
+ok 260 - 同周期刷新保留图表说明展开及键盘焦点
+  ---
+  duration_ms: 1.822
+  type: 'test'
+  ...
+# Subtest: R2 正重置次数的xx次加蓝色状态，标签与0保持中性
+ok 261 - R2 正重置次数的xx次加蓝色状态，标签与0保持中性
+  ---
+  duration_ms: 0.774666
+  type: 'test'
+  ...
+# Subtest: 重置次数未知用紧凑说明而非巨字或零次，未知明细与历史不重复堆叠
+ok 262 - 重置次数未知用紧凑说明而非巨字或零次，未知明细与历史不重复堆叠
+  ---
+  duration_ms: 0.952542
+  type: 'test'
+  ...
+# Subtest: 未知总次数仍保留真实到期与账户、本机记录，账户历史刷新保留折叠选择
+ok 263 - 未知总次数仍保留真实到期与账户、本机记录，账户历史刷新保留折叠选择
+  ---
+  duration_ms: 2.07025
+  type: 'test'
+  ...
+# Subtest: R2 余额使用共享格式器，保留精确title及两位小数层级，不显示原始长小数或费用语义
+ok 264 - R2 余额使用共享格式器，保留精确title及两位小数层级，不显示原始长小数或费用语义
+  ---
+  duration_ms: 0.946042
+  type: 'test'
+  ...
+# Subtest: R2 余额空态、不限额、未知、过期与限制保持真实区分，主题独立
+ok 265 - R2 余额空态、不限额、未知、过期与限制保持真实区分，主题独立
+  ---
+  duration_ms: 1.8755
+  type: 'test'
+  ...
+# Subtest: 八个日期的密集周图用简短辅助标签，完整含义保留给提示和读屏
+ok 266 - 八个日期的密集周图用简短辅助标签，完整含义保留给提示和读屏
+  ---
+  duration_ms: 1.235209
+  type: 'test'
+  ...
+# Subtest: ZCode 趋势按桶切换，同周期不同模型互不串，明细和到期语义独立
+ok 267 - ZCode 趋势按桶切换，同周期不同模型互不串，明细和到期语义独立
+  ---
+  duration_ms: 2.293666
+  type: 'test'
+  ...
+# Subtest: ZCode 详情 preload 仅绑定独立 IPC 且桶参数不能降级成 Codex 周期
+ok 268 - ZCode 详情 preload 仅绑定独立 IPC 且桶参数不能降级成 Codex 周期
+  ---
+  duration_ms: 0.677334
+  type: 'test'
+  ...
+# Subtest: ZCode MCP 月额无周期起点仍保留余额，趋势明确不可绘制
+ok 269 - ZCode MCP 月额无周期起点仍保留余额，趋势明确不可绘制
+  ---
+  duration_ms: 1.048667
+  type: 'test'
+  ...
+# Subtest: ZCode 四桶用可直接单击的短按钮，真实全名保留，Codex 原标签不变
+ok 270 - ZCode 四桶用可直接单击的短按钮，真实全名保留，Codex 原标签不变
+  ---
+  duration_ms: 2.562042
+  type: 'test'
+  ...
+# Subtest: ZCode 按钮支持方向键定位、Enter一次切换、刷新保留焦点
+ok 271 - ZCode 按钮支持方向键定位、Enter一次切换、刷新保留焦点
+  ---
+  duration_ms: 1.304667
+  type: 'test'
+  ...
+# Subtest: ZCode 显示事实倒计时、实测图例、采样与真实用量，不把100%当作未使用
+ok 272 - ZCode 显示事实倒计时、实测图例、采样与真实用量，不把100%当作未使用
+  ---
+  duration_ms: 2.833792
+  type: 'test'
+  ...
+# Subtest: ZCode 额度明细按已知来源分组，整行可点且保留精确数字和真实单位
+ok 273 - ZCode 额度明细按已知来源分组，整行可点且保留精确数字和真实单位
+  ---
+  duration_ms: 1.002583
+  type: 'test'
+  ...
+# Subtest: ZCode 月活动每日消耗仅显示今日及前六个本地自然日，未知天不伪造用量，完整走势不截断
+ok 274 - ZCode 月活动每日消耗仅显示今日及前六个本地自然日，未知天不伪造用量，完整走势不截断
+  ---
+  duration_ms: 2.297375
+  type: 'test'
+  ...
+# Subtest: ZCode 仅有效预估保留直白风险等级，Codex未知预估徽标不变
+ok 275 - ZCode 仅有效预估保留直白风险等级，Codex未知预估徽标不变
+  ---
+  duration_ms: 4.217792
+  type: 'test'
+  ...
+# Subtest: ZCode 百分比不隐藏细小消耗，显示精确已用数量，Codex仍取整
+ok 276 - ZCode 百分比不隐藏细小消耗，显示精确已用数量，Codex仍取整
+  ---
+  duration_ms: 3.121584
+  type: 'test'
+  ...
+# Subtest: ZCode 官方累计用量与余额取整分开，缺重置时间仍保留额度而不造倒计时
+ok 277 - ZCode 官方累计用量与余额取整分开，缺重置时间仍保留额度而不造倒计时
+  ---
+  duration_ms: 1.211167
+  type: 'test'
+  ...
+# Subtest: ZCode 趋势仅展示同类同排的按钮，完整名称留title/aria，选中与原始桶身份不变
+ok 278 - ZCode 趋势仅展示同类同排的按钮，完整名称留title/aria，选中与原始桶身份不变
+  ---
+  duration_ms: 1.258792
+  type: 'test'
+  ...
+# Subtest: ZCode 标签键盘目标滚入视野，普通刷新保留横向位置且不强拉回选中项
+ok 279 - ZCode 标签键盘目标滚入视野，普通刷新保留横向位置且不强拉回选中项
+  ---
+  duration_ms: 3.251583
+  type: 'test'
+  ...
+# Subtest: ZCode 图表帮助只留线型与分段短说明，不重复采样次数或起止串，Codex保持原说明
+ok 280 - ZCode 图表帮助只留线型与分段短说明，不重复采样次数或起止串，Codex保持原说明
+  ---
+  duration_ms: 2.087333
+  type: 'test'
+  ...
+# Subtest: 原生定位证据拒绝覆盖球球及旧锚点，允许负坐标屏幕夹边
+ok 281 - 原生定位证据拒绝覆盖球球及旧锚点，允许负坐标屏幕夹边
+  ---
+  duration_ms: 0.939542
+  type: 'test'
+  ...
+# Subtest: 详情按上下左右空间避球，四边、副屏及260大球都留间距；内容增高会换侧或限高
+ok 282 - 详情按上下左右空间避球，四边、副屏及260大球都留间距；内容增高会换侧或限高
+  ---
+  duration_ms: 0.366917
+  type: 'test'
+  ...
+# Subtest: 详情窗口只接受本页主 frame，复用窗口且尺寸始终在屏幕内
+ok 283 - 详情窗口只接受本页主 frame，复用窗口且尺寸始终在屏幕内
+  ---
+  duration_ms: 1.212333
+  type: 'test'
+  ...
+# Subtest: ZCode visible trend switches preserve measured bounds and focus, including a manually moved window
+ok 284 - ZCode visible trend switches preserve measured bounds and focus, including a manually moved window
+  ---
+  duration_ms: 2.782
+  type: 'test'
+  ...
+# Subtest: ZCode repeated measured resize requests skip native no-ops but accept a genuine height change
+ok 285 - ZCode repeated measured resize requests skip native no-ops but accept a genuine height change
+  ---
+  duration_ms: 0.359791
+  type: 'test'
+  ...
+# Subtest: ZCode explicit open still recovers a natively hidden trend window
+ok 286 - ZCode explicit open still recovers a natively hidden trend window
+  ---
+  duration_ms: 0.164125
+  type: 'test'
+  ...
+# Subtest: Codex same-action open retains its existing reanchor, default height and show behavior
+ok 287 - Codex same-action open retains its existing reanchor, default height and show behavior
+  ---
+  duration_ms: 0.144291
+  type: 'test'
+  ...
+# Subtest: 真实字段顺序的189MiB状态包只解析协议头，version在尾部仍可隔离
+ok 288 - 真实字段顺序的189MiB状态包只解析协议头，version在尾部仍可隔离
+  ---
+  duration_ms: 7.729458
+  type: 'test'
+  ...
+# Subtest: 大包正文伪造ID、深层同名字段不改变真正协议头ID
+ok 289 - 大包正文伪造ID、深层同名字段不改变真正协议头ID
+  ---
+  duration_ms: 0.287542
+  type: 'test'
+  ...
+# Subtest: 协议头内的转义字符串不能伪造结构路径或会话ID
+ok 290 - 协议头内的转义字符串不能伪造结构路径或会话ID
+  ---
+  duration_ms: 0.182208
+  type: 'test'
+  ...
+# Subtest: 缺少可信头部字段时断开，绝不从正文补猜ID
+ok 291 - 缺少可信头部字段时断开，绝不从正文补猜ID
+  ---
+  duration_ms: 0.164791
+  type: 'test'
+  ...
+# Subtest: 缺少可信头部字段时断开，绝不从正文补猜ID
+ok 292 - 缺少可信头部字段时断开，绝不从正文补猜ID
+  ---
+  duration_ms: 0.134458
+  type: 'test'
+  ...
+# Subtest: 缺少可信头部字段时断开，绝不从正文补猜ID
+ok 293 - 缺少可信头部字段时断开，绝不从正文补猜ID
+  ---
+  duration_ms: 0.11825
+  type: 'test'
+  ...
+# Subtest: 协议前缀超过8KiB、重复字段或错误type/method拒绝路由
+ok 294 - 协议前缀超过8KiB、重复字段或错误type/method拒绝路由
+  ---
+  duration_ms: 0.887375
+  type: 'test'
+  ...
+# Subtest: 大于256MiB只读头部就拒绝；未授权大帧处理的普通解析器仍限制16MiB
+ok 295 - 大于256MiB只读头部就拒绝；未授权大帧处理的普通解析器仍限制16MiB
+  ---
+  duration_ms: 0.148084
+  type: 'test'
+  ...
+# Subtest: 大帧按任意分片读取协议头，关闭后剩余正文不产生回调
+ok 296 - 大帧按任意分片读取协议头，关闭后剩余正文不产生回调
+  ---
+  duration_ms: 0.276917
+  type: 'test'
+  ...
+# Subtest: header半包最多等待指定上限，不无限保留缓存
+ok 297 - header半包最多等待指定上限，不无限保留缓存
+  ---
+  duration_ms: 33.2375
+  type: 'test'
+  ...
+# Subtest: normal半包最多等待指定上限，不无限保留缓存
+ok 298 - normal半包最多等待指定上限，不无限保留缓存
+  ---
+  duration_ms: 31.779667
+  type: 'test'
+  ...
+# Subtest: oversized半包最多等待指定上限，不无限保留缓存
+ok 299 - oversized半包最多等待指定上限，不无限保留缓存
+  ---
+  duration_ms: 30.971167
+  type: 'test'
+  ...
+# Subtest: 正常或巨帧收取一半时close立即取消截止计时与迟到数据
+ok 300 - 正常或巨帧收取一半时close立即取消截止计时与迟到数据
+  ---
+  duration_ms: 61.718417
+  type: 'test'
+  ...
+# Subtest: reads only the fixed Codex preference with a bounded process and accepts three exact values
+ok 301 - reads only the fixed Codex preference with a bounded process and accepts three exact values
+  ---
+  duration_ms: 1.13325
+  type: 'test'
+  ...
+# Subtest: polls one read at a time, publishes changes only, and preserves the last valid preference on failure
+ok 302 - polls one read at a time, publishes changes only, and preserves the last valid preference on failure
+  ---
+  duration_ms: 4.33875
+  type: 'test'
+  ...
+# Subtest: pause and close abort pending reads and discard late results; resume immediately refreshes
+ok 303 - pause and close abort pending reads and discard late results; resume immediately refreshes
+  ---
+  duration_ms: 4.706292
+  type: 'test'
+  ...
+# Subtest: system appearance reads only the global key; standard absent key is light, failures keep unknown
+ok 304 - system appearance reads only the global key; standard absent key is light, failures keep unknown
+  ---
+  duration_ms: 0.517667
+  type: 'test'
+  ...
+# Subtest: unchanged icon family still publishes real system color changes and preserves either field on read errors
+ok 305 - unchanged icon family still publishes real system color changes and preserves either field on read errors
+  ---
+  duration_ms: 2.653125
+  type: 'test'
+  ...
+# Subtest: pausing before the initial microtask prevents even a cancelled external read from starting
+ok 306 - pausing before the initial microtask prevents even a cancelled external read from starting
+  ---
+  duration_ms: 0.173792
+  type: 'test'
+  ...
+# Subtest: real macOS absent global key changes an existing dark icon back to light
+ok 307 - real macOS absent global key changes an existing dark icon back to light
+  ---
+  duration_ms: 2.619875
+  type: 'test'
+  ...
+# Subtest: 关闭时不生成Codex状态菜单
+ok 308 - 关闭时不生成Codex状态菜单
+  ---
+  duration_ms: 3.689125
+  type: 'test'
+  ...
+# Subtest: 额度按真实类别周期比例和重置显示，任务明确最近最多20个
+ok 309 - 额度按真实类别周期比例和重置显示，任务明确最近最多20个
+  ---
+  duration_ms: 13.689167
+  type: 'test'
+  ...
+# Subtest: 额度明细只展示 codex 和 gpt-reserve 两个额度池
+ok 310 - 额度明细只展示 codex 和 gpt-reserve 两个额度池
+  ---
+  duration_ms: 0.390125
+  type: 'test'
+  ...
+# Subtest: 任务列表只显示处理中和等你确认，并移除最近提醒
+ok 311 - 任务列表只显示处理中和等你确认，并移除最近提醒
+  ---
+  duration_ms: 0.40075
+  type: 'test'
+  ...
+# Subtest: 任务列表最多显示20项，其余任务只显示不可点击提示
+ok 312 - 任务列表最多显示20项，其余任务只显示不可点击提示
+  ---
+  duration_ms: 0.328542
+  type: 'test'
+  ...
+# Subtest: 大小写不同的同一任务只保留后到的最新行并统一小写ID
+ok 313 - 大小写不同的同一任务只保留后到的最新行并统一小写ID
+  ---
+  duration_ms: 0.218459
+  type: 'test'
+  ...
+# Subtest: 已连接但筛选后为空时如实显示无进行中任务
+ok 314 - 已连接但筛选后为空时如实显示无进行中任务
+  ---
+  duration_ms: 0.195125
+  type: 'test'
+  ...
+# Subtest: 已连接但只有不可用任务时不伪报为无进行中任务
+ok 315 - 已连接但只有不可用任务时不伪报为无进行中任务
+  ---
+  duration_ms: 3.197875
+  type: 'test'
+  ...
+# Subtest: 已连接且正常与不可用任务并存时保留正常项并标明部分不可用
+ok 316 - 已连接且正常与不可用任务并存时保留正常项并标明部分不可用
+  ---
+  duration_ms: 0.218291
+  type: 'test'
+  ...
+# Subtest: 标题按纯文本截断、去控制符、转义菜单加速键，不采用接口URL
+ok 317 - 标题按纯文本截断、去控制符、转义菜单加速键，不采用接口URL
+  ---
+  duration_ms: 0.338166
+  type: 'test'
+  ...
+# Subtest: 两个通道独立标识，不支持及大状态包不伪装为已连接
+ok 318 - 两个通道独立标识，不支持及大状态包不伪装为已连接
+  ---
+  duration_ms: 0.213291
+  type: 'test'
+  ...
+# Subtest: 额度已连接但桌面状态服务缺失时，不误报Codex未安装
+ok 319 - 额度已连接但桌面状态服务缺失时，不误报Codex未安装
+  ---
+  duration_ms: 1.726167
+  type: 'test'
+  ...
+# Subtest: 缺失额度字段显示暂不可用，不编造比例周期或Invalid Date
+ok 320 - 缺失额度字段显示暂不可用，不编造比例周期或Invalid Date
+  ---
+  duration_ms: 0.195167
+  type: 'test'
+  ...
+# Subtest: 保留的旧额度明确显示过期及原更新时间
+ok 321 - 保留的旧额度明确显示过期及原更新时间
+  ---
+  duration_ms: 0.412916
+  type: 'test'
+  ...
+# Subtest: 任务链接仅由仍存在的可信UUID构造，拒绝旧代次及关闭
+ok 322 - 任务链接仅由仍存在的可信UUID构造，拒绝旧代次及关闭
+  ---
+  duration_ms: 0.205833
+  type: 'test'
+  ...
+# Subtest: 菜单打开任务使用完整可信任务行，但拒绝不可用行和64条之外的行
+ok 323 - 菜单打开任务使用完整可信任务行，但拒绝不可用行和64条之外的行
+  ---
+  duration_ms: 0.335917
+  type: 'test'
+  ...
+# Subtest: 恶意和非法任务标识不能成为菜单动作或打开地址
+ok 324 - 恶意和非法任务标识不能成为菜单动作或打开地址
+  ---
+  duration_ms: 0.596583
+  type: 'test'
+  ...
+# Subtest: 气泡动作同时校验当前id、代次、有效期及任务仍存在
+ok 325 - 气泡动作同时校验当前id、代次、有效期及任务仍存在
+  ---
+  duration_ms: 0.129291
+  type: 'test'
+  ...
+# Subtest: 多任务完成提醒只生成当前提醒的临时结果菜单
+ok 326 - 多任务完成提醒只生成当前提醒的临时结果菜单
+  ---
+  duration_ms: 0.314084
+  type: 'test'
+  ...
+# Subtest: 结果提醒与任务行的UUID大小写不同时仍按小写构建并解析
+ok 327 - 结果提醒与任务行的UUID大小写不同时仍按小写构建并解析
+  ---
+  duration_ms: 0.1865
+  type: 'test'
+  ...
+# Subtest: 结果提醒中同一UUID的大小写变体视为重复并拒绝
+ok 328 - 结果提醒中同一UUID的大小写变体视为重复并拒绝
+  ---
+  duration_ms: 0.072834
+  type: 'test'
+  ...
+# Subtest: 临时结果项拒绝非成员、错误提醒、旧代次、过期和已移除任务
+ok 329 - 临时结果项拒绝非成员、错误提醒、旧代次、过期和已移除任务
+  ---
+  duration_ms: 0.106375
+  type: 'test'
+  ...
+# Subtest: 临时结果菜单拒绝错误提醒、旧代次、非完成、重复或不可信任务
+ok 330 - 临时结果菜单拒绝错误提醒、旧代次、非完成、重复或不可信任务
+  ---
+  duration_ms: 0.086
+  type: 'test'
+  ...
+# Subtest: 临时结果菜单在任务移除或不可用后安全失效
+ok 331 - 临时结果菜单在任务移除或不可用后安全失效
+  ---
+  duration_ms: 0.050834
+  type: 'test'
+  ...
+# Subtest: 旧show-tasks结果入口已移除并始终拒绝
+ok 332 - 旧show-tasks结果入口已移除并始终拒绝
+  ---
+  duration_ms: 0.038292
+  type: 'test'
+  ...
+# Subtest: 只接受限定的刷新和关闭动作，不能扩展成任务控制
+ok 333 - 只接受限定的刷新和关闭动作，不能扩展成任务控制
+  ---
+  duration_ms: 0.049209
+  type: 'test'
+  ...
+# Subtest: Codex 原生验收助手只在显式 smoke 模式下可运行
+ok 334 - Codex 原生验收助手只在显式 smoke 模式下可运行
+  ---
+  duration_ms: 7.14175
+  type: 'test'
+  ...
+# Subtest: 双周期验收样本使用各自真实的重置区间，不用一天后冒充五小时窗口
+ok 335 - 双周期验收样本使用各自真实的重置区间，不用一天后冒充五小时窗口
+  ---
+  duration_ms: 0.216125
+  type: 'test'
+  ...
+# Subtest: 静态额度验收先观察唤醒开始，再等待宿主和页面动作结束且精确归位
+ok 336 - 静态额度验收先观察唤醒开始，再等待宿主和页面动作结束且精确归位
+  ---
+  duration_ms: 0.435833
+  type: 'test'
+  ...
+# Subtest: 原生布局校验拒绝第三行、溢出按钮与过小字体
+ok 337 - 原生布局校验拒绝第三行、溢出按钮与过小字体
+  ---
+  duration_ms: 0.575125
+  type: 'test'
+  ...
+# Subtest: 真实启动流程必须调用并要求 Codex 模拟验收完成标记
+ok 338 - 真实启动流程必须调用并要求 Codex 模拟验收完成标记
+  ---
+  duration_ms: 1.261083
+  type: 'test'
+  ...
+# Subtest: 额度原生校验分别核对 DOM 卡面、流光壳与守护外窗，拒绝裁剪和伪造可见边界
+ok 339 - 额度原生校验分别核对 DOM 卡面、流光壳与守护外窗，拒绝裁剪和伪造可见边界
+  ---
+  duration_ms: 1.419416
+  type: 'test'
+  ...
+# Subtest: 额度几何读取直接测量 DOM，不从控制器 getter 推导卡面和角色矩形
+ok 340 - 额度几何读取直接测量 DOM，不从控制器 getter 推导卡面和角色矩形
+  ---
+  duration_ms: 2.25975
+  type: 'test'
+  ...
+# Subtest: 普通 10% 合成额度先建立 100% 基线，80% 以上可直接合成
+ok 341 - 普通 10% 合成额度先建立 100% 基线，80% 以上可直接合成
+  ---
+  duration_ms: 0.121541
+  type: 'test'
+  ...
+# Subtest: 共用额度几何助手支持没有守护角色节点的 API 卡 DOM
+ok 342 - 共用额度几何助手支持没有守护角色节点的 API 卡 DOM
+  ---
+  duration_ms: 0.471417
+  type: 'test'
+  ...
+# Subtest: 截图不依赖会暂停的双帧，先短暂稳定再原生捕获并锁定当前标签窗口
+ok 343 - 截图不依赖会暂停的双帧，先短暂稳定再原生捕获并锁定当前标签窗口
+  ---
+  duration_ms: 0.917583
+  type: 'test'
+  ...
+# Subtest: 真实隐藏窗口在捕获前后均被拒绝，截图不会抬起或重新显示窗口
+ok 344 - 真实隐藏窗口在捕获前后均被拒绝，截图不会抬起或重新显示窗口
+  ---
+  duration_ms: 0.278333
+  type: 'test'
+  ...
+# Subtest: 原生捕获局部超时固定报错且清除计时器
+ok 345 - 原生捕获局部超时固定报错且清除计时器
+  ---
+  duration_ms: 17.353625
+  type: 'test'
+  ...
+# Subtest: 过期 DOM 即使正确，PNG 仍等于新鲜帧也必须拒绝为旧合成证据
+ok 346 - 过期 DOM 即使正确，PNG 仍等于新鲜帧也必须拒绝为旧合成证据
+  ---
+  duration_ms: 0.582625
+  type: 'test'
+  ...
+# Subtest: 四档原生尺寸只通过真实 setSize 入口达成，入口失效时不能伪造标记
+ok 347 - 四档原生尺寸只通过真实 setSize 入口达成，入口失效时不能伪造标记
+  ---
+  duration_ms: 0.165166
+  type: 'test'
+  ...
+# Subtest: 存在负坐标显示器时真实移动球球验证标签，且只改位置后恢复
+ok 348 - 存在负坐标显示器时真实移动球球验证标签，且只改位置后恢复
+  ---
+  duration_ms: 0.275917
+  type: 'test'
+  ...
+# Subtest: 验收截图超时且中途已关闭时，清理会恢复偏好并继续全部步骤
+ok 349 - 验收截图超时且中途已关闭时，清理会恢复偏好并继续全部步骤
+  ---
+  duration_ms: 17.214583
+  type: 'test'
+  ...
+# Subtest: 位置、尺寸或落盘坐标静默失效都会成为清理错误且不阻断后续步骤
+ok 350 - 位置、尺寸或落盘坐标静默失效都会成为清理错误且不阻断后续步骤
+  ---
+  duration_ms: 0.516291
+  type: 'test'
+  ...
+# Subtest: 原生助手验收任务菜单与名称开关且不具备真实任务写入行为
+ok 351 - 原生助手验收任务菜单与名称开关且不具备真实任务写入行为
+  ---
+  duration_ms: 0.894792
+  type: 'test'
+  ...
+# Subtest: nine original actions crop their real rows, skip unused columns, and retain per-frame timing
+ok 352 - nine original actions crop their real rows, skip unused columns, and retain per-frame timing
+  ---
+  duration_ms: 1.457417
+  type: 'test'
+  ...
+# Subtest: HD atlases retain native backing pixels through all display sizes and Retina changes
+ok 353 - HD atlases retain native backing pixels through all display sizes and Retina changes
+  ---
+  duration_ms: 1.536375
+  type: 'test'
+  ...
+# Subtest: HD load rejects inconsistent or unsupported grids and resets backing dimensions for old pets
+ok 354 - HD load rejects inconsistent or unsupported grids and resets backing dimensions for old pets
+  ---
+  duration_ms: 0.147334
+  type: 'test'
+  ...
+# Subtest: Codex idle takes 6.6 seconds while the wave retains its 700ms cycle
+ok 355 - Codex idle takes 6.6 seconds while the wave retains its 700ms cycle
+  ---
+  duration_ms: 0.115959
+  type: 'test'
+  ...
+# Subtest: pause, hidden, reduced motion and destroy cancel scheduling without restarting paused frames
+ok 356 - pause, hidden, reduced motion and destroy cancel scheduling without restarting paused frames
+  ---
+  duration_ms: 0.135959
+  type: 'test'
+  ...
+# Subtest: descriptor and dimensions reject remote images, inconsistent versions and wrong grids; v2 reload works
+ok 357 - descriptor and dimensions reject remote images, inconsistent versions and wrong grids; v2 reload works
+  ---
+  duration_ms: 0.576791
+  type: 'test'
+  ...
+# Subtest: mapped actions crop contiguous cells across rows with their native per-frame durations
+ok 358 - mapped actions crop contiguous cells across rows with their native per-frame durations
+  ---
+  duration_ms: 0.579041
+  type: 'test'
+  ...
+# Subtest: non-looping mapped actions finish once, hold their last frame and allow a later action
+ok 359 - non-looping mapped actions finish once, hold their last frame and allow a later action
+  ---
+  duration_ms: 0.55625
+  type: 'test'
+  ...
+# Subtest: frame maps reject unknown fields, invalid timing and ranges beyond the actual atlas
+ok 360 - frame maps reject unknown fields, invalid timing and ranges beyond the actual atlas
+  ---
+  duration_ms: 0.335792
+  type: 'test'
+  ...
+# Subtest: v3 loads sheets lazily, retains at most two and ignores stale decoded resources
+ok 361 - v3 loads sheets lazily, retains at most two and ignores stale decoded resources
+  ---
+  duration_ms: 0.771625
+  type: 'test'
+  ...
+# Subtest: generic uploaded interaction choices exclude idle aliases and duplicated resource ranges
+ok 362 - generic uploaded interaction choices exclude idle aliases and duplicated resource ranges
+  ---
+  duration_ms: 0.281583
+  type: 'test'
+  ...
+# Subtest: a generic one-shot request completes legacy row animations once without changing default looping
+ok 363 - a generic one-shot request completes legacy row animations once without changing default looping
+  ---
+  duration_ms: 0.132667
+  type: 'test'
+  ...
+# Subtest: variation is a bounded generic frame-map field and rejects malformed timing or unsafe clip ranges
+ok 364 - variation is a bounded generic frame-map field and rejects malformed timing or unsafe clip ranges
+  ---
+  duration_ms: 0.556917
+  type: 'test'
+  ...
+# Subtest: variation draws an initial random clip once, waits from its end, and avoids consecutive repeats including re-entry
+ok 365 - variation draws an initial random clip once, waits from its end, and avoids consecutive repeats including re-entry
+  ---
+  duration_ms: 0.238542
+  type: 'test'
+  ...
+# Subtest: same-action synchronization does not reset variation, while pause/hide/reduced motion clear the clip and restart first delay
+ok 366 - same-action synchronization does not reset variation, while pause/hide/reduced motion clear the clip and restart first delay
+  ---
+  duration_ms: 0.231166
+  type: 'test'
+  ...
+# Subtest: preview keeps unique clips and both walking directions, excluding timing-only aliases
+ok 367 - preview keeps unique clips and both walking directions, excluding timing-only aliases
+  ---
+  duration_ms: 0.415083
+  type: 'test'
+  ...
+# Subtest: legacy sheets retain all nine distinct preview rows
+ok 368 - legacy sheets retain all nine distinct preview rows
+  ---
+  duration_ms: 0.109125
+  type: 'test'
+  ...
+# Subtest: manifest action labels override runtime and preview names without changing action playback
+ok 369 - manifest action labels override runtime and preview names without changing action playback
+  ---
+  duration_ms: 0.386792
+  type: 'test'
+  ...
+# Subtest: action labels reject unknown ids, unsafe structures and nonliteral or unbounded text
+ok 370 - action labels reject unknown ids, unsafe structures and nonliteral or unbounded text
+  ---
+  duration_ms: 0.203084
+  type: 'test'
+  ...
+# Subtest: local, active and Codex-library descriptors preserve labels through real main-process mappings
+ok 371 - local, active and Codex-library descriptors preserve labels through real main-process mappings
+  ---
+  duration_ms: 2.175583
+  type: 'test'
+  ...
+# Subtest: 只有独立角色标识启用小白预解码，宽sheet保留600×416像素及真实比例
+ok 372 - 只有独立角色标识启用小白预解码，宽sheet保留600×416像素及真实比例
+  ---
+  duration_ms: 0.42725
+  type: 'test'
+  ...
+# Subtest: Codex 外观只接受 opaque id，隐藏球球颜色不参与内容重复判断
+ok 373 - Codex 外观只接受 opaque id，隐藏球球颜色不参与内容重复判断
+  ---
+  duration_ms: 0.433333
+  type: 'test'
+  ...
+# Subtest: 当前与启动外观分别保存并重读，路径、URL 与 runtime 描述不进入设置或预设
+ok 374 - 当前与启动外观分别保存并重读，路径、URL 与 runtime 描述不进入设置或预设
+  ---
+  duration_ms: 1.922209
+  type: 'test'
+  ...
+# Subtest: 旧四种球球设置照常读取，切回球球不覆盖已指定的 Codex 启动外观
+ok 375 - 旧四种球球设置照常读取，切回球球不覆盖已指定的 Codex 启动外观
+  ---
+  duration_ms: 3.842
+  type: 'test'
+  ...
+# Subtest: 读取两版精灵图，导入原子副本可重读且不依赖 Codex 来源
+ok 376 - 读取两版精灵图，导入原子副本可重读且不依赖 Codex 来源
+  ---
+  duration_ms: 39.852583
+  type: 'test'
+  ...
+# Subtest: 坏元数据、未知版本、尺寸不符和越界资源逐项跳过
+ok 377 - 坏元数据、未知版本、尺寸不符和越界资源逐项跳过
+  ---
+  duration_ms: 9.443083
+  type: 'test'
+  ...
+# Subtest: already imported manifests retain custom action labels on reread without rewriting resources or identity
+ok 378 - already imported manifests retain custom action labels on reread without rewriting resources or identity
+  ---
+  duration_ms: 26.651291
+  type: 'test'
+  ...
+# Subtest: 拒绝目录、元数据和图片的符号链接及非正规文件
+ok 379 - 拒绝目录、元数据和图片的符号链接及非正规文件
+  ---
+  duration_ms: 16.247541
+  type: 'test'
+  ...
+# Subtest: 资源大小限额、解码失败和导入副本篡改不会被接受
+ok 380 - 资源大小限额、解码失败和导入副本篡改不会被接受
+  ---
+  duration_ms: 14.918708
+  type: 'test'
+  ...
+# Subtest: WebP 支持 VP8L、VP8 和 VP8X 尺寸头，损坏块与动画拒绝
+ok 381 - WebP 支持 VP8L、VP8 和 VP8X 尺寸头，损坏块与动画拒绝
+  ---
+  duration_ms: 9.058083
+  type: 'test'
+  ...
+# Subtest: 遵守 CODEX_HOME，根目录缺失为空但权限错误可以重试
+ok 382 - 遵守 CODEX_HOME，根目录缺失为空但权限错误可以重试
+  ---
+  duration_ms: 1.836875
+  type: 'test'
+  ...
+# Subtest: 副本库逐项验证内容编号，坏副本跳过且权限错误保留重试
+ok 383 - 副本库逐项验证内容编号，坏副本跳过且权限错误保留重试
+  ---
+  duration_ms: 13.263042
+  type: 'test'
+  ...
+# Subtest: local directory import copies only validated data into an independent content-addressed store
+ok 384 - local directory import copies only validated data into an independent content-addressed store
+  ---
+  duration_ms: 12.303208
+  type: 'test'
+  ...
+# Subtest: local import rejects symlink, escapes, malformed and oversized resources before writing copies
+ok 385 - local import rejects symlink, escapes, malformed and oversized resources before writing copies
+  ---
+  duration_ms: 6.046584
+  type: 'test'
+  ...
+# Subtest: local image decoder validates captured immutable bytes before atomic publish, failures leave no partial imports
+ok 386 - local image decoder validates captured immutable bytes before atomic publish, failures leave no partial imports
+  ---
+  duration_ms: 19.569584
+  type: 'test'
+  ...
+# Subtest: local content namespace keeps identical Codex/local artwork separate without changing existing Codex ids
+ok 387 - local content namespace keeps identical Codex/local artwork separate without changing existing Codex ids
+  ---
+  duration_ms: 31.28525
+  type: 'test'
+  ...
+# Subtest: import cannot publish after its owning window session becomes invalid during decode
+ok 388 - import cannot publish after its owning window session becomes invalid during decode
+  ---
+  duration_ms: 1.163834
+  type: 'test'
+  ...
+# Subtest: imports native 1x/2x/3x nine- and eleven-row atlases without changing manifest or image bytes
+ok 389 - imports native 1x/2x/3x nine- and eleven-row atlases without changing manifest or image bytes
+  ---
+  duration_ms: 544.480542
+  type: 'test'
+  ...
+# Subtest: rejects fractional, excessive and inconsistent atlas scaling before invoking an image decoder
+ok 390 - rejects fractional, excessive and inconsistent atlas scaling before invoking an image decoder
+  ---
+  duration_ms: 496.406541
+  type: 'test'
+  ...
+# Subtest: native frame maps survive independent imports and reject unsafe or inconsistent ranges before copying
+ok 391 - native frame maps survive independent imports and reject unsafe or inconsistent ranges before copying
+  ---
+  duration_ms: 12.257041
+  type: 'test'
+  ...
+# Subtest: v3 bounded multi-sheet import validates every resource and preserves all animation frames
+ok 392 - v3 bounded multi-sheet import validates every resource and preserves all animation frames
+  ---
+  duration_ms: 73.381959
+  type: 'test'
+  ...
+# Subtest: generic variation survives independent imports while malformed nested data is rejected for every supported format
+ok 393 - generic variation survives independent imports while malformed nested data is rejected for every supported format
+  ---
+  duration_ms: 35.345
+  type: 'test'
+  ...
+# Subtest: local deletion trashes only a verified imported copy and retains original source
+ok 394 - local deletion trashes only a verified imported copy and retains original source
+  ---
+  duration_ms: 10.655542
+  type: 'test'
+  ...
+# Subtest: local deletion rejects path input, foreign namespace, symlink roots and failed trash preserves copy
+ok 395 - local deletion rejects path input, foreign namespace, symlink roots and failed trash preserves copy
+  ---
+  duration_ms: 10.069125
+  type: 'test'
+  ...
+# Subtest: 导出冻结的 10% 到 100% 提醒档位
+ok 396 - 导出冻结的 10% 到 100% 提醒档位
+  ---
+  duration_ms: 1.587458
+  type: 'test'
+  ...
+# Subtest: 所有档位都按原始剩余值精确跨过，不被显示四舍五入提前触发
+ok 397 - 所有档位都按原始剩余值精确跨过，不被显示四舍五入提前触发
+  ---
+  duration_ms: 2.008667
+  type: 'test'
+  ...
+# Subtest: 100% 档只在剩余严格等于 0 时触发，极小正数不被浮点抵消
+ok 398 - 100% 档只在剩余严格等于 0 时触发，极小正数不被浮点抵消
+  ---
+  duration_ms: 0.245375
+  type: 'test'
+  ...
+# Subtest: 档位直接按剩余阈值比较，紧邻 80% 和 90% 档的正数不提前触发
+ok 399 - 档位直接按剩余阈值比较，紧邻 80% 和 90% 档的正数不提前触发
+  ---
+  duration_ms: 0.245541
+  type: 'test'
+  ...
+# Subtest: 首次和新类别先建基线，普通档不补报而高用量只报当前最严重档
+ok 400 - 首次和新类别先建基线，普通档不补报而高用量只报当前最严重档
+  ---
+  duration_ms: 0.27925
+  type: 'test'
+  ...
+# Subtest: 一次跨多档只报最高档，回升、刷新和同账号重连不重复
+ok 401 - 一次跨多档只报最高档，回升、刷新和同账号重连不重复
+  ---
+  duration_ms: 0.193
+  type: 'test'
+  ...
+# Subtest: 常驻开启抑制 10% 到 70% 但记录峰值，80% 到 100% 仍逐档触发
+ok 402 - 常驻开启抑制 10% 到 70% 但记录峰值，80% 到 100% 仍逐档触发
+  ---
+  duration_ms: 0.301791
+  type: 'test'
+  ...
+# Subtest: 只有超过历史峰值的新档触发，baseline 不会重报已观察强提醒
+ok 403 - 只有超过历史峰值的新档触发，baseline 不会重报已观察强提醒
+  ---
+  duration_ms: 0.2015
+  type: 'test'
+  ...
+# Subtest: reset 清空全部历史，新 resetsAt 自然作为新周期建基线
+ok 404 - reset 清空全部历史，新 resetsAt 自然作为新周期建基线
+  ---
+  duration_ms: 0.464333
+  type: 'test'
+  ...
+# Subtest: 同一 update 的重复身份使用最后一个可靠值且不双报
+ok 405 - 同一 update 的重复身份使用最后一个可靠值且不双报
+  ---
+  duration_ms: 0.163083
+  type: 'test'
+  ...
+# Subtest: 只接受结构完整的安全标量和合法比例、周期、重置时间
+ok 406 - 只接受结构完整的安全标量和合法比例、周期、重置时间
+  ---
+  duration_ms: 0.137333
+  type: 'test'
+  ...
+# Subtest: 提醒携带完整周期引用的安全副本，更改输出不影响输入或后续去重
+ok 407 - 提醒携带完整周期引用的安全副本，更改输出不影响输入或后续去重
+  ---
+  duration_ms: 0.160625
+  type: 'test'
+  ...
+# Subtest: 身份状态最多 64 项，被淘汰身份不当首次基线且 10% 到 20% 仍提醒
+ok 408 - 身份状态最多 64 项，被淘汰身份不当首次基线且 10% 到 20% 仍提醒
+  ---
+  duration_ms: 0.927458
+  type: 'test'
+  ...
+# Subtest: 同一批次最多跟踪前 64 个不同身份，超出项不引起状态抖动或重报
+ok 409 - 同一批次最多跟踪前 64 个不同身份，超出项不引起状态抖动或重报
+  ---
+  duration_ms: 2.814542
+  type: 'test'
+  ...
+# Subtest: 满 64 项时批次换序且只替换一项，新身份不得级联误删已有身份
+ok 410 - 满 64 项时批次换序且只替换一项，新身份不得级联误删已有身份
+  ---
+  duration_ms: 2.500791
+  type: 'test'
+  ...
+# Subtest: 64 项上限的两个交替批次多轮往返，同周期同档不得无限重报
+ok 411 - 64 项上限的两个交替批次多轮往返，同周期同档不得无限重报
+  ---
+  duration_ms: 5.544917
+  type: 'test'
+  ...
+# Subtest: 129 个身份在批首、批尾及多轮交替时不级联或重复轰炸
+ok 412 - 129 个身份在批首、批尾及多轮交替时不级联或重复轰炸
+  ---
+  duration_ms: 8.780791
+  type: 'test'
+  ...
+# Subtest: 状态饱和后第 66 个真正新周期仍先建基线，20% 不误报而 80/90/100 逐档提醒
+ok 413 - 状态饱和后第 66 个真正新周期仍先建基线，20% 不误报而 80/90/100 逐档提醒
+  ---
+  duration_ms: 0.659583
+  type: 'test'
+  ...
+# Subtest: 状态饱和后真正新 key 首次处于 80/90/100 时各只报当前最严重档
+ok 414 - 状态饱和后真正新 key 首次处于 80/90/100 时各只报当前最严重档
+  ---
+  duration_ms: 0.404208
+  type: 'test'
+  ...
+# Subtest: 每个 tracker 使用独立盐生成指纹，随机源或强哈希异常不外抛
+ok 415 - 每个 tracker 使用独立盐生成指纹，随机源或强哈希异常不外抛
+  ---
+  duration_ms: 1.675959
+  type: 'test'
+  ...
+# Subtest: 摘要一次临时失败后锁定停用，满载批次往返不重报且 reset 后恢复
+ok 416 - 摘要一次临时失败后锁定停用，满载批次往返不重报且 reset 后恢复
+  ---
+  duration_ms: 0.455625
+  type: 'test'
+  ...
+# Subtest: 指纹回调重入 reset 时作废外层整批，新代次重建基线后不混盐重报
+ok 417 - 指纹回调重入 reset 时作废外层整批，新代次重建基线后不混盐重报
+  ---
+  duration_ms: 2.09175
+  type: 'test'
+  ...
+# Subtest: 指纹回调递归 update 安全作废，异常后更新锁释放且下一档仍工作
+ok 418 - 指纹回调递归 update 安全作废，异常后更新锁释放且下一档仍工作
+  ---
+  duration_ms: 0.320291
+  type: 'test'
+  ...
+# Subtest: 旧无盐算法可定向覆盖的四个 key 不再使新周期普通档误报
+ok 419 - 旧无盐算法可定向覆盖的四个 key 不再使新周期普通档误报
+  ---
+  duration_ms: 0.27125
+  type: 'test'
+  ...
+# Subtest: seen 位图单独碰撞但没有任何档位命中时仍按新周期基线处理
+ok 420 - seen 位图单独碰撞但没有任何档位命中时仍按新周期基线处理
+  ---
+  duration_ms: 0.585917
+  type: 'test'
+  ...
+# Subtest: 10000 个合法历史后旧算法的稳定假阳性样本仍按新周期基线和 80% 强提醒
+ok 421 - 10000 个合法历史后旧算法的稳定假阳性样本仍按新周期基线和 80% 强提醒
+  ---
+  duration_ms: 44.903792
+  type: 'test'
+  ...
+# Subtest: 多类别提醒合并返回最高档、最低实际剩余和稳定的安全引用
+ok 422 - 多类别提醒合并返回最高档、最低实际剩余和稳定的安全引用
+  ---
+  duration_ms: 0.27625
+  type: 'test'
+  ...
+# Subtest: 合并忽略非法项、按 key 去重并最多保留 64 个有效提醒
+ok 423 - 合并忽略非法项、按 key 去重并最多保留 64 个有效提醒
+  ---
+  duration_ms: 0.648834
+  type: 'test'
+  ...
+# Subtest: 合并只接受与额度身份完全匹配的 key，拒绝伪造独立 key 或共用 key
+ok 424 - 合并只接受与额度身份完全匹配的 key，拒绝伪造独立 key 或共用 key
+  ---
+  duration_ms: 0.18325
+  type: 'test'
+  ...
+# Subtest: 合并拒绝与实际剩余不一致的档位，非法重复项不覆盖合法项
+ok 425 - 合并拒绝与实际剩余不一致的档位，非法重复项不覆盖合法项
+  ---
+  duration_ms: 0.097584
+  type: 'test'
+  ...
+# Subtest: update 与 merge 安全忽略会抛错的 getter、Proxy 和已撤销 Proxy
+ok 426 - update 与 merge 安全忽略会抛错的 getter、Proxy 和已撤销 Proxy
+  ---
+  duration_ms: 0.666416
+  type: 'test'
+  ...
+# Subtest: 访问器标量只读取一次就防御复制，单个异常数组项不阻断后续可靠项
+ok 427 - 访问器标量只读取一次就防御复制，单个异常数组项不阻断后续可靠项
+  ---
+  duration_ms: 0.186083
+  type: 'test'
+  ...
+# Subtest: 合并不变异原提醒，也不携带多余或非标量数据
+ok 428 - 合并不变异原提醒，也不携带多余或非标量数据
+  ---
+  duration_ms: 0.145208
+  type: 'test'
+  ...
+# Subtest: 额外点数按返回数据默认开启，余额、零、无点数、无限、未知与过期独立于套餐比例和重置机会
+ok 429 - 额外点数按返回数据默认开启，余额、零、无点数、无限、未知与过期独立于套餐比例和重置机会
+  ---
+  duration_ms: 9.57625
+  type: 'test'
+  ...
+# Subtest: 导出固定的 5 小时和周期常量
+ok 430 - 导出固定的 5 小时和周期常量
+  ---
+  duration_ms: 0.101167
+  type: 'test'
+  ...
+# Subtest: 手动周期严格筛选，自动模式保留所有有效周期
+ok 431 - 手动周期严格筛选，自动模式保留所有有效周期
+  ---
+  duration_ms: 0.314
+  type: 'test'
+  ...
+# Subtest: 只接受结构完整、比例合法且重置时间有效的窗口
+ok 432 - 只接受结构完整、比例合法且重置时间有效的窗口
+  ---
+  duration_ms: 0.158125
+  type: 'test'
+  ...
+# Subtest: 非法输入与周期安全降级为无数据或自动模式
+ok 433 - 非法输入与周期安全降级为无数据或自动模式
+  ---
+  duration_ms: 0.155167
+  type: 'test'
+  ...
+# Subtest: 筛选最多检查前 64 项，防止无界输入
+ok 434 - 筛选最多检查前 64 项，防止无界输入
+  ---
+  duration_ms: 0.108958
+  type: 'test'
+  ...
+# Subtest: 输出项是独立标量副本，筛选和排序均不变异输入
+ok 435 - 输出项是独立标量副本，筛选和排序均不变异输入
+  ---
+  duration_ms: 0.180959
+  type: 'test'
+  ...
+# Subtest: 自动模式不用 Spark 专项 5 小时额度补位通用额度
+ok 436 - 自动模式不用 Spark 专项 5 小时额度补位通用额度
+  ---
+  duration_ms: 0.074417
+  type: 'test'
+  ...
+# Subtest: 通用额度只认精确 codex 编号，不用显示名称猜测
+ok 437 - 通用额度只认精确 codex 编号，不用显示名称猜测
+  ---
+  duration_ms: 0.075959
+  type: 'test'
+  ...
+# Subtest: 当前 Pro 只统计通用周额度，不把 Spark 双周期并入通用额度
+ok 438 - 当前 Pro 只统计通用周额度，不把 Spark 双周期并入通用额度
+  ---
+  duration_ms: 0.1865
+  type: 'test'
+  ...
+# Subtest: Plus 通用额度池返回 300 和 10080 分钟时识别为 5 小时与周额度
+ok 439 - Plus 通用额度池返回 300 和 10080 分钟时识别为 5 小时与周额度
+  ---
+  duration_ms: 0.072167
+  type: 'test'
+  ...
+# Subtest: 标准卡片手动选择周期时只展示所选一项，自动模式保留双周期
+ok 440 - 标准卡片手动选择周期时只展示所选一项，自动模式保留双周期
+  ---
+  duration_ms: 0.091417
+  type: 'test'
+  ...
+# Subtest: ready 模型向卡片提供可用重置机会数量，非法值不冒充为零
+ok 441 - ready 模型向卡片提供可用重置机会数量，非法值不冒充为零
+  ---
+  duration_ms: 0.084708
+  type: 'test'
+  ...
+# Subtest: 常驻额度按主次周期各取一个可靠代表值，不显示模型内部名称
+ok 442 - 常驻额度按主次周期各取一个可靠代表值，不显示模型内部名称
+  ---
+  duration_ms: 0.070959
+  type: 'test'
+  ...
+# Subtest: 只有服务端返回的周窗口时直接以周额度为主，不捏造五小时窗口
+ok 443 - 只有服务端返回的周窗口时直接以周额度为主，不捏造五小时窗口
+  ---
+  duration_ms: 0.068583
+  type: 'test'
+  ...
+# Subtest: Spark 专项窗口到期不得冒充通用额度的重置状态
+ok 444 - Spark 专项窗口到期不得冒充通用额度的重置状态
+  ---
+  duration_ms: 0.053334
+  type: 'test'
+  ...
+# Subtest: 手动周期缺失不回退，自动无有效数据时明确为 empty
+ok 445 - 手动周期缺失不回退，自动无有效数据时明确为 empty
+  ---
+  duration_ms: 0.068792
+  type: 'test'
+  ...
+# Subtest: 所选周期的重置时间已到时等待更新，不猜测新比例
+ok 446 - 所选周期的重置时间已到时等待更新，不猜测新比例
+  ---
+  duration_ms: 0.066416
+  type: 'test'
+  ...
+# Subtest: now 允许为 0，但 resetsAt 0 和负零必须丢弃且不触发等待更新
+ok 447 - now 允许为 0，但 resetsAt 0 和负零必须丢弃且不触发等待更新
+  ---
+  duration_ms: 0.063
+  type: 'test'
+  ...
+# Subtest: stale 明确标记旧数据，仅保留仍结构有效且未到重置时间的项
+ok 448 - stale 明确标记旧数据，仅保留仍结构有效且未到重置时间的项
+  ---
+  duration_ms: 0.089583
+  type: 'test'
+  ...
+# Subtest: stale 也尊重手动周期，不把其他周期旧数据当成所选周期
+ok 449 - stale 也尊重手动周期，不把其他周期旧数据当成所选周期
+  ---
+  duration_ms: 0.061167
+  type: 'test'
+  ...
+# Subtest: stale 有未重置旧值时保留，所选周期全部已重置时优先等待更新
+ok 450 - stale 有未重置旧值时保留，所选周期全部已重置时优先等待更新
+  ---
+  duration_ms: 0.081583
+  type: 'test'
+  ...
+# Subtest: 非连接状态原样传递且绝不携带额度项
+ok 451 - 非连接状态原样传递且绝不携带额度项
+  ---
+  duration_ms: 0.057
+  type: 'test'
+  ...
+# Subtest: 未知、HTML 或非字符串连接状态统一安全降级为 disconnected
+ok 452 - 未知、HTML 或非字符串连接状态统一安全降级为 disconnected
+  ---
+  duration_ms: 0.047291
+  type: 'test'
+  ...
+# Subtest: 只有 enabled 明确为 true 才允许解释已连接额度
+ok 453 - 只有 enabled 明确为 true 才允许解释已连接额度
+  ---
+  duration_ms: 0.050667
+  type: 'test'
+  ...
+# Subtest: enabled false 优先于所有已知 quota 状态，统一返回 disabled
+ok 454 - enabled false 优先于所有已知 quota 状态，统一返回 disabled
+  ---
+  duration_ms: 0.048833
+  type: 'test'
+  ...
+# Subtest: 已连接额度的 windows、stale 和 now 必须结构完整
+ok 455 - 已连接额度的 windows、stale 和 now 必须结构完整
+  ---
+  duration_ms: 0.100208
+  type: 'test'
+  ...
+# Subtest: 已知非连接状态原样返回，不要求 windows、stale 或有效 now
+ok 456 - 已知非连接状态原样返回，不要求 windows、stale 或有效 now
+  ---
+  duration_ms: 0.044125
+  type: 'test'
+  ...
+# Subtest: 详情观察时间与额度更新时间独立，陈旧快照保留真实时间，无效或未来时间未知
+ok 457 - 详情观察时间与额度更新时间独立，陈旧快照保留真实时间，无效或未来时间未知
+  ---
+  duration_ms: 0.946041
+  type: 'test'
+  ...
+# Subtest: 可用机会只复用已成立的连续预测速率，不更改原始机会或历史
+ok 458 - 可用机会只复用已成立的连续预测速率，不更改原始机会或历史
+  ---
+  duration_ms: 0.184125
+  type: 'test'
+  ...
+# Subtest: 机会估值仅覆盖选中周期内的未来可用 Codex 机会，不跨重置且不估已用或过期
+ok 459 - 机会估值仅覆盖选中周期内的未来可用 Codex 机会，不跨重置且不估已用或过期
+  ---
+  duration_ms: 0.1685
+  type: 'test'
+  ...
+# Subtest: 明确零机会、未知列表或空列表不产生估值，零机会也不改变原有趋势预测
+ok 460 - 明确零机会、未知列表或空列表不产生估值，零机会也不改变原有趋势预测
+  ---
+  duration_ms: 0.13925
+  type: 'test'
+  ...
+# Subtest: 机会估值不放宽快照新鲜度、连续跨度、断档、校正、匹配周期与最新值门槛
+ok 461 - 机会估值不放宽快照新鲜度、连续跨度、断档、校正、匹配周期与最新值门槛
+  ---
+  duration_ms: 0.502083
+  type: 'test'
+  ...
+# Subtest: 已成立的零消耗预测保留当前余额，耗尽估值限制为0且不超过100
+ok 462 - 已成立的零消耗预测保留当前余额，耗尽估值限制为0且不超过100
+  ---
+  duration_ms: 0.15275
+  type: 'test'
+  ...
+# Subtest: 估值采用所选5小时或周周期的独立速率，无周预测依据时不借用5小时速率
+ok 463 - 估值采用所选5小时或周周期的独立速率，无周预测依据时不借用5小时速率
+  ---
+  duration_ms: 0.920417
+  type: 'test'
+  ...
+# Subtest: 导入和构造零探测；只在start探测8个固定安装路径
+ok 464 - 导入和构造零探测；只在start探测8个固定安装路径
+  ---
+  duration_ms: 6.260125
+  type: 'test'
+  ...
+# Subtest: 兼容当前 ChatGPT.app 内置 Codex CLI 路径
+ok 465 - 兼容当前 ChatGPT.app 内置 Codex CLI 路径
+  ---
+  duration_ms: 1.38875
+  type: 'test'
+  ...
+# Subtest: 历史传输缺失时原有四个只读方法与参数保持，额度仍可用
+ok 466 - 历史传输缺失时原有四个只读方法与参数保持，额度仍可用
+  ---
+  duration_ms: 2.029209
+  type: 'test'
+  ...
+# Subtest: 新发现任务用只读元数据分页定位，不受最近20条限制且不泄露正文
+ok 467 - 新发现任务用只读元数据分页定位，不受最近20条限制且不泄露正文
+  ---
+  duration_ms: 0.667292
+  type: 'test'
+  ...
+# Subtest: 账号计划升级不改变身份hash；明确未登录才返回null身份
+ok 468 - 账号计划升级不改变身份hash；明确未登录才返回null身份
+  ---
+  duration_ms: 0.411
+  type: 'test'
+  ...
+# Subtest: 成功确认apiKey账号时返回安全unsupported结果，不读取或输出密钥身份
+ok 469 - 成功确认apiKey账号时返回安全unsupported结果，不读取或输出密钥身份
+  ---
+  duration_ms: 0.524042
+  type: 'test'
+  ...
+# Subtest: 成功确认futureAccountType账号时返回安全unsupported结果，不读取或输出密钥身份
+ok 470 - 成功确认futureAccountType账号时返回安全unsupported结果，不读取或输出密钥身份
+  ---
+  duration_ms: 0.2775
+  type: 'test'
+  ...
+# Subtest: 损坏或不完整的账号响应保持读取错误，不伪造确认的账号类型变化
+ok 471 - 损坏或不完整的账号响应保持读取错误，不伪造确认的账号类型变化
+  ---
+  duration_ms: 0.948416
+  type: 'test'
+  ...
+# Subtest: 真实子进程分片JSONL及多行响应被正确解析，stderr不输出
+ok 472 - 真实子进程分片JSONL及多行响应被正确解析，stderr不输出
+  ---
+  duration_ms: 35.187791
+  type: 'test'
+  ...
+# Subtest: RPC错误 -32601 只返回固定码 UNSUPPORTED
+ok 473 - RPC错误 -32601 只返回固定码 UNSUPPORTED
+  ---
+  duration_ms: 0.338042
+  type: 'test'
+  ...
+# Subtest: RPC错误 401 只返回固定码 UNAUTHENTICATED
+ok 474 - RPC错误 401 只返回固定码 UNAUTHENTICATED
+  ---
+  duration_ms: 0.114416
+  type: 'test'
+  ...
+# Subtest: RPC错误 500 只返回固定码 DISCONNECTED
+ok 475 - RPC错误 500 只返回固定码 DISCONNECTED
+  ---
+  duration_ms: 0.085875
+  type: 'test'
+  ...
+# Subtest: 请求超时有界并拒绝多余并发请求
+ok 476 - 请求超时有界并拒绝多余并发请求
+  ---
+  duration_ms: 21.286625
+  type: 'test'
+  ...
+# Subtest: 非法JSON/过大行关闭自己进程（10字节）
+ok 477 - 非法JSON/过大行关闭自己进程（10字节）
+  ---
+  duration_ms: 0.517209
+  type: 'test'
+  ...
+# Subtest: 非法JSON/过大行关闭自己进程（18字节）
+ok 478 - 非法JSON/过大行关闭自己进程（18字节）
+  ---
+  duration_ms: 0.458834
+  type: 'test'
+  ...
+# Subtest: 非法JSON/过大行关闭自己进程（3字节）
+ok 479 - 非法JSON/过大行关闭自己进程（3字节）
+  ---
+  duration_ms: 0.309125
+  type: 'test'
+  ...
+# Subtest: 非法JSON/过大行关闭自己进程（1025字节）
+ok 480 - 非法JSON/过大行关闭自己进程（1025字节）
+  ---
+  duration_ms: 0.492542
+  type: 'test'
+  ...
+# Subtest: close拒绝在途请求、移除监听，只终止自己进程并忽略晚到响应
+ok 481 - close拒绝在途请求、移除监听，只终止自己进程并忽略晚到响应
+  ---
+  duration_ms: 0.421334
+  type: 'test'
+  ...
+# Subtest: 关闭发生在安装探测未结束时，不得后来创建进程
+ok 482 - 关闭发生在安装探测未结束时，不得后来创建进程
+  ---
+  duration_ms: 0.142583
+  type: 'test'
+  ...
+# Subtest: 关闭与进程创建失败同时发生时，迟到原生error被安全收尾
+ok 483 - 关闭与进程创建失败同时发生时，迟到原生error被安全收尾
+  ---
+  duration_ms: 1.8245
+  type: 'test'
+  ...
+# Subtest: listThreads 在移除 cwd 前过滤球球专用 workspace，外部任务正常返回
+ok 484 - listThreads 在移除 cwd 前过滤球球专用 workspace，外部任务正常返回
+  ---
+  duration_ms: 0.422083
+  type: 'test'
+  ...
+# Subtest: findThread 在移除 cwd 前过滤球球专用 workspace，外部任务正常返回
+ok 485 - findThread 在移除 cwd 前过滤球球专用 workspace，外部任务正常返回
+  ---
+  duration_ms: 0.398875
+  type: 'test'
+  ...
+# Subtest: 本地额度历史仅扫描当前账户周期一次，重置秒级抖动不重扫，换账户重新读取
+ok 486 - 本地额度历史仅扫描当前账户周期一次，重置秒级抖动不重扫，换账户重新读取
+  ---
+  duration_ms: 0.82225
+  type: 'test'
+  ...
+# Subtest: 本地历史迟到结果不能跨账户；读取失败和缺失工作区身份不影响实时额度
+ok 487 - 本地历史迟到结果不能跨账户；读取失败和缺失工作区身份不影响实时额度
+  ---
+  duration_ms: 1.843792
+  type: 'test'
+  ...
+# Subtest: 账户历史只GET固定官方路径、瞬时认证、分页去重并缓存，零可用仍展示获得和使用事件
+ok 488 - 账户历史只GET固定官方路径、瞬时认证、分页去重并缓存，零可用仍展示获得和使用事件
+  ---
+  duration_ms: 13.497167
+  type: 'test'
+  ...
+# Subtest: 账户history实际wire granted/used及ISO微秒结构完整投影为ready四条
+ok 489 - 账户history实际wire granted/used及ISO微秒结构完整投影为ready四条
+  ---
+  duration_ms: 0.804208
+  type: 'test'
+  ...
+# Subtest: 不支持auth、401与超时保持额度成功，历史未同步不能当作成功空记录
+ok 490 - 不支持auth、401与超时保持额度成功，历史未同步不能当作成功空记录
+  ---
+  duration_ms: 20.7685
+  type: 'test'
+  ...
+# Subtest: 历史分页重复cursor、10页和200事件上限保留partial且不无限请求
+ok 491 - 历史分页重复cursor、10页和200事件上限保留partial且不无限请求
+  ---
+  duration_ms: 2.9915
+  type: 'test'
+  ...
+# Subtest: 历史第二页失败保留已读取部分，首次明确空结果才是ready零记录
+ok 492 - 历史第二页失败保留已读取部分，首次明确空结果才是ready零记录
+  ---
+  duration_ms: 0.9355
+  type: 'test'
+  ...
+# Subtest: 重定向、非固定backendOrigin和过大/畸形历史响应不发送跨域凭据或影响额度
+ok 493 - 重定向、非固定backendOrigin和过大/畸形历史响应不发送跨域凭据或影响额度
+  ---
+  duration_ms: 1.113375
+  type: 'test'
+  ...
+# Subtest: 账户切换与close立即丢弃在途历史，工作区切换清除缓存且不串记录
+ok 494 - 账户切换与close立即丢弃在途历史，工作区切换清除缓存且不串记录
+  ---
+  duration_ms: 0.78925
+  type: 'test'
+  ...
+# Subtest: bearer中的账户与workspaceRouting不一致时不请求历史
+ok 495 - bearer中的账户与workspaceRouting不一致时不请求历史
+  ---
+  duration_ms: 0.50125
+  type: 'test'
+  ...
+# Subtest: token profile email与account/read不匹配拒绝历史，额度保持可用
+ok 496 - token profile email与account/read不匹配拒绝历史，额度保持可用
+  ---
+  duration_ms: 0.285417
+  type: 'test'
+  ...
+# Subtest: 旧CLI无workspaceRouting/email claim时用前后account/read核身份，跨账户迟到事件不进入快照
+ok 497 - 旧CLI无workspaceRouting/email claim时用前后account/read核身份，跨账户迟到事件不进入快照
+  ---
+  duration_ms: 0.6695
+  type: 'test'
+  ...
+# Subtest: 账户重置历史只保留事件标量，获赠和使用独立，未知/畸形不伪造零历史
+ok 498 - 账户重置历史只保留事件标量，获赠和使用独立，未知/畸形不伪造零历史
+  ---
+  duration_ms: 2.38925
+  type: 'test'
+  ...
+# Subtest: 账户HTTP真实used事件映射为内部redeemed，ISO微秒保留毫秒，未知kind仍partial
+ok 499 - 账户HTTP真实used事件映射为内部redeemed，ISO微秒保留毫秒，未知kind仍partial
+  ---
+  duration_ms: 0.207791
+  type: 'test'
+  ...
+# Subtest: 额度按真实窗口计算剩余比例并统一为毫秒
+ok 500 - 额度按真实窗口计算剩余比例并统一为毫秒
+  ---
+  duration_ms: 0.218292
+  type: 'test'
+  ...
+# Subtest: 旧版单额度池未返回编号时明确归为通用 Codex 额度
+ok 501 - 旧版单额度池未返回编号时明确归为通用 Codex 额度
+  ---
+  duration_ms: 0.104667
+  type: 'test'
+  ...
+# Subtest: 额度保留重置机会数量，畸形明细与任意附加字段不传出
+ok 502 - 额度保留重置机会数量，畸形明细与任意附加字段不传出
+  ---
+  duration_ms: 0.297541
+  type: 'test'
+  ...
+# Subtest: 只从通用 Codex 池读取点数字符串，不限定套餐，未知不当零，重置机会独立
+ok 503 - 只从通用 Codex 池读取点数字符串，不限定套餐，未知不当零，重置机会独立
+  ---
+  duration_ms: 0.407292
+  type: 'test'
+  ...
+# Subtest: 优先多类额度，不重复旧rateLimits；同周期的主次窗口仍有独立键
+ok 504 - 优先多类额度，不重复旧rateLimits；同周期的主次窗口仍有独立键
+  ---
+  duration_ms: 0.109541
+  type: 'test'
+  ...
+# Subtest: 额度 usedPercent 非法值 -1 标记未知
+ok 505 - 额度 usedPercent 非法值 -1 标记未知
+  ---
+  duration_ms: 0.055459
+  type: 'test'
+  ...
+# Subtest: 额度 usedPercent 非法值 101 标记未知
+ok 506 - 额度 usedPercent 非法值 101 标记未知
+  ---
+  duration_ms: 0.04975
+  type: 'test'
+  ...
+# Subtest: 额度 usedPercent 非法值 85 标记未知
+ok 507 - 额度 usedPercent 非法值 85 标记未知
+  ---
+  duration_ms: 0.078083
+  type: 'test'
+  ...
+# Subtest: 额度 usedPercent 非法值 null 标记未知
+ok 508 - 额度 usedPercent 非法值 null 标记未知
+  ---
+  duration_ms: 0.050292
+  type: 'test'
+  ...
+# Subtest: 额度 usedPercent 非法值 NaN 标记未知
+ok 509 - 额度 usedPercent 非法值 NaN 标记未知
+  ---
+  duration_ms: 0.038584
+  type: 'test'
+  ...
+# Subtest: 额度 usedPercent 非法值 Infinity 标记未知
+ok 510 - 额度 usedPercent 非法值 Infinity 标记未知
+  ---
+  duration_ms: 0.029708
+  type: 'test'
+  ...
+# Subtest: 额度 windowDurationMins 非法值 -1 标记未知
+ok 511 - 额度 windowDurationMins 非法值 -1 标记未知
+  ---
+  duration_ms: 0.02825
+  type: 'test'
+  ...
+# Subtest: 额度 windowDurationMins 非法值 0 标记未知
+ok 512 - 额度 windowDurationMins 非法值 0 标记未知
+  ---
+  duration_ms: 0.026542
+  type: 'test'
+  ...
+# Subtest: 额度 windowDurationMins 非法值 1.5 标记未知
+ok 513 - 额度 windowDurationMins 非法值 1.5 标记未知
+  ---
+  duration_ms: 0.031583
+  type: 'test'
+  ...
+# Subtest: 额度 windowDurationMins 非法值 300 标记未知
+ok 514 - 额度 windowDurationMins 非法值 300 标记未知
+  ---
+  duration_ms: 0.048167
+  type: 'test'
+  ...
+# Subtest: 额度 windowDurationMins 非法值 null 标记未知
+ok 515 - 额度 windowDurationMins 非法值 null 标记未知
+  ---
+  duration_ms: 0.031375
+  type: 'test'
+  ...
+# Subtest: 额度 windowDurationMins 非法值 Infinity 标记未知
+ok 516 - 额度 windowDurationMins 非法值 Infinity 标记未知
+  ---
+  duration_ms: 0.02625
+  type: 'test'
+  ...
+# Subtest: 额度 resetsAt 非法值 -1 标记未知
+ok 517 - 额度 resetsAt 非法值 -1 标记未知
+  ---
+  duration_ms: 0.026791
+  type: 'test'
+  ...
+# Subtest: 额度 resetsAt 非法值 0 标记未知
+ok 518 - 额度 resetsAt 非法值 0 标记未知
+  ---
+  duration_ms: 0.024333
+  type: 'test'
+  ...
+# Subtest: 额度 resetsAt 非法值 2000000000 标记未知
+ok 519 - 额度 resetsAt 非法值 2000000000 标记未知
+  ---
+  duration_ms: 0.02475
+  type: 'test'
+  ...
+# Subtest: 额度 resetsAt 非法值 null 标记未知
+ok 520 - 额度 resetsAt 非法值 null 标记未知
+  ---
+  duration_ms: 0.0235
+  type: 'test'
+  ...
+# Subtest: 额度 resetsAt 非法值 NaN 标记未知
+ok 521 - 额度 resetsAt 非法值 NaN 标记未知
+  ---
+  duration_ms: 0.02375
+  type: 'test'
+  ...
+# Subtest: 额度 resetsAt 非法值 Infinity 标记未知
+ok 522 - 额度 resetsAt 非法值 Infinity 标记未知
+  ---
+  duration_ms: 0.023292
+  type: 'test'
+  ...
+# Subtest: 缺失额度不捏造默认五小时或每周额度
+ok 523 - 缺失额度不捏造默认五小时或每周额度
+  ---
+  duration_ms: 0.071125
+  type: 'test'
+  ...
+# Subtest: 规范化任务不保留正文、错误文本、目录或请求参数
+ok 524 - 规范化任务不保留正文、错误文本、目录或请求参数
+  ---
+  duration_ms: 0.296084
+  type: 'test'
+  ...
+# Subtest: 运行标志 active 正确映射，不误报结束
+ok 525 - 运行标志 active 正确映射，不误报结束
+  ---
+  duration_ms: 0.092125
+  type: 'test'
+  ...
+# Subtest: 运行标志 idle 正确映射，不误报结束
+ok 526 - 运行标志 idle 正确映射，不误报结束
+  ---
+  duration_ms: 0.036708
+  type: 'test'
+  ...
+# Subtest: 运行标志 notLoaded 正确映射，不误报结束
+ok 527 - 运行标志 notLoaded 正确映射，不误报结束
+  ---
+  duration_ms: 0.040083
+  type: 'test'
+  ...
+# Subtest: 运行标志 error 正确映射，不误报结束
+ok 528 - 运行标志 error 正确映射，不误报结束
+  ---
+  duration_ms: 0.038834
+  type: 'test'
+  ...
+# Subtest: waitingOnApproval 是等待状态
+ok 529 - waitingOnApproval 是等待状态
+  ---
+  duration_ms: 0.0555
+  type: 'test'
+  ...
+# Subtest: waitingOnUserInput 是等待状态
+ok 530 - waitingOnUserInput 是等待状态
+  ---
+  duration_ms: 0.036
+  type: 'test'
+  ...
+# Subtest: 最新轮次明确 completed 才报告该终态
+ok 531 - 最新轮次明确 completed 才报告该终态
+  ---
+  duration_ms: 0.07975
+  type: 'test'
+  ...
+# Subtest: 最新轮次明确 failed 才报告该终态
+ok 532 - 最新轮次明确 failed 才报告该终态
+  ---
+  duration_ms: 0.059791
+  type: 'test'
+  ...
+# Subtest: 最新轮次明确 interrupted 才报告该终态
+ok 533 - 最新轮次明确 interrupted 才报告该终态
+  ---
+  duration_ms: 0.047917
+  type: 'test'
+  ...
+# Subtest: canonical轮次按开始时间选最新，不依赖实体键顺序；不保留历史内容
+ok 534 - canonical轮次按开始时间选最新，不依赖实体键顺序；不保留历史内容
+  ---
+  duration_ms: 0.205125
+  type: 'test'
+  ...
+# Subtest: canonical本地tail轮次读取真实 inProgress，键不要求等于轮次ID
+ok 535 - canonical本地tail轮次读取真实 inProgress，键不要求等于轮次ID
+  ---
+  duration_ms: 0.072709
+  type: 'test'
+  ...
+# Subtest: canonical本地tail轮次读取真实 completed，键不要求等于轮次ID
+ok 536 - canonical本地tail轮次读取真实 completed，键不要求等于轮次ID
+  ---
+  duration_ms: 0.043583
+  type: 'test'
+  ...
+# Subtest: canonical本地tail轮次读取真实 failed，键不要求等于轮次ID
+ok 537 - canonical本地tail轮次读取真实 failed，键不要求等于轮次ID
+  ---
+  duration_ms: 0.034917
+  type: 'test'
+  ...
+# Subtest: canonical本地tail轮次读取真实 interrupted，键不要求等于轮次ID
+ok 538 - canonical本地tail轮次读取真实 interrupted，键不要求等于轮次ID
+  ---
+  duration_ms: 0.035791
+  type: 'test'
+  ...
+# Subtest: canonical混合持久化轮次和本地tail仍按时间排序，缺时间不猜测
+ok 539 - canonical混合持久化轮次和本地tail仍按时间排序，缺时间不猜测
+  ---
+  duration_ms: 0.073833
+  type: 'test'
+  ...
+# Subtest: canonical本地tail整体增量及状态增量可合并，轮次身份改变要求新快照
+ok 540 - canonical本地tail整体增量及状态增量可合并，轮次身份改变要求新快照
+  ---
+  duration_ms: 0.237625
+  type: 'test'
+  ...
+# Subtest: 未知新轮次不回退成旧轮次已完成，notLoaded压过旧终态
+ok 541 - 未知新轮次不回退成旧轮次已完成，notLoaded压过旧终态
+  ---
+  duration_ms: 0.064625
+  type: 'test'
+  ...
+# Subtest: canonical存在无法排序的轮次时不拿旧终态冒充最新任务已完成
+ok 542 - canonical存在无法排序的轮次时不拿旧终态冒充最新任务已完成
+  ---
+  duration_ms: 0.068625
+  type: 'test'
+  ...
+# Subtest: 排序不确定性不能被旧轮次状态或整体增量清除，只由完整有序快照解除
+ok 543 - 排序不确定性不能被旧轮次状态或整体增量清除，只由完整有序快照解除
+  ---
+  duration_ms: 0.271667
+  type: 'test'
+  ...
+# Subtest: 归档、远端或身份变化的增量必须重验范围，不能继续复用旧状态
+ok 544 - 归档、远端或身份变化的增量必须重验范围，不能继续复用旧状态
+  ---
+  duration_ms: 0.094
+  type: 'test'
+  ...
+# Subtest: runtime深层非状态字段丢弃，不把工具细节当成状态缺口
+ok 545 - runtime深层非状态字段丢弃，不把工具细节当成状态缺口
+  ---
+  duration_ms: 0.055667
+  type: 'test'
+  ...
+# Subtest: 运行中不因历史已完成或未知请求而误报完成或等待
+ok 546 - 运行中不因历史已完成或未知请求而误报完成或等待
+  ---
+  duration_ms: 0.210625
+  type: 'test'
+  ...
+# Subtest: 元数据排除归档、远端、子代理、非法ID；只取20条不引用预览作标题
+ok 547 - 元数据排除归档、远端、子代理、非法ID；只取20条不引用预览作标题
+  ---
+  duration_ms: 0.327625
+  type: 'test'
+  ...
+# Subtest: 普通任务来源 user 与客户端来源分别校验，不误排为内部子代理
+ok 548 - 普通任务来源 user 与客户端来源分别校验，不误排为内部子代理
+  ---
+  duration_ms: 0.067958
+  type: 'test'
+  ...
+# Subtest: 普通任务来源 agent_created_thread 与客户端来源分别校验，不误排为内部子代理
+ok 549 - 普通任务来源 agent_created_thread 与客户端来源分别校验，不误排为内部子代理
+  ---
+  duration_ms: 0.036542
+  type: 'test'
+  ...
+# Subtest: 普通任务来源 agent_forked_thread 与客户端来源分别校验，不误排为内部子代理
+ok 550 - 普通任务来源 agent_forked_thread 与客户端来源分别校验，不误排为内部子代理
+  ---
+  duration_ms: 0.031583
+  type: 'test'
+  ...
+# Subtest: 普通任务来源不能绕过内部子代理、未知来源及原有范围限制
+ok 551 - 普通任务来源不能绕过内部子代理、未知来源及原有范围限制
+  ---
+  duration_ms: 0.134125
+  type: 'test'
+  ...
+# Subtest: patch只合并当前轮次状态标量，其它正文丢弃
+ok 552 - patch只合并当前轮次状态标量，其它正文丢弃
+  ---
+  duration_ms: 0.087875
+  type: 'test'
+  ...
+# Subtest: 无法安全合并的轮次变更请求新快照，不猜测终态
+ok 553 - 无法安全合并的轮次变更请求新快照，不猜测终态
+  ---
+  duration_ms: 0.054917
+  type: 'test'
+  ...
+# Subtest: 正常canonical整条新turn添加或替换立即投影状态，不需要重新快照
+ok 554 - 正常canonical整条新turn添加或替换立即投影状态，不需要重新快照
+  ---
+  duration_ms: 1.362375
+  type: 'test'
+  ...
+# Subtest: legacy追加轮次保留正常状态连续性，替换旧轮次不抢最新轮次
+ok 555 - legacy追加轮次保留正常状态连续性，替换旧轮次不抢最新轮次
+  ---
+  duration_ms: 0.190917
+  type: 'test'
+  ...
+# Subtest: canonical全对象变化开始时间不明或轮次ID不符，仍保守重取快照
+ok 556 - canonical全对象变化开始时间不明或轮次ID不符，仍保守重取快照
+  ---
+  duration_ms: 0.094416
+  type: 'test'
+  ...
+# Subtest: canonical所有非状态深层变化直接丢弃，不重设基线或重拉历史
+ok 557 - canonical所有非状态深层变化直接丢弃，不重设基线或重拉历史
+  ---
+  duration_ms: 0.0945
+  type: 'test'
+  ...
+# Subtest: 审批请求索引增删只保留白名单method，可连续进入和解除等待
+ok 558 - 审批请求索引增删只保留白名单method，可连续进入和解除等待
+  ---
+  duration_ms: 0.826333
+  type: 'test'
+  ...
+# Subtest: 等待flag索引增删可连续更新，未知flag和请求方法不保留敏感值
+ok 559 - 等待flag索引增删可连续更新，未知flag和请求方法不保留敏感值
+  ---
+  duration_ms: 0.11725
+  type: 'test'
+  ...
+# Subtest: requests超限后收到完整空列表可独立恢复，不永久unknown
+ok 560 - requests超限后收到完整空列表可独立恢复，不永久unknown
+  ---
+  duration_ms: 0.189583
+  type: 'test'
+  ...
+# Subtest: activeFlags超限后收到完整空列表可独立恢复，不永久unknown
+ok 561 - activeFlags超限后收到完整空列表可独立恢复，不永久unknown
+  ---
+  duration_ms: 0.087708
+  type: 'test'
+  ...
+# Subtest: 先恢复requests不能清掉另一来源仍超限的unknown
+ok 562 - 先恢复requests不能清掉另一来源仍超限的unknown
+  ---
+  duration_ms: 0.094417
+  type: 'test'
+  ...
+# Subtest: 先恢复activeFlags不能清掉另一来源仍超限的unknown
+ok 563 - 先恢复activeFlags不能清掉另一来源仍超限的unknown
+  ---
+  duration_ms: 0.063791
+  type: 'test'
+  ...
+# Subtest: 完整runtime替换只重算flag超限，不清掉requests超限
+ok 564 - 完整runtime替换只重算flag超限，不清掉requests超限
+  ---
+  duration_ms: 0.086083
+  type: 'test'
+  ...
+# Subtest: 采样只处理已确认账号的启用、新鲜数据；重复观察不产生写盘
+ok 565 - 采样只处理已确认账号的启用、新鲜数据；重复观察不产生写盘
+  ---
+  duration_ms: 6.029166
+  type: 'test'
+  ...
+# Subtest: 账号与真实周期隔离，余额回升/大跳变和长断档保留旧采样
+ok 566 - 账号与真实周期隔离，余额回升/大跳变和长断档保留旧采样
+  ---
+  duration_ms: 0.595625
+  type: 'test'
+  ...
+# Subtest: 关闭更新后重开仍保留同周历史，秒级重置波动不产生新周期
+ok 567 - 关闭更新后重开仍保留同周历史，秒级重置波动不产生新周期
+  ---
+  duration_ms: 10.350959
+  type: 'test'
+  ...
+# Subtest: 已有秒级重复周期加载时合并、排序并去重合法样本
+ok 568 - 已有秒级重复周期加载时合并、排序并去重合法样本
+  ---
+  duration_ms: 1.048417
+  type: 'test'
+  ...
+# Subtest: 日志采样仅导入确认账户的可信当前周期，同时间本地优先、重复导入不写盘
+ok 569 - 日志采样仅导入确认账户的可信当前周期，同时间本地优先、重复导入不写盘
+  ---
+  duration_ms: 1.70275
+  type: 'test'
+  ...
+# Subtest: 5h预测要求连续采样跨度10分钟，stale/不足/跨重置不估计
+ok 570 - 5h预测要求连续采样跨度10分钟，stale/不足/跨重置不估计
+  ---
+  duration_ms: 0.659167
+  type: 'test'
+  ...
+# Subtest: 周周期满1小时初步预估、满24小时参考预估，6000上限保留整周
+ok 571 - 周周期满1小时初步预估、满24小时参考预估，6000上限保留整周
+  ---
+  duration_ms: 113.195583
+  type: 'test'
+  ...
+# Subtest: 周额度至少3点且跨度满1小时才初步预估，无下降不推算
+ok 572 - 周额度至少3点且跨度满1小时才初步预估，无下降不推算
+  ---
+  duration_ms: 0.277916
+  type: 'test'
+  ...
+# Subtest: 旧断档/余额回升/骤降不会阻止恢复后的连续预测，也不会跨边界外推
+ok 573 - 旧断档/余额回升/骤降不会阻止恢复后的连续预测，也不会跨边界外推
+  ---
+  duration_ms: 0.496625
+  type: 'test'
+  ...
+# Subtest: 周额度断档保留真实端点作参考预估，5h仍要求连续记录
+ok 574 - 周额度断档保留真实端点作参考预估，5h仍要求连续记录
+  ---
+  duration_ms: 0.194125
+  type: 'test'
+  ...
+# Subtest: 周额度用本周期实际经过时间预估，不被48小时窗口截短
+ok 575 - 周额度用本周期实际经过时间预估，不被48小时窗口截短
+  ---
+  duration_ms: 0.262625
+  type: 'test'
+  ...
+# Subtest: 周额度预估不跨余额校正和已知使用重置，满1小时后可恢复
+ok 576 - 周额度预估不跨余额校正和已知使用重置，满1小时后可恢复
+  ---
+  duration_ms: 0.297916
+  type: 'test'
+  ...
+# Subtest: 与使用重置同时的采样不作为重置后的预估锚点
+ok 577 - 与使用重置同时的采样不作为重置后的预估锚点
+  ---
+  duration_ms: 0.081042
+  type: 'test'
+  ...
+# Subtest: 周额度已恢复的短暂1百分点回跳不重启计时，原始历史与5小时规则保持
+ok 578 - 周额度已恢复的短暂1百分点回跳不重启计时，原始历史与5小时规则保持
+  ---
+  duration_ms: 0.144833
+  type: 'test'
+  ...
+# Subtest: 周额度尚未恢复、持续回升、超过1百分点和慢恢复仍按校正边界等待
+ok 579 - 周额度尚未恢复、持续回升、超过1百分点和慢恢复仍按校正边界等待
+  ---
+  duration_ms: 0.207709
+  type: 'test'
+  ...
+# Subtest: 周额度短暂回跳不能越过已知重置或其他周期补齐依据
+ok 580 - 周额度短暂回跳不能越过已知重置或其他周期补齐依据
+  ---
+  duration_ms: 0.21425
+  type: 'test'
+  ...
+# Subtest: 周额度短暂回跳的参考预估在历史保存和重启读取后保持
+ok 581 - 周额度短暂回跳的参考预估在历史保存和重启读取后保持
+  ---
+  duration_ms: 13.317709
+  type: 'test'
+  ...
+# Subtest: 重置数量0与未知、null与空明细、返回部分和真实到期/使用严格区分
+ok 582 - 重置数量0与未知、null与空明细、返回部分和真实到期/使用严格区分
+  ---
+  duration_ms: 0.595917
+  type: 'test'
+  ...
+# Subtest: 账户事件不混入本机终态缓存，未同步和禁用不冒充账户历史0
+ok 583 - 账户事件不混入本机终态缓存，未同步和禁用不冒充账户历史0
+  ---
+  duration_ms: 0.192166
+  type: 'test'
+  ...
+# Subtest: 可信采样可区分较充裕、刚够和早于重置，不把能撑到重置当记录不足
+ok 584 - 可信采样可区分较充裕、刚够和早于重置，不把能撑到重置当记录不足
+  ---
+  duration_ms: 0.169667
+  type: 'test'
+  ...
+# Subtest: 详情数字周期选择保留真实双周期并绘制所选周期，不误用5小时记录
+ok 585 - 详情数字周期选择保留真实双周期并绘制所选周期，不误用5小时记录
+  ---
+  duration_ms: 0.134292
+  type: 'test'
+  ...
+# Subtest: 持久化最多四个账号，写盘失败只报告固定错误码，不阻断观察
+ok 586 - 持久化最多四个账号，写盘失败只报告固定错误码，不阻断观察
+  ---
+  duration_ms: 2.131417
+  type: 'test'
+  ...
+# Subtest: 仅新观察的终态加入待查看；启动历史不加入，打开后标读不删任务且读态可恢复
+ok 587 - 仅新观察的终态加入待查看；启动历史不加入，打开后标读不删任务且读态可恢复
+  ---
+  duration_ms: 18.410875
+  type: 'test'
+  ...
+# Subtest: 节奏仅比较真实周期剩余比例，断线未知，周日期跨年补年份
+ok 588 - 节奏仅比较真实周期剩余比例，断线未知，周日期跨年补年份
+  ---
+  duration_ms: 0.131625
+  type: 'test'
+  ...
+# Subtest: 全部已读一次持久化，保留任务及结果记录，账号隔离且后续新轮次仍待查看
+ok 589 - 全部已读一次持久化，保留任务及结果记录，账号隔离且后续新轮次仍待查看
+  ---
+  duration_ms: 9.514333
+  type: 'test'
+  ...
+# Subtest: 标读写盘失败回滚本机标记，不伪装清空，重试后读态可恢复
+ok 590 - 标读写盘失败回滚本机标记，不伪装清空，重试后读态可恢复
+  ---
+  duration_ms: 2.238583
+  type: 'test'
+  ...
+# Subtest: v20 单双周期保留真实值；全局机会仅一处，未知数量不显示0，按钮不切换收起
+ok 591 - v20 单双周期保留真实值；全局机会仅一处，未知数量不显示0，按钮不切换收起
+  ---
+  duration_ms: 10.597208
+  type: 'test'
+  ...
+# Subtest: 重置未知与明确0区分，历史默认折叠且空态不按count造行
+ok 592 - 重置未知与明确0区分，历史默认折叠且空态不按count造行
+  ---
+  duration_ms: 2.205625
+  type: 'test'
+  ...
+# Subtest: 到期时钟只使用范围内未过期可用明细，近邻合组且当前余额不冒充到期预测
+ok 593 - 到期时钟只使用范围内未过期可用明细，近邻合组且当前余额不冒充到期预测
+  ---
+  duration_ms: 10.438
+  type: 'test'
+  ...
+# Subtest: 账户过去30天事件与本机过期观察独立；查询失败/partial不冒充零历史
+ok 594 - 账户过去30天事件与本机过期观察独立；查询失败/partial不冒充零历史
+  ---
+  duration_ms: 1.394292
+  type: 'test'
+  ...
+# Subtest: 趋势只画已采样数据；单周期无切换，双周期切换传真实分钟数，预测不足显示无法预估
+ok 595 - 趋势只画已采样数据；单周期无切换，双周期切换传真实分钟数，预测不足显示无法预估
+  ---
+  duration_ms: 4.3245
+  type: 'test'
+  ...
+# Subtest: 周额度参考预估明确标注依据，普通5h预估标签保留
+ok 596 - 周额度参考预估明确标注依据，普通5h预估标签保留
+  ---
+  duration_ms: 1.316709
+  type: 'test'
+  ...
+# Subtest: 额度图表在断档处仅虚线连接已知端点，余额校正和骤降仍断开，填色不跨边界
+ok 597 - 额度图表在断档处仅虚线连接已知端点，余额校正和骤降仍断开，填色不跨边界
+  ---
+  duration_ms: 1.317
+  type: 'test'
+  ...
+# Subtest: 日用量的大幅下降修正不误标为剩余额度增加
+ok 598 - 日用量的大幅下降修正不误标为剩余额度增加
+  ---
+  duration_ms: 1.090583
+  type: 'test'
+  ...
+# Subtest: 5h和周趋势的缺记录虚线只连接观测两端，长断档无填充也不延伸到未来
+ok 599 - 5h和周趋势的缺记录虚线只连接观测两端，长断档无填充也不延伸到未来
+  ---
+  duration_ms: 2.551
+  type: 'test'
+  ...
+# Subtest: 五分钟边界使用虚线；余额回升与25点修正即使伴随缺记录也不桥接
+ok 600 - 五分钟边界使用虚线；余额回升与25点修正即使伴随缺记录也不桥接
+  ---
+  duration_ms: 1.985542
+  type: 'test'
+  ...
+# Subtest: 待查看只通过打开具体会话导航；主题、返回与Escape调用对应桥接
+ok 601 - 待查看只通过打开具体会话导航；主题、返回与Escape调用对应桥接
+  ---
+  duration_ms: 2.642291
+  type: 'test'
+  ...
+# Subtest: 清除未看仅在非空结果页显示；等待真实确认，不重复提交，失败保留列表且可重试
+ok 602 - 清除未看仅在非空结果页显示；等待真实确认，不重复提交，失败保留列表且可重试
+  ---
+  duration_ms: 1.416708
+  type: 'test'
+  ...
+# Subtest: 清除未看 IPC 只接受当前可见结果窗口主框架及当前连接代次
+ok 603 - 清除未看 IPC 只接受当前可见结果窗口主框架及当前连接代次
+  ---
+  duration_ms: 1.114625
+  type: 'test'
+  ...
+# Subtest: v20 原生验收只用合成数据，比例与重置剩余时间一致且不虚构缺失周期
+ok 604 - v20 原生验收只用合成数据，比例与重置剩余时间一致且不虚构缺失周期
+  ---
+  duration_ms: 4.010125
+  type: 'test'
+  ...
+# Subtest: v20 可见布局检查会拒绝旧尺寸、裁切与误把周期比例叫余额
+ok 605 - v20 可见布局检查会拒绝旧尺寸、裁切与误把周期比例叫余额
+  ---
+  duration_ms: 1.069083
+  type: 'test'
+  ...
+# Subtest: native 四边检查拒绝内缩、高度差、透明带和系统黑边，允许完整玻璃底层及1px绘制舍入
+ok 606 - native 四边检查拒绝内缩、高度差、透明带和系统黑边，允许完整玻璃底层及1px绘制舍入
+  ---
+  duration_ms: 0.651083
+  type: 'test'
+  ...
+# Subtest: 收起卡像素采样按真实流光壳定位，允许守护透明留白但拒绝卡面透明缺口
+ok 607 - 收起卡像素采样按真实流光壳定位，允许守护透明留白但拒绝卡面透明缺口
+  ---
+  duration_ms: 5.407375
+  type: 'test'
+  ...
+# Subtest: R2 打包矩阵同时保留任务与结果空态、单周/双周期、精确长数余额
+ok 608 - R2 打包矩阵同时保留任务与结果空态、单周/双周期、精确长数余额
+  ---
+  duration_ms: 1.837708
+  type: 'test'
+  ...
+# Subtest: 历史折叠时仅其首个 summary 可见，不把仍有 rect 的隐藏表格算作裁切
+ok 609 - 历史折叠时仅其首个 summary 可见，不把仍有 rect 的隐藏表格算作裁切
+  ---
+  duration_ms: 0.191542
+  type: 'test'
+  ...
+# Subtest: 色弱对比采样包含不透明渐变最弱端点和半透明角标底色
+ok 610 - 色弱对比采样包含不透明渐变最弱端点和半透明角标底色
+  ---
+  duration_ms: 0.261792
+  type: 'test'
+  ...
+# Subtest: 真实4字节LE帧支持每字节拆包、多帧与中文，不缓存已完成帧
+ok 611 - 真实4字节LE帧支持每字节拆包、多帧与中文，不缓存已完成帧
+  ---
+  duration_ms: 8.389208
+  type: 'test'
+  ...
+# Subtest: 非法JSON/UTF8/空帧(5字节)终止解析且不回传原文
+ok 612 - 非法JSON/UTF8/空帧(5字节)终止解析且不回传原文
+  ---
+  duration_ms: 0.153417
+  type: 'test'
+  ...
+# Subtest: 非法JSON/UTF8/空帧(2字节)终止解析且不回传原文
+ok 613 - 非法JSON/UTF8/空帧(2字节)终止解析且不回传原文
+  ---
+  duration_ms: 0.167667
+  type: 'test'
+  ...
+# Subtest: 非法JSON/UTF8/空帧(1字节)终止解析且不回传原文
+ok 614 - 非法JSON/UTF8/空帧(1字节)终止解析且不回传原文
+  ---
+  duration_ms: 0.113667
+  type: 'test'
+  ...
+# Subtest: 非法JSON/UTF8/空帧(0字节)终止解析且不回传原文
+ok 615 - 非法JSON/UTF8/空帧(0字节)终止解析且不回传原文
+  ---
+  duration_ms: 0.0835
+  type: 'test'
+  ...
+# Subtest: 大于16MB帧在只有头部时就拒绝；原型污染JSON不污染对象
+ok 616 - 大于16MB帧在只有头部时就拒绝；原型污染JSON不污染对象
+  ---
+  duration_ms: 0.347542
+  type: 'test'
+  ...
+# Subtest: 构造零I/O，握手完成无snapshot不能报告任务已连接
+ok 617 - 构造零I/O，握手完成无snapshot不能报告任务已连接
+  ---
+  duration_ms: 2.563792
+  type: 'test'
+  ...
+# Subtest: 不安全socket拒绝连接：uid
+ok 618 - 不安全socket拒绝连接：uid
+  ---
+  duration_ms: 0.314209
+  type: 'test'
+  ...
+# Subtest: 不安全socket拒绝连接：mode
+ok 619 - 不安全socket拒绝连接：mode
+  ---
+  duration_ms: 0.107166
+  type: 'test'
+  ...
+# Subtest: 不安全socket拒绝连接：isSymbolicLink
+ok 620 - 不安全socket拒绝连接：isSymbolicLink
+  ---
+  duration_ms: 0.127792
+  type: 'test'
+  ...
+# Subtest: 不安全socket拒绝连接：isSocket
+ok 621 - 不安全socket拒绝连接：isSocket
+  ---
+  duration_ms: 0.080291
+  type: 'test'
+  ...
+# Subtest: 符号链接或可被别的用户写入的父目录也被拒绝
+ok 622 - 符号链接或可被别的用户写入的父目录也被拒绝
+  ---
+  duration_ms: 0.141042
+  type: 'test'
+  ...
+# Subtest: 不存在socket显示missing，不创建目录、socket或服务器
+ok 623 - 不存在socket显示missing，不创建目录、socket或服务器
+  ---
+  duration_ms: 0.230792
+  type: 'test'
+  ...
+# Subtest: 发现请求永远拒绝控制；外部following只能提示元数据核验
+ok 624 - 发现请求永远拒绝控制；外部following只能提示元数据核验
+  ---
+  duration_ms: 0.241583
+  type: 'test'
+  ...
+# Subtest: 仅订阅最多20个合规ID，移出的任务发removed且取消订阅
+ok 625 - 仅订阅最多20个合规ID，移出的任务发removed且取消订阅
+  ---
+  duration_ms: 0.7655
+  type: 'test'
+  ...
+# Subtest: 自家聊天从初始列表、追加和外部发现入口都不发送following
+ok 626 - 自家聊天从初始列表、追加和外部发现入口都不发送following
+  ---
+  duration_ms: 0.738208
+  type: 'test'
+  ...
+# Subtest: 已活跃且sticky的记录成为自家聊天后强制退订，后续刷新不重跟随
+ok 627 - 已活跃且sticky的记录成为自家聊天后强制退订，后续刷新不重跟随
+  ---
+  duration_ms: 0.428833
+  type: 'test'
+  ...
+# Subtest: 重请求快照前动态检查自家聊天，取消尚未完成的订阅
+ok 628 - 重请求快照前动态检查自家聊天，取消尚未完成的订阅
+  ---
+  duration_ms: 0.364042
+  type: 'test'
+  ...
+# Subtest: 分页核验通过的新任务可追加追踪，不被后续最近列表刷新移除
+ok 629 - 分页核验通过的新任务可追加追踪，不被后续最近列表刷新移除
+  ---
+  duration_ms: 0.154459
+  type: 'test'
+  ...
+# Subtest: 未知/远端/归档/子代理snapshot不能加入任务；正文永不离开连接
+ok 630 - 未知/远端/归档/子代理snapshot不能加入任务；正文永不离开连接
+  ---
+  duration_ms: 0.296334
+  type: 'test'
+  ...
+# Subtest: 连续patch更新当前轮次，丢掉正文；revision缺口改unknown并限频重拉
+ok 631 - 连续patch更新当前轮次，丢掉正文；revision缺口改unknown并限频重拉
+  ---
+  duration_ms: 0.309167
+  type: 'test'
+  ...
+# Subtest: 由Codex创建的普通任务快照及结束增量保留订阅（turn:one），正文仍不离开连接
+ok 632 - 由Codex创建的普通任务快照及结束增量保留订阅（turn:one），正文仍不离开连接
+  ---
+  duration_ms: 0.194208
+  type: 'test'
+  ...
+# Subtest: 由Codex创建的普通任务快照及结束增量保留订阅（tail:1:local:0），正文仍不离开连接
+ok 633 - 由Codex创建的普通任务快照及结束增量保留订阅（tail:1:local:0），正文仍不离开连接
+  ---
+  duration_ms: 0.344625
+  type: 'test'
+  ...
+# Subtest: 由Codex创建的普通任务快照及结束增量保留订阅（tail:0:local:019fae37-6bb8-7873-8873-14a6661bd1f3），正文仍不离开连接
+ok 634 - 由Codex创建的普通任务快照及结束增量保留订阅（tail:0:local:019fae37-6bb8-7873-8873-14a6661bd1f3），正文仍不离开连接
+  ---
+  duration_ms: 0.127958
+  type: 'test'
+  ...
+# Subtest: 周期元数据刷新不重新索取已有有效snapshot，也不重设任务基线
+ok 635 - 周期元数据刷新不重新索取已有有效snapshot，也不重设任务基线
+  ---
+  duration_ms: 0.695292
+  type: 'test'
+  ...
+# Subtest: 唯一可靠任务因revision-gap失效后，通道退出connected并等待新快照
+ok 636 - 唯一可靠任务因revision-gap失效后，通道退出connected并等待新快照
+  ---
+  duration_ms: 0.359208
+  type: 'test'
+  ...
+# Subtest: 唯一可靠任务因owner-change失效后，通道退出connected并等待新快照
+ok 637 - 唯一可靠任务因owner-change失效后，通道退出connected并等待新快照
+  ---
+  duration_ms: 0.225708
+  type: 'test'
+  ...
+# Subtest: 最近任务集合清空后，保持已连接且不等待不存在的snapshot
+ok 638 - 最近任务集合清空后，保持已连接且不等待不存在的snapshot
+  ---
+  duration_ms: 0.197542
+  type: 'test'
+  ...
+# Subtest: 空任务列表无需snapshot，连接保持健康；尚未读取列表时不提前报告已连接
+ok 639 - 空任务列表无需snapshot，连接保持健康；尚未读取列表时不提前报告已连接
+  ---
+  duration_ms: 30.301292
+  type: 'test'
+  ...
+# Subtest: 单个任务失效或移除不拖掉另一个仍有有效snapshot的连接
+ok 640 - 单个任务失效或移除不拖掉另一个仍有有效snapshot的连接
+  ---
+  duration_ms: 0.442917
+  type: 'test'
+  ...
+# Subtest: 正常新轮次开始和快速结束不重设基线，仍能收到本轮结束事件
+ok 641 - 正常新轮次开始和快速结束不重设基线，仍能收到本轮结束事件
+  ---
+  duration_ms: 0.314875
+  type: 'test'
+  ...
+# Subtest: 连续旧轮次增量不能把排序不明的快照变成完成，后续有序快照才恢复
+ok 642 - 连续旧轮次增量不能把排序不明的快照变成完成，后续有序快照才恢复
+  ---
+  duration_ms: 0.284041
+  type: 'test'
+  ...
+# Subtest: 进入与解除审批等待的增量不丢通知基线或请求额外快照
+ok 643 - 进入与解除审批等待的增量不丢通知基线或请求额外快照
+  ---
+  duration_ms: 0.373083
+  type: 'test'
+  ...
+# Subtest: close发生在socket连接之前，不发送握手、不接受迟到数据
+ok 644 - close发生在socket连接之前，不发送握手、不接受迟到数据
+  ---
+  duration_ms: 0.552917
+  type: 'test'
+  ...
+# Subtest: 有效来源的协议版本不兼容只返回固定unsupported，不误报完成
+ok 645 - 有效来源的协议版本不兼容只返回固定unsupported，不误报完成
+  ---
+  duration_ms: 0.197
+  type: 'test'
+  ...
+# Subtest: owner切换先unknown，新快照前不报完成；owner断连使全部unknown并断开
+ok 646 - owner切换先unknown，新快照前不报完成；owner断连使全部unknown并断开
+  ---
+  duration_ms: 0.201
+  type: 'test'
+  ...
+# Subtest: ipc reset清除任务状态，close后迟到包不产生回调
+ok 647 - ipc reset清除任务状态，close后迟到包不产生回调
+  ---
+  duration_ms: 0.163667
+  type: 'test'
+  ...
+# Subtest: 关闭时取消订阅写入失败不递归报错，也不产生迟到状态回调
+ok 648 - 关闭时取消订阅写入失败不递归报错，也不产生迟到状态回调
+  ---
+  duration_ms: 0.314791
+  type: 'test'
+  ...
+# Subtest: 巨大状态只隔离对应任务，保留其它可靠状态且本连接内不自动重拉巨包
+ok 649 - 巨大状态只隔离对应任务，保留其它可靠状态且本连接内不自动重拉巨包
+  ---
+  duration_ms: 0.901375
+  type: 'test'
+  ...
+# Subtest: 只有巨包没有有效snapshot时显示不可用，未订阅ID的大包不能猜测路由
+ok 650 - 只有巨包没有有效snapshot时显示不可用，未订阅ID的大包不能猜测路由
+  ---
+  duration_ms: 0.451667
+  type: 'test'
+  ...
+# Subtest: 握手及等待首个snapshot均有超时上限
+ok 651 - 握手及等待首个snapshot均有超时上限
+  ---
+  duration_ms: 51.788042
+  type: 'test'
+  ...
+# Subtest: 真实临时本机socket可拆包握手与快照，关闭后资源全释放
+ok 652 - 真实临时本机socket可拆包握手与快照，关闭后资源全释放
+  ---
+  duration_ms: 12.963375
+  type: 'test'
+  ...
+# Subtest: 纯文本清理会移除控制符和方向控制符并合并空白
+ok 653 - 纯文本清理会移除控制符和方向控制符并合并空白
+  ---
+  duration_ms: 0.762625
+  type: 'test'
+  ...
+# Subtest: 纯文本截断按 Unicode code point 保留 emoji 完整字符
+ok 654 - 纯文本截断按 Unicode code point 保留 emoji 完整字符
+  ---
+  duration_ms: 0.665125
+  type: 'test'
+  ...
+# Subtest: 纯文本超长时使用安全 fallback 并按上限截断
+ok 655 - 纯文本超长时使用安全 fallback 并按上限截断
+  ---
+  duration_ms: 0.14825
+  type: 'test'
+  ...
+# Subtest: 菜单文本转义和纯文本清理后的和号
+ok 656 - 菜单文本转义和纯文本清理后的和号
+  ---
+  duration_ms: 0.08075
+  type: 'test'
+  ...
+# Subtest: 提醒标题最多18个 Unicode 字符且过滤未命名兜底
+ok 657 - 提醒标题最多18个 Unicode 字符且过滤未命名兜底
+  ---
+  duration_ms: 0.18475
+  type: 'test'
+  ...
+# Subtest: 提醒标题忽略不可见格式字符判断可靠性但保留正常 emoji 序列
+ok 658 - 提醒标题忽略不可见格式字符判断可靠性但保留正常 emoji 序列
+  ---
+  duration_ms: 0.135334
+  type: 'test'
+  ...
+# Subtest: 超长不可见标题和带不可见后缀的未命名标题仍不可靠
+ok 659 - 超长不可见标题和带不可见后缀的未命名标题仍不可靠
+  ---
+  duration_ms: 0.078958
+  type: 'test'
+  ...
+# Subtest: 最终标题预览不可见或仍为占位时不返回自动省略号
+ok 660 - 最终标题预览不可见或仍为占位时不返回自动省略号
+  ---
+  duration_ms: 0.079708
+  type: 'test'
+  ...
+# Subtest: 关闭名称或无可靠名称时保持通用完成文案
+ok 661 - 关闭名称或无可靠名称时保持通用完成文案
+  ---
+  duration_ms: 0.093541
+  type: 'test'
+  ...
+# Subtest: 单任务开启名称时展示清理后的标题
+ok 662 - 单任务开启名称时展示清理后的标题
+  ---
+  duration_ms: 0.074709
+  type: 'test'
+  ...
+# Subtest: 多任务最多展示两个去重名称并保留真实任务数
+ok 663 - 多任务最多展示两个去重名称并保留真实任务数
+  ---
+  duration_ms: 0.049458
+  type: 'test'
+  ...
+# Subtest: 多任务名称过长时回退到一个名称加总数，再放不下时使用通用文案
+ok 664 - 多任务名称过长时回退到一个名称加总数，再放不下时使用通用文案
+  ---
+  duration_ms: 0.053459
+  type: 'test'
+  ...
+# Subtest: 无输入数组和非法 maximum 安全返回
+ok 665 - 无输入数组和非法 maximum 安全返回
+  ---
+  duration_ms: 0.039541
+  type: 'test'
+  ...
+# Subtest: 完成文案变体保留任务名称和合并数量，超长回退继续受48字限制
+ok 666 - 完成文案变体保留任务名称和合并数量，超长回退继续受48字限制
+  ---
+  duration_ms: 0.922708
+  type: 'test'
+  ...
+# Subtest: 非法完成文案变体回退旧文案
+ok 667 - 非法完成文案变体回退旧文案
+  ---
+  duration_ms: 0.089834
+  type: 'test'
+  ...
+# Subtest: 只回填当前工作区、当前周期真实额度百分比，活跃/归档去重且不带正文与tokens
+ok 668 - 只回填当前工作区、当前周期真实额度百分比，活跃/归档去重且不带正文与tokens
+  ---
+  duration_ms: 22.631916
+  type: 'test'
+  ...
+# Subtest: 账户缺失/中途变化、损坏行、其他limit和符号链接不混入记录
+ok 669 - 账户缺失/中途变化、损坏行、其他limit和符号链接不混入记录
+  ---
+  duration_ms: 10.424459
+  type: 'test'
+  ...
+# Subtest: 大日志只取有上限的末尾，跳过截断行仍读取真实采样
+ok 670 - 大日志只取有上限的末尾，跳过截断行仍读取真实采样
+  ---
+  duration_ms: 6.818375
+  type: 'test'
+  ...
+# Subtest: 只允许 loopback，拒绝远端、URL凭据、query token与fragment
+ok 671 - 只允许 loopback，拒绝远端、URL凭据、query token与fragment
+  ---
+  duration_ms: 1.778292
+  type: 'test'
+  ...
+# Subtest: 握手使用header，不跟随重定向；initialize后才发initialized且start幂等
+ok 672 - 握手使用header，不跟随重定向；initialize后才发initialized且start幂等
+  ---
+  duration_ms: 1.08325
+  type: 'test'
+  ...
+# Subtest: 并发响应按id匹配，通知和服务器请求不抢占pending响应
+ok 673 - 并发响应按id匹配，通知和服务器请求不抢占pending响应
+  ---
+  duration_ms: 3.551
+  type: 'test'
+  ...
+# Subtest: 显式服务器请求处理器返回结果；处理器异常返回固定错误，不泄漏内容
+ok 674 - 显式服务器请求处理器返回结果；处理器异常返回固定错误，不泄漏内容
+  ---
+  duration_ms: 1.195333
+  type: 'test'
+  ...
+# Subtest: 连接超时和initialize超时关闭socket，清理启动与pending状态
+    # Subtest: open
+    ok 1 - open
+      ---
+      duration_ms: 21.058416
+      type: 'test'
+      ...
+    # Subtest: initialize
+    ok 2 - initialize
+      ---
+      duration_ms: 10.99075
+      type: 'test'
+      ...
+    1..2
+ok 675 - 连接超时和initialize超时关闭socket，清理启动与pending状态
+  ---
+  duration_ms: 32.536542
+  type: 'test'
+  ...
+# Subtest: 单条请求超时不破坏连接，晚响应丢弃，之后仍可请求
+ok 676 - 单条请求超时不破坏连接，晚响应丢弃，之后仍可请求
+  ---
+  duration_ms: 9.84975
+  type: 'test'
+  ...
+# Subtest: 断开一次拒绝全部pending，不传播原始错误和token，不重复回调
+ok 677 - 断开一次拒绝全部pending，不传播原始错误和token，不重复回调
+  ---
+  duration_ms: 0.480375
+  type: 'test'
+  ...
+# Subtest: 显式close取消pending，不终止provider服务，关闭幂等
+ok 678 - 显式close取消pending，不终止provider服务，关闭幂等
+  ---
+  duration_ms: 0.27375
+  type: 'test'
+  ...
+# Subtest: 错误响应按固定code映射，不输出服务端错误正文
+ok 679 - 错误响应按固定code映射，不输出服务端错误正文
+  ---
+  duration_ms: 0.147666
+  type: 'test'
+  ...
+# Subtest: 超大帧、无效UTF8、二进制和歧义响应明确关闭且清理pending
+    # Subtest: size
+    ok 1 - size
+      ---
+      duration_ms: 0.135458
+      type: 'test'
+      ...
+    # Subtest: utf8
+    ok 2 - utf8
+      ---
+      duration_ms: 0.072
+      type: 'test'
+      ...
+    # Subtest: binary
+    ok 3 - binary
+      ---
+      duration_ms: 0.055583
+      type: 'test'
+      ...
+    # Subtest: ambiguous
+    ok 4 - ambiguous
+      ---
+      duration_ms: 0.1695
+      type: 'test'
+      ...
+    1..4
+ok 680 - 超大帧、无效UTF8、二进制和歧义响应明确关闭且清理pending
+  ---
+  duration_ms: 0.628875
+  type: 'test'
+  ...
+# Subtest: 发送失败拒绝pending，不悬挂initialize或请求
+ok 681 - 发送失败拒绝pending，不悬挂initialize或请求
+  ---
+  duration_ms: 0.127417
+  type: 'test'
+  ...
+# Subtest: 真实loopback WebSocket：Bearer握手、双向JSON-RPC和断连
+ok 682 - 真实loopback WebSocket：Bearer握手、双向JSON-RPC和断连
+  ---
+  duration_ms: 20.716583
+  type: 'test'
+  ...
+# Subtest: 真实loopback WebSocket：错误Bearer握手被拒，错误不回显token
+ok 683 - 真实loopback WebSocket：错误Bearer握手被拒，错误不回显token
+  ---
+  duration_ms: 3.863459
+  type: 'test'
+  ...
+# Subtest: 真实Electron内六种卡片适配三档浅深尺寸、菜单和记录操作
+ok 684 - 真实Electron内六种卡片适配三档浅深尺寸、菜单和记录操作
+  ---
+  duration_ms: 4342.26625
+  type: 'test'
+  ...
+# Subtest: 喝水提醒让出已有对白，只接受当前气泡中实际提供的一次操作
+ok 685 - 喝水提醒让出已有对白，只接受当前气泡中实际提供的一次操作
+  ---
+  duration_ms: 0.677083
+  type: 'test'
+  ...
+# Subtest: 喝水气泡超时/关闭/停用后不能再记杯，关闭喝水不会删除其他对白
+ok 686 - 喝水气泡超时/关闭/停用后不能再记杯，关闭喝水不会删除其他对白
+  ---
+  duration_ms: 0.191792
+  type: 'test'
+  ...
+# Subtest: 喝水窗口隔离页面与主frame来源，隐藏状态仅允许初始读取
+ok 687 - 喝水窗口隔离页面与主frame来源，隐藏状态仅允许初始读取
+  ---
+  duration_ms: 2.348417
+  type: 'test'
+  ...
+# Subtest: 加载中锁屏不会重显，恢复后同步真实状态；关闭偏好保持隐藏
+ok 688 - 加载中锁屏不会重显，恢复后同步真实状态；关闭偏好保持隐藏
+  ---
+  duration_ms: 0.951125
+  type: 'test'
+  ...
+# Subtest: 喝水窗口加载失败或渲染崩溃后，下次操作可重新创建
+ok 689 - 喝水窗口加载失败或渲染崩溃后，下次操作可重新创建
+  ---
+  duration_ms: 1.249167
+  type: 'test'
+  ...
+# Subtest: 拔掉显示器后仅恢复喝水卡位置，仍保留所选大档尺寸
+ok 690 - 拔掉显示器后仅恢复喝水卡位置，仍保留所选大档尺寸
+  ---
+  duration_ms: 0.734125
+  type: 'test'
+  ...
+# Subtest: 桌面默认小档，切换三档即时调整原窗口且不会越出屏幕
+ok 691 - 桌面默认小档，切换三档即时调整原窗口且不会越出屏幕
+  ---
+  duration_ms: 1.346875
+  type: 'test'
+  ...
+# Subtest: 小卡菜单临时扩展空间不裁切，关闭/失焦/锁屏恢复原卡尺寸和位置
+ok 692 - 小卡菜单临时扩展空间不裁切，关闭/失焦/锁屏恢复原卡尺寸和位置
+  ---
+  duration_ms: 0.541666
+  type: 'test'
+  ...
+# Subtest: 三档菜单围绕原卡中心展开，卡片视觉位置保持且关闭复位
+ok 693 - 三档菜单围绕原卡中心展开，卡片视觉位置保持且关闭复位
+  ---
+  duration_ms: 0.826417
+  type: 'test'
+  ...
+# Subtest: 边缘卡片菜单约束在屏幕内，扩窗偏移不移动卡片且关闭保持原位
+ok 694 - 边缘卡片菜单约束在屏幕内，扩窗偏移不移动卡片且关闭保持原位
+  ---
+  duration_ms: 0.374084
+  type: 'test'
+  ...
+# Subtest: 喝水preload拒绝未知操作，订阅回调可解除且不泄露IPC事件
+ok 695 - 喝水preload拒绝未知操作，订阅回调可解除且不泄露IPC事件
+  ---
+  duration_ms: 1.222167
+  type: 'test'
+  ...
+# Subtest: 真实杯量和记录时间原子保存，重启/撤销保留原始杯量
+ok 696 - 真实杯量和记录时间原子保存，重启/撤销保留原始杯量
+  ---
+  duration_ms: 6.336
+  type: 'test'
+  ...
+# Subtest: 本地零点换日保留昨日总量和目标，空日期明确补零
+ok 697 - 本地零点换日保留昨日总量和目标，空日期明确补零
+  ---
+  duration_ms: 1.136625
+  type: 'test'
+  ...
+# Subtest: 运行中没有喝水的日期也保存当天目标，历史目标不随当前设置改变
+ok 698 - 运行中没有喝水的日期也保存当天目标，历史目标不随当前设置改变
+  ---
+  duration_ms: 1.07625
+  type: 'test'
+  ...
+# Subtest: 旧未补零日期和旧样式可迁移，不捏造历史时间和目标
+ok 699 - 旧未补零日期和旧样式可迁移，不捏造历史时间和目标
+  ---
+  duration_ms: 8.816042
+  type: 'test'
+  ...
+# Subtest: 自定义配置严格校验，非法字段/类型不改内存或磁盘
+ok 700 - 自定义配置严格校验，非法字段/类型不改内存或磁盘
+  ---
+  duration_ms: 2.439334
+  type: 'test'
+  ...
+# Subtest: 按样式保存配色，恢复默认保留喝水记录和此前每日目标
+ok 701 - 按样式保存配色，恢复默认保留喝水记录和此前每日目标
+  ---
+  duration_ms: 3.663833
+  type: 'test'
+  ...
+# Subtest: 当天恢复默认不删除记录，撤销仍按原来的自定义杯量
+ok 702 - 当天恢复默认不删除记录，撤销仍按原来的自定义杯量
+  ---
+  duration_ms: 8.361917
+  type: 'test'
+  ...
+# Subtest: 桌面尺寸默认小档，旧账本补默认，三档持久化且恢复不丢记录
+ok 703 - 桌面尺寸默认小档，旧账本补默认，三档持久化且恢复不丢记录
+  ---
+  duration_ms: 2.874042
+  type: 'test'
+  ...
+# Subtest: 系统组件动作与一杯原子保存，重送、撤销后重送和重启都不重复记水
+ok 704 - 系统组件动作与一杯原子保存，重送、撤销后重送和重启都不重复记水
+  ---
+  duration_ms: 2.096083
+  type: 'test'
+  ...
+# Subtest: 损坏或未来格式的文件不覆盖，不能把读取失败当作正常空记录
+ok 705 - 损坏或未来格式的文件不覆盖，不能把读取失败当作正常空记录
+  ---
+  duration_ms: 1.480834
+  type: 'test'
+  ...
+# Subtest: 写入/替换失败时保持旧数据和内存，没有半条记录或残留临时文件
+ok 706 - 写入/替换失败时保持旧数据和内存，没有半条记录或残留临时文件
+  ---
+  duration_ms: 2.551292
+  type: 'test'
+  ...
+# Subtest: 稍后只触发一次，提醒按实际截止时间重排，避开夜间和已达标
+ok 707 - 稍后只触发一次，提醒按实际截止时间重排，避开夜间和已达标
+  ---
+  duration_ms: 2.302625
+  type: 'test'
+  ...
+# Subtest: 不设目标可提醒，停用提醒和非法稍后参数不产生额外提醒
+ok 708 - 不设目标可提醒，停用提醒和非法稍后参数不产生额外提醒
+  ---
+  duration_ms: 1.311334
+  type: 'test'
+  ...
+# Subtest: 近30天逐自然日生成，跨闰年和夏令时仍连续且不丢日期
+ok 709 - 近30天逐自然日生成，跨闰年和夏令时仍连续且不丢日期
+  ---
+  duration_ms: 33.399333
+  type: 'test'
+  ...
+# Subtest: 日历管理器接入共享待办、菜单与预览入口，并跟随锁屏和退出生命周期
+ok 710 - 日历管理器接入共享待办、菜单与预览入口，并跟随锁屏和退出生命周期
+  ---
+  duration_ms: 80.756416
+  type: 'test'
+  ...
+# Subtest: 日历互动的两个提醒器启动后读取实时日历设置，预览与设置变化委派到对应提醒器
+ok 711 - 日历互动的两个提醒器启动后读取实时日历设置，预览与设置变化委派到对应提醒器
+  ---
+  duration_ms: 4.481916
+  type: 'test'
+  ...
+# Subtest: 日历互动提醒跟随锁屏解锁与一次性退出，迟到通知不能在退出后显示
+ok 712 - 日历互动提醒跟随锁屏解锁与一次性退出，迟到通知不能在退出后显示
+  ---
+  duration_ms: 4.627167
+  type: 'test'
+  ...
+# Subtest: 日历节日和早中晚提醒通过真实对白气泡出口显示原文，并发送球球动作
+ok 713 - 日历节日和早中晚提醒通过真实对白气泡出口显示原文，并发送球球动作
+  ---
+  duration_ms: 10.17925
+  type: 'test'
+  ...
+# Subtest: 日历互动不会替换已有用户气泡，也不推进既有对白冷却或动作
+ok 714 - 日历互动不会替换已有用户气泡，也不推进既有对白冷却或动作
+  ---
+  duration_ms: 10.368333
+  type: 'test'
+  ...
+# Subtest: 关闭气泡、睡眠、锁屏、专注、隐藏或动作忙碌时日历互动延后，恢复后可正常显示
+ok 715 - 关闭气泡、睡眠、锁屏、专注、隐藏或动作忙碌时日历互动延后，恢复后可正常显示
+  ---
+  duration_ms: 34.545709
+  type: 'test'
+  ...
+# Subtest: 日历互动气泡显示失败时返回未投递，回滚对白占用并且不先播放动作
+ok 716 - 日历互动气泡显示失败时返回未投递，回滚对白占用并且不先播放动作
+  ---
+  duration_ms: 4.773625
+  type: 'test'
+  ...
+# Subtest: 清明一类温和节日问候只弹气泡，不触发欢快动作
+ok 717 - 清明一类温和节日问候只弹气泡，不触发欢快动作
+  ---
+  duration_ms: 3.584208
+  type: 'test'
+  ...
+# Subtest: 显式日历预览只临时提升新气泡，隐藏后恢复原层级且不改变自动提醒
+ok 718 - 显式日历预览只临时提升新气泡，隐藏后恢复原层级且不改变自动提醒
+  ---
+  duration_ms: 4.981917
+  type: 'test'
+  ...
+# Subtest: 日历预览内部隐藏时恢复最新全局置顶选择，设置切换不让正在显示的预览掉层
+ok 719 - 日历预览内部隐藏时恢复最新全局置顶选择，设置切换不让正在显示的预览掉层
+  ---
+  duration_ms: 5.712666
+  type: 'test'
+  ...
+# Subtest: 迟到的旧hide不能降低仍可见的新预览，实际隐藏后才恢复原气泡层级
+ok 720 - 迟到的旧hide不能降低仍可见的新预览，实际隐藏后才恢复原气泡层级
+  ---
+  duration_ms: 2.952917
+  type: 'test'
+  ...
+# Subtest: 用户新气泡替换预览时立即恢复层级，迟到原生事件不能抬升替代内容
+ok 721 - 用户新气泡替换预览时立即恢复层级，迟到原生事件不能抬升替代内容
+  ---
+  duration_ms: 2.5385
+  type: 'test'
+  ...
+# Subtest: 显式预览在显示或提升层级失败时回滚，不播放动作且不遗留预览绑定
+ok 722 - 显式预览在显示或提升层级失败时回滚，不播放动作且不遗留预览绑定
+  ---
+  duration_ms: 6.933042
+  type: 'test'
+  ...
+# Subtest: 锁屏和退出都清理预览层级，旧窗口回调不能重新显示或提升气泡
+ok 723 - 锁屏和退出都清理预览层级，旧窗口回调不能重新显示或提升气泡
+  ---
+  duration_ms: 6.491542
+  type: 'test'
+  ...
+# Subtest: 设置、定制、API 费用和关于窗口首次及复开均跟随当前球球，加载期间移动也生效
+ok 724 - 设置、定制、API 费用和关于窗口首次及复开均跟随当前球球，加载期间移动也生效
+  ---
+  duration_ms: 3.447167
+  type: 'test'
+  ...
+# Subtest: 番茄钟保存失败和 ZCode 任务提示归属当前球球窗口，不创建无主系统对话框
+ok 725 - 番茄钟保存失败和 ZCode 任务提示归属当前球球窗口，不创建无主系统对话框
+  ---
+  duration_ms: 2.365167
+  type: 'test'
+  ...
+# Subtest: 定制页原生显隐通知覆盖锁屏缺失 hide 事件、最小化及加载期间锁屏
+ok 726 - 定制页原生显隐通知覆盖锁屏缺失 hide 事件、最小化及加载期间锁屏
+  ---
+  duration_ms: 2.81825
+  type: 'test'
+  ...
+# Subtest: 再次打开已有应用会恢复隐藏或贴边的球球，锁屏和退出时保持隐藏
+ok 727 - 再次打开已有应用会恢复隐藏或贴边的球球，锁屏和退出时保持隐藏
+  ---
+  duration_ms: 4.1445
+  type: 'test'
+  ...
+# Subtest: 尺寸写入失败保留当前设置、窗口与贴边状态，不广播未保存尺寸
+ok 728 - 尺寸写入失败保留当前设置、窗口与贴边状态，不广播未保存尺寸
+  ---
+  duration_ms: 5.409875
+  type: 'test'
+  ...
+# Subtest: 六档尺寸成功各写一次，保存位置与自由及左右贴边实际窗口一致
+ok 729 - 六档尺寸成功各写一次，保存位置与自由及左右贴边实际窗口一致
+  ---
+  duration_ms: 13.058417
+  type: 'test'
+  ...
+# Subtest: 所有 Codex 详情打开与关闭均触发额度卡避让和恢复，不依赖置顶层级
+ok 730 - 所有 Codex 详情打开与关闭均触发额度卡避让和恢复，不依赖置顶层级
+  ---
+  duration_ms: 5.066917
+  type: 'test'
+  ...
+# Subtest: 零窗口位移动作和对白不阻塞450ms快捷；真实位移动作仍安全阻塞
+ok 731 - 零窗口位移动作和对白不阻塞450ms快捷；真实位移动作仍安全阻塞
+  ---
+  duration_ms: 8.235
+  type: 'test'
+  ...
+# Subtest: 快捷面板至收起动效结束隐藏额度与守护入口，刷新不复活，按原条件恢复
+ok 732 - 快捷面板至收起动效结束隐藏额度与守护入口，刷新不复活，按原条件恢复
+  ---
+  duration_ms: 8.649542
+  type: 'test'
+  ...
+# Subtest: API card stays hidden through shortcut refresh and close, respects off/chat/lock on restore
+ok 733 - API card stays hidden through shortcut refresh and close, respects off/chat/lock on restore
+  ---
+  duration_ms: 8.291458
+  type: 'test'
+  ...
+# Subtest: 快捷设置与面板只收起外置额度卡，保留所有球体额度外观直到关闭结束
+ok 734 - 快捷设置与面板只收起外置额度卡，保留所有球体额度外观直到关闭结束
+  ---
+  duration_ms: 5.868625
+  type: 'test'
+  ...
+# Subtest: 设置与装扮保留额度卡实时预览，后台刷新与设置内调序立即生效
+ok 735 - 设置与装扮保留额度卡实时预览，后台刷新与设置内调序立即生效
+  ---
+  duration_ms: 9.17625
+  type: 'test'
+  ...
+# Subtest: 关于首次加载被屏锁放弃显示后不会永久占有额度阻塞，解锁按当前配置恢复
+ok 736 - 关于首次加载被屏锁放弃显示后不会永久占有额度阻塞，解锁按当前配置恢复
+  ---
+  duration_ms: 7.00775
+  type: 'test'
+  ...
+# Subtest: 三来源守护战立即隐藏API所有连接态及天气，刷新不复显并按偏好恢复
+ok 737 - 三来源守护战立即隐藏API所有连接态及天气，刷新不复显并按偏好恢复
+  ---
+  duration_ms: 20.676875
+  type: 'test'
+  ...
+# Subtest: 守护战单独天气卡不依赖收纳条变化也即时重排且关闭恢复
+ok 738 - 守护战单独天气卡不依赖收纳条变化也即时重排且关闭恢复
+  ---
+  duration_ms: 2.780042
+  type: 'test'
+  ...
+# Subtest: 守护战转快捷面板不短暂重显原生额度卡，打开被拒时恢复原显示规则
+ok 739 - 守护战转快捷面板不短暂重显原生额度卡，打开被拒时恢复原显示规则
+  ---
+  duration_ms: 14.2875
+  type: 'test'
+  ...
+# Subtest: 迟到或已销毁窗口的 focus 通知不关闭快捷面板，真实其他窗口聚焦仍收起
+ok 740 - 迟到或已销毁窗口的 focus 通知不关闭快捷面板，真实其他窗口聚焦仍收起
+  ---
+  duration_ms: 2.727709
+  type: 'test'
+  ...
+# Subtest: 三种快捷面板展开到收起全程隐藏互动对白，关闭后只响应新事件不重播
+ok 741 - 三种快捷面板展开到收起全程隐藏互动对白，关闭后只响应新事件不重播
+  ---
+  duration_ms: 8.852959
+  type: 'test'
+  ...
+# Subtest: 快捷面板取消旧 Codex 待确认提示，关闭后迟到确认也不补播
+ok 742 - 快捷面板取消旧 Codex 待确认提示，关闭后迟到确认也不补播
+  ---
+  duration_ms: 3.612667
+  type: 'test'
+  ...
+# Subtest: 快捷面板同步清除贴边悄悄话，展开期间不会重新触发
+ok 743 - 快捷面板同步清除贴边悄悄话，展开期间不会重新触发
+  ---
+  duration_ms: 2.918542
+  type: 'test'
+  ...
+# Subtest: 快捷按钮和全局绑定共用便签待办启动偏好，两种形态均保留番茄计时
+ok 744 - 快捷按钮和全局绑定共用便签待办启动偏好，两种形态均保留番茄计时
+  ---
+  duration_ms: 2.841167
+  type: 'test'
+  ...
+# Subtest: 便签待办入口、独立存储、锁屏暂停与成功完成反馈接入主进程
+ok 745 - 便签待办入口、独立存储、锁屏暂停与成功完成反馈接入主进程
+  ---
+  duration_ms: 2.468125
+  type: 'test'
+  ...
+# Subtest: 便签拒绝关闭时保留整个 App，保存确认后才进入原有退出清理
+ok 746 - 便签拒绝关闭时保留整个 App，保存确认后才进入原有退出清理
+  ---
+  duration_ms: 2.171459
+  type: 'test'
+  ...
+# Subtest: 没有便签窗口时，待启用提醒仍经过退出确认，取消不拆除其他功能
+ok 747 - 没有便签窗口时，待启用提醒仍经过退出确认，取消不拆除其他功能
+  ---
+  duration_ms: 4.330958
+  type: 'test'
+  ...
+# Subtest: 靠边额度胶囊沿用最新真实主周期，关闭、锁屏及重载立即撤回
+ok 748 - 靠边额度胶囊沿用最新真实主周期，关闭、锁屏及重载立即撤回
+  ---
+  duration_ms: 6.6335
+  type: 'test'
+  ...
+# Subtest: 靠边短句独立于Codex，复用活动采样且气泡开关立即生效
+ok 749 - 靠边短句独立于Codex，复用活动采样且气泡开关立即生效
+  ---
+  duration_ms: 2.634334
+  type: 'test'
+  ...
+# Subtest: 右键菜单保留聊天和定制直达，便签待办、球球互动各归一组
+ok 750 - 右键菜单保留聊天和定制直达，便签待办、球球互动各归一组
+  ---
+  duration_ms: 2.201708
+  type: 'test'
+  ...
+# Subtest: 小宇不单独列互动入口，设置中心沿用随机表情触发动作
+ok 751 - 小宇不单独列互动入口，设置中心沿用随机表情触发动作
+  ---
+  duration_ms: 2.176625
+  type: 'test'
+  ...
+# Subtest: 便签待办默认页保存后下次打开生效，失败恢复当前和重建菜单的单选
+ok 752 - 便签待办默认页保存后下次打开生效，失败恢复当前和重建菜单的单选
+  ---
+  duration_ms: 6.314625
+  type: 'test'
+  ...
+# Subtest: 便签外观跟随全局已保存选择，旧偏好不覆盖全局，系统更新和失败回滚均保持一致
+ok 753 - 便签外观跟随全局已保存选择，旧偏好不覆盖全局，系统更新和失败回滚均保持一致
+  ---
+  duration_ms: 9.984291
+  type: 'test'
+  ...
+# Subtest: 临时换装保留启动外观，重启后恢复用户指定外观
+ok 754 - 临时换装保留启动外观，重启后恢复用户指定外观
+  ---
+  duration_ms: 6.693292
+  type: 'test'
+  ...
+# Subtest: 咩咩默认自动换装，保存的主题跨重启保留且不改启动形态
+ok 755 - 咩咩默认自动换装，保存的主题跨重启保留且不改启动形态
+  ---
+  duration_ms: 55.474375
+  type: 'test'
+  ...
+# Subtest: 聊天菜单复用同一个面板和控制器，打开关闭不会发送或新建聊天
+ok 756 - 聊天菜单复用同一个面板和控制器，打开关闭不会发送或新建聊天
+  ---
+  duration_ms: 8.6445
+  type: 'test'
+  ...
+# Subtest: 从贴边半藏状态打开聊天时恢复完整球球，再显示聊天窗
+ok 757 - 从贴边半藏状态打开聊天时恢复完整球球，再显示聊天窗
+  ---
+  duration_ms: 2.658625
+  type: 'test'
+  ...
+# Subtest: 聊天 IPC 只接受当前聊天窗口；球球和其他窗口无法读记录、发送或停止
+ok 758 - 聊天 IPC 只接受当前聊天窗口；球球和其他窗口无法读记录、发送或停止
+  ---
+  duration_ms: 2.8125
+  type: 'test'
+  ...
+# Subtest: 聊天面板隐藏或锁屏期间拒绝发送和新聊天，锁屏也不推送历史
+ok 759 - 聊天面板隐藏或锁屏期间拒绝发送和新聊天，锁屏也不推送历史
+  ---
+  duration_ms: 2.774542
+  type: 'test'
+  ...
+# Subtest: 聊天窗口销毁重建后拒绝旧 sender，隐藏球球也同时隐藏聊天
+ok 760 - 聊天窗口销毁重建后拒绝旧 sender，隐藏球球也同时隐藏聊天
+  ---
+  duration_ms: 2.839042
+  type: 'test'
+  ...
+# Subtest: 聊天动作只调用现有动作白名单，隐藏、锁屏和退出后迟到动作不生效
+ok 761 - 聊天动作只调用现有动作白名单，隐藏、锁屏和退出后迟到动作不生效
+  ---
+  duration_ms: 3.521042
+  type: 'test'
+  ...
+# Subtest: 真实退出事件只清理一次聊天服务和窗口，退出后 IPC 与菜单都失效
+ok 762 - 真实退出事件只清理一次聊天服务和窗口，退出后 IPC 与菜单都失效
+  ---
+  duration_ms: 2.743
+  type: 'test'
+  ...
+# Subtest: 退出等待聊天连接释放，并在下一轮事件循环继续系统退出（关闭失败=false）
+ok 763 - 退出等待聊天连接释放，并在下一轮事件循环继续系统退出（关闭失败=false）
+  ---
+  duration_ms: 2.507125
+  type: 'test'
+  ...
+# Subtest: 退出等待聊天连接释放，并在下一轮事件循环继续系统退出（关闭失败=true）
+ok 764 - 退出等待聊天连接释放，并在下一轮事件循环继续系统退出（关闭失败=true）
+  ---
+  duration_ms: 2.417334
+  type: 'test'
+  ...
+# Subtest: 球球自己的聊天 thread 不进入 Codex 任务状态和完成提醒
+ok 765 - 球球自己的聊天 thread 不进入 Codex 任务状态和完成提醒
+  ---
+  duration_ms: 2.2945
+  type: 'test'
+  ...
+# Subtest: 默认关闭和取消确认都零连接、零轮询，并保留原设置
+ok 766 - 默认关闭和取消确认都零连接、零轮询，并保留原设置
+  ---
+  duration_ms: 2.6015
+  type: 'test'
+  ...
+# Subtest: 关于窗口复用、安全读取版本与固定官网；锁屏、外来页面和退出后无访问权
+ok 767 - 关于窗口复用、安全读取版本与固定官网；锁屏、外来页面和退出后无访问权
+  ---
+  duration_ms: 3.804292
+  type: 'test'
+  ...
+# Subtest: 拖动关于窗口后，检查更新、合并查询、返回结果、缓存及重复菜单入口均保留当前位置
+ok 768 - 拖动关于窗口后，检查更新、合并查询、返回结果、缓存及重复菜单入口均保留当前位置
+  ---
+  duration_ms: 2.629375
+  type: 'test'
+  ...
+# Subtest: 更新手动检查可复用一分钟报告，同一新版只自动提醒一次，关闭自动后仍可手动
+ok 769 - 更新手动检查可复用一分钟报告，同一新版只自动提醒一次，关闭自动后仍可手动
+  ---
+  duration_ms: 4.789542
+  type: 'test'
+  ...
+# Subtest: 直接下载复用同一任务，进度不被检查更新覆盖，完成后打开保存位置
+ok 770 - 直接下载复用同一任务，进度不被检查更新覆盖，完成后打开保存位置
+  ---
+  duration_ms: 2.585959
+  type: 'test'
+  ...
+# Subtest: 直接下载取消与失败后可重试，缺本机包和陈旧版本拒绝启动下载
+ok 771 - 直接下载取消与失败后可重试，缺本机包和陈旧版本拒绝启动下载
+  ---
+  duration_ms: 5.332125
+  type: 'test'
+  ...
+# Subtest: 备用下载 IPC 只打开已校验官方地址，国内入口严格匹配版本和架构
+ok 772 - 备用下载 IPC 只打开已校验官方地址，国内入口严格匹配版本和架构
+  ---
+  duration_ms: 11.452875
+  type: 'test'
+  ...
+# Subtest: 下载过程中不启动浏览器替代下载，外部打开失败返回安全提示
+ok 773 - 下载过程中不启动浏览器替代下载，外部打开失败返回安全提示
+  ---
+  duration_ms: 3.671042
+  type: 'test'
+  ...
+# Subtest: 下载安装包的迟到完成不在锁屏或退出后打开访达
+ok 774 - 下载安装包的迟到完成不在锁屏或退出后打开访达
+  ---
+  duration_ms: 5.830458
+  type: 'test'
+  ...
+# Subtest: 正式安装版延迟检测与六小时轮询，关闭取消定时；迟到检测不在锁屏或退出后弹窗
+ok 775 - 正式安装版延迟检测与六小时轮询，关闭取消定时；迟到检测不在锁屏或退出后弹窗
+  ---
+  duration_ms: 7.992167
+  type: 'test'
+  ...
+# Subtest: 更新查询失败不展示旧报告为最新，错误内容不进入提示
+ok 776 - 更新查询失败不展示旧报告为最新，错误内容不进入提示
+  ---
+  duration_ms: 3.104958
+  type: 'test'
+  ...
+# Subtest: 桌面新版气泡只主动出现一次，可信当前按钮打开关于页，菜单标记保留
+ok 777 - 桌面新版气泡只主动出现一次，可信当前按钮打开关于页，菜单标记保留
+  ---
+  duration_ms: 4.879417
+  type: 'test'
+  ...
+# Subtest: 新版在会话内提示并保留菜单标记，失败不丢已知新版，点击入口只接受当前可见会话
+ok 778 - 新版在会话内提示并保留菜单标记，失败不丢已知新版，点击入口只接受当前可见会话
+  ---
+  duration_ms: 3.207708
+  type: 'test'
+  ...
+# Subtest: API 常驻独立于套餐，失败刷新有间隔，隐藏与关闭清理
+ok 779 - API 常驻独立于套餐，失败刷新有间隔，隐藏与关闭清理
+  ---
+  duration_ms: 3.666042
+  type: 'test'
+  ...
+# Subtest: ZCode follows the lowest visible Codex or API face and API layout changes trigger its reflow
+ok 780 - ZCode follows the lowest visible Codex or API face and API layout changes trigger its reflow
+  ---
+  duration_ms: 2.544333
+  type: 'test'
+  ...
+# Subtest: free three-card coordination reflows once per stable size plan and retains a compact subset when a participant hides
+ok 781 - free three-card coordination reflows once per stable size plan and retains a compact subset when a participant hides
+  ---
+  duration_ms: 3.512083
+  type: 'test'
+  ...
+# Subtest: 所有 Codex 设置只保留一个顶层入口并完整归入子菜单
+ok 782 - 所有 Codex 设置只保留一个顶层入口并完整归入子菜单
+  ---
+  duration_ms: 2.589459
+  type: 'test'
+  ...
+# Subtest: 新额度样式停用经典卡菜单，Codex 宠物支持四种圆环且仅液态池临时回退卡片
+ok 783 - 新额度样式停用经典卡菜单，Codex 宠物支持四种圆环且仅液态池临时回退卡片
+  ---
+  duration_ms: 8.386292
+  type: 'test'
+  ...
+# Subtest: 保存额度样式立即广播到桌面，单周套餐不显示空5h且不受旧周期设置影响
+ok 784 - 保存额度样式立即广播到桌面，单周套餐不显示空5h且不受旧周期设置影响
+  ---
+  duration_ms: 6.247291
+  type: 'test'
+  ...
+# Subtest: 守护战打开与刷新沿用当前额度样式的周期，不被旧卡片周期切换重置
+ok 785 - 守护战打开与刷新沿用当前额度样式的周期，不被旧卡片周期切换重置
+  ---
+  duration_ms: 4.029459
+  type: 'test'
+  ...
+# Subtest: 额度趣味开关默认勾选，菜单保存后启动保持关闭，保存失败保留原值
+ok 786 - 额度趣味开关默认勾选，菜单保存后启动保持关闭，保存失败保留原值
+  ---
+  duration_ms: 17.867583
+  type: 'test'
+  ...
+# Subtest: 经典卡及五种新样式都能直接切换趣味互动，保留数字显隐、周期及经典专属禁用
+ok 787 - 经典卡及五种新样式都能直接切换趣味互动，保留数字显隐、周期及经典专属禁用
+  ---
+  duration_ms: 17.633
+  type: 'test'
+  ...
+# Subtest: 原生 smoke 的受控闭包可精确恢复尺寸与空坐标设置且不移动窗口
+ok 788 - 原生 smoke 的受控闭包可精确恢复尺寸与空坐标设置且不移动窗口
+  ---
+  duration_ms: 3.024834
+  type: 'test'
+  ...
+# Subtest: 任务名称开关保存成功才更新偏好和菜单，失败时完整回滚
+ok 789 - 任务名称开关保存成功才更新偏好和菜单，失败时完整回滚
+  ---
+  duration_ms: 7.618083
+  type: 'test'
+  ...
+# Subtest: 已保存的任务名称开关启动即生效
+ok 790 - 已保存的任务名称开关启动即生效
+  ---
+  duration_ms: 4.093375
+  type: 'test'
+  ...
+# Subtest: 已有执行中任务会同步给球球页面，结束后归零
+ok 791 - 已有执行中任务会同步给球球页面，结束后归零
+  ---
+  duration_ms: 3.223958
+  type: 'test'
+  ...
+# Subtest: Codex 额度菜单只在总联动开启时可操作，周期为互斥单选
+ok 792 - Codex 额度菜单只在总联动开启时可操作，周期为互斥单选
+  ---
+  duration_ms: 7.223625
+  type: 'test'
+  ...
+# Subtest: 额度卡片大小为标准和小巧两档，只在保存成功后切换
+ok 793 - 额度卡片大小为标准和小巧两档，只在保存成功后切换
+  ---
+  duration_ms: 11.628583
+  type: 'test'
+  ...
+# Subtest: 全局外观不依赖Codex或色弱模式，旧额度调用兼容且失败不改变全局或常驻卡
+ok 794 - 全局外观不依赖Codex或色弱模式，旧额度调用兼容且失败不改变全局或常驻卡
+  ---
+  duration_ms: 12.034667
+  type: 'test'
+  ...
+# Subtest: 额外点数默认开启，Pro/Plus 均可显示，缺失不加行，切换刷新且保存失败回滚
+ok 795 - 额外点数默认开启，Pro/Plus 均可显示，缺失不加行，切换刷新且保存失败回滚
+  ---
+  duration_ms: 7.648584
+  type: 'test'
+  ...
+# Subtest: 常驻标签按当前卡片大小构建手动周期模型
+ok 796 - 常驻标签按当前卡片大小构建手动周期模型
+  ---
+  duration_ms: 3.131042
+  type: 'test'
+  ...
+# Subtest: Codex 额度偏好只在原子保存成功后同步，失败完整回滚
+ok 797 - Codex 额度偏好只在原子保存成功后同步，失败完整回滚
+  ---
+  duration_ms: 2.157
+  type: 'test'
+  ...
+# Subtest: 额度周期单选只在保存成功后切换，失败同时回滚点击项和新菜单
+ok 798 - 额度周期单选只在保存成功后切换，失败同时回滚点击项和新菜单
+  ---
+  duration_ms: 7.800333
+  type: 'test'
+  ...
+# Subtest: 关闭 Codex 立即销毁额度标签，重开可自动重建且重复关闭不重复销毁
+ok 799 - 关闭 Codex 立即销毁额度标签，重开可自动重建且重复关闭不重复销毁
+  ---
+  duration_ms: 4.316208
+  type: 'test'
+  ...
+# Subtest: 额度标签跟随锁屏、休眠、隐藏、窗口和显示器生命周期
+ok 800 - 额度标签跟随锁屏、休眠、隐藏、窗口和显示器生命周期
+  ---
+  duration_ms: 3.941042
+  type: 'test'
+  ...
+# Subtest: 额度标签只避让实际可见气泡，气泡显隐后立即重排
+ok 801 - 额度标签只避让实际可见气泡，气泡显隐后立即重排
+  ---
+  duration_ms: 2.192917
+  type: 'test'
+  ...
+# Subtest: 气泡延迟显示和内部自动隐藏时，额度标签都跟随原生可见性事件重排
+ok 802 - 气泡延迟显示和内部自动隐藏时，额度标签都跟随原生可见性事件重排
+  ---
+  duration_ms: 2.156458
+  type: 'test'
+  ...
+# Subtest: 气泡可见性监听每个窗口只绑定一次，重建后旧窗口事件不影响新窗口
+ok 803 - 气泡可见性监听每个窗口只绑定一次，重建后旧窗口事件不影响新窗口
+  ---
+  duration_ms: 2.31475
+  type: 'test'
+  ...
+# Subtest: 气泡显示抛错不穿透且不绑定假窗口，错误记录再抛错也仍重排额度标签
+ok 804 - 气泡显示抛错不穿透且不绑定假窗口，错误记录再抛错也仍重排额度标签
+  ---
+  duration_ms: 2.2055
+  type: 'test'
+  ...
+# Subtest: 气泡窗口读取抛错不穿透，显示后仍重排额度标签
+ok 805 - 气泡窗口读取抛错不穿透，显示后仍重排额度标签
+  ---
+  duration_ms: 2.023792
+  type: 'test'
+  ...
+# Subtest: 气泡隐藏抛错不阻断锁屏隐藏额度标签
+ok 806 - 气泡隐藏抛错不阻断锁屏隐藏额度标签
+  ---
+  duration_ms: 2.37725
+  type: 'test'
+  ...
+# Subtest: 气泡重排抛错不阻断窗口移动事件和额度标签重排
+ok 807 - 气泡重排抛错不阻断窗口移动事件和额度标签重排
+  ---
+  duration_ms: 2.370417
+  type: 'test'
+  ...
+# Subtest: 气泡销毁抛错不阻断关闭窗口的监听解绑和额度标签销毁
+ok 808 - 气泡销毁抛错不阻断关闭窗口的监听解绑和额度标签销毁
+  ---
+  duration_ms: 2.262333
+  type: 'test'
+  ...
+# Subtest: 退出时气泡销毁抛错或重入都不阻断额度标签销毁
+ok 809 - 退出时气泡销毁抛错或重入都不阻断额度标签销毁
+  ---
+  duration_ms: 2.232625
+  type: 'test'
+  ...
+# Subtest: 置顶原生调用彼此隔离，即使错误记录抛错也仍保存并刷新
+ok 810 - 置顶原生调用彼此隔离，即使错误记录抛错也仍保存并刷新
+  ---
+  duration_ms: 2.052375
+  type: 'test'
+  ...
+# Subtest: 退出菜单只请求系统退出，真实 before-quit 才一次性安全清理全部资源
+ok 811 - 退出菜单只请求系统退出，真实 before-quit 才一次性安全清理全部资源
+  ---
+  duration_ms: 2.359167
+  type: 'test'
+  ...
+# Subtest: 旧球球窗口迟到的移动、缩放、隐藏和关闭事件不伤害新窗口资源
+ok 812 - 旧球球窗口迟到的移动、缩放、隐藏和关闭事件不伤害新窗口资源
+  ---
+  duration_ms: 2.251792
+  type: 'test'
+  ...
+# Subtest: 球球渲染被终止后自动重载，恢复外观及活动监测而不修改设置
+ok 813 - 球球渲染被终止后自动重载，恢复外观及活动监测而不修改设置
+  ---
+  duration_ms: 2.404583
+  type: 'test'
+  ...
+# Subtest: 渲染恢复不重载已恢复、已替换、已关闭或正在退出的窗口
+ok 814 - 渲染恢复不重载已恢复、已替换、已关闭或正在退出的窗口
+  ---
+  duration_ms: 8.083625
+  type: 'test'
+  ...
+# Subtest: 旧球球窗口迟到的加载和渲染事件不改写新窗口就绪状态
+ok 815 - 旧球球窗口迟到的加载和渲染事件不改写新窗口就绪状态
+  ---
+  duration_ms: 2.47
+  type: 'test'
+  ...
+# Subtest: 旧窗口 loadFile 迟到拒绝不记错或退出，新窗口仍是唯一当前窗口
+ok 816 - 旧窗口 loadFile 迟到拒绝不记错或退出，新窗口仍是唯一当前窗口
+  ---
+  duration_ms: 2.044459
+  type: 'test'
+  ...
+# Subtest: BrowserWindow 构造器同步重入创建时后一个窗口获胜，旧候选不得覆盖
+ok 817 - BrowserWindow 构造器同步重入创建时后一个窗口获胜，旧候选不得覆盖
+  ---
+  duration_ms: 2.254833
+  type: 'test'
+  ...
+# Subtest: 重复开启只弹一个确认，关闭及退出后的迟到确认不会连接
+ok 818 - 重复开启只弹一个确认，关闭及退出后的迟到确认不会连接
+  ---
+  duration_ms: 4.229042
+  type: 'test'
+  ...
+# Subtest: 联动确认只接受当前可见可信窗口，显示前和重复回答均无效
+ok 819 - 联动确认只接受当前可见可信窗口，显示前和重复回答均无效
+  ---
+  duration_ms: 2.356209
+  type: 'test'
+  ...
+# Subtest: 确认窗口取消、隐藏、锁屏、休眠、退出和加载失败均取消，迟到就绪与旧 sender 不复活
+ok 820 - 确认窗口取消、隐藏、锁屏、休眠、退出和加载失败均取消，迟到就绪与旧 sender 不复活
+  ---
+  duration_ms: 22.8315
+  type: 'test'
+  ...
+# Subtest: 旧确认窗不能回答新一轮确认，锁屏期间不创建确认窗
+ok 821 - 旧确认窗不能回答新一轮确认，锁屏期间不创建确认窗
+  ---
+  duration_ms: 6.942209
+  type: 'test'
+  ...
+# Subtest: 确认后才启用，已保存开启的重启不重复确认，关闭只清联动
+ok 822 - 确认后才启用，已保存开启的重启不重复确认，关闭只清联动
+  ---
+  duration_ms: 5.989125
+  type: 'test'
+  ...
+# Subtest: 用户开启Codex后名称提醒与额度卡一起启用；手动关闭后重启保留，关闭总开关保留子偏好
+ok 823 - 用户开启Codex后名称提醒与额度卡一起启用；手动关闭后重启保留，关闭总开关保留子偏好
+  ---
+  duration_ms: 4.720958
+  type: 'test'
+  ...
+# Subtest: 开启Codex的原子保存失败回滚三个开关，不广播未保存偏好、不创建连接
+ok 824 - 开启Codex的原子保存失败回滚三个开关，不广播未保存偏好、不创建连接
+  ---
+  duration_ms: 7.592
+  type: 'test'
+  ...
+# Subtest: 关闭时写设置失败也立即清理连接与定时器，并在关闭态显示未保存警示
+ok 825 - 关闭时写设置失败也立即清理连接与定时器，并在关闭态显示未保存警示
+  ---
+  duration_ms: 2.022208
+  type: 'test'
+  ...
+# Subtest: 开启前设置保存失败维持关闭、零连接，警示不暴露原始错误
+ok 826 - 开启前设置保存失败维持关闭、零连接，警示不暴露原始错误
+  ---
+  duration_ms: 1.897
+  type: 'test'
+  ...
+# Subtest: 动作确认前无气泡，确认来自球球且仍有效后才开始原生动作
+ok 827 - 动作确认前无气泡，确认来自球球且仍有效后才开始原生动作
+  ---
+  duration_ms: 2.955625
+  type: 'test'
+  ...
+# Subtest: off 后迟到 Codex 确认不复活或误停用户动作
+ok 828 - off 后迟到 Codex 确认不复活或误停用户动作
+  ---
+  duration_ms: 2.361625
+  type: 'test'
+  ...
+# Subtest: account 后迟到 Codex 确认不复活或误停用户动作
+ok 829 - account 后迟到 Codex 确认不复活或误停用户动作
+  ---
+  duration_ms: 2.293208
+  type: 'test'
+  ...
+# Subtest: drag 后迟到 Codex 确认不复活或误停用户动作
+ok 830 - drag 后迟到 Codex 确认不复活或误停用户动作
+  ---
+  duration_ms: 2.45725
+  type: 'test'
+  ...
+# Subtest: sleep 后迟到 Codex 确认不复活或误停用户动作
+ok 831 - sleep 后迟到 Codex 确认不复活或误停用户动作
+  ---
+  duration_ms: 2.346792
+  type: 'test'
+  ...
+# Subtest: hide 后迟到 Codex 确认不复活或误停用户动作
+ok 832 - hide 后迟到 Codex 确认不复活或误停用户动作
+  ---
+  duration_ms: 2.250833
+  type: 'test'
+  ...
+# Subtest: lock 后迟到 Codex 确认不复活或误停用户动作
+ok 833 - lock 后迟到 Codex 确认不复活或误停用户动作
+  ---
+  duration_ms: 2.338208
+  type: 'test'
+  ...
+# Subtest: user-motion 后迟到 Codex 确认不复活或误停用户动作
+ok 834 - user-motion 后迟到 Codex 确认不复活或误停用户动作
+  ---
+  duration_ms: 2.25225
+  type: 'test'
+  ...
+# Subtest: expiry 后迟到 Codex 确认不复活或误停用户动作
+ok 835 - expiry 后迟到 Codex 确认不复活或误停用户动作
+  ---
+  duration_ms: 2.226875
+  type: 'test'
+  ...
+# Subtest: 旧菜单闭包在账号切换、任务移出、联动关闭后不能打开任务
+ok 836 - 旧菜单闭包在账号切换、任务移出、联动关闭后不能打开任务
+  ---
+  duration_ms: 2.563709
+  type: 'test'
+  ...
+# Subtest: 气泡总开关关闭只禁气泡，仍有 Codex 动作与状态菜单
+ok 837 - 气泡总开关关闭只禁气泡，仍有 Codex 动作与状态菜单
+  ---
+  duration_ms: 3.219
+  type: 'test'
+  ...
+# Subtest: 页面重新加载立即撤销旧页面的可用性和待确认提醒
+ok 838 - 页面重新加载立即撤销旧页面的可用性和待确认提醒
+  ---
+  duration_ms: 2.738542
+  type: 'test'
+  ...
+# Subtest: 页面重载完成后，同连接代次的旧页面 availability 仍不可恢复门禁
+ok 839 - 页面重载完成后，同连接代次的旧页面 availability 仍不可恢复门禁
+  ---
+  duration_ms: 2.259625
+  type: 'test'
+  ...
+# Subtest: 有当前提醒的页面重载清理不能把新页面代次提前泄给旧 renderer
+ok 840 - 有当前提醒的页面重载清理不能把新页面代次提前泄给旧 renderer
+  ---
+  duration_ms: 2.450833
+  type: 'test'
+  ...
+# Subtest: 动作确认必须属于命令对应页面，旧页面取消不能指向新页面
+ok 841 - 动作确认必须属于命令对应页面，旧页面取消不能指向新页面
+  ---
+  duration_ms: 2.517375
+  type: 'test'
+  ...
+# Subtest: 任务增量只更新菜单，不反复向页面发送设置
+ok 842 - 任务增量只更新菜单，不反复向页面发送设置
+  ---
+  duration_ms: 2.573459
+  type: 'test'
+  ...
+# Subtest: 打开失败只给固定说明，旧代次迟到错误不污染新菜单
+ok 843 - 打开失败只给固定说明，旧代次迟到错误不污染新菜单
+  ---
+  duration_ms: 3.422958
+  type: 'test'
+  ...
+# Subtest: 多任务完成提醒只弹当前结果，点有效结果才打开并关闭提醒
+ok 844 - 多任务完成提醒只弹当前结果，点有效结果才打开并关闭提醒
+  ---
+  duration_ms: 3.307291
+  type: 'test'
+  ...
+# Subtest: 临时结果菜单在expiry后不能打开旧任务
+ok 845 - 临时结果菜单在expiry后不能打开旧任务
+  ---
+  duration_ms: 7.49725
+  type: 'test'
+  ...
+# Subtest: 临时结果菜单在account后不能打开旧任务
+ok 846 - 临时结果菜单在account后不能打开旧任务
+  ---
+  duration_ms: 3.0755
+  type: 'test'
+  ...
+# Subtest: 临时结果菜单在removed后不能打开旧任务
+ok 847 - 临时结果菜单在removed后不能打开旧任务
+  ---
+  duration_ms: 3.56275
+  type: 'test'
+  ...
+# Subtest: 临时结果菜单在off后不能打开旧任务
+ok 848 - 临时结果菜单在off后不能打开旧任务
+  ---
+  duration_ms: 3.034958
+  type: 'test'
+  ...
+# Subtest: 当前结果不存在时不弹窗且如实返回 false
+ok 849 - 当前结果不存在时不弹窗且如实返回 false
+  ---
+  duration_ms: 10.596917
+  type: 'test'
+  ...
+# Subtest: 旧 codex-list 按钮不能再触发任何结果
+ok 850 - 旧 codex-list 按钮不能再触发任何结果
+  ---
+  duration_ms: 3.749333
+  type: 'test'
+  ...
+# Subtest: 主进程校验来源和白名单，窗口帧不写设置且气泡跟随移动
+ok 851 - 主进程校验来源和白名单，窗口帧不写设置且气泡跟随移动
+  ---
+  duration_ms: 2.129375
+  type: 'test'
+  ...
+# Subtest: 实机同型workArea高度加1事件不截断bow重播，也不落盘临时位置
+ok 852 - 实机同型workArea高度加1事件不截断bow重播，也不落盘临时位置
+  ---
+  duration_ms: 2.818416
+  type: 'test'
+  ...
+# Subtest: 锚点仍安全时工作区收缩会约束未来hop轨迹，并保持完整时长
+ok 853 - 锚点仍安全时工作区收缩会约束未来hop轨迹，并保持完整时长
+  ---
+  duration_ms: 6.687166
+  type: 'test'
+  ...
+# Subtest: 当前半空位置安全但原始归位锚点越界时，仍停止并按原始位置回收
+ok 854 - 当前半空位置安全但原始归位锚点越界时，仍停止并按原始位置回收
+  ---
+  duration_ms: 3.213458
+  type: 'test'
+  ...
+# Subtest: identity真实屏幕变化仍停止动作并回收，旧回调不会复活
+ok 855 - identity真实屏幕变化仍停止动作并回收，旧回调不会复活
+  ---
+  duration_ms: 2.603833
+  type: 'test'
+  ...
+# Subtest: removed真实屏幕变化仍停止动作并回收，旧回调不会复活
+ok 856 - removed真实屏幕变化仍停止动作并回收，旧回调不会复活
+  ---
+  duration_ms: 2.2565
+  type: 'test'
+  ...
+# Subtest: bounds真实屏幕变化仍停止动作并回收，旧回调不会复活
+ok 857 - bounds真实屏幕变化仍停止动作并回收，旧回调不会复活
+  ---
+  duration_ms: 2.072708
+  type: 'test'
+  ...
+# Subtest: scaleFactor真实屏幕变化仍停止动作并回收，旧回调不会复活
+ok 858 - scaleFactor真实屏幕变化仍停止动作并回收，旧回调不会复活
+  ---
+  duration_ms: 2.505625
+  type: 'test'
+  ...
+# Subtest: 当前窗口换屏但原始锚点仍在旧屏时，也不能继续原动作
+ok 859 - 当前窗口换屏但原始锚点仍在旧屏时，也不能继续原动作
+  ---
+  duration_ms: 2.382458
+  type: 'test'
+  ...
+# Subtest: 其他显示器仅workArea改变不会截断当前屏幕的安全动作，混合几何变化仍恢复
+ok 860 - 其他显示器仅workArea改变不会截断当前屏幕的安全动作，混合几何变化仍恢复
+  ---
+  duration_ms: 2.248125
+  type: 'test'
+  ...
+# Subtest: 没有边界夹紧的旧单击bounce保留工作区变化时停止归位的安全行为
+ok 861 - 没有边界夹紧的旧单击bounce保留工作区变化时停止归位的安全行为
+  ---
+  duration_ms: 2.726708
+  type: 'test'
+  ...
+# Subtest: 主进程sleep路径停止动作，旧回调不再移动或发帧
+ok 862 - 主进程sleep路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 2.119625
+  type: 'test'
+  ...
+# Subtest: 主进程rest路径停止动作，旧回调不再移动或发帧
+ok 863 - 主进程rest路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 2.367916
+  type: 'test'
+  ...
+# Subtest: 主进程hide路径停止动作，旧回调不再移动或发帧
+ok 864 - 主进程hide路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 2.759959
+  type: 'test'
+  ...
+# Subtest: 主进程size路径停止动作，旧回调不再移动或发帧
+ok 865 - 主进程size路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 2.867625
+  type: 'test'
+  ...
+# Subtest: 主进程resize路径停止动作，旧回调不再移动或发帧
+ok 866 - 主进程resize路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 6.572416
+  type: 'test'
+  ...
+# Subtest: 主进程display路径停止动作，旧回调不再移动或发帧
+ok 867 - 主进程display路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 2.639667
+  type: 'test'
+  ...
+# Subtest: 主进程lock路径停止动作，旧回调不再移动或发帧
+ok 868 - 主进程lock路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 2.04275
+  type: 'test'
+  ...
+# Subtest: 主进程suspend路径停止动作，旧回调不再移动或发帧
+ok 869 - 主进程suspend路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 1.905125
+  type: 'test'
+  ...
+# Subtest: 主进程close路径停止动作，旧回调不再移动或发帧
+ok 870 - 主进程close路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 1.868125
+  type: 'test'
+  ...
+# Subtest: 主进程quit路径停止动作，旧回调不再移动或发帧
+ok 871 - 主进程quit路径停止动作，旧回调不再移动或发帧
+  ---
+  duration_ms: 2.192416
+  type: 'test'
+  ...
+# Subtest: 拖动在建立锚点前复原，旧动作不会拉回新位置且与单击跳互斥
+ok 872 - 拖动在建立锚点前复原，旧动作不会拉回新位置且与单击跳互斥
+  ---
+  duration_ms: 2.61075
+  type: 'test'
+  ...
+# Subtest: 从球球开始指针操作时所有存活额度卡退出键盘高亮，拒绝其它来源与无效坐标
+ok 873 - 从球球开始指针操作时所有存活额度卡退出键盘高亮，拒绝其它来源与无效坐标
+  ---
+  duration_ms: 2.208958
+  type: 'test'
+  ...
+# Subtest: 双击的迟到 drag-end 不能截断已经开始的新动作
+ok 874 - 双击的迟到 drag-end 不能截断已经开始的新动作
+  ---
+  duration_ms: 2.238417
+  type: 'test'
+  ...
+# Subtest: 越界锚点不能被动画夹紧帧伪装成安全位置
+ok 875 - 越界锚点不能被动画夹紧帧伪装成安全位置
+  ---
+  duration_ms: 2.253084
+  type: 'test'
+  ...
+# Subtest: 休息作废拖动会话后，迟到 drag-end 不得覆盖已恢复的空坐标设置
+ok 876 - 休息作废拖动会话后，迟到 drag-end 不得覆盖已恢复的空坐标设置
+  ---
+  duration_ms: 2.216542
+  type: 'test'
+  ...
+# Subtest: 新动作在对白冷却期会关闭错配旧泡，again传递绑定动作，关闭泡不停止动作
+ok 877 - 新动作在对白冷却期会关闭错配旧泡，again传递绑定动作，关闭泡不停止动作
+  ---
+  duration_ms: 2.037334
+  type: 'test'
+  ...
+# Subtest: hop开始100ms后真实拖起与落地链路会隐藏专属旧泡，旧按钮不能重播
+ok 878 - hop开始100ms后真实拖起与落地链路会隐藏专属旧泡，旧按钮不能重播
+  ---
+  duration_ms: 2.2805
+  type: 'test'
+  ...
+# Subtest: 专属play的rest按钮仍停止动作并失效，不留下可重播的旧回应
+ok 879 - 专属play的rest按钮仍停止动作并失效，不留下可重播的旧回应
+  ---
+  duration_ms: 1.977583
+  type: 'test'
+  ...
+# Subtest: 渲染进程关闭后，主进程停止与退出不因发送通知而抛出
+ok 880 - 渲染进程关闭后，主进程停止与退出不因发送通知而抛出
+  ---
+  duration_ms: 2.059875
+  type: 'test'
+  ...
+# Subtest: 聊天首次可见立即同步上传动作门禁，不等待静止活动采样并保留显式聊天动作
+ok 881 - 聊天首次可见立即同步上传动作门禁，不等待静止活动采样并保留显式聊天动作
+  ---
+  duration_ms: 2.805292
+  type: 'test'
+  ...
+# Subtest: 宣传菜单相邻且首次显示等待同窗口当前请求详情就绪，旧请求不能打开表单
+ok 882 - 宣传菜单相邻且首次显示等待同窗口当前请求详情就绪，旧请求不能打开表单
+  ---
+  duration_ms: 2.729542
+  type: 'test'
+  ...
+# Subtest: 宣传已就绪后快速关闭不会被迟到首载检查误判，真正未打开仍会收口
+ok 883 - 宣传已就绪后快速关闭不会被迟到首载检查误判，真正未打开仍会收口
+  ---
+  duration_ms: 7.244083
+  type: 'test'
+  ...
+# Subtest: 隐藏窗新宣传请求不被旧hide或minimize事件取消，可见窗真正隐藏仍取消
+ok 884 - 隐藏窗新宣传请求不被旧hide或minimize事件取消，可见窗真正隐藏仍取消
+  ---
+  duration_ms: 3.690917
+  type: 'test'
+  ...
+# Subtest: 新宣传ACK后的矛盾旧隐藏通知不重置播放或会话，真实隐藏最小化仍取消
+ok 885 - 新宣传ACK后的矛盾旧隐藏通知不重置播放或会话，真实隐藏最小化仍取消
+  ---
+  duration_ms: 4.051208
+  type: 'test'
+  ...
+# Subtest: 隐藏待就绪宣传请求仍尊重明确隐藏球球、锁屏与关闭，旧ACK不复显
+ok 886 - 隐藏待就绪宣传请求仍尊重明确隐藏球球、锁屏与关闭，旧ACK不复显
+  ---
+  duration_ms: 6.325208
+  type: 'test'
+  ...
+# Subtest: 旧装扮窗口迟到显隐通知不能取消替代窗口的宣传请求
+ok 887 - 旧装扮窗口迟到显隐通知不能取消替代窗口的宣传请求
+  ---
+  duration_ms: 2.310333
+  type: 'test'
+  ...
+# Subtest: 普通装扮首次加载被宣传请求接管时native ready不提前露表单，ACK只认当前请求
+ok 888 - 普通装扮首次加载被宣传请求接管时native ready不提前露表单，ACK只认当前请求
+  ---
+  duration_ms: 2.112584
+  type: 'test'
+  ...
+# Subtest: 宣传首次加载被锁屏取消后，解锁后的迟到ready与旧ACK均不能自动露出原表单
+ok 889 - 宣传首次加载被锁屏取消后，解锁后的迟到ready与旧ACK均不能自动露出原表单
+  ---
+  duration_ms: 2.332541
+  type: 'test'
+  ...
+# Subtest: 宣传联系仅当前可见主frame固定微信及原JPEG，保存后重验会话和授权选择
+ok 890 - 宣传联系仅当前可见主frame固定微信及原JPEG，保存后重验会话和授权选择
+  ---
+  duration_ms: 3.839959
+  type: 'test'
+  ...
+# Subtest: 快速隐藏再恢复后，迟到的原生hide不关闭新打开的聊天
+ok 891 - 快速隐藏再恢复后，迟到的原生hide不关闭新打开的聊天
+  ---
+  duration_ms: 2.249458
+  type: 'test'
+  ...
+# Subtest: 隐藏或锁屏不启动新动作，恢复后旧帧不复活
+ok 892 - 隐藏或锁屏不启动新动作，恢复后旧帧不复活
+  ---
+  duration_ms: 2.227541
+  type: 'test'
+  ...
+# Subtest: 边缘菜单提供靠左、靠右、离开、隐藏恢复，并且状态不写入设置
+ok 893 - 边缘菜单提供靠左、靠右、离开、隐藏恢复，并且状态不写入设置
+  ---
+  duration_ms: 2.250083
+  type: 'test'
+  ...
+# Subtest: 主进程真实拖动到边才吸附；点击松手不会收起，迟到land被状态挡住
+ok 894 - 主进程真实拖动到边才吸附；点击松手不会收起，迟到land被状态挡住
+  ---
+  duration_ms: 2.2115
+  type: 'test'
+  ...
+# Subtest: 收起及隐藏抑制附属窗口与动作，但继续更新Codex并在展开显示最新额度
+ok 895 - 收起及隐藏抑制附属窗口与动作，但继续更新Codex并在展开显示最新额度
+  ---
+  duration_ms: 3.167875
+  type: 'test'
+  ...
+# Subtest: 边缘展开等待期间size取消收回计时，旧回调不再作用
+ok 896 - 边缘展开等待期间size取消收回计时，旧回调不再作用
+  ---
+  duration_ms: 2.495708
+  type: 'test'
+  ...
+# Subtest: 边缘展开等待期间resize取消收回计时，旧回调不再作用
+ok 897 - 边缘展开等待期间resize取消收回计时，旧回调不再作用
+  ---
+  duration_ms: 2.445875
+  type: 'test'
+  ...
+# Subtest: 边缘展开等待期间display取消收回计时，旧回调不再作用
+ok 898 - 边缘展开等待期间display取消收回计时，旧回调不再作用
+  ---
+  duration_ms: 2.283917
+  type: 'test'
+  ...
+# Subtest: 边缘展开等待期间lock取消收回计时，旧回调不再作用
+ok 899 - 边缘展开等待期间lock取消收回计时，旧回调不再作用
+  ---
+  duration_ms: 2.589875
+  type: 'test'
+  ...
+# Subtest: 边缘展开等待期间suspend取消收回计时，旧回调不再作用
+ok 900 - 边缘展开等待期间suspend取消收回计时，旧回调不再作用
+  ---
+  duration_ms: 2.359291
+  type: 'test'
+  ...
+# Subtest: 边缘展开等待期间close取消收回计时，旧回调不再作用
+ok 901 - 边缘展开等待期间close取消收回计时，旧回调不再作用
+  ---
+  duration_ms: 2.212333
+  type: 'test'
+  ...
+# Subtest: 边缘展开等待期间quit取消收回计时，旧回调不再作用
+ok 902 - 边缘展开等待期间quit取消收回计时，旧回调不再作用
+  ---
+  duration_ms: 2.378708
+  type: 'test'
+  ...
+# Subtest: 边缘展开等待期间reset取消收回计时，旧回调不再作用
+ok 903 - 边缘展开等待期间reset取消收回计时，旧回调不再作用
+  ---
+  duration_ms: 2.3355
+  type: 'test'
+  ...
+# Subtest: 真实拖动的抬手迟于land启动时仍按拖动终点收起
+ok 904 - 真实拖动的抬手迟于land启动时仍按拖动终点收起
+  ---
+  duration_ms: 2.358917
+  type: 'test'
+  ...
+# Subtest: 拖动途中锁屏会取消拖动并恢复完整可见位置
+ok 905 - 拖动途中锁屏会取消拖动并恢复完整可见位置
+  ---
+  duration_ms: 1.976583
+  type: 'test'
+  ...
+# Subtest: 桌面右键菜单以第一项为锚点，保留完整菜单及关闭回调
+ok 906 - 桌面右键菜单以第一项为锚点，保留完整菜单及关闭回调
+  ---
+  duration_ms: 2.1045
+  type: 'test'
+  ...
+# Subtest: 边缘展开时任务结果菜单保持展示，移出半球超过900ms仍能打开当前任务
+ok 907 - 边缘展开时任务结果菜单保持展示，移出半球超过900ms仍能打开当前任务
+  ---
+  duration_ms: 6.441333
+  type: 'test'
+  ...
+# Subtest: 旧菜单关闭不能解除新menu菜单的展开保护
+ok 908 - 旧菜单关闭不能解除新menu菜单的展开保护
+  ---
+  duration_ms: 8.600208
+  type: 'test'
+  ...
+# Subtest: 旧菜单关闭不能解除新window菜单的展开保护
+ok 909 - 旧菜单关闭不能解除新window菜单的展开保护
+  ---
+  duration_ms: 3.056792
+  type: 'test'
+  ...
+# Subtest: 原生菜单打开失败会释放展开保护，不留下永久展开状态
+ok 910 - 原生菜单打开失败会释放展开保护，不留下永久展开状态
+  ---
+  duration_ms: 2.611542
+  type: 'test'
+  ...
+# Subtest: 监控按专用 workspace 提前排除球球聊天，不依赖新 thread ID 已登记
+ok 911 - 监控按专用 workspace 提前排除球球聊天，不依赖新 thread ID 已登记
+  ---
+  duration_ms: 2.081209
+  type: 'test'
+  ...
+# Subtest: 界面配色在未开启Codex时可切换，持久化并同步已打开和后创建的窗口
+ok 912 - 界面配色在未开启Codex时可切换，持久化并同步已打开和后创建的窗口
+  ---
+  duration_ms: 1.980625
+  type: 'test'
+  ...
+# Subtest: 保存配色失败时保留原有选择，不向窗口广播未保存的模式
+ok 913 - 保存配色失败时保留原有选择，不向窗口广播未保存的模式
+  ---
+  duration_ms: 2.2435
+  type: 'test'
+  ...
+# Subtest: 色弱友好与标准配色使用同一全局外观，Codex关闭时也能保存，旧额度调用同步
+ok 914 - 色弱友好与标准配色使用同一全局外观，Codex关闭时也能保存，旧额度调用同步
+  ---
+  duration_ms: 3.966375
+  type: 'test'
+  ...
+# Subtest: 外观保存失败时保留原有配色且不广播
+ok 915 - 外观保存失败时保留原有配色且不广播
+  ---
+  duration_ms: 1.929208
+  type: 'test'
+  ...
+# Subtest: 命名收藏新增改名删除仅写库，桌面聊天和启动快照保持，重开可读取
+ok 916 - 命名收藏新增改名删除仅写库，桌面聊天和启动快照保持，重开可读取
+  ---
+  duration_ms: 3.737334
+  type: 'test'
+  ...
+# Subtest: 可信收藏入口拒绝改名重复及隐藏字段差异，拒绝时不写库也不改变形象
+ok 917 - 可信收藏入口拒绝改名重复及隐藏字段差异，拒绝时不写库也不改变形象
+  ---
+  duration_ms: 1.918458
+  type: 'test'
+  ...
+# Subtest: 收藏IPC拒绝外来窗口和锁屏，保存失败原列表与快照回滚
+ok 918 - 收藏IPC拒绝外来窗口和锁屏，保存失败原列表与快照回滚
+  ---
+  duration_ms: 2.061042
+  type: 'test'
+  ...
+# Subtest: 收藏名称20项上限与同名改名拒绝，不接受客户端伪造ID或缺失外观
+ok 919 - 收藏名称20项上限与同名改名拒绝，不接受客户端伪造ID或缺失外观
+  ---
+  duration_ms: 3.698708
+  type: 'test'
+  ...
+# Subtest: 三种主题菜单独立保存，不覆盖浅深外观、色弱或球球形象，重启保留
+ok 920 - 三种主题菜单独立保存，不覆盖浅深外观、色弱或球球形象，重启保留
+  ---
+  duration_ms: 4.232958
+  type: 'test'
+  ...
+# Subtest: 主题保存失败时回滚且不广播，菜单保持之前的选择
+ok 921 - 主题保存失败时回滚且不广播，菜单保持之前的选择
+  ---
+  duration_ms: 2.060167
+  type: 'test'
+  ...
+# Subtest: 可信定制入口完整解码副本后保存内容ID，源与副本引用都可收藏且不持久化URL
+ok 922 - 可信定制入口完整解码副本后保存内容ID，源与副本引用都可收藏且不持久化URL
+  ---
+  duration_ms: 13.645334
+  type: 'test'
+  ...
+# Subtest: 副本解码失败或尺寸不符时拒绝保存与新增收藏，原设置和广播均保持
+ok 923 - 副本解码失败或尺寸不符时拒绝保存与新增收藏，原设置和广播均保持
+  ---
+  duration_ms: 9.297084
+  type: 'test'
+  ...
+# Subtest: 番茄免打扰收起全部普通气泡，保留后台与待办提醒，休息时恢复互动
+ok 924 - 番茄免打扰收起全部普通气泡，保留后台与待办提醒，休息时恢复互动
+  ---
+  duration_ms: 3.043125
+  type: 'test'
+  ...
+# Subtest: 贴边保留番茄窗口与鼓励权限，普通互动继续收起，隐藏和锁屏仍禁用
+ok 925 - 贴边保留番茄窗口与鼓励权限，普通互动继续收起，隐藏和锁屏仍禁用
+  ---
+  duration_ms: 3.029292
+  type: 'test'
+  ...
+# Subtest: 番茄完成避让只读取真实可见待办，待办布局变化立即同步番茄窗口
+ok 926 - 番茄完成避让只读取真实可见待办，待办布局变化立即同步番茄窗口
+  ---
+  duration_ms: 1.965833
+  type: 'test'
+  ...
+# Subtest: 专注中的自动更新只记住版本，不回退弹窗或结束后补弹，手动检查仍可用
+ok 927 - 专注中的自动更新只记住版本，不回退弹窗或结束后补弹，手动检查仍可用
+  ---
+  duration_ms: 2.282292
+  type: 'test'
+  ...
+# Subtest: 番茄退出保存失败保留应用和后台资源，成功重试才清理
+ok 928 - 番茄退出保存失败保留应用和后台资源，成功重试才清理
+  ---
+  duration_ms: 2.244083
+  type: 'test'
+  ...
+# Subtest: 咩咩完成提醒使用本地原画时长，拒绝渲染端伪造时长，其他形态保持原协议
+ok 929 - 咩咩完成提醒使用本地原画时长，拒绝渲染端伪造时长，其他形态保持原协议
+  ---
+  duration_ms: 6.335875
+  type: 'test'
+  ...
+# Subtest: 独立送物主进程只接受当前羊页面状态和自有源窗手势，改尺寸/隐藏/退出取消且不移动羊
+ok 930 - 独立送物主进程只接受当前羊页面状态和自有源窗手势，改尺寸/隐藏/退出取消且不移动羊
+  ---
+  duration_ms: 3.356208
+  type: 'test'
+  ...
+# Subtest: 主进程短动作无ink暂停保留入口deadline，不信伪造sender且不污染C额度墨迹
+ok 931 - 主进程短动作无ink暂停保留入口deadline，不信伪造sender且不污染C额度墨迹
+  ---
+  duration_ms: 2.169625
+  type: 'test'
+  ...
+# Subtest: 全局设置复用单一窗口、拒绝其他窗口操作并同步现有设置
+ok 932 - 全局设置复用单一窗口、拒绝其他窗口操作并同步现有设置
+  ---
+  duration_ms: 2.551375
+  type: 'test'
+  ...
+# Subtest: 全局设置启用 Codex 必须完成原有授权，取消后保持关闭
+ok 933 - 全局设置启用 Codex 必须完成原有授权，取消后保持关闭
+  ---
+  duration_ms: 2.120583
+  type: 'test'
+  ...
+# Subtest: settings ZCode activation awaits its existing consent and preferences remain isolated from Codex
+ok 934 - settings ZCode activation awaits its existing consent and preferences remain isolated from Codex
+  ---
+  duration_ms: 3.411542
+  type: 'test'
+  ...
+# Subtest: 全局快捷键保存校验来源、持久化并拒绝隐藏窗口操作
+ok 935 - 全局快捷键保存校验来源、持久化并拒绝隐藏窗口操作
+  ---
+  duration_ms: 2.237667
+  type: 'test'
+  ...
+# Subtest: 日历功能快捷键从设置保存后复用日历入口，录制锁屏退出不触发且清除后释放
+ok 936 - 日历功能快捷键从设置保存后复用日历入口，录制锁屏退出不触发且清除后释放
+  ---
+  duration_ms: 2.659
+  type: 'test'
+  ...
+# Subtest: 喝水全局键和可选面板打开同一设置页，不直接加水，隐藏面板项仍保留键
+ok 937 - 喝水全局键和可选面板打开同一设置页，不直接加水，隐藏面板项仍保留键
+  ---
+  duration_ms: 3.026167
+  type: 'test'
+  ...
+# Subtest: 快捷面板可选日历天气复用原入口，隐藏日历面板项仍保留已设全局键
+ok 938 - 快捷面板可选日历天气复用原入口，隐藏日历面板项仍保留已设全局键
+  ---
+  duration_ms: 2.600209
+  type: 'test'
+  ...
+# Subtest: 快捷面板及全局键打开天气详情时启用天气但保留隐藏天气卡选择
+ok 939 - 快捷面板及全局键打开天气详情时启用天气但保留隐藏天气卡选择
+  ---
+  duration_ms: 2.627458
+  type: 'test'
+  ...
+# Subtest: 原生菜单保留核心联动开关与独立入口，完整偏好仍可在设置中心访问
+ok 940 - 原生菜单保留核心联动开关与独立入口，完整偏好仍可在设置中心访问
+  ---
+  duration_ms: 2.550792
+  type: 'test'
+  ...
+# Subtest: 右键菜单核心联动开关跟随真实状态并复用授权入口
+ok 941 - 右键菜单核心联动开关跟随真实状态并复用授权入口
+  ---
+  duration_ms: 5.600416
+  type: 'test'
+  ...
+# Subtest: API 报告使用设置中心同款内嵌标题栏，保留安全窗口与尺寸
+ok 942 - API 报告使用设置中心同款内嵌标题栏，保留安全窗口与尺寸
+  ---
+  duration_ms: 3.122292
+  type: 'test'
+  ...
+# Subtest: WorkBuddy 默认关闭且开启积分查询不改变 Codex 状态或原有设置
+ok 943 - WorkBuddy 默认关闭且开启积分查询不改变 Codex 状态或原有设置
+  ---
+  duration_ms: 9.770958
+  type: 'test'
+  ...
+# Subtest: WorkBuddy IPC 独立发送和保存历史，陌生窗口无法切来源或访问聊天
+ok 944 - WorkBuddy IPC 独立发送和保存历史，陌生窗口无法切来源或访问聊天
+  ---
+  duration_ms: 4.232917
+  type: 'test'
+  ...
+# Subtest: WorkBuddy provider 忙碌锁拒绝切换，禁用会停止独立请求并保留 Codex 操作
+ok 945 - WorkBuddy provider 忙碌锁拒绝切换，禁用会停止独立请求并保留 Codex 操作
+  ---
+  duration_ms: 3.63825
+  type: 'test'
+  ...
+# Subtest: WorkBuddy取消授权不会保存开启或进行积分请求
+ok 946 - WorkBuddy取消授权不会保存开启或进行积分请求
+  ---
+  duration_ms: 2.258291
+  type: 'test'
+  ...
+# Subtest: WorkBuddy source disables and reconnects with a new adapter while retaining independent history
+ok 947 - WorkBuddy source disables and reconnects with a new adapter while retaining independent history
+  ---
+  duration_ms: 2.955667
+  type: 'test'
+  ...
+# Subtest: 左右贴边唤醒先取得快捷显示权，额度卡没有先闪出的中间帧
+ok 948 - 左右贴边唤醒先取得快捷显示权，额度卡没有先闪出的中间帧
+  ---
+  duration_ms: 5.633792
+  type: 'test'
+  ...
+# Subtest: 设置中心Codex摘要只返回可展示状态且额度与任务入口可用
+ok 949 - 设置中心Codex摘要只返回可展示状态且额度与任务入口可用
+  ---
+  duration_ms: 3.10675
+  type: 'test'
+  ...
+# Subtest: WorkBuddy 独立显示开关同步菜单和布局，隐藏不停止联动数据与任务
+ok 950 - WorkBuddy 独立显示开关同步菜单和布局，隐藏不停止联动数据与任务
+  ---
+  duration_ms: 4.46125
+  type: 'test'
+  ...
+# Subtest: WorkBuddy 趣味开关不依赖 Codex，独立入口与进行中的游戏即时更新
+ok 951 - WorkBuddy 趣味开关不依赖 Codex，独立入口与进行中的游戏即时更新
+  ---
+  duration_ms: 3.361417
+  type: 'test'
+  ...
+# Subtest: WorkBuddy 偏好保存失败保留真实状态，设置中心不误报成功
+ok 952 - WorkBuddy 偏好保存失败保留真实状态，设置中心不误报成功
+  ---
+  duration_ms: 2.810083
+  type: 'test'
+  ...
+# Subtest: Codex icon preference updates card and settings together, follows integrated system colors and stops on lock/quit
+ok 953 - Codex icon preference updates card and settings together, follows integrated system colors and stops on lock/quit
+  ---
+  duration_ms: 2.687541
+  type: 'test'
+  ...
+# Subtest: Codex icon preference remains available in settings while Codex integration is disabled
+ok 954 - Codex icon preference remains available in settings while Codex integration is disabled
+  ---
+  duration_ms: 2.061875
+  type: 'test'
+  ...
+# Subtest: 设置中心睡眠标签只使用当前球球主frame回报，不根据睡眠命令推断
+ok 955 - 设置中心睡眠标签只使用当前球球主frame回报，不根据睡眠命令推断
+  ---
+  duration_ms: 2.476458
+  type: 'test'
+  ...
+# Subtest: quota card collection uses real enable flags, persists pin/order and rejects foreign settings senders
+ok 956 - quota card collection uses real enable flags, persists pin/order and rejects foreign settings senders
+  ---
+  duration_ms: 3.871125
+  type: 'test'
+  ...
+# Subtest: API余额默认关闭无配置或网络I/O，启用后真实服务与120px卡片联动且保留其他设置
+ok 957 - API余额默认关闭无配置或网络I/O，启用后真实服务与120px卡片联动且保留其他设置
+  ---
+  duration_ms: 4.806333
+  type: 'test'
+  ...
+# Subtest: 网络恢复只接受主宠物可信事件，API余额与WorkBuddy合并重复online并在resume后刷新
+ok 958 - 网络恢复只接受主宠物可信事件，API余额与WorkBuddy合并重复online并在resume后刷新
+  ---
+  duration_ms: 10.0265
+  type: 'test'
+  ...
+# Subtest: compact integration style management opens quota cards directly and navigates an existing settings window
+ok 959 - compact integration style management opens quota cards directly and navigates an existing settings window
+  ---
+  duration_ms: 2.45275
+  type: 'test'
+  ...
+# Subtest: API余额设置入口保留独立初始页和复开导航，菜单设置走已有可信保存链路
+ok 960 - API余额设置入口保留独立初始页和复开导航，菜单设置走已有可信保存链路
+  ---
+  duration_ms: 2.680167
+  type: 'test'
+  ...
+# Subtest: local partner import takes a native directory choice only, keeps current appearance and resolves the independent copy on save
+ok 961 - local partner import takes a native directory choice only, keeps current appearance and resolves the independent copy on save
+  ---
+  duration_ms: 4.799333
+  type: 'test'
+  ...
+# Subtest: local import picker is single flight and a lock or replaced customization window cannot publish after selection
+ok 962 - local import picker is single flight and a lock or replaced customization window cannot publish after selection
+  ---
+  duration_ms: 3.647666
+  type: 'test'
+  ...
+# Subtest: local import rejects a hidden or reloading customization session while image validation is pending
+ok 963 - local import rejects a hidden or reloading customization session while image validation is pending
+  ---
+  duration_ms: 4.231708
+  type: 'test'
+  ...
+# Subtest: pinned native cards detach from both dock edges during drag and reflow at release for blob and sheep
+ok 964 - pinned native cards detach from both dock edges during drag and reflow at release for blob and sheep
+  ---
+  duration_ms: 44.484458
+  type: 'test'
+  ...
+# Subtest: switching sheep to blob clears alpha caches and ignores late sheep packets
+ok 965 - switching sheep to blob clears alpha caches and ignores late sheep packets
+  ---
+  duration_ms: 2.349709
+  type: 'test'
+  ...
+# Subtest: group overlay owns unpinned cards, excludes pins and resets card details only after completed exit
+ok 966 - group overlay owns unpinned cards, excludes pins and resets card details only after completed exit
+  ---
+  duration_ms: 3.175625
+  type: 'test'
+  ...
+# Subtest: 真实收纳过渡：展开截图等待时固定卡间距保持8，画面就绪后才让出中间两行
+ok 967 - 真实收纳过渡：展开截图等待时固定卡间距保持8，画面就绪后才让出中间两行
+  ---
+  duration_ms: 15.608584
+  type: 'test'
+  ...
+# Subtest: 真实收纳过渡：收起截图与动画期间隐藏胶囊，结束后同时恢复固定卡布局
+ok 968 - 真实收纳过渡：收起截图与动画期间隐藏胶囊，结束后同时恢复固定卡布局
+  ---
+  duration_ms: 17.410625
+  type: 'test'
+  ...
+# Subtest: 真实收纳过渡：展开和收起截图失败都释放固定卡并恢复胶囊
+    # Subtest: 展开失败
+    ok 1 - 展开失败
+      ---
+      duration_ms: 13.836458
+      type: 'test'
+      ...
+    # Subtest: 收起失败
+    ok 2 - 收起失败
+      ---
+      duration_ms: 14.494584
+      type: 'test'
+      ...
+    1..2
+ok 969 - 真实收纳过渡：展开和收起截图失败都释放固定卡并恢复胶囊
+  ---
+  duration_ms: 28.621042
+  type: 'test'
+  ...
+# Subtest: 真实收纳过渡：取消截图或动画释放固定卡，迟到结果不再显示旧画面
+    # Subtest: 展开 capturing
+    ok 1 - 展开 capturing
+      ---
+      duration_ms: 11.858667
+      type: 'test'
+      ...
+    # Subtest: 收起 capturing
+    ok 2 - 收起 capturing
+      ---
+      duration_ms: 13.371583
+      type: 'test'
+      ...
+    # Subtest: 展开 animating
+    ok 3 - 展开 animating
+      ---
+      duration_ms: 11.74525
+      type: 'test'
+      ...
+    # Subtest: 收起 animating
+    ok 4 - 收起 animating
+      ---
+      duration_ms: 13.028542
+      type: 'test'
+      ...
+    1..4
+ok 970 - 真实收纳过渡：取消截图或动画释放固定卡，迟到结果不再显示旧画面
+  ---
+  duration_ms: 50.322375
+  type: 'test'
+  ...
+# Subtest: real menu preferences map through the settings snapshot to five checked management DOM controls
+ok 971 - real menu preferences map through the settings snapshot to five checked management DOM controls
+  ---
+  duration_ms: 341.126792
+  type: 'test'
+  ...
+# Subtest: drag cancellation of an already-closing overlay still resets details while a newly reopened group is protected
+ok 972 - drag cancellation of an already-closing overlay still resets details while a newly reopened group is protected
+  ---
+  duration_ms: 3.797292
+  type: 'test'
+  ...
+# Subtest: capsule accepts current sleep ink and rejects old theme caches through Christmas/daily and Halloween/spring round trips
+ok 973 - capsule accepts current sleep ink and rejects old theme caches through Christmas/daily and Halloween/spring round trips
+  ---
+  duration_ms: 5.887417
+  type: 'test'
+  ...
+# Subtest: late canvas ink is rejected after a theme returns to the same name
+ok 974 - late canvas ink is rejected after a theme returns to the same name
+  ---
+  duration_ms: 2.94975
+  type: 'test'
+  ...
+# Subtest: collapsed bar and pinned subset predict the full eligible stack direction rather than the tiny capsule height
+ok 975 - collapsed bar and pinned subset predict the full eligible stack direction rather than the tiny capsule height
+  ---
+  duration_ms: 2.589625
+  type: 'test'
+  ...
+# Subtest: real sleep IPC invalidates standing capsule and late offering ink cannot restore it; wake permits fresh upright ink
+ok 976 - real sleep IPC invalidates standing capsule and late offering ink cannot restore it; wake permits fresh upright ink
+  ---
+  duration_ms: 2.564917
+  type: 'test'
+  ...
+# Subtest: an awake canvas read finishing after trusted sleep IPC cannot restore standing capsule
+ok 977 - an awake canvas read finishing after trusted sleep IPC cannot restore standing capsule
+  ---
+  duration_ms: 2.385458
+  type: 'test'
+  ...
+# Subtest: real group hover timer retries a not-yet-painted sleep canvas without another offering IPC
+ok 978 - real group hover timer retries a not-yet-painted sleep canvas without another offering IPC
+  ---
+  duration_ms: 2.57325
+  type: 'test'
+  ...
+# Subtest: main shared layout keeps an inline-expanded source alive after the whole stack flips above the original click
+ok 979 - main shared layout keeps an inline-expanded source alive after the whole stack flips above the original click
+  ---
+  duration_ms: 34.857875
+  type: 'test'
+  ...
+# Subtest: 启用API余额后销毁主窗口不读取已销毁对象，并拒绝打开趋势
+ok 980 - 启用API余额后销毁主窗口不读取已销毁对象，并拒绝打开趋势
+  ---
+  duration_ms: 11.440459
+  type: 'test'
+  ...
+# Subtest: API余额趋势通过主卡打开，切账户同步，关闭恢复卡组且锁屏和禁用取消未完成打开
+ok 981 - API余额趋势通过主卡打开，切账户同步，关闭恢复卡组且锁屏和禁用取消未完成打开
+  ---
+  duration_ms: 5.521
+  type: 'test'
+  ...
+# Subtest: weather settings are settings-only commands and never appear in either right-click menu
+ok 982 - weather settings are settings-only commands and never appear in either right-click menu
+  ---
+  duration_ms: 3.002958
+  type: 'test'
+  ...
+# Subtest: weather participates in shared order, pins, collected state, presentation and shortcut routing
+ok 983 - weather participates in shared order, pins, collected state, presentation and shortcut routing
+  ---
+  duration_ms: 3.658333
+  type: 'test'
+  ...
+# Subtest: expanded weather exclusively owns the card area, hides collection bar and closes Codex guard until collapse
+ok 984 - expanded weather exclusively owns the card area, hides collection bar and closes Codex guard until collapse
+  ---
+  duration_ms: 3.601666
+  type: 'test'
+  ...
+# Subtest: weather expansion survives a click and real drag preserves the compact card; expanded weather rejects bubbles
+ok 985 - weather expansion survives a click and real drag preserves the compact card; expanded weather rejects bubbles
+  ---
+  duration_ms: 2.614459
+  type: 'test'
+  ...
+# Subtest: shortcut settings tile opens global settings while explicit shortcut settings keeps keyboard editor
+ok 986 - shortcut settings tile opens global settings while explicit shortcut settings keeps keyboard editor
+  ---
+  duration_ms: 2.434583
+  type: 'test'
+  ...
+# Subtest: destroyed API usage references cannot crash weather placement or repeated native close events
+ok 987 - destroyed API usage references cannot crash weather placement or repeated native close events
+  ---
+  duration_ms: 2.30375
+  type: 'test'
+  ...
+# Subtest: globalSettingsWindow replaces destroyed owners and ignores late close from the previous window
+ok 988 - globalSettingsWindow replaces destroyed owners and ignores late close from the previous window
+  ---
+  duration_ms: 1.919083
+  type: 'test'
+  ...
+# Subtest: aboutWindow replaces destroyed owners and ignores late close from the previous window
+ok 989 - aboutWindow replaces destroyed owners and ignores late close from the previous window
+  ---
+  duration_ms: 1.844083
+  type: 'test'
+  ...
+# Subtest: 帮助反馈仅接受当前设置主框架，开关保存失败保留原同意状态
+ok 990 - 帮助反馈仅接受当前设置主框架，开关保存失败保留原同意状态
+  ---
+  duration_ms: 3.787667
+  type: 'test'
+  ...
+# Subtest: 所有窗口只上报固定故障类别，正常销毁和被取消加载不计异常
+ok 991 - 所有窗口只上报固定故障类别，正常销毁和被取消加载不计异常
+  ---
+  duration_ms: 2.171375
+  type: 'test'
+  ...
+# Subtest: uploaded pets retain original generic settings without a partner action menu or dedicated commands
+ok 992 - uploaded pets retain original generic settings without a partner action menu or dedicated commands
+  ---
+  duration_ms: 1.828375
+  type: 'test'
+  ...
+# Subtest: the original settings wake action recalls a tucked pet before dispatching wake
+ok 993 - the original settings wake action recalls a tucked pet before dispatching wake
+  ---
+  duration_ms: 2.885584
+  type: 'test'
+  ...
+# Subtest: local skin deletion requires trusted owner, confirmation and no current/default/favorite references
+ok 994 - local skin deletion requires trusted owner, confirmation and no current/default/favorite references
+  ---
+  duration_ms: 2.354083
+  type: 'test'
+  ...
+# Subtest: local deletion rechecks confirmation session and references, and blocks saving while trash is pending
+ok 995 - local deletion rechecks confirmation session and references, and blocks saving while trash is pending
+  ---
+  duration_ms: 2.181959
+  type: 'test'
+  ...
+# Subtest: weather click expansion is not canceled when the old quota collection hover times out
+ok 996 - weather click expansion is not canceled when the old quota collection hover times out
+  ---
+  duration_ms: 2.943583
+  type: 'test'
+  ...
+# Subtest: weather continuous collapse keeps ownership through group reset but explicit shortcuts can cancel
+ok 997 - weather continuous collapse keeps ownership through group reset but explicit shortcuts can cancel
+  ---
+  duration_ms: 1.969042
+  type: 'test'
+  ...
+# Subtest: shortcut close refreshes collection cards once, preserving single/all-fixed and failed-probe fallbacks
+ok 998 - shortcut close refreshes collection cards once, preserving single/all-fixed and failed-probe fallbacks
+  ---
+  duration_ms: 10.265833
+  type: 'test'
+  ...
+# Subtest: 可信小白用户jump/wave素材决定完整宿主时长，renderer伪造时长与其他形态均不生效
+ok 999 - 可信小白用户jump/wave素材决定完整宿主时长，renderer伪造时长与其他形态均不生效
+  ---
+  duration_ms: 26.853166
+  type: 'test'
+  ...
+# Subtest: 第三方伪造characterId或builtin origin不能借用官方用户动作时长
+ok 1000 - 第三方伪造characterId或builtin origin不能借用官方用户动作时长
+  ---
+  duration_ms: 16.115458
+  type: 'test'
+  ...
+# Subtest: bootstrap天气窗口回调只服务当前存活pet和原controller，退出或迟到load不抛错不投递新窗口
+ok 1001 - bootstrap天气窗口回调只服务当前存活pet和原controller，退出或迟到load不抛错不投递新窗口
+  ---
+  duration_ms: 12.463917
+  type: 'test'
+  ...
+# Subtest: 关于页隐私入口固定URL；非可信sender、子frame、隐藏、锁屏、外来导航均拒绝
+ok 1002 - 关于页隐私入口固定URL；非可信sender、子frame、隐藏、锁屏、外来导航均拒绝
+  ---
+  duration_ms: 2.167917
+  type: 'test'
+  ...
+# Subtest: 喝水精简菜单、可信设置IPC和状态推送共用真实账本，重置偏好不清记录
+ok 1003 - 喝水精简菜单、可信设置IPC和状态推送共用真实账本，重置偏好不清记录
+  ---
+  duration_ms: 3.541291
+  type: 'test'
+  ...
+# Subtest: 喝水气泡使用显示时杯量，重复记录或撤销不再生效，稍后不增加总量
+ok 1004 - 喝水气泡使用显示时杯量，重复记录或撤销不再生效，稍后不增加总量
+  ---
+  duration_ms: 5.143792
+  type: 'test'
+  ...
+# Subtest: 大杯量仅换显示单位，提醒中的原始毫升精度、记杯快照和撤销保持
+ok 1005 - 大杯量仅换显示单位，提醒中的原始毫升精度、记杯快照和撤销保持
+  ---
+  duration_ms: 5.444708
+  type: 'test'
+  ...
+# Subtest: 原生喝水独立scheme只由开发版识别，打开只进喝水页，非法和通用scheme不误记
+ok 1006 - 原生喝水独立scheme只由开发版识别，打开只进喝水页，非法和通用scheme不误记
+  ---
+  duration_ms: 4.315667
+  type: 'test'
+  ...
+# Subtest: 原生喝水ready混合来源重送只记一次，同一来源连续点击仍可记新一杯
+ok 1007 - 原生喝水ready混合来源重送只记一次，同一来源连续点击仍可记新一杯
+  ---
+  duration_ms: 4.175208
+  type: 'test'
+  ...
+# Subtest: 原生喝水cold先到open-url再到启动argv只记一杯，待就绪队列保留delivery身份
+ok 1008 - 原生喝水cold先到open-url再到启动argv只记一杯，待就绪队列保留delivery身份
+  ---
+  duration_ms: 2.659666
+  type: 'test'
+  ...
+# Subtest: 原生喝水cold同来源两次主动点击不被队列合并，重启后相同entry nonce仍可使用
+ok 1009 - 原生喝水cold同来源两次主动点击不被队列合并，重启后相同entry nonce仍可使用
+  ---
+  duration_ms: 4.492125
+  type: 'test'
+  ...
+# Subtest: 原生喝水锁屏和退出时吞掉链接但不记水，不会解锁后重放
+ok 1010 - 原生喝水锁屏和退出时吞掉链接但不记水，不会解锁后重放
+  ---
+  duration_ms: 3.338667
+  type: 'test'
+  ...
+# Subtest: 原生喝水过期杯量只打开设置，使用当前杯量的新链接才可记杯
+ok 1011 - 原生喝水过期杯量只打开设置，使用当前杯量的新链接才可记杯
+  ---
+  duration_ms: 3.585292
+  type: 'test'
+  ...
+# Subtest: 原生喝水真实账本rename失败不记杯或消费delivery，存储恢复后跨来源可重试
+ok 1012 - 原生喝水真实账本rename失败不记杯或消费delivery，存储恢复后跨来源可重试
+  ---
+  duration_ms: 5.504667
+  type: 'test'
+  ...
+# Subtest: saved Codex without authorization falls back to an authorized available WorkBuddy
+ok 1013 - saved Codex without authorization falls back to an authorized available WorkBuddy
+  ---
+  duration_ms: 1.707792
+  type: 'test'
+  ...
+# Subtest: saved WorkBuddy survives both asynchronous restore steps without premature selection or save
+ok 1014 - saved WorkBuddy survives both asynchronous restore steps without premature selection or save
+  ---
+  duration_ms: 2.449
+  type: 'test'
+  ...
+# Subtest: when both are available saved preference wins; an already selected saved source is not reconnected
+ok 1015 - when both are available saved preference wins; an already selected saved source is not reconnected
+  ---
+  duration_ms: 0.906084
+  type: 'test'
+  ...
+# Subtest: no authorized source leaves selection and saved preference unchanged
+ok 1016 - no authorized source leaves selection and saved preference unchanged
+  ---
+  duration_ms: 0.44
+  type: 'test'
+  ...
+# Subtest: busy, connecting, source transition and quitting never steal the current conversation
+ok 1017 - busy, connecting, source transition and quitting never steal the current conversation
+  ---
+  duration_ms: 1.12175
+  type: 'test'
+  ...
+# Subtest: simultaneous refreshes share a single source switch and persistence
+ok 1018 - simultaneous refreshes share a single source switch and persistence
+  ---
+  duration_ms: 1.182916
+  type: 'test'
+  ...
+# Subtest: failed or rejected source switching clears its flight and can be retried
+ok 1019 - failed or rejected source switching clears its flight and can be retried
+  ---
+  duration_ms: 1.01925
+  type: 'test'
+  ...
+# Subtest: temporary disabled fallback cannot overwrite the MAS saved preference during restore
+ok 1020 - temporary disabled fallback cannot overwrite the MAS saved preference during restore
+  ---
+  duration_ms: 0.328833
+  type: 'test'
+  ...
+# Subtest: website behavior does not run MAS default selection and retains its original disabled fallback persistence
+ok 1021 - website behavior does not run MAS default selection and retains its original disabled fallback persistence
+  ---
+  duration_ms: 0.363584
+  type: 'test'
+  ...
+# Subtest: account mismatch and connection error exclude an authorized source from automatic defaulting
+ok 1022 - account mismatch and connection error exclude an authorized source from automatic defaulting
+  ---
+  duration_ms: 1.22375
+  type: 'test'
+  ...
+# Subtest: unrelated game and settings window events do not synchronously reflow weather
+ok 1023 - unrelated game and settings window events do not synchronously reflow weather
+  ---
+  duration_ms: 4.119417
+  type: 'test'
+  ...
+# Subtest: one burst of real card and bubble layout events is batched into one weather update
+ok 1024 - one burst of real card and bubble layout events is batched into one weather update
+  ---
+  duration_ms: 0.930292
+  type: 'test'
+  ...
+# Subtest: pet has its own direct observer and stale weather owners do not schedule old layouts
+ok 1025 - pet has its own direct observer and stale weather owners do not schedule old layouts
+  ---
+  duration_ms: 0.643167
+  type: 'test'
+  ...
+# Subtest: 额度安全投影只保留计费桶窗口及数值余额，缺值不补零，拒绝非法结构
+ok 1026 - 额度安全投影只保留计费桶窗口及数值余额，缺值不补零，拒绝非法结构
+  ---
+  duration_ms: 1.393791
+  type: 'test'
+  ...
+# Subtest: 官方Codex余额与重置机会沿同一次额度响应投影，保留零/未知和秒时间边界
+ok 1027 - 官方Codex余额与重置机会沿同一次额度响应投影，保留零/未知和秒时间边界
+  ---
+  duration_ms: 0.980583
+  type: 'test'
+  ...
+# Subtest: 托管reader只启动自有RPC读取额度并关闭，无目录、登录或模型调用
+ok 1028 - 托管reader只启动自有RPC读取额度并关闭，无目录、登录或模型调用
+  ---
+  duration_ms: 0.17475
+  type: 'test'
+  ...
+# Subtest: 取消关闭自有RPC，迟到结果不能发布；初始化或额度错误只清理不回退
+ok 1029 - 取消关闭自有RPC，迟到结果不能发布；初始化或额度错误只清理不回退
+  ---
+  duration_ms: 0.464375
+  type: 'test'
+  ...
+# Subtest: 正常额度刷新期间保留已连接状态与卡片数值，成功后替换新额度
+ok 1030 - 正常额度刷新期间保留已连接状态与卡片数值，成功后替换新额度
+  ---
+  duration_ms: 8.250292
+  type: 'test'
+  ...
+# Subtest: 任务后台刷新不重复进入connecting，首次连接和真实失败后的重试仍报告connecting
+ok 1031 - 任务后台刷新不重复进入connecting，首次连接和真实失败后的重试仍报告connecting
+  ---
+  duration_ms: 0.845541
+  type: 'test'
+  ...
+# Subtest: 额度实际超时仍报告断开，恢复时才重新报告connecting
+ok 1032 - 额度实际超时仍报告断开，恢复时才重新报告connecting
+  ---
+  duration_ms: 0.412417
+  type: 'test'
+  ...
+# Subtest: 托管RPC的UNAUTHENTICATED保留明确错误类别，不当成普通断线
+ok 1033 - 托管RPC的UNAUTHENTICATED保留明确错误类别，不当成普通断线
+  ---
+  duration_ms: 0.247917
+  type: 'test'
+  ...
+# Subtest: 托管RPC的MISSING保留明确错误类别，不当成普通断线
+ok 1034 - 托管RPC的MISSING保留明确错误类别，不当成普通断线
+  ---
+  duration_ms: 0.265208
+  type: 'test'
+  ...
+# Subtest: quota成功先报告账户再报告剩余额度，保留窗口跨度/重置时间和来源
+ok 1035 - quota成功先报告账户再报告剩余额度，保留窗口跨度/重置时间和来源
+  ---
+  duration_ms: 0.265
+  type: 'test'
+  ...
+# Subtest: 同源余额与重置机会从托管reader完整传入companion，不泄漏原响应字段
+ok 1036 - 同源余额与重置机会从托管reader完整传入companion，不泄漏原响应字段
+  ---
+  duration_ms: 1.864959
+  type: 'test'
+  ...
+# Subtest: 缺失窗口不生成默认0，缺百分比保持null，空窗口报告unsupported
+ok 1037 - 缺失窗口不生成默认0，缺百分比保持null，空窗口报告unsupported
+  ---
+  duration_ms: 0.171209
+  type: 'test'
+  ...
+# Subtest: 任务日志独立失败不破坏quota，也不会发出伪造任务
+ok 1038 - 任务日志独立失败不破坏quota，也不会发出伪造任务
+  ---
+  duration_ms: 0.163042
+  type: 'test'
+  ...
+# Subtest: 忽略任务不进入callback，消失任务仅降unknown一次而不是completed/idle
+ok 1039 - 忽略任务不进入callback，消失任务仅降unknown一次而不是completed/idle
+  ---
+  duration_ms: 0.279292
+  type: 'test'
+  ...
+# Subtest: 并发refresh按频道复用未完成请求，结束后才允许下一轮
+ok 1040 - 并发refresh按频道复用未完成请求，结束后才允许下一轮
+  ---
+  duration_ms: 0.140333
+  type: 'test'
+  ...
+# Subtest: close中止两频道signal并丢弃迟到的quota/task结果和状态，关闭后不再发请求
+ok 1041 - close中止两频道signal并丢弃迟到的quota/task结果和状态，关闭后不再发请求
+  ---
+  duration_ms: 0.111958
+  type: 'test'
+  ...
+# Subtest: close后的迟到拒绝被吸收，不报告错误状态或产生未处理拒绝
+ok 1042 - close后的迟到拒绝被吸收，不报告错误状态或产生未处理拒绝
+  ---
+  duration_ms: 0.082083
+  type: 'test'
+  ...
+# Subtest: 目录权限失效映射missing，重新授权后retry恢复；登录失效区分unauthenticated
+ok 1043 - 目录权限失效映射missing，重新授权后retry恢复；登录失效区分unauthenticated
+  ---
+  duration_ms: 0.184958
+  type: 'test'
+  ...
+# Subtest: 账户key变化在新quota前报告，安全key传递不暴露账号/凭据
+ok 1044 - 账户key变化在新quota前报告，安全key传递不暴露账号/凭据
+  ---
+  duration_ms: 0.148916
+  type: 'test'
+  ...
+# Subtest: quota慢于本机任务日志时，首次账户回调不能清掉已读取任务
+ok 1045 - quota慢于本机任务日志时，首次账户回调不能清掉已读取任务
+  ---
+  duration_ms: 1.084875
+  type: 'test'
+  ...
+# Subtest: 首次读取不弹权限；本人选择后只读导入，书签释放且重启刷新复用
+ok 1046 - 首次读取不弹权限；本人选择后只读导入，书签释放且重启刷新复用
+  ---
+  duration_ms: 54.683083
+  type: 'test'
+  ...
+# Subtest: 取消、更换失败、书签失效保持既有内容；刷新不自动弹系统选择器
+ok 1047 - 取消、更换失败、书签失效保持既有内容；刷新不自动弹系统选择器
+  ---
+  duration_ms: 14.58325
+  type: 'test'
+  ...
+# Subtest: 只接收pets目录，拒绝父目录及缺书签，取消迟到选择不保存；跳过符号链接和非法包
+ok 1048 - 只接收pets目录，拒绝父目录及缺书签，取消迟到选择不保存；跳过符号链接和非法包
+  ---
+  duration_ms: 13.8405
+  type: 'test'
+  ...
+# Subtest: 目录书签入口只对真实MAS及原生API开放，普通Electron候选不构造原生库
+ok 1049 - 目录书签入口只对真实MAS及原生API开放，普通Electron候选不构造原生库
+  ---
+  duration_ms: 0.601958
+  type: 'test'
+  ...
+# Subtest: 精确start→complete与abort证据驱动状态，输出无原始消息或路径
+ok 1050 - 精确start→complete与abort证据驱动状态，输出无原始消息或路径
+  ---
+  duration_ms: 18.921542
+  type: 'test'
+  ...
+# Subtest: 旧start即使文件mtime新也为unknown，工具失败不等于整轮failed
+ok 1051 - 旧start即使文件mtime新也为unknown，工具失败不等于整轮failed
+  ---
+  duration_ms: 21.743958
+  type: 'test'
+  ...
+# Subtest: 完整换行才是证据，半行与畸形JSON不能误标完成
+ok 1052 - 完整换行才是证据，半行与畸形JSON不能误标完成
+  ---
+  duration_ms: 20.582375
+  type: 'test'
+  ...
+# Subtest: 以事件时间而非文件顺序还原同轮状态，迟到的旧轮完成不覆盖新轮start
+ok 1053 - 以事件时间而非文件顺序还原同轮状态，迟到的旧轮完成不覆盖新轮start
+  ---
+  duration_ms: 9.112
+  type: 'test'
+  ...
+# Subtest: 副agent、父线程、未知来源和球球聊天workspace均可排除
+ok 1054 - 副agent、父线程、未知来源和球球聊天workspace均可排除
+  ---
+  duration_ms: 14.707333
+  type: 'test'
+  ...
+# Subtest: 超过8KB的真实metadata形态仍可解析，未知/半截metadata不猜线程
+ok 1055 - 超过8KB的真实metadata形态仍可解析，未知/半截metadata不猜线程
+  ---
+  duration_ms: 4.450916
+  type: 'test'
+  ...
+# Subtest: 超大日志只读首尾，保留尾部完成且严格受每段与总字节数限制
+ok 1056 - 超大日志只读首尾，保留尾部完成且严格受每段与总字节数限制
+  ---
+  duration_ms: 11.004416
+  type: 'test'
+  ...
+# Subtest: 限制目录深度、文件数与条目数量，跳过所有符号链接
+ok 1057 - 限制目录深度、文件数与条目数量，跳过所有符号链接
+  ---
+  duration_ms: 5.316375
+  type: 'test'
+  ...
+# Subtest: 授权撤销、abort会明确失败并释放作用域，不能回落默认home
+ok 1058 - 授权撤销、abort会明确失败并释放作用域，不能回落默认home
+  ---
+  duration_ms: 1.450334
+  type: 'test'
+  ...
+# Subtest: 缺少turn_id的abort只归于已经观察到的当前轮，未知abort不猜turn
+ok 1059 - 缺少turn_id的abort只归于已经观察到的当前轮，未知abort不猜turn
+  ---
+  duration_ms: 3.709958
+  type: 'test'
+  ...
+# Subtest: 读取中途abort也拒绝结果并释放授权scope
+ok 1060 - 读取中途abort也拒绝结果并释放授权scope
+  ---
+  duration_ms: 2.254041
+  type: 'test'
+  ...
+# Subtest: 长任务只有明确同轮活动时间才能续active：显式turn或连续turn_context均支持
+ok 1061 - 长任务只有明确同轮活动时间才能续active：显式turn或连续turn_context均支持
+  ---
+  duration_ms: 4.365542
+  type: 'test'
+  ...
+# Subtest: 完成/中断后迟到reasoning或重复start都不复活，user_message不让idle变active
+ok 1062 - 完成/中断后迟到reasoning或重复start都不复活，user_message不让idle变active
+  ---
+  duration_ms: 3.822792
+  type: 'test'
+  ...
+# Subtest: 首尾跳段清空上下文，尾部无turn_id的活动不能续旧任务active
+ok 1063 - 首尾跳段清空上下文，尾部无turn_id的活动不能续旧任务active
+  ---
+  duration_ms: 2.631083
+  type: 'test'
+  ...
+# Subtest: 近期mtime只用于优先读取：旧大日志和新文件名不能饿死仍在追加的旧会话
+ok 1064 - 近期mtime只用于优先读取：旧大日志和新文件名不能饿死仍在追加的旧会话
+  ---
+  duration_ms: 3.459833
+  type: 'test'
+  ...
+# Subtest: 被排除的子agent只花metadata分段预算，不能消耗整段head挤掉主任务
+ok 1065 - 被排除的子agent只花metadata分段预算，不能消耗整段head挤掉主任务
+  ---
+  duration_ms: 2.915833
+  type: 'test'
+  ...
+# Subtest: explicit two purposes, no automatic picker; restart reuses valid grants and scopes balance
+ok 1066 - explicit two purposes, no automatic picker; restart reuses valid grants and scopes balance
+  ---
+  duration_ms: 9.04225
+  type: 'test'
+  ...
+# Subtest: cancel second choice commits neither grant; expired replacement cancellation preserves old pair
+ok 1067 - cancel second choice commits neither grant; expired replacement cancellation preserves old pair
+  ---
+  duration_ms: 2.967333
+  type: 'test'
+  ...
+# Subtest: task-only or malformed grant cannot become account-client permission silently
+ok 1068 - task-only or malformed grant cannot become account-client permission silently
+  ---
+  duration_ms: 1.7565
+  type: 'test'
+  ...
+# Subtest: unsupported diagnostic process does not fake scope or open picker
+ok 1069 - unsupported diagnostic process does not fake scope or open picker
+  ---
+  duration_ms: 1.21325
+  type: 'test'
+  ...
+# Subtest: abort while native selection is pending cannot persist late grants; revoke removes only own grant
+ok 1070 - abort while native selection is pending cannot persist late grants; revoke removes only own grant
+  ---
+  duration_ms: 2.060959
+  type: 'test'
+  ...
+# Subtest: ordinary Electron cannot claim native MAS authority even if API is present
+ok 1071 - ordinary Electron cannot claim native MAS authority even if API is present
+  ---
+  duration_ms: 8.100833
+  type: 'test'
+  ...
+# Subtest: staged authorization retains app choice across an invalid directory and commits a verified pair
+ok 1072 - staged authorization retains app choice across an invalid directory and commits a verified pair
+  ---
+  duration_ms: 8.894166
+  type: 'test'
+  ...
+# Subtest: only explicit grants select executable/home; no credential copy, independent profile or login API
+ok 1073 - only explicit grants select executable/home; no credential copy, independent profile or login API
+  ---
+  duration_ms: 11.551167
+  type: 'test'
+  ...
+# Subtest: holds both scopes beyond raw close until owned process actually exits; close is idempotent
+ok 1074 - holds both scopes beyond raw close until owned process actually exits; close is idempotent
+  ---
+  duration_ms: 18.781167
+  type: 'test'
+  ...
+# Subtest: unconfirmed close timeout retains scopes; later real exit releases exactly once
+ok 1075 - unconfirmed close timeout retains scopes; later real exit releases exactly once
+  ---
+  duration_ms: 21.474083
+  type: 'test'
+  ...
+# Subtest: grant rejection never discovers or spawns; partial acquisition releases
+ok 1076 - grant rejection never discovers or spawns; partial acquisition releases
+  ---
+  duration_ms: 10.444417
+  type: 'test'
+  ...
+# Subtest: missing executable and symlink escape are rejected under scopes without fallback discovery
+ok 1077 - missing executable and symlink escape are rejected under scopes without fallback discovery
+  ---
+  duration_ms: 19.340375
+  type: 'test'
+  ...
+# Subtest: accepts embedded CodexCLI layout without searching other apps
+ok 1078 - accepts embedded CodexCLI layout without searching other apps
+  ---
+  duration_ms: 12.236792
+  type: 'test'
+  ...
+# Subtest: workspace cannot be inside original profile/App or be a symlink
+ok 1079 - workspace cannot be inside original profile/App or be a symlink
+  ---
+  duration_ms: 8.044
+  type: 'test'
+  ...
+# Subtest: start failure without a child and OS spawn failure release all scopes
+ok 1080 - start failure without a child and OS spawn failure release all scopes
+  ---
+  duration_ms: 7.299667
+  type: 'test'
+  ...
+# Subtest: real RPC initialization keeps safety overrides and never starts login when original account is absent
+ok 1081 - real RPC initialization keeps safety overrides and never starts login when original account is absent
+  ---
+  duration_ms: 3.545334
+  type: 'test'
+  ...
+1..1081
+# tests 1103
+# suites 0
+# pass 1103
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4527.075334

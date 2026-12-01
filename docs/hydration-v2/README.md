@@ -52,7 +52,7 @@ npm run package:hydration
 
 ## 验证
 
-当前结果见 `verification.json` 和 `20261201-cup-units/README.md`。本轮相关326项与最终包气泡检查通过；大杯量单位变化仅影响提醒／确认和原生菜单文字。账本与主进程测试覆盖跨日／跨年／DST、旧数据迁移、失败保护、真实时间、历史目标、可信 IPC、提醒杯量捕获、重复投递和撤销。早期 Electron 联动与重启证据分别保留在 `native-verification/`、`packaged-verification/` 和 `20261129-packaged/`，不将早期包的检查算作最新包全部重跑。
+当前结果见 `verification.json` 和 `20261201-codex-refresh/README.md`：开发版1.0.4／1796093654已原位更新，Codex后台刷新保持上次额度，1103相关检查及最终包10个真实Electron接线样本通过。此前大杯量单位变化与326项验证见 `20261201-cup-units/README.md`，仍保留于当前包。账本与主进程测试覆盖跨日／跨年／DST、旧数据迁移、失败保护、真实时间、历史目标、可信 IPC、提醒杯量捕获、重复投递和撤销。早期 Electron 联动与重启证据分别保留在 `native-verification/`、`packaged-verification/` 和 `20261129-packaged/`，不将早期包的检查算作最新包全部重跑。
 
 前一轮功能全量 4,240 项通过；最终启动刷新调整后相关 319 项通过，菜单原生点击和最后文字布局以实际包复验。64 项 Swift 纯模型、41 份原生离屏样式和 macOS 14 扩展编译检查通过；离屏图不替代系统验收。真实系统桌面的小／中号已显示当前小鲸鱼和完成文案，实际鼠标能打开、完整展示并关闭菜单。
 
