@@ -215,7 +215,7 @@
         </div>
       </header>
       <div class="records-period-row">
-        <p id="records-period"></p>
+        <div class="records-section-heading"><h3 id="records-trend-title">饮水趋势</h3><p id="records-period"></p></div>
         <div class="records-legend"><span class="bar-legend">饮水量（mL）</span><span class="goal-legend">当日目标</span></div>
       </div>
       <div class="records-chart" role="group" aria-label="每日饮水量趋势">
@@ -227,17 +227,25 @@
         </div>
         <div id="records-x-axis" class="records-x-axis" role="group" aria-label="日期标签"></div>
       </div>
-      <section class="record-details" aria-labelledby="records-day-title">
+      <section class="record-details" aria-labelledby="records-details-title">
         <header class="record-details-header">
-          <div><h3 id="records-day-title"></h3><p id="records-day-status"></p></div>
-          <p class="record-day-total"><strong id="records-day-amount"></strong><span>mL</span></p>
+          <div class="records-section-heading"><h3 id="records-details-title">单日明细</h3><p id="records-day-title"></p></div>
         </header>
-        <div id="records-list-heading" class="record-list-heading"><span>时间 <span id="records-entry-count"></span></span><span>饮水量</span></div>
+        <div class="record-summary-shell">
+          <dl class="record-day-summary" aria-label="选中日期饮水汇总">
+            <div class="record-summary-item"><dt>当日总量</dt><dd class="record-day-total"><strong id="records-day-amount"></strong><span>mL</span></dd></div>
+            <div class="record-summary-item record-summary-goal"><dt>当日目标</dt><dd><div class="record-goal-value-row"><span id="records-day-goal"></span><button type="button" id="records-goal-achieved" class="records-goal-achieved" hidden>已达目标</button></div><p id="records-day-status"></p></dd></div>
+            <div class="record-summary-item"><dt>饮水记录</dt><dd id="records-entry-count"></dd></div>
+          </dl>
+          <div id="records-celebration" class="records-celebration" aria-hidden="true"></div>
+        </div>
+        <div id="records-list-heading" class="record-list-heading"><span>时间</span><span>饮水量</span></div>
         <div class="record-list-body" role="region" aria-label="当天饮水明细" tabindex="0">
           <ol id="records-entry-list"></ol>
           <p id="records-empty" hidden>当天暂无记录</p>
         </div>
       </section>
+      <p id="records-celebration-announcement" class="sr-only" role="status" aria-live="polite"></p>
       <p class="records-note">按电脑本地时间统计</p>
     </section>
     <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>

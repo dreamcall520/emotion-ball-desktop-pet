@@ -19,6 +19,102 @@
   let chartWidth = 0;
   let pendingOpen = false;
   let detailKey = null;
+  let previousToday = null;
+  let seeded = false;
+  let pendingAutomaticDate = null;
+  let summaryVisible = false;
+  let stopped = false;
+  let celebrationDate = null;
+  let celebrationTimer = null;
+  const automaticDays = new Set();
+  const celebrationAnimations = new Set();
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const achievedBadge = byId('records-goal-achieved');
+  const celebration = byId('records-celebration');
+
+  function stopCelebration() {
+    clearTimeout(celebrationTimer);
+    celebrationTimer = null;
+    for (const animation of celebrationAnimations) animation.cancel();
+    celebrationAnimations.clear();
+    celebration.replaceChildren();
+    celebrationDate = null;
+  }
+
+  function celebrate() {
+    stopCelebration();
+    const day = selectedDay();
+    if (stopped || !day?.goal || totalFor(day) < day.goal || panel.hidden || document.hidden || !summaryVisible) return false;
+    byId('records-celebration-announcement').textContent = `${longDate(day.date)}饮水小目标达成啦。`;
+    if (motionPreference.matches) return true;
+    const badge = achievedBadge.getBoundingClientRect();
+    const bounds = celebration.getBoundingClientRect();
+    if (!badge.width || !bounds.width) return false;
+    celebrationDate = day.date;
+    const centerX = Math.max(40, Math.min(bounds.width - 40, badge.left + badge.width / 2 - bounds.left));
+    const centerY = badge.top + badge.height / 2 - bounds.top;
+    const dark = document.body.dataset.appearance === 'dark';
+    const colors = dark ? ['#b2d6f1', '#d6c9e9', '#b6d7cf', '#e6cc9f']
+      : ['#7ba7d1', '#b4a9ce', '#88b8ad', '#c7a471'];
+    const animate = (node, frames, options) => {
+      celebration.append(node);
+      const animation = node.animate(frames, { fill: 'both', ...options });
+      celebrationAnimations.add(animation);
+    };
+    const launch = document.createElement('span');
+    launch.className = 'record-spark-launch';
+    animate(launch, [
+      { offset: 0, transform: `translate(${centerX}px, ${centerY + 8}px) scaleY(.25)`, opacity: 0 },
+      { offset: .3, opacity: .8 },
+      { offset: .8, transform: `translate(${centerX}px, ${centerY - 28}px) scaleY(1)`, opacity: .75 },
+      { offset: 1, transform: `translate(${centerX}px, ${centerY - 32}px) scaleY(.2)`, opacity: 0 }
+    ], { duration: 280, easing: 'cubic-bezier(.2,.6,.3,1)' });
+    const ring = document.createElement('span');
+    ring.className = 'record-spark-ring';
+    animate(ring, [
+      { transform: `translate(${centerX}px, ${centerY}px) scale(.4)`, opacity: .5 },
+      { transform: `translate(${centerX}px, ${centerY}px) scale(2.4)`, opacity: 0 }
+    ], { duration: 720, delay: 180, easing: 'cubic-bezier(.16,1,.3,1)' });
+    // A fine launch, staggered blooms and softly falling embers stay local.
+    for (let burst = 0; burst < 3; burst++) {
+      const x = centerX + (burst - 1) * 35;
+      const y = centerY - (burst === 1 ? 36 : 18);
+      const delay = 180 + burst * 140;
+      const glow = document.createElement('span');
+      glow.className = 'record-spark-glow';
+      animate(glow, [
+        { offset: 0, transform: `translate(${x}px, ${y}px) scale(.2)`, opacity: 0 },
+        { offset: .2, transform: `translate(${x}px, ${y}px) scale(1)`, opacity: .65 },
+        { offset: 1, transform: `translate(${x}px, ${y}px) scale(2.4)`, opacity: 0 }
+      ], { duration: 580, delay, easing: 'ease-out' });
+      for (let index = 0; index < 18; index++) {
+        const angle = index / 18 * Math.PI * 2 + burst * .3;
+        const radius = 26 + index % 5 * 6;
+        const dx = Math.cos(angle) * radius;
+        const dy = Math.sin(angle) * radius;
+        const spark = document.createElement('span');
+        spark.className = `record-spark${index % 6 === 0 ? ' is-glint' : index % 2 === 0 ? ' is-streak' : ''}`;
+        spark.style.setProperty('--spark-color', colors[(index + burst) % colors.length]);
+        animate(spark, [
+          { offset: 0, transform: `translate(${x}px, ${y}px) scale(.2) rotate(${angle - Math.PI / 2}rad)`, opacity: 0 },
+          { offset: .06, opacity: .95 },
+          { offset: .36, transform: `translate(${x + dx}px, ${y + dy}px) scale(1) rotate(${angle - Math.PI / 2}rad)`, opacity: .85 },
+          { offset: .72, transform: `translate(${x + dx * 1.13}px, ${y + dy + 12}px) scale(.65) rotate(${angle}rad)`, opacity: .35 },
+          { offset: 1, transform: `translate(${x + dx * 1.2}px, ${y + dy + 30}px) scale(.15) rotate(${angle + .5}rad)`, opacity: 0 }
+        ], { duration: 1140 + index % 3 * 80, delay: delay + index % 2 * 18, easing: 'cubic-bezier(.18,.65,.35,1)' });
+      }
+    }
+    celebrationTimer = setTimeout(stopCelebration, 1900);
+    return true;
+  }
+
+  function playAutomaticCelebration() {
+    if (pendingAutomaticDate !== todayDate || selectedDate !== todayDate || automaticDays.has(todayDate)) return;
+    if (celebrate()) {
+      automaticDays.add(todayDate);
+      pendingAutomaticDate = null;
+    }
+  }
 
   function calendar(key) {
     const [year, month, day] = key.split('-').map(Number);
@@ -150,9 +246,14 @@
     weekday.textContent = date.weekday;
     byId('records-day-title').replaceChildren(document.createTextNode(longDate(day.date)), weekday);
     byId('records-day-amount').textContent = formatAmount(amount);
-    const goal = day.goal == null ? '未记录目标' : day.goal ? `目标 ${formatAmount(day.goal)} mL` : '未设目标';
-    const progress = !day.entries.length ? '暂无记录' : !day.goal ? `${day.entries.length} 杯` : amount >= day.goal ? '已达目标' : `距目标 ${formatAmount(day.goal - amount)} mL`;
-    byId('records-day-status').textContent = `${goal} · ${progress}`;
+    byId('records-day-amount').parentElement.dataset.long = String(amount >= 100000);
+    byId('records-day-goal').textContent = day.goal == null ? '未记录' : day.goal ? `${formatAmount(day.goal)} mL` : '未设置';
+    const achieved = Boolean(day.goal && amount >= day.goal);
+    achievedBadge.hidden = !achieved;
+    achievedBadge.setAttribute('aria-label', `${longDate(day.date)}已达目标，点击庆祝`);
+    achievedBadge.title = '点击庆祝一下';
+    byId('records-day-status').textContent = !day.entries.length ? '暂无记录' : day.goal && !achieved ? `还差 ${formatAmount(day.goal - amount)} mL` : '';
+    if (celebrationDate && (celebrationDate !== day.date || !achieved)) stopCelebration();
     byId('records-entry-list').replaceChildren(...[...day.entries].reverse().map(entry => {
       const row = document.createElement('li');
       row.dataset.entryId = entry.id;
@@ -173,9 +274,10 @@
     }));
     byId('records-empty').hidden = day.entries.length > 0;
     byId('records-list-heading').hidden = !inline && day.entries.length === 0;
-    byId('records-entry-count').textContent = `共${day.entries.length}条`;
+    byId('records-entry-count').textContent = `${formatAmount(day.entries.length)} 条`;
     listBody.scrollTop = previousScroll;
     detailKey = nextDetailKey;
+    playAutomaticCelebration();
   }
 
   function openRecords() {
@@ -227,12 +329,36 @@
     updateSelection();
     bars.children[next].focus({ preventScroll: true });
   });
-  ui.onState(state => {
+  achievedBadge.addEventListener('click', () => {
+    if (celebrate() && selectedDate === todayDate) {
+      automaticDays.add(todayDate);
+      pendingAutomaticDate = null;
+    }
+  });
+  const unsubscribe = ui.onState(state => {
+    const today = state.days.find(day => day.date === state.day);
+    const nextToday = !state.readError && today ? {
+      date: state.day, goal: today.goal, total: totalFor(today), count: today.entries.length
+    } : null;
+    const crossed = nextToday?.goal > 0 && previousToday?.date === nextToday.date &&
+      previousToday.goal === nextToday.goal && previousToday.total < nextToday.goal &&
+      nextToday.total >= nextToday.goal && nextToday.count > previousToday.count && !automaticDays.has(nextToday.date);
+    const achieved = nextToday?.goal > 0 && nextToday.total >= nextToday.goal;
+    const firstAchievedSnapshot = !seeded && achieved;
+    const arrivedAchievedDay = achieved && previousToday && previousToday.date !== nextToday.date;
+    if (!nextToday || pendingAutomaticDate && (pendingAutomaticDate !== nextToday.date || !achieved ||
+        previousToday?.date === nextToday.date && previousToday.goal !== nextToday.goal)) pendingAutomaticDate = null;
+    // An initial achieved day or a genuine added-cup crossing waits until this
+    // day's summary is visible. Goal edits and read-error recovery do not queue.
+    if (crossed || firstAchievedSnapshot || arrivedAchievedDay) pendingAutomaticDate = nextToday.date;
+    if (nextToday) seeded = true;
+    previousToday = nextToday;
     const followToday = selectedDate === null || selectedDate === todayDate;
     todayDate = state.day;
     days = state.days;
     if (followToday) selectedDate = todayDate;
     panel.hidden = Boolean(state.readError);
+    if (state.readError) stopCelebration();
     if (!state.readError) renderChart();
     if (pendingOpen && !state.readError && days.length) openRecords();
   });
@@ -241,7 +367,24 @@
     if (!panel.hidden && width > 0 && Math.abs(width - chartWidth) > .5) renderChart();
   });
   resize.observe(panel);
-  window.addEventListener('pagehide', () => resize.disconnect(), { once: true });
+  const visibility = new IntersectionObserver(entries => {
+    summaryVisible = entries[0]?.isIntersecting === true && entries[0].intersectionRatio >= .8;
+    if (!summaryVisible) stopCelebration();
+    else playAutomaticCelebration();
+  }, { threshold: .8 });
+  visibility.observe(achievedBadge);
+  const onVisibilityChange = () => { if (document.hidden) stopCelebration(); else playAutomaticCelebration(); };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  motionPreference.addEventListener('change', stopCelebration);
+  window.addEventListener('pagehide', () => {
+    stopped = true;
+    stopCelebration();
+    unsubscribe();
+    resize.disconnect();
+    visibility.disconnect();
+    document.removeEventListener('visibilitychange', onVisibilityChange);
+    motionPreference.removeEventListener('change', stopCelebration);
+  }, { once: true });
   window.addEventListener('message', event => {
     if (event.source !== parent || event.data?.type !== 'hydration-ui-navigate' || event.data.view !== 'records') return;
     openRecords();
