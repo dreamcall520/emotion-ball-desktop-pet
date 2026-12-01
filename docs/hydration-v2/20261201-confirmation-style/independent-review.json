@@ -1,0 +1,20 @@
+{
+  "reviewer": "hydration_record_review",
+  "result": "passed",
+  "scope": [
+    "main.js custom token-bound confirmation IPC",
+    "global-settings-preload.js dedicated reply bridge",
+    "main-motion.test.js and preload-contract.test.js"
+  ],
+  "targetedTests": 6,
+  "additionalIsolatedLifecycleCases": 7,
+  "checks": [
+    "stale token, wrong frame and sender rejected",
+    "record changes invalidate original confirmation",
+    "hide or lock followed by restore never revives approval",
+    "navigation, renderer loss, minimize, suspend and exit cancel and release prompt",
+    "late true response cannot change records"
+  ],
+  "uiAcceptance": "separate DOM and visual verification",
+  "actualPersonalDataAccessed": false
+}

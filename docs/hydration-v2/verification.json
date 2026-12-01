@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796095099",
+  "buildVersion": "1796097385",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "39358ceec3a3aa64ee2d44f898fc63a25bbe8116078814eba2e0557a90fb3d24",
+  "asarSha256": "34ea50fd7a82347bdc91ccf5c07c679e96ef09782631554b261fec12b25d0a72",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,11 +18,11 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 331,
-    "pass": 331,
+    "tests": 352,
+    "pass": 352,
     "fail": 0,
-    "scope": "Current hydration model and complete main suites; frontend and packaged DOM recorded separately",
-    "log": "20261201-record-actions/model-main-checks.txt"
+    "scope": "Current hydration model, complete main suite and preload contracts; packaged DOM recorded separately",
+    "log": "20261201-confirmation-style/main-checks.txt"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -45,13 +45,14 @@
   "manifestNormalizedByPackager": true,
   "latestLiveChecks": {
     "recordButtonsVisible": true,
-    "undoAndClearNativeConfirmationOpened": true,
+    "undoAndClearParentGlassConfirmationsOpened": true,
     "bothConfirmationsCancelled": true,
+    "cancelButtonAndEscapePassed": true,
     "ledgerByteIdentical": true,
     "settingsByteIdentical": true,
     "entryCount": 41,
     "personalDeletionPerformed": false,
-    "largePositiveDeleteScope": "isolated model/main tests only"
+    "positiveDeleteScope": "isolated model/main tests only"
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -78,8 +79,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "Updated record actions delivered; user experience pending",
-  "evidence": "20261201-record-actions/README.md",
+  "userVisualAcceptance": "Glass confirmation update delivered; pending user experience",
+  "evidence": "20261201-confirmation-style/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -99,7 +100,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "71b3d62",
+  "sourceParentCommit": "d5cac36",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -118,7 +119,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "24c82ba",
+  "sourceCommit": "d8d21e6",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -201,5 +202,44 @@
     "packagedEmbeddedDomPassed": true,
     "confirmationWaitBeyond15Seconds": true,
     "userVisualAcceptance": "pending experience"
+  },
+  "previousRecordActionLiveChecks": {
+    "recordButtonsVisible": true,
+    "undoAndClearNativeConfirmationOpened": true,
+    "bothConfirmationsCancelled": true,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "entryCount": 41,
+    "personalDeletionPerformed": false,
+    "largePositiveDeleteScope": "isolated model/main tests only"
+  },
+  "latestConfirmationStyle": {
+    "sourceCommit": "d8d21e6",
+    "build": "1796097385",
+    "parentPageGlassDialog": true,
+    "followsAppearance": true,
+    "structuredRecordDetails": true,
+    "beforeAfterAmountsSeparated": true,
+    "numberAndUnitUnbroken": true,
+    "defaultFocus": "cancel",
+    "cancelPaths": [
+      "cancel button",
+      "Escape",
+      "backdrop",
+      "page leave",
+      "lifecycle invalidation"
+    ],
+    "tokenBoundReply": true,
+    "independentReviewPassed": true,
+    "packagedEmbeddedDomPassed": true,
+    "packagedModalLayouts": 12,
+    "sizesCssPx": [
+      840,
+      480,
+      320
+    ],
+    "actualPersonalDeletionPerformed": false,
+    "userVisualAcceptance": "pending experience",
+    "evidence": "20261201-confirmation-style/README.md"
   }
 }

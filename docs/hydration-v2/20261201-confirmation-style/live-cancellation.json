@@ -1,0 +1,40 @@
+{
+  "build": "1796097385",
+  "dialogs": [
+    {
+      "action": "undo-confirm",
+      "title": "撤销上一杯",
+      "cancelledBy": "取消",
+      "parentPage": true,
+      "width": 420,
+      "height": 385.484375,
+      "viewport": {
+        "width": 980,
+        "height": 760
+      },
+      "overflow": false,
+      "text": "撤销上一杯\n\n将移除上一杯的饮水记录。\n\n记录时间\n今天 11:12\n撤销杯量\n250 mL\n\n今日总量\n\n1,000 mL\n→\n750 mL\n\n其他饮水记录和喝水设置将保留。\n\n取消\n确认撤销",
+      "appearance": "light"
+    },
+    {
+      "action": "clear-today",
+      "title": "清空今日记录",
+      "cancelledBy": "Escape",
+      "parentPage": true,
+      "width": 420,
+      "height": 385.484375,
+      "viewport": {
+        "width": 980,
+        "height": 760
+      },
+      "overflow": false,
+      "text": "清空今日记录\n\n将移除今天的全部饮水记录。\n\n记录日期\n12月1日\n记录数量\n4 条\n\n今日总量\n\n1,000 mL\n→\n0 mL\n\n历史饮水记录和喝水设置将保留。\n\n取消\n确认清空",
+      "appearance": "light"
+    }
+  ],
+  "ledgerByteIdentical": true,
+  "settingsByteIdentical": true,
+  "entryCount": 41,
+  "todayCount": 4,
+  "scope": "Actual developer App opened both parent-page glass dialogs and cancelled only; positive deletion was tested exclusively with isolated fixtures"
+}

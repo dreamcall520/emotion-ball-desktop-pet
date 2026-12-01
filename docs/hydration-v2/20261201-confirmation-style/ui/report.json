@@ -1,0 +1,1795 @@
+{
+  "passed": true,
+  "sourceRoot": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2",
+  "isolatedSyntheticState": true,
+  "hiddenWindow": true,
+  "normalQuickUndo": true,
+  "cancellationSilent": true,
+  "confirmationWaitMs": 15200,
+  "pagehideSettled": true,
+  "parentModal": true,
+  "defaultCancel": true,
+  "focusTrap": true,
+  "focusRestored": true,
+  "replyOnce": true,
+  "backdropCancel": true,
+  "mainCloseDoesNotReply": true,
+  "noSecondAction": true,
+  "literalPacketText": true,
+  "dynamicAppearance": true,
+  "consoleErrors": [],
+  "geometries": [
+    {
+      "width": 800,
+      "mode": "light",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 66.5,
+            "right": 143.5,
+            "top": 258,
+            "width": 77,
+            "x": 66.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 151.5,
+            "right": 239.5,
+            "top": 258,
+            "width": 88,
+            "x": 151.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 63,
+        "right": 243,
+        "top": 64,
+        "width": 180,
+        "x": 63,
+        "y": 64
+      },
+      "column": {
+        "bottom": 410.75,
+        "height": 389.75,
+        "left": 21,
+        "right": 310,
+        "top": 21,
+        "width": 289,
+        "x": 21,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 21,
+        "right": 285,
+        "top": 258,
+        "width": 264,
+        "x": 21,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 800,
+      "mode": "dark",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 66.5,
+            "right": 143.5,
+            "top": 258,
+            "width": 77,
+            "x": 66.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 151.5,
+            "right": 239.5,
+            "top": 258,
+            "width": 88,
+            "x": 151.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 63,
+        "right": 243,
+        "top": 64,
+        "width": 180,
+        "x": 63,
+        "y": 64
+      },
+      "column": {
+        "bottom": 410.75,
+        "height": 389.75,
+        "left": 21,
+        "right": 310,
+        "top": 21,
+        "width": 289,
+        "x": 21,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 21,
+        "right": 285,
+        "top": 258,
+        "width": 264,
+        "x": 21,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 600,
+      "mode": "light",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 213.5,
+            "right": 290.5,
+            "top": 258,
+            "width": 77,
+            "x": 213.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 298.5,
+            "right": 386.5,
+            "top": 258,
+            "width": 88,
+            "x": 298.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 210,
+        "right": 390,
+        "top": 64,
+        "width": 180,
+        "x": 210,
+        "y": 64
+      },
+      "column": {
+        "bottom": 314,
+        "height": 293,
+        "left": 117,
+        "right": 483,
+        "top": 21,
+        "width": 366,
+        "x": 117,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 117,
+        "right": 483,
+        "top": 258,
+        "width": 366,
+        "x": 117,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 600,
+      "mode": "dark",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 213.5,
+            "right": 290.5,
+            "top": 258,
+            "width": 77,
+            "x": 213.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 298.5,
+            "right": 386.5,
+            "top": 258,
+            "width": 88,
+            "x": 298.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 210,
+        "right": 390,
+        "top": 64,
+        "width": 180,
+        "x": 210,
+        "y": 64
+      },
+      "column": {
+        "bottom": 314,
+        "height": 293,
+        "left": 117,
+        "right": 483,
+        "top": 21,
+        "width": 366,
+        "x": 117,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 117,
+        "right": 483,
+        "top": 258,
+        "width": 366,
+        "x": 117,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 440,
+      "mode": "light",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 133.5,
+            "right": 210.5,
+            "top": 258,
+            "width": 77,
+            "x": 133.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 218.5,
+            "right": 306.5,
+            "top": 258,
+            "width": 88,
+            "x": 218.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 130,
+        "right": 310,
+        "top": 64,
+        "width": 180,
+        "x": 130,
+        "y": 64
+      },
+      "column": {
+        "bottom": 314,
+        "height": 293,
+        "left": 37,
+        "right": 403,
+        "top": 21,
+        "width": 366,
+        "x": 37,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 37,
+        "right": 403,
+        "top": 258,
+        "width": 366,
+        "x": 37,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 440,
+      "mode": "dark",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 133.5,
+            "right": 210.5,
+            "top": 258,
+            "width": 77,
+            "x": 133.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 218.5,
+            "right": 306.5,
+            "top": 258,
+            "width": 88,
+            "x": 218.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 130,
+        "right": 310,
+        "top": 64,
+        "width": 180,
+        "x": 130,
+        "y": 64
+      },
+      "column": {
+        "bottom": 314,
+        "height": 293,
+        "left": 37,
+        "right": 403,
+        "top": 21,
+        "width": 366,
+        "x": 37,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 37,
+        "right": 403,
+        "top": 258,
+        "width": 366,
+        "x": 37,
+        "y": 258
+      },
+      "horizontal": true
+    }
+  ],
+  "confirmationGeometries": [
+    {
+      "width": 840,
+      "mode": "light",
+      "kind": "undo",
+      "large": false,
+      "height": 800,
+      "rect": {
+        "x": 210,
+        "y": 207.2578125,
+        "width": 420,
+        "height": 385.484375,
+        "top": 207.2578125,
+        "right": 630,
+        "bottom": 592.7421875,
+        "left": 210
+      },
+      "scrollWidth": 418,
+      "clientWidth": 418,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "light",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,000 mL",
+          "lines": 1,
+          "rect": {
+            "x": 252,
+            "y": 428.796875,
+            "width": 92.0546875,
+            "height": 30.796875,
+            "top": 428.796875,
+            "right": 344.0546875,
+            "bottom": 459.59375,
+            "left": 252
+          }
+        },
+        {
+          "text": "750 mL",
+          "lines": 1,
+          "rect": {
+            "x": 383.0234375,
+            "y": 428.796875,
+            "width": 75.0546875,
+            "height": 30.796875,
+            "top": 428.796875,
+            "right": 458.078125,
+            "bottom": 459.59375,
+            "left": 383.0234375
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 439,
+            "y": 530.7421875,
+            "width": 76,
+            "height": 36,
+            "top": 530.7421875,
+            "right": 515,
+            "bottom": 566.7421875,
+            "left": 439
+          }
+        },
+        {
+          "text": "确认撤销",
+          "lines": 1,
+          "rect": {
+            "x": 524,
+            "y": 530.7421875,
+            "width": 80,
+            "height": 36,
+            "top": 530.7421875,
+            "right": 604,
+            "bottom": 566.7421875,
+            "left": 524
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "今天 11:12",
+          "lines": 1,
+          "rect": {
+            "x": 537.3515625,
+            "y": 320.453125,
+            "width": 66.6484375,
+            "height": 20.1484375,
+            "top": 320.453125,
+            "right": 604,
+            "bottom": 340.6015625,
+            "left": 537.3515625
+          }
+        },
+        {
+          "text": "250 mL",
+          "lines": 1,
+          "rect": {
+            "x": 556.7265625,
+            "y": 351.6015625,
+            "width": 47.2734375,
+            "height": 20.1484375,
+            "top": 351.6015625,
+            "right": 604,
+            "bottom": 371.75,
+            "left": 556.7265625
+          }
+        }
+      ],
+      "title": "撤销上一杯",
+      "description": "将移除上一杯的饮水记录。"
+    },
+    {
+      "width": 840,
+      "mode": "light",
+      "kind": "clear",
+      "large": false,
+      "height": 800,
+      "rect": {
+        "x": 210,
+        "y": 207.2578125,
+        "width": 420,
+        "height": 385.484375,
+        "top": 207.2578125,
+        "right": 630,
+        "bottom": 592.7421875,
+        "left": 210
+      },
+      "scrollWidth": 418,
+      "clientWidth": 418,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "light",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,000 mL",
+          "lines": 1,
+          "rect": {
+            "x": 252,
+            "y": 428.796875,
+            "width": 92.0546875,
+            "height": 30.796875,
+            "top": 428.796875,
+            "right": 344.0546875,
+            "bottom": 459.59375,
+            "left": 252
+          }
+        },
+        {
+          "text": "0 mL",
+          "lines": 1,
+          "rect": {
+            "x": 383.0234375,
+            "y": 428.796875,
+            "width": 48.015625,
+            "height": 30.796875,
+            "top": 428.796875,
+            "right": 431.0390625,
+            "bottom": 459.59375,
+            "left": 383.0234375
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 439,
+            "y": 530.7421875,
+            "width": 76,
+            "height": 36,
+            "top": 530.7421875,
+            "right": 515,
+            "bottom": 566.7421875,
+            "left": 439
+          }
+        },
+        {
+          "text": "确认清空",
+          "lines": 1,
+          "rect": {
+            "x": 524,
+            "y": 530.7421875,
+            "width": 80,
+            "height": 36,
+            "top": 530.7421875,
+            "right": 604,
+            "bottom": 566.7421875,
+            "left": 524
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "12月1日",
+          "lines": 1,
+          "rect": {
+            "x": 553.125,
+            "y": 320.453125,
+            "width": 50.875,
+            "height": 20.1484375,
+            "top": 320.453125,
+            "right": 604,
+            "bottom": 340.6015625,
+            "left": 553.125
+          }
+        },
+        {
+          "text": "4 条",
+          "lines": 1,
+          "rect": {
+            "x": 579.2265625,
+            "y": 351.6015625,
+            "width": 24.7734375,
+            "height": 20.1484375,
+            "top": 351.6015625,
+            "right": 604,
+            "bottom": 371.75,
+            "left": 579.2265625
+          }
+        }
+      ],
+      "title": "清空今日记录",
+      "description": "将移除今天的全部饮水记录。"
+    },
+    {
+      "width": 840,
+      "mode": "dark",
+      "kind": "undo",
+      "large": false,
+      "height": 800,
+      "rect": {
+        "x": 210,
+        "y": 207.2578125,
+        "width": 420,
+        "height": 385.484375,
+        "top": 207.2578125,
+        "right": 630,
+        "bottom": 592.7421875,
+        "left": 210
+      },
+      "scrollWidth": 418,
+      "clientWidth": 418,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "dark",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,000 mL",
+          "lines": 1,
+          "rect": {
+            "x": 252,
+            "y": 428.796875,
+            "width": 92.0546875,
+            "height": 30.796875,
+            "top": 428.796875,
+            "right": 344.0546875,
+            "bottom": 459.59375,
+            "left": 252
+          }
+        },
+        {
+          "text": "750 mL",
+          "lines": 1,
+          "rect": {
+            "x": 383.0234375,
+            "y": 428.796875,
+            "width": 75.0546875,
+            "height": 30.796875,
+            "top": 428.796875,
+            "right": 458.078125,
+            "bottom": 459.59375,
+            "left": 383.0234375
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 439,
+            "y": 530.7421875,
+            "width": 76,
+            "height": 36,
+            "top": 530.7421875,
+            "right": 515,
+            "bottom": 566.7421875,
+            "left": 439
+          }
+        },
+        {
+          "text": "确认撤销",
+          "lines": 1,
+          "rect": {
+            "x": 524,
+            "y": 530.7421875,
+            "width": 80,
+            "height": 36,
+            "top": 530.7421875,
+            "right": 604,
+            "bottom": 566.7421875,
+            "left": 524
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "今天 11:12",
+          "lines": 1,
+          "rect": {
+            "x": 537.3515625,
+            "y": 320.453125,
+            "width": 66.6484375,
+            "height": 20.1484375,
+            "top": 320.453125,
+            "right": 604,
+            "bottom": 340.6015625,
+            "left": 537.3515625
+          }
+        },
+        {
+          "text": "250 mL",
+          "lines": 1,
+          "rect": {
+            "x": 556.7265625,
+            "y": 351.6015625,
+            "width": 47.2734375,
+            "height": 20.1484375,
+            "top": 351.6015625,
+            "right": 604,
+            "bottom": 371.75,
+            "left": 556.7265625
+          }
+        }
+      ],
+      "title": "撤销上一杯",
+      "description": "将移除上一杯的饮水记录。"
+    },
+    {
+      "width": 840,
+      "mode": "dark",
+      "kind": "clear",
+      "large": false,
+      "height": 800,
+      "rect": {
+        "x": 210,
+        "y": 207.2578125,
+        "width": 420,
+        "height": 385.484375,
+        "top": 207.2578125,
+        "right": 630,
+        "bottom": 592.7421875,
+        "left": 210
+      },
+      "scrollWidth": 418,
+      "clientWidth": 418,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "dark",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,000 mL",
+          "lines": 1,
+          "rect": {
+            "x": 252,
+            "y": 428.796875,
+            "width": 92.0546875,
+            "height": 30.796875,
+            "top": 428.796875,
+            "right": 344.0546875,
+            "bottom": 459.59375,
+            "left": 252
+          }
+        },
+        {
+          "text": "0 mL",
+          "lines": 1,
+          "rect": {
+            "x": 383.0234375,
+            "y": 428.796875,
+            "width": 48.015625,
+            "height": 30.796875,
+            "top": 428.796875,
+            "right": 431.0390625,
+            "bottom": 459.59375,
+            "left": 383.0234375
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 439,
+            "y": 530.7421875,
+            "width": 76,
+            "height": 36,
+            "top": 530.7421875,
+            "right": 515,
+            "bottom": 566.7421875,
+            "left": 439
+          }
+        },
+        {
+          "text": "确认清空",
+          "lines": 1,
+          "rect": {
+            "x": 524,
+            "y": 530.7421875,
+            "width": 80,
+            "height": 36,
+            "top": 530.7421875,
+            "right": 604,
+            "bottom": 566.7421875,
+            "left": 524
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "12月1日",
+          "lines": 1,
+          "rect": {
+            "x": 553.125,
+            "y": 320.453125,
+            "width": 50.875,
+            "height": 20.1484375,
+            "top": 320.453125,
+            "right": 604,
+            "bottom": 340.6015625,
+            "left": 553.125
+          }
+        },
+        {
+          "text": "4 条",
+          "lines": 1,
+          "rect": {
+            "x": 579.2265625,
+            "y": 351.6015625,
+            "width": 24.7734375,
+            "height": 20.1484375,
+            "top": 351.6015625,
+            "right": 604,
+            "bottom": 371.75,
+            "left": 579.2265625
+          }
+        }
+      ],
+      "title": "清空今日记录",
+      "description": "将移除今天的全部饮水记录。"
+    },
+    {
+      "width": 480,
+      "mode": "light",
+      "kind": "undo",
+      "large": false,
+      "height": 800,
+      "rect": {
+        "x": 30,
+        "y": 207.53125,
+        "width": 420,
+        "height": 384.9296875,
+        "top": 207.53125,
+        "right": 450,
+        "bottom": 592.4609375,
+        "left": 30
+      },
+      "scrollWidth": 418,
+      "clientWidth": 418,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "light",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,000 mL",
+          "lines": 1,
+          "rect": {
+            "x": 72,
+            "y": 429.0703125,
+            "width": 90.5,
+            "height": 30.2421875,
+            "top": 429.0703125,
+            "right": 162.5,
+            "bottom": 459.3125,
+            "left": 72
+          }
+        },
+        {
+          "text": "750 mL",
+          "lines": 1,
+          "rect": {
+            "x": 201.46875,
+            "y": 429.0703125,
+            "width": 73.7421875,
+            "height": 30.2421875,
+            "top": 429.0703125,
+            "right": 275.2109375,
+            "bottom": 459.3125,
+            "left": 201.46875
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 259,
+            "y": 530.4609375,
+            "width": 76,
+            "height": 36,
+            "top": 530.4609375,
+            "right": 335,
+            "bottom": 566.4609375,
+            "left": 259
+          }
+        },
+        {
+          "text": "确认撤销",
+          "lines": 1,
+          "rect": {
+            "x": 344,
+            "y": 530.4609375,
+            "width": 80,
+            "height": 36,
+            "top": 530.4609375,
+            "right": 424,
+            "bottom": 566.4609375,
+            "left": 344
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "今天 11:12",
+          "lines": 1,
+          "rect": {
+            "x": 357.3515625,
+            "y": 320.7265625,
+            "width": 66.6484375,
+            "height": 20.1484375,
+            "top": 320.7265625,
+            "right": 424,
+            "bottom": 340.875,
+            "left": 357.3515625
+          }
+        },
+        {
+          "text": "250 mL",
+          "lines": 1,
+          "rect": {
+            "x": 376.7265625,
+            "y": 351.875,
+            "width": 47.2734375,
+            "height": 20.1484375,
+            "top": 351.875,
+            "right": 424,
+            "bottom": 372.0234375,
+            "left": 376.7265625
+          }
+        }
+      ],
+      "title": "撤销上一杯",
+      "description": "将移除上一杯的饮水记录。"
+    },
+    {
+      "width": 480,
+      "mode": "light",
+      "kind": "clear",
+      "large": false,
+      "height": 800,
+      "rect": {
+        "x": 30,
+        "y": 207.53125,
+        "width": 420,
+        "height": 384.9296875,
+        "top": 207.53125,
+        "right": 450,
+        "bottom": 592.4609375,
+        "left": 30
+      },
+      "scrollWidth": 418,
+      "clientWidth": 418,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "light",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,000 mL",
+          "lines": 1,
+          "rect": {
+            "x": 72,
+            "y": 429.0703125,
+            "width": 90.5,
+            "height": 30.2421875,
+            "top": 429.0703125,
+            "right": 162.5,
+            "bottom": 459.3125,
+            "left": 72
+          }
+        },
+        {
+          "text": "0 mL",
+          "lines": 1,
+          "rect": {
+            "x": 201.46875,
+            "y": 429.0703125,
+            "width": 47.21875,
+            "height": 30.2421875,
+            "top": 429.0703125,
+            "right": 248.6875,
+            "bottom": 459.3125,
+            "left": 201.46875
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 259,
+            "y": 530.4609375,
+            "width": 76,
+            "height": 36,
+            "top": 530.4609375,
+            "right": 335,
+            "bottom": 566.4609375,
+            "left": 259
+          }
+        },
+        {
+          "text": "确认清空",
+          "lines": 1,
+          "rect": {
+            "x": 344,
+            "y": 530.4609375,
+            "width": 80,
+            "height": 36,
+            "top": 530.4609375,
+            "right": 424,
+            "bottom": 566.4609375,
+            "left": 344
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "12月1日",
+          "lines": 1,
+          "rect": {
+            "x": 373.125,
+            "y": 320.7265625,
+            "width": 50.875,
+            "height": 20.1484375,
+            "top": 320.7265625,
+            "right": 424,
+            "bottom": 340.875,
+            "left": 373.125
+          }
+        },
+        {
+          "text": "4 条",
+          "lines": 1,
+          "rect": {
+            "x": 399.2265625,
+            "y": 351.875,
+            "width": 24.7734375,
+            "height": 20.1484375,
+            "top": 351.875,
+            "right": 424,
+            "bottom": 372.0234375,
+            "left": 399.2265625
+          }
+        }
+      ],
+      "title": "清空今日记录",
+      "description": "将移除今天的全部饮水记录。"
+    },
+    {
+      "width": 480,
+      "mode": "dark",
+      "kind": "undo",
+      "large": false,
+      "height": 800,
+      "rect": {
+        "x": 30,
+        "y": 207.53125,
+        "width": 420,
+        "height": 384.9296875,
+        "top": 207.53125,
+        "right": 450,
+        "bottom": 592.4609375,
+        "left": 30
+      },
+      "scrollWidth": 418,
+      "clientWidth": 418,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "dark",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,000 mL",
+          "lines": 1,
+          "rect": {
+            "x": 72,
+            "y": 429.0703125,
+            "width": 90.5,
+            "height": 30.2421875,
+            "top": 429.0703125,
+            "right": 162.5,
+            "bottom": 459.3125,
+            "left": 72
+          }
+        },
+        {
+          "text": "750 mL",
+          "lines": 1,
+          "rect": {
+            "x": 201.46875,
+            "y": 429.0703125,
+            "width": 73.7421875,
+            "height": 30.2421875,
+            "top": 429.0703125,
+            "right": 275.2109375,
+            "bottom": 459.3125,
+            "left": 201.46875
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 259,
+            "y": 530.4609375,
+            "width": 76,
+            "height": 36,
+            "top": 530.4609375,
+            "right": 335,
+            "bottom": 566.4609375,
+            "left": 259
+          }
+        },
+        {
+          "text": "确认撤销",
+          "lines": 1,
+          "rect": {
+            "x": 344,
+            "y": 530.4609375,
+            "width": 80,
+            "height": 36,
+            "top": 530.4609375,
+            "right": 424,
+            "bottom": 566.4609375,
+            "left": 344
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "今天 11:12",
+          "lines": 1,
+          "rect": {
+            "x": 357.3515625,
+            "y": 320.7265625,
+            "width": 66.6484375,
+            "height": 20.1484375,
+            "top": 320.7265625,
+            "right": 424,
+            "bottom": 340.875,
+            "left": 357.3515625
+          }
+        },
+        {
+          "text": "250 mL",
+          "lines": 1,
+          "rect": {
+            "x": 376.7265625,
+            "y": 351.875,
+            "width": 47.2734375,
+            "height": 20.1484375,
+            "top": 351.875,
+            "right": 424,
+            "bottom": 372.0234375,
+            "left": 376.7265625
+          }
+        }
+      ],
+      "title": "撤销上一杯",
+      "description": "将移除上一杯的饮水记录。"
+    },
+    {
+      "width": 480,
+      "mode": "dark",
+      "kind": "clear",
+      "large": false,
+      "height": 800,
+      "rect": {
+        "x": 30,
+        "y": 207.53125,
+        "width": 420,
+        "height": 384.9296875,
+        "top": 207.53125,
+        "right": 450,
+        "bottom": 592.4609375,
+        "left": 30
+      },
+      "scrollWidth": 418,
+      "clientWidth": 418,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "dark",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,000 mL",
+          "lines": 1,
+          "rect": {
+            "x": 72,
+            "y": 429.0703125,
+            "width": 90.5,
+            "height": 30.2421875,
+            "top": 429.0703125,
+            "right": 162.5,
+            "bottom": 459.3125,
+            "left": 72
+          }
+        },
+        {
+          "text": "0 mL",
+          "lines": 1,
+          "rect": {
+            "x": 201.46875,
+            "y": 429.0703125,
+            "width": 47.21875,
+            "height": 30.2421875,
+            "top": 429.0703125,
+            "right": 248.6875,
+            "bottom": 459.3125,
+            "left": 201.46875
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 259,
+            "y": 530.4609375,
+            "width": 76,
+            "height": 36,
+            "top": 530.4609375,
+            "right": 335,
+            "bottom": 566.4609375,
+            "left": 259
+          }
+        },
+        {
+          "text": "确认清空",
+          "lines": 1,
+          "rect": {
+            "x": 344,
+            "y": 530.4609375,
+            "width": 80,
+            "height": 36,
+            "top": 530.4609375,
+            "right": 424,
+            "bottom": 566.4609375,
+            "left": 344
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "12月1日",
+          "lines": 1,
+          "rect": {
+            "x": 373.125,
+            "y": 320.7265625,
+            "width": 50.875,
+            "height": 20.1484375,
+            "top": 320.7265625,
+            "right": 424,
+            "bottom": 340.875,
+            "left": 373.125
+          }
+        },
+        {
+          "text": "4 条",
+          "lines": 1,
+          "rect": {
+            "x": 399.2265625,
+            "y": 351.875,
+            "width": 24.7734375,
+            "height": 20.1484375,
+            "top": 351.875,
+            "right": 424,
+            "bottom": 372.0234375,
+            "left": 399.2265625
+          }
+        }
+      ],
+      "title": "清空今日记录",
+      "description": "将移除今天的全部饮水记录。"
+    },
+    {
+      "width": 320,
+      "mode": "light",
+      "kind": "undo",
+      "large": true,
+      "height": 620,
+      "rect": {
+        "x": 17,
+        "y": 107.8828125,
+        "width": 286,
+        "height": 404.2265625,
+        "top": 107.8828125,
+        "right": 303,
+        "bottom": 512.109375,
+        "left": 17
+      },
+      "scrollWidth": 284,
+      "clientWidth": 284,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "light",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,234,567 mL",
+          "lines": 1,
+          "rect": {
+            "x": 52,
+            "y": 325.421875,
+            "width": 113.984375,
+            "height": 25.1953125,
+            "top": 325.421875,
+            "right": 165.984375,
+            "bottom": 350.6171875,
+            "left": 52
+          }
+        },
+        {
+          "text": "1,222,222 mL",
+          "lines": 1,
+          "rect": {
+            "x": 78.96875,
+            "y": 357.1171875,
+            "width": 116.7578125,
+            "height": 25.1953125,
+            "top": 357.1171875,
+            "right": 195.7265625,
+            "bottom": 382.3125,
+            "left": 78.96875
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 116,
+            "y": 454.109375,
+            "width": 76,
+            "height": 36,
+            "top": 454.109375,
+            "right": 192,
+            "bottom": 490.109375,
+            "left": 116
+          }
+        },
+        {
+          "text": "确认撤销",
+          "lines": 1,
+          "rect": {
+            "x": 201,
+            "y": 454.109375,
+            "width": 80,
+            "height": 36,
+            "top": 454.109375,
+            "right": 281,
+            "bottom": 490.109375,
+            "left": 201
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "今天 11:12",
+          "lines": 1,
+          "rect": {
+            "x": 214.3515625,
+            "y": 217.078125,
+            "width": 66.6484375,
+            "height": 20.1484375,
+            "top": 217.078125,
+            "right": 281,
+            "bottom": 237.2265625,
+            "left": 214.3515625
+          }
+        },
+        {
+          "text": "12,345 mL",
+          "lines": 1,
+          "rect": {
+            "x": 213.140625,
+            "y": 248.2265625,
+            "width": 67.859375,
+            "height": 20.1484375,
+            "top": 248.2265625,
+            "right": 281,
+            "bottom": 268.375,
+            "left": 213.140625
+          }
+        }
+      ],
+      "title": "撤销上一杯",
+      "description": "将移除上一杯的饮水记录。"
+    },
+    {
+      "width": 320,
+      "mode": "light",
+      "kind": "clear",
+      "large": true,
+      "height": 620,
+      "rect": {
+        "x": 17,
+        "y": 123.484375,
+        "width": 286,
+        "height": 373.03125,
+        "top": 123.484375,
+        "right": 303,
+        "bottom": 496.515625,
+        "left": 17
+      },
+      "scrollWidth": 284,
+      "clientWidth": 284,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "light",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,234,567 mL",
+          "lines": 1,
+          "rect": {
+            "x": 52,
+            "y": 341.5234375,
+            "width": 113.984375,
+            "height": 25.1953125,
+            "top": 341.5234375,
+            "right": 165.984375,
+            "bottom": 366.71875,
+            "left": 52
+          }
+        },
+        {
+          "text": "0 mL",
+          "lines": 1,
+          "rect": {
+            "x": 204.953125,
+            "y": 341.5234375,
+            "width": 40.1640625,
+            "height": 25.1953125,
+            "top": 341.5234375,
+            "right": 245.1171875,
+            "bottom": 366.71875,
+            "left": 204.953125
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 116,
+            "y": 438.515625,
+            "width": 76,
+            "height": 36,
+            "top": 438.515625,
+            "right": 192,
+            "bottom": 474.515625,
+            "left": 116
+          }
+        },
+        {
+          "text": "确认清空",
+          "lines": 1,
+          "rect": {
+            "x": 201,
+            "y": 438.515625,
+            "width": 80,
+            "height": 36,
+            "top": 438.515625,
+            "right": 281,
+            "bottom": 474.515625,
+            "left": 201
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "12月1日",
+          "lines": 1,
+          "rect": {
+            "x": 230.125,
+            "y": 232.6796875,
+            "width": 50.875,
+            "height": 20.1484375,
+            "top": 232.6796875,
+            "right": 281,
+            "bottom": 252.828125,
+            "left": 230.125
+          }
+        },
+        {
+          "text": "1,234 条",
+          "lines": 1,
+          "rect": {
+            "x": 227.3515625,
+            "y": 263.828125,
+            "width": 53.6484375,
+            "height": 20.1484375,
+            "top": 263.828125,
+            "right": 281,
+            "bottom": 283.9765625,
+            "left": 227.3515625
+          }
+        }
+      ],
+      "title": "清空今日记录",
+      "description": "将移除今天的全部饮水记录。"
+    },
+    {
+      "width": 320,
+      "mode": "dark",
+      "kind": "undo",
+      "large": true,
+      "height": 620,
+      "rect": {
+        "x": 17,
+        "y": 107.8828125,
+        "width": 286,
+        "height": 404.2265625,
+        "top": 107.8828125,
+        "right": 303,
+        "bottom": 512.109375,
+        "left": 17
+      },
+      "scrollWidth": 284,
+      "clientWidth": 284,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "dark",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,234,567 mL",
+          "lines": 1,
+          "rect": {
+            "x": 52,
+            "y": 325.421875,
+            "width": 113.984375,
+            "height": 25.1953125,
+            "top": 325.421875,
+            "right": 165.984375,
+            "bottom": 350.6171875,
+            "left": 52
+          }
+        },
+        {
+          "text": "1,222,222 mL",
+          "lines": 1,
+          "rect": {
+            "x": 78.96875,
+            "y": 357.1171875,
+            "width": 116.7578125,
+            "height": 25.1953125,
+            "top": 357.1171875,
+            "right": 195.7265625,
+            "bottom": 382.3125,
+            "left": 78.96875
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 116,
+            "y": 454.109375,
+            "width": 76,
+            "height": 36,
+            "top": 454.109375,
+            "right": 192,
+            "bottom": 490.109375,
+            "left": 116
+          }
+        },
+        {
+          "text": "确认撤销",
+          "lines": 1,
+          "rect": {
+            "x": 201,
+            "y": 454.109375,
+            "width": 80,
+            "height": 36,
+            "top": 454.109375,
+            "right": 281,
+            "bottom": 490.109375,
+            "left": 201
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "今天 11:12",
+          "lines": 1,
+          "rect": {
+            "x": 214.3515625,
+            "y": 217.078125,
+            "width": 66.6484375,
+            "height": 20.1484375,
+            "top": 217.078125,
+            "right": 281,
+            "bottom": 237.2265625,
+            "left": 214.3515625
+          }
+        },
+        {
+          "text": "12,345 mL",
+          "lines": 1,
+          "rect": {
+            "x": 213.140625,
+            "y": 248.2265625,
+            "width": 67.859375,
+            "height": 20.1484375,
+            "top": 248.2265625,
+            "right": 281,
+            "bottom": 268.375,
+            "left": 213.140625
+          }
+        }
+      ],
+      "title": "撤销上一杯",
+      "description": "将移除上一杯的饮水记录。"
+    },
+    {
+      "width": 320,
+      "mode": "dark",
+      "kind": "clear",
+      "large": true,
+      "height": 620,
+      "rect": {
+        "x": 17,
+        "y": 123.484375,
+        "width": 286,
+        "height": 373.03125,
+        "top": 123.484375,
+        "right": 303,
+        "bottom": 496.515625,
+        "left": 17
+      },
+      "scrollWidth": 284,
+      "clientWidth": 284,
+      "parentOwned": true,
+      "defaultCancel": true,
+      "appearance": "dark",
+      "backdropBlur": "blur(5px)",
+      "amounts": [
+        {
+          "text": "1,234,567 mL",
+          "lines": 1,
+          "rect": {
+            "x": 52,
+            "y": 341.5234375,
+            "width": 113.984375,
+            "height": 25.1953125,
+            "top": 341.5234375,
+            "right": 165.984375,
+            "bottom": 366.71875,
+            "left": 52
+          }
+        },
+        {
+          "text": "0 mL",
+          "lines": 1,
+          "rect": {
+            "x": 204.953125,
+            "y": 341.5234375,
+            "width": 40.1640625,
+            "height": 25.1953125,
+            "top": 341.5234375,
+            "right": 245.1171875,
+            "bottom": 366.71875,
+            "left": 204.953125
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "text": "取消",
+          "lines": 1,
+          "rect": {
+            "x": 116,
+            "y": 438.515625,
+            "width": 76,
+            "height": 36,
+            "top": 438.515625,
+            "right": 192,
+            "bottom": 474.515625,
+            "left": 116
+          }
+        },
+        {
+          "text": "确认清空",
+          "lines": 1,
+          "rect": {
+            "x": 201,
+            "y": 438.515625,
+            "width": 80,
+            "height": 36,
+            "top": 438.515625,
+            "right": 281,
+            "bottom": 474.515625,
+            "left": 201
+          }
+        }
+      ],
+      "details": [
+        {
+          "text": "12月1日",
+          "lines": 1,
+          "rect": {
+            "x": 230.125,
+            "y": 232.6796875,
+            "width": 50.875,
+            "height": 20.1484375,
+            "top": 232.6796875,
+            "right": 281,
+            "bottom": 252.828125,
+            "left": 230.125
+          }
+        },
+        {
+          "text": "1,234 条",
+          "lines": 1,
+          "rect": {
+            "x": 227.3515625,
+            "y": 263.828125,
+            "width": 53.6484375,
+            "height": 20.1484375,
+            "top": 263.828125,
+            "right": 281,
+            "bottom": 283.9765625,
+            "left": 227.3515625
+          }
+        }
+      ],
+      "title": "清空今日记录",
+      "description": "将移除今天的全部饮水记录。"
+    }
+  ]
+}
