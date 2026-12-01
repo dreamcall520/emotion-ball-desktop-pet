@@ -1,0 +1,403 @@
+{
+  "passed": true,
+  "sourceRoot": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app/Contents/Resources/app.asar",
+  "isolatedSyntheticState": true,
+  "hiddenWindow": true,
+  "normalQuickUndo": true,
+  "cancellationSilent": true,
+  "confirmationWaitMs": 15200,
+  "pagehideSettled": true,
+  "consoleErrors": [],
+  "geometries": [
+    {
+      "width": 800,
+      "mode": "light",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 66.5,
+            "right": 143.5,
+            "top": 258,
+            "width": 77,
+            "x": 66.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 151.5,
+            "right": 239.5,
+            "top": 258,
+            "width": 88,
+            "x": 151.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 63,
+        "right": 243,
+        "top": 64,
+        "width": 180,
+        "x": 63,
+        "y": 64
+      },
+      "column": {
+        "bottom": 410.75,
+        "height": 389.75,
+        "left": 21,
+        "right": 310,
+        "top": 21,
+        "width": 289,
+        "x": 21,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 21,
+        "right": 285,
+        "top": 258,
+        "width": 264,
+        "x": 21,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 800,
+      "mode": "dark",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 66.5,
+            "right": 143.5,
+            "top": 258,
+            "width": 77,
+            "x": 66.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 151.5,
+            "right": 239.5,
+            "top": 258,
+            "width": 88,
+            "x": 151.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 63,
+        "right": 243,
+        "top": 64,
+        "width": 180,
+        "x": 63,
+        "y": 64
+      },
+      "column": {
+        "bottom": 410.75,
+        "height": 389.75,
+        "left": 21,
+        "right": 310,
+        "top": 21,
+        "width": 289,
+        "x": 21,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 21,
+        "right": 285,
+        "top": 258,
+        "width": 264,
+        "x": 21,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 600,
+      "mode": "light",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 213.5,
+            "right": 290.5,
+            "top": 258,
+            "width": 77,
+            "x": 213.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 298.5,
+            "right": 386.5,
+            "top": 258,
+            "width": 88,
+            "x": 298.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 210,
+        "right": 390,
+        "top": 64,
+        "width": 180,
+        "x": 210,
+        "y": 64
+      },
+      "column": {
+        "bottom": 314,
+        "height": 293,
+        "left": 117,
+        "right": 483,
+        "top": 21,
+        "width": 366,
+        "x": 117,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 117,
+        "right": 483,
+        "top": 258,
+        "width": 366,
+        "x": 117,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 600,
+      "mode": "dark",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 213.5,
+            "right": 290.5,
+            "top": 258,
+            "width": 77,
+            "x": 213.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 298.5,
+            "right": 386.5,
+            "top": 258,
+            "width": 88,
+            "x": 298.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 210,
+        "right": 390,
+        "top": 64,
+        "width": 180,
+        "x": 210,
+        "y": 64
+      },
+      "column": {
+        "bottom": 314,
+        "height": 293,
+        "left": 117,
+        "right": 483,
+        "top": 21,
+        "width": 366,
+        "x": 117,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 117,
+        "right": 483,
+        "top": 258,
+        "width": 366,
+        "x": 117,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 440,
+      "mode": "light",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 133.5,
+            "right": 210.5,
+            "top": 258,
+            "width": 77,
+            "x": 133.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 218.5,
+            "right": 306.5,
+            "top": 258,
+            "width": 88,
+            "x": 218.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 130,
+        "right": 310,
+        "top": 64,
+        "width": 180,
+        "x": 130,
+        "y": 64
+      },
+      "column": {
+        "bottom": 314,
+        "height": 293,
+        "left": 37,
+        "right": 403,
+        "top": 21,
+        "width": 366,
+        "x": 37,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 37,
+        "right": 403,
+        "top": 258,
+        "width": 366,
+        "x": 37,
+        "y": 258
+      },
+      "horizontal": true
+    },
+    {
+      "width": 440,
+      "mode": "dark",
+      "buttons": [
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 133.5,
+            "right": 210.5,
+            "top": 258,
+            "width": 77,
+            "x": 133.5,
+            "y": 258
+          },
+          "text": "撤销上一杯"
+        },
+        {
+          "lines": 1,
+          "rect": {
+            "bottom": 287,
+            "height": 29,
+            "left": 218.5,
+            "right": 306.5,
+            "top": 258,
+            "width": 88,
+            "x": 218.5,
+            "y": 258
+          },
+          "text": "清空今日记录"
+        }
+      ],
+      "card": {
+        "bottom": 244,
+        "height": 180,
+        "left": 130,
+        "right": 310,
+        "top": 64,
+        "width": 180,
+        "x": 130,
+        "y": 64
+      },
+      "column": {
+        "bottom": 314,
+        "height": 293,
+        "left": 37,
+        "right": 403,
+        "top": 21,
+        "width": 366,
+        "x": 37,
+        "y": 21
+      },
+      "group": {
+        "bottom": 287,
+        "height": 29,
+        "left": 37,
+        "right": 403,
+        "top": 258,
+        "width": 366,
+        "x": 37,
+        "y": 258
+      },
+      "horizontal": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+✖ 清空今日仅移除已确认的今天记录，保留昨日、日目标和全部偏好 (5.5365ms)
+✖ 确认后的记录变化或跨日拒绝删除，撤销快照不能误删新一杯或昨天记录 (0.5855ms)
+✖ 清空今日写入失败不改变内存、原记录或偏好，恢复存储后才能成功 (0.597625ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.522583
+
+✖ failing tests:
+
+test at desktop-pet/tests/hydration.test.js:44:1
+✖ 清空今日仅移除已确认的今天记录，保留昨日、日目标和全部偏好 (5.5365ms)
+  TypeError [Error]: tracker.clearToday is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/hydration.test.js:51:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at desktop-pet/tests/hydration.test.js:62:1
+✖ 确认后的记录变化或跨日拒绝删除，撤销快照不能误删新一杯或昨天记录 (0.5855ms)
+  TypeError [Error]: tracker.clearToday is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/hydration.test.js:68:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at desktop-pet/tests/hydration.test.js:81:1
+✖ 清空今日写入失败不改变内存、原记录或偏好，恢复存储后才能成功 (0.597625ms)
+  TypeError [Error]: tracker.clearToday is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/hydration.test.js:87:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

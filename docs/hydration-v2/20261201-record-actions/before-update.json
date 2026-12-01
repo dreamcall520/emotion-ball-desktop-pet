@@ -1,0 +1,26 @@
+{
+  "files": {
+    "hydration.json": {
+      "sha256": "848323b0c689d8e3af386802a32959a83ac2452f155f1e3f51162f221b545712",
+      "bytes": 6140,
+      "entryCount": 41,
+      "entriesSha256": "26b44bb00953484b2cb783e7caee0115fa25e24a09bd5e3baee1f1c2902d1bd7"
+    },
+    "settings.json": {
+      "sha256": "a2288637149d9407563a2c7aaadbc78cec966ee4d019236f0fc55b00a5844c5f",
+      "bytes": 3348
+    }
+  },
+  "windows": [
+    {
+      "title": "球球桌宠",
+      "x": 2541,
+      "y": 1489
+    },
+    {
+      "title": "球球喝水小组件",
+      "x": 376,
+      "y": 61
+    }
+  ]
+}

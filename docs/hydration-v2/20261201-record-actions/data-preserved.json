@@ -1,0 +1,17 @@
+{
+  "files": {
+    "hydration.json": {
+      "byteIdentical": true,
+      "beforeSha256": "848323b0c689d8e3af386802a32959a83ac2452f155f1e3f51162f221b545712",
+      "afterSha256": "848323b0c689d8e3af386802a32959a83ac2452f155f1e3f51162f221b545712"
+    },
+    "settings.json": {
+      "byteIdentical": true,
+      "beforeSha256": "a2288637149d9407563a2c7aaadbc78cec966ee4d019236f0fc55b00a5844c5f",
+      "afterSha256": "a2288637149d9407563a2c7aaadbc78cec966ee4d019236f0fc55b00a5844c5f"
+    }
+  },
+  "entryCountBefore": 41,
+  "entryCountAfter": 41,
+  "realDeletionPerformed": false
+}

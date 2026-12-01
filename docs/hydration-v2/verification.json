@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796093654",
+  "buildVersion": "1796095099",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "6bfadc0def71d516946feb31d85f0b38d1c601ff115847d1d267c317d45c5251",
+  "asarSha256": "39358ceec3a3aa64ee2d44f898fc63a25bbe8116078814eba2e0557a90fb3d24",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,11 +18,11 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 1103,
-    "pass": 1103,
+    "tests": 331,
+    "pass": 331,
     "fail": 0,
-    "scope": "Codex connection/model/transport, managed and installed runtime, hydration and main related suites; not full repository",
-    "log": "20261201-codex-refresh/related-tests.txt"
+    "scope": "Current hydration model and complete main suites; frontend and packaged DOM recorded separately",
+    "log": "20261201-record-actions/model-main-checks.txt"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -44,14 +44,14 @@
   "packageStagingFiles": 591,
   "manifestNormalizedByPackager": true,
   "latestLiveChecks": {
-    "storeFirstRelease": true,
-    "apiBalanceInSidebar": false,
-    "nativeMouseOpensMenu": true,
-    "menuFullyVisible": true,
-    "closeButtonWorks": true,
-    "nativeDesktopSmallAndMedium": "Earlier actual desktop verification retained; this UI refinement reuses native build 1795929615.",
-    "recordAndPreferencesPreserved": true,
-    "scope": "Earlier interaction/WidgetKit checks retained as historical evidence; current unit-specific checks are in latestCupUnitChange."
+    "recordButtonsVisible": true,
+    "undoAndClearNativeConfirmationOpened": true,
+    "bothConfirmationsCancelled": true,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "entryCount": 41,
+    "personalDeletionPerformed": false,
+    "largePositiveDeleteScope": "isolated model/main tests only"
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -78,8 +78,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "unit-format preview accepted; updated developer App awaiting experience",
-  "evidence": "20261201-cup-units/README.md",
+  "userVisualAcceptance": "Updated record actions delivered; user experience pending",
+  "evidence": "20261201-record-actions/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -99,7 +99,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "1ec0a1d",
+  "sourceParentCommit": "71b3d62",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -118,7 +118,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "2121adf",
+  "sourceCommit": "24c82ba",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -168,5 +168,38 @@
     "actualDeveloperAccountRefreshRetested": false,
     "accountTestBoundary": "Developer profile had Codex disabled; state retained. Packaged real preload/renderer verified with synthetic quota and zero network or real credentials.",
     "evidence": "20261201-codex-refresh/README.md"
+  },
+  "earlierCodexRefreshTests": {
+    "tests": 1103,
+    "pass": 1103,
+    "fail": 0,
+    "scope": "Codex connection/model/transport, managed and installed runtime, hydration and main related suites; not full repository",
+    "log": "20261201-codex-refresh/related-tests.txt"
+  },
+  "earlierLiveChecks": {
+    "storeFirstRelease": true,
+    "apiBalanceInSidebar": false,
+    "nativeMouseOpensMenu": true,
+    "menuFullyVisible": true,
+    "closeButtonWorks": true,
+    "nativeDesktopSmallAndMedium": "Earlier actual desktop verification retained; this UI refinement reuses native build 1795929615.",
+    "recordAndPreferencesPreserved": true,
+    "scope": "Earlier interaction/WidgetKit checks retained as historical evidence; current unit-specific checks are in latestCupUnitChange."
+  },
+  "latestRecordActions": {
+    "sourceCommit": "24c82ba",
+    "build": "1796095099",
+    "buttons": [
+      "撤销上一杯",
+      "清空今日记录"
+    ],
+    "bothRequireConfirmation": true,
+    "deletionScope": "confirmed current local day only",
+    "historyAndPreferencesPreserved": true,
+    "staleConfirmationInvalidated": true,
+    "readOnlyReviewPassed": true,
+    "packagedEmbeddedDomPassed": true,
+    "confirmationWaitBeyond15Seconds": true,
+    "userVisualAcceptance": "pending experience"
   }
 }
