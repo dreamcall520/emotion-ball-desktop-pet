@@ -1,0 +1,26 @@
+{
+  "build": "1796086269",
+  "cup": 250,
+  "layout": {
+    "text": "喝口水吗？",
+    "width": 224,
+    "height": 118,
+    "variant": "hydration",
+    "buttons": [
+      {
+        "label": "记一杯 250 mL",
+        "height": 28,
+        "y": 56.5,
+        "whiteSpace": "nowrap"
+      },
+      {
+        "label": "10 分钟后",
+        "height": 28,
+        "y": 56.5,
+        "whiteSpace": "nowrap"
+      }
+    ]
+  },
+  "readOnlyStatePreserved": true,
+  "scope": "current user cup; large units verified in packaged isolated DOM"
+}

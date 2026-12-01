@@ -1,0 +1,23 @@
+{
+  "exists": true,
+  "sha256": "3a8b6c5b93565d0143cbc292646a0d08b0873f31708ec36ee3e331a2bf08e1cf",
+  "bytes": 5900,
+  "entryCount": 39,
+  "preferences": {
+    "cup": 250,
+    "goal": 20000,
+    "interval": 60,
+    "reminders": true,
+    "card": false,
+    "cardSize": "small",
+    "style": "panel",
+    "colors": {
+      "panel": "original",
+      "ball": "original",
+      "drop": "original",
+      "glass": "original",
+      "whale": "original",
+      "sprout": "original"
+    }
+  }
+}

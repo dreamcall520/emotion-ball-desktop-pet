@@ -1,0 +1,482 @@
+[
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 224,
+    "cup": 250,
+    "label": "250 mL",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 224,
+    "cup": 1000,
+    "label": "1 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 224,
+    "cup": 1001,
+    "label": "1.001 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 224,
+    "cup": 1250,
+    "label": "1.25 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 224,
+    "cup": 5000,
+    "label": "5 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 192,
+    "cup": 250,
+    "label": "250 mL",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 192,
+    "cup": 1000,
+    "label": "1 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 192,
+    "cup": 1001,
+    "label": "1.001 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 192,
+    "cup": 1250,
+    "label": "1.25 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 192,
+    "cup": 5000,
+    "label": "5 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 250,
+    "label": "250 mL",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 1000,
+    "label": "1 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 1001,
+    "label": "1.001 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 1250,
+    "label": "1.25 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 5000,
+    "label": "5 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 250,
+    "label": "250 mL",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 1000,
+    "label": "1 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 1001,
+    "label": "1.001 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 1250,
+    "label": "1.25 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 5000,
+    "label": "5 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 224,
+    "cup": 250,
+    "label": "250 mL",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 224,
+    "cup": 1000,
+    "label": "1 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 224,
+    "cup": 1001,
+    "label": "1.001 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 224,
+    "cup": 1250,
+    "label": "1.25 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 224,
+    "cup": 5000,
+    "label": "5 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 192,
+    "cup": 250,
+    "label": "250 mL",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 192,
+    "cup": 1000,
+    "label": "1 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 192,
+    "cup": 1001,
+    "label": "1.001 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 192,
+    "cup": 1250,
+    "label": "1.25 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 192,
+    "cup": 5000,
+    "label": "5 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 250,
+    "label": "250 mL",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 1000,
+    "label": "1 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 1001,
+    "label": "1.001 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 1250,
+    "label": "1.25 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 5000,
+    "label": "5 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 250,
+    "label": "250 mL",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 1000,
+    "label": "1 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 1001,
+    "label": "1.001 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 1250,
+    "label": "1.25 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 5000,
+    "label": "5 L",
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  }
+]

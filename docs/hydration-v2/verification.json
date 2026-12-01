@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1795952821",
+  "buildVersion": "1796086269",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "0b1155648c8e418b290c5d668003de2756e670e02d932d37bb2e3750a2a17210",
+  "asarSha256": "6afae4125fb2189575213a4bd4f015d91917313e110113bdd6b2be5aa87d80c4",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,11 +18,11 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 4240,
-    "pass": 4240,
+    "tests": 326,
+    "pass": 326,
     "fail": 0,
-    "phase": "Previous functional candidate: 4240 tests passed; not rerun for this UI-only refinement.",
-    "log": "/tmp/qiuqiu-hydration-all-final-20261129.log"
+    "scope": "Current related hydration/main/bubble checks; not a full repository rerun",
+    "log": "20261201-cup-units/source-checks.txt"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -41,7 +41,7 @@
     "swiftSamples": 41,
     "swiftScope": "Offscreen branch/layout samples, not actual system compositing"
   },
-  "packageStagingFiles": 590,
+  "packageStagingFiles": 591,
   "manifestNormalizedByPackager": true,
   "latestLiveChecks": {
     "storeFirstRelease": true,
@@ -50,7 +50,8 @@
     "menuFullyVisible": true,
     "closeButtonWorks": true,
     "nativeDesktopSmallAndMedium": "Earlier actual desktop verification retained; this UI refinement reuses native build 1795929615.",
-    "recordAndPreferencesPreserved": true
+    "recordAndPreferencesPreserved": true,
+    "scope": "Earlier interaction/WidgetKit checks retained as historical evidence; current unit-specific checks are in latestCupUnitChange."
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -77,8 +78,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "pending",
-  "evidence": "20261129-bubble-menu/README.md",
+  "userVisualAcceptance": "unit-format preview accepted; updated developer App awaiting experience",
+  "evidence": "20261201-cup-units/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -116,5 +117,28 @@
     "actualBubbleButtonsSingleLine": true,
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
+  },
+  "sourceCommit": "2121adf",
+  "earlierFunctionalBaseline": {
+    "tests": 4240,
+    "pass": 4240,
+    "fail": 0,
+    "phase": "Previous functional candidate: 4240 tests passed; not rerun for this UI-only refinement.",
+    "log": "/tmp/qiuqiu-hydration-all-final-20261129.log"
+  },
+  "latestCupUnitChange": {
+    "sourceCommit": "2121adf",
+    "build": "1796086269",
+    "format": "<1000 mL stays mL; >=1000 mL exact L",
+    "recordingUnit": "integer mL unchanged",
+    "packagedBubbleTests": 1,
+    "packagedHydrationLayouts": 40,
+    "liveReminderCup": 250,
+    "ledgerByteIdentical": true,
+    "entriesPreserved": 39,
+    "preferencesPreserved": true,
+    "duplicateRegisteredApps": false,
+    "designPreviewAccepted": true,
+    "developerAppUserAcceptance": "pending experience"
   }
 }
