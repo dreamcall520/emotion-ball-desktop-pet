@@ -1,0 +1,9 @@
+✔ 喝水精简菜单、可信设置IPC和状态推送共用真实账本，重置偏好不清记录 (78.327375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.5785

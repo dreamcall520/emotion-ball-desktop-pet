@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796119466",
+  "buildVersion": "1796125434",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "e127d0c12c9e43f3e2f112293540c60d5c3541a8ad85bf0fdc53ed682cdfb98a",
+  "asarSha256": "b0fd10fda1ba5c206ad49ec8443c4086d5126421d3193cab9aaeee25c05753b7",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,11 +18,11 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 406,
-    "pass": 406,
+    "tests": 1,
+    "pass": 1,
     "fail": 0,
-    "scope": "Hydration model, complete main suite, preload contracts, native sync/reload, hydration window and window motion",
-    "log": "20261201-recovery-hardening/related-checks.txt"
+    "scope": "Existing hydration native-menu/state/IPC integration only; exact final-main label diff verified separately",
+    "log": "20261201-menu-label/menu-checks.txt"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -44,19 +44,14 @@
   "packageStagingFiles": 591,
   "manifestNormalizedByPackager": true,
   "latestLiveChecks": {
-    "build": "1796119466",
+    "build": "1796125434",
+    "label": "喝水设置",
     "settingsOpened": true,
-    "cardLoaded": true,
     "stateReadable": true,
-    "nativeWidgetAvailable": true,
-    "todayCount": 4,
-    "entryCount": 41,
     "ledgerByteIdentical": true,
     "settingsByteIdentical": true,
-    "personalRecordActionsPerformed": false,
-    "realWidgetCenterFailureInjected": false,
-    "scope": "Current developer App normal startup/readback only. Native failure/recovery and reduced work area verified with synthetic package fixtures; no actual system-rendering acceptance.",
-    "nativeSyncErrorsSinceStartup": 0
+    "entryCount": 53,
+    "personalActionsPerformed": false
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -83,8 +78,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "Recovery optimizations delivered; pending user experience",
-  "evidence": "20261201-recovery-hardening/README.md",
+  "userVisualAcceptance": "Requested native-menu label updated; pending user experience",
+  "evidence": "20261201-menu-label/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -104,7 +99,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "3a0b410",
+  "sourceParentCommit": "63fd8ba",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -123,7 +118,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "598b7ad",
+  "sourceCommit": "e49c97a",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -275,5 +270,36 @@
     "independentReviewPassed": true,
     "originalSystemClamshellFaultRootCauseConfirmed": false,
     "evidence": "20261201-recovery-hardening/README.md"
+  },
+  "previousRecoveryNodeTests": {
+    "tests": 406,
+    "pass": 406,
+    "fail": 0,
+    "scope": "Hydration model, complete main suite, preload contracts, native sync/reload, hydration window and window motion",
+    "log": "20261201-recovery-hardening/related-checks.txt",
+    "phase": "Previous recovery candidate1796119466; not rerun for a one-label change"
+  },
+  "previousRecoveryLiveChecks": {
+    "build": "1796119466",
+    "settingsOpened": true,
+    "cardLoaded": true,
+    "stateReadable": true,
+    "nativeWidgetAvailable": true,
+    "todayCount": 4,
+    "entryCount": 41,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "personalRecordActionsPerformed": false,
+    "realWidgetCenterFailureInjected": false,
+    "scope": "Current developer App normal startup/readback only. Native failure/recovery and reduced work area verified with synthetic package fixtures; no actual system-rendering acceptance.",
+    "nativeSyncErrorsSinceStartup": 0
+  },
+  "latestMenuLabel": {
+    "label": "喝水设置",
+    "ellipsisRemoved": true,
+    "actionUnchanged": true,
+    "mainChangedOnlyRequestedLabel": true,
+    "sourceCommit": "e49c97a",
+    "build": "1796125434"
   }
 }
