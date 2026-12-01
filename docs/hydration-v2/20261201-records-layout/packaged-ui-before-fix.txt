@@ -1,0 +1,44 @@
+✖ 喝水记录真实DOM：浅深布局、趋势明细联动、达标重播与首次自动庆祝边界 (7071.202375ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7108.186042
+
+✖ failing tests:
+
+test at desktop-pet/tests/hydration-records-dom.test.js:436:3
+✖ 喝水记录真实DOM：浅深布局、趋势明细联动、达标重播与首次自动庆祝边界 (7071.202375ms)
+  Error: AssertionError [ERR_ASSERTION]: 手动重播不发任何账本action
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'configure',
+  +     payload: {
+  +       cardSize: 'small'
+  +     }
+  +   },
+  +   {
+  +     action: 'configure',
+  +     payload: {
+  +       cardSize: 'small'
+  +     }
+  +   },
+  +   {
+  +     action: 'configure',
+  +     payload: {
+  +       cardSize: 'small'
+  +     }
+  +   }
+  + ]
+  - []
+  
+      at /Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/hydration-records-dom.test.js:323:12
+  
+      at ChildProcess.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/hydration-records-dom.test.js:448:90)
+      at ChildProcess.emit (node:events:514:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:324:12)

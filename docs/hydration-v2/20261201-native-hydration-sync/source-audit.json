@@ -1,0 +1,63 @@
+{
+  "sourceCommit": "b73685a",
+  "readOnlyProductAudit": true,
+  "actualAppGroupTouched": false,
+  "actualHelperExecuted": false,
+  "normalMapping": {
+    "styleIncludedInInputFingerprint": true,
+    "goalPreserved": true,
+    "whaleContainerNotDisabledByRenderingMode": true,
+    "galleryExample": {
+      "total": 1100,
+      "goal": 2000
+    }
+  },
+  "isolatedDoublePublisherReproduction": {
+    "scope": "two completely synthetic profiles and fake shared destination; no AppGroup/helper/native code executed",
+    "counts": {
+      "A": 1,
+      "B": 1
+    },
+    "sourceIDsDiffer": true,
+    "firstProjection": {
+      "goal": 2000,
+      "style": "whale",
+      "color": "mint",
+      "total": 4000
+    },
+    "destinationAfterOtherPublisherAndTwoUnchangedRefreshes": {
+      "goal": 20000,
+      "style": "panel",
+      "total": 500
+    },
+    "dedupDoesNotReconcileOtherPublisher": true,
+    "realCauseEstablished": false
+  },
+  "swiftPureModel": {
+    "pass": 64,
+    "total": 64,
+    "systemRenderingValidated": false
+  },
+  "confirmedCurrentIncidentCause": false,
+  "awaiting": null,
+  "helperReadOnlyHeadInterfaceAvailable": false,
+  "candidateMinimumFix": "independent future robustness candidate only; not implemented and not attributed to this incident",
+  "productFilesModified": false,
+  "incidentActualStatus": {
+    "userConfirmed": "已经同步正确",
+    "defaultProfileSourceIDAndDataHashMatch": true,
+    "latestPublished": {
+      "total": 4000,
+      "goal": 2000,
+      "style": "sprout"
+    },
+    "systemReloadReceived": true,
+    "smallWidgetTimelineEntries": 8,
+    "smallWidgetLIVEObserved": true,
+    "anotherProfileCurrentlyOverwroteRealGroup": false,
+    "exactCauseOfEarlierDifference": "not established",
+    "note": "Runtime and visual confirmations supplied by main thread; distinct from synthetic double-publisher reproduction."
+  },
+  "implementationPerformed": false,
+  "furtherValidationStopped": true
+}

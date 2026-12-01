@@ -1,0 +1,285 @@
+{
+  "observedAt": "2026-12-01T21:24:47.254001+08:00",
+  "scope": "Read-only native hydration data-publication and current process mapping; no refresh/restart/registration/settings/product changes",
+  "canonical": {
+    "path": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+    "parentBuild": "1796130511",
+    "extensionBuild": "1795929615",
+    "extensionBundleId": "local.xiaokun.qiuqiu.hydration-development.widgets",
+    "extensionConfiguredAppGroup": "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development",
+    "extensionEntitledAppGroups": [
+      "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development"
+    ],
+    "extensionSignature": {
+      "Identifier": "local.xiaokun.qiuqiu.hydration-development.widgets",
+      "CMSDigest": "83313f5e395f324448be443cf8cceb1de3da40fae6286ab80e9b5cda6d8de817",
+      "CDHash": "83313f5e395f324448be443cf8cceb1de3da40fa",
+      "TeamIdentifier": "SUUX53KQQV"
+    },
+    "extensionExecutable": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app/Contents/PlugIns/QiuqiuCalendarWidgets.appex/Contents/MacOS/QiuqiuWidgets",
+    "extensionCode": {
+      "bytes": 2170240,
+      "signatureOffset": 2146800,
+      "signatureBytes": 23440,
+      "fileSha256": "7b5745b2dd52b34e768b1de973a92a5e6b0392896d816d4de99a773c9034a73d",
+      "beforeSignatureSha256": "eec76322844684bb82344eea1750f1a94f71c5f3e576858051de8f99639a2e82",
+      "afterSignatureSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bridgeHelperPath": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app/Contents/Helpers/QiuqiuWidgetBridge",
+    "bridgeHelperSignature": {
+      "Identifier": "QiuqiuWidgetBridge",
+      "CMSDigest": "203f0bbde89b2b90fb18eeb59f6694ae94e67b38258070df31f69dcb14df36ae",
+      "CDHash": "203f0bbde89b2b90fb18eeb59f6694ae94e67b38",
+      "TeamIdentifier": "SUUX53KQQV"
+    },
+    "bridgeHelperCode": {
+      "bytes": 417248,
+      "signatureOffset": 397392,
+      "signatureBytes": 19856,
+      "fileSha256": "757dfca78e814a70cab2a7f9bacde97c58b4ac458096615d7d7939363ae88c27",
+      "beforeSignatureSha256": "c0fe4a98b623211d13c53b081b3c7ddf425b03b7cd709178626763036dbd835f",
+      "afterSignatureSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "runningExtension": {
+    "pid": 51903,
+    "argvPathIsCanonical": true,
+    "lsofTextContainingApp": "/Users/owen/.Trash/球球喝水开发版 19-45-14-716.app",
+    "mappedBuild": {
+      "path": "/Users/owen/.Trash/球球喝水开发版 19-45-14-716.app",
+      "parentBuild": "1796119466",
+      "extensionBuild": "1795929615",
+      "extensionBundleId": "local.xiaokun.qiuqiu.hydration-development.widgets",
+      "extensionConfiguredAppGroup": "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development",
+      "extensionEntitledAppGroups": [
+        "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development"
+      ],
+      "extensionSignature": {
+        "Identifier": "local.xiaokun.qiuqiu.hydration-development.widgets",
+        "CMSDigest": "83313f5e395f324448be443cf8cceb1de3da40fae6286ab80e9b5cda6d8de817",
+        "CDHash": "83313f5e395f324448be443cf8cceb1de3da40fa",
+        "TeamIdentifier": "SUUX53KQQV"
+      },
+      "extensionExecutable": "/Users/owen/.Trash/球球喝水开发版 19-45-14-716.app/Contents/PlugIns/QiuqiuCalendarWidgets.appex/Contents/MacOS/QiuqiuWidgets",
+      "extensionCode": {
+        "bytes": 2170240,
+        "signatureOffset": 2146800,
+        "signatureBytes": 23440,
+        "fileSha256": "25b00f1f141257be90ea3998f5d696d07391e895c2adb23f544f777a4f75773c",
+        "beforeSignatureSha256": "eec76322844684bb82344eea1750f1a94f71c5f3e576858051de8f99639a2e82",
+        "afterSignatureSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "bridgeHelperPath": "/Users/owen/.Trash/球球喝水开发版 19-45-14-716.app/Contents/Helpers/QiuqiuWidgetBridge",
+      "bridgeHelperSignature": {
+        "Identifier": "QiuqiuWidgetBridge",
+        "CMSDigest": "203f0bbde89b2b90fb18eeb59f6694ae94e67b38258070df31f69dcb14df36ae",
+        "CDHash": "203f0bbde89b2b90fb18eeb59f6694ae94e67b38",
+        "TeamIdentifier": "SUUX53KQQV"
+      },
+      "bridgeHelperCode": {
+        "bytes": 417248,
+        "signatureOffset": 397392,
+        "signatureBytes": 19856,
+        "fileSha256": "95ebd7b36fe19ca972c707f7d60a2520199bcea0d561c9b5f727736a12be33f5",
+        "beforeSignatureSha256": "c0fe4a98b623211d13c53b081b3c7ddf425b03b7cd709178626763036dbd835f",
+        "afterSignatureSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "sameCodeDirectoryAsCurrent": true,
+    "sameCodeOutsideSignatureRegion": true,
+    "codeRegionComparison": {
+      "bytes": true,
+      "signatureOffset": true,
+      "signatureBytes": true,
+      "beforeSignatureSha256": true,
+      "afterSignatureSha256": true
+    }
+  },
+  "bridgeHelper": {
+    "residentProcessObserved": false,
+    "expectedSelectedPath": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app/Contents/Helpers/QiuqiuWidgetBridge",
+    "sourceSelection": "Current native-widget-sync.js selects ../Helpers/QiuqiuWidgetBridge from app resourcesPath; helper is a short-lived --sync child",
+    "mappedOldAndCurrentHelperCodeDirectoryMatches": true,
+    "mappedOldAndCurrentHelperNonSignatureBytesMatch": true
+  },
+  "canonicalConfig": {
+    "schema": 1,
+    "appGroup": "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development",
+    "urlScheme": "qiuqiu-hydration-development-widget",
+    "containingBundleId": "local.xiaokun.qiuqiu.hydration-development",
+    "widgetBundleId": "local.xiaokun.qiuqiu.hydration-development.widgets",
+    "hydrationOnly": true
+  },
+  "sourceSummary": {
+    "path": "/Users/owen/Library/Application Support/球球喝水开发版/hydration.json",
+    "mtime": "2026-12-01T21:20:29.867360+08:00",
+    "sha256": "5025a96bf0a36603b55f91222786e21d83626b5568234d7343e6a83de38e1ed7",
+    "today": "2026-12-01",
+    "todayTotal": 4000,
+    "goal": 2000,
+    "cup": 250,
+    "style": "sprout",
+    "sourceIdExpectedFromRealProfilePath": "b7d7d395c5d002df05d707c5b8c83e84a93556d36fba104bebc716392f0e3328"
+  },
+  "appGroupSnapshot": {
+    "path": "/Users/owen/Library/Group Containers/SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development/hydration-snapshot.json",
+    "mtime": "2026-12-01T21:20:30.343204+08:00",
+    "sha256": "c44cce58c4d84bfe4ad4fbf3ab68f3bcc3c3a207020f50fd27162d48bf397a48",
+    "today": "2026-12-01",
+    "todayTotal": 4000,
+    "state": "ready",
+    "goal": 2000,
+    "cup": 250,
+    "style": "sprout",
+    "color": "original",
+    "sourceID": "b7d7d395c5d002df05d707c5b8c83e84a93556d36fba104bebc716392f0e3328",
+    "syncedAt": 1796131230.339632
+  },
+  "snapshotMatchesSource": true,
+  "snapshotSourceIdMatchesCurrentProfile": true,
+  "systemTimelineLog": {
+    "queryScope": "last 20 minutes at approximately21:22, only hydration bundle/kind in NotificationCenter/chronod/QiuqiuWidgets/QiuqiuWidgetBridge",
+    "hydrationMessages": 872,
+    "smallMentionCount": 210,
+    "mediumMentionCount": 328,
+    "lastSmallEvent": "2026-12-01 21:20:30.536368+0800",
+    "lastMediumEvent": "2026-12-01 21:19:22.656860+0800",
+    "selectedEvidence": [
+      {
+        "time": "2026-12-01 21:19:22.281158+0800",
+        "process": "NotificationCenter",
+        "category": "widgetRendererSession",
+        "message": "[Timeline[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]--WidgetInstance::nil::0x0000007c50701200)] Invalidated"
+      },
+      {
+        "time": "2026-12-01 21:19:22.281322+0800",
+        "process": "NotificationCenter",
+        "category": "widgetRendererSession",
+        "message": "[Timeline[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]--WidgetInstance::nil::0x0000007c4f3ab000)] Invalidated"
+      },
+      {
+        "time": "2026-12-01 21:19:22.288162+0800",
+        "process": "chronod",
+        "category": "widgetRendererServer",
+        "message": "[WidgetRenderer[22272]] Unsubscribe from <WidgetRenderSession-WidgetInstance::nil::0x0000007c50701200-[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]>."
+      },
+      {
+        "time": "2026-12-01 21:19:22.288186+0800",
+        "process": "chronod",
+        "category": "widgetRendererSession",
+        "message": "[<WidgetRenderSession-WidgetInstance::nil::0x0000007c50701200-[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]>] Invalidated"
+      },
+      {
+        "time": "2026-12-01 21:19:22.288334+0800",
+        "process": "chronod",
+        "category": "widgetRendererServer",
+        "message": "[WidgetRenderer[22272]] Unsubscribe from <WidgetRenderSession-WidgetInstance::nil::0x0000007c4f3ab000-[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]>."
+      },
+      {
+        "time": "2026-12-01 21:19:22.288352+0800",
+        "process": "chronod",
+        "category": "widgetRendererSession",
+        "message": "[<WidgetRenderSession-WidgetInstance::nil::0x0000007c4f3ab000-[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]>] Invalidated"
+      },
+      {
+        "time": "2026-12-01 21:19:22.288458+0800",
+        "process": "chronod",
+        "category": "timeline.store",
+        "message": "[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater]:[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)] on local:[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)] on local Removed variant from store"
+      },
+      {
+        "time": "2026-12-01 21:19:22.656322+0800",
+        "process": "NotificationCenter",
+        "category": "widgetRendererSession",
+        "message": "[Timeline[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]--WidgetInstance::nil::0x0000007c4eb7c600)] Invalidated"
+      },
+      {
+        "time": "2026-12-01 21:19:22.656518+0800",
+        "process": "NotificationCenter",
+        "category": "timeline",
+        "message": "Content load successful for key: [local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)] on local with data protection level of entry [ClassC] (system protection level: ClassA)"
+      },
+      {
+        "time": "2026-12-01 21:19:22.656586+0800",
+        "process": "chronod",
+        "category": "widgetRendererServer",
+        "message": "[WidgetRenderer[22272]] Unsubscribe from <WidgetRenderSession-WidgetInstance::nil::0x0000007c4eb7c600-[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]>."
+      },
+      {
+        "time": "2026-12-01 21:19:22.656607+0800",
+        "process": "chronod",
+        "category": "widgetRendererSession",
+        "message": "[<WidgetRenderSession-WidgetInstance::nil::0x0000007c4eb7c600-[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)]>] Invalidated"
+      },
+      {
+        "time": "2026-12-01 21:19:22.656669+0800",
+        "process": "chronod",
+        "category": "timeline.store",
+        "message": "[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater]:[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)] on local:[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemMedium::344.00/164.00/27.88:(null)~(null)] on local Removed variant from store"
+      },
+      {
+        "time": "2026-12-01 21:20:30.357662+0800",
+        "process": "QiuqiuWidgets",
+        "category": "timeline",
+        "message": "Request began for QiuqiuNativeHydrationWater:systemSmall:(noIntent) - to archive: /private/var/folders/lz/8l_gc1mj1bggh0ysgcl21mrr0000gn/T/com.apple.chrono/TemporaryItems/NSIRD_chronod_UluQb6/systemSmall164.00w-164.00h-27.88r-kwXjBcg0jLGkOXgfIR#vfsEQ3NEuHIIxpQplS#DfabA=.chrono-timeline"
+      },
+      {
+        "time": "2026-12-01 21:20:30.518343+0800",
+        "process": "QiuqiuWidgets",
+        "category": "timeline",
+        "message": "Request ended for QiuqiuNativeHydrationWater:systemSmall:(noIntent) - success"
+      },
+      {
+        "time": "2026-12-01 21:20:30.522015+0800",
+        "process": "chronod",
+        "category": "timeline.store",
+        "message": "[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemSmall::164.00/164.00/27.88:(null)~(null)] on local reload: succeeded with 8 entries"
+      },
+      {
+        "time": "2026-12-01 21:20:30.522440+0800",
+        "process": "chronod",
+        "category": "timeline.store",
+        "message": "record reload: [local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater] = externalRequest([source:<BSProcessHandle: 0x750e0ca160; QiuqiuHydration:93726; valid: YES>], reason: WidgetCenterServer, scheduleImmediately: false"
+      },
+      {
+        "time": "2026-12-01 21:20:30.532918+0800",
+        "process": "NotificationCenter",
+        "category": "timelineLiveView",
+        "message": "[[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemSmall::(null)~(null)]] Evaluated inner view with result: LIVE - view sequence number: 9, reasons: [timelineAdvancedOrNewArchive]"
+      },
+      {
+        "time": "2026-12-01 21:20:30.533072+0800",
+        "process": "NotificationCenter",
+        "category": "timelineLiveView",
+        "message": "[[local.xiaokun.qiuqiu.hydration-development::local.xiaokun.qiuqiu.hydration-development.widgets:QiuqiuNativeHydrationWater:systemSmall::(null)~(null)]] Ignored view update for reason: [timelineAdvancedOrNewArchive], (content paused: false, foreground: false)"
+      }
+    ]
+  },
+  "systemCachedEntryReadback": {
+    "possible": false,
+    "blocker": {
+      "errorClass": "PermissionError",
+      "errno": 1,
+      "message": "[Errno 1] Operation not permitted: '/Users/owen/Library/Containers/local.xiaokun.qiuqiu.hydration-development.widgets/Data/SystemData/com.apple.chrono/timelines/QiuqiuNativeHydrationWater'",
+      "path": "/Users/owen/Library/Containers/local.xiaokun.qiuqiu.hydration-development.widgets/Data/SystemData/com.apple.chrono/timelines/QiuqiuNativeHydrationWater",
+      "workaroundAttempted": false
+    },
+    "knownCachedTotalGoalStyle": null,
+    "boundary": "LIVE/success log proves processing, not the encoded numeric/style payload. Cannot independently read system chrono archive fields through this filesystem privacy boundary."
+  },
+  "conclusion": {
+    "publishedDataIsStale500Goal20000": false,
+    "currentSelectedGroupOrSourceIdMismatchFound": false,
+    "runningNativeCodeDiffersFromCurrent": false,
+    "specificMediumHostCacheRootCauseProven": false,
+    "remainingQuestion": "Latest medium variant was removed from store after successful load21:19:22;21:20:30 current data update produced small-family reload/LIVE. Need match screenshot time and exact active medium instance before asserting stale host cache or changing code.",
+    "currentUserReportedDisplay": "已同步正确；仅本次恢复，未认定根因或永久修复"
+  },
+  "userConfirmedCurrentRecovery": {
+    "source": "Main thread relayed the user explicitly said 已经同步正确",
+    "status": "current symptoms recovered",
+    "codeFixApplied": false,
+    "permanentResolutionProven": false,
+    "furtherPrivateCacheReadOrRefreshPerformed": false
+  }
+}

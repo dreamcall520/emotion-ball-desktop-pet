@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796125434",
+  "buildVersion": "1796130511",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "b0fd10fda1ba5c206ad49ec8443c4086d5126421d3193cab9aaeee25c05753b7",
+  "asarSha256": "bd036498a72ef1a5d07e31ade7d22d8bad794802daa0fec369d4fd5842bfe492",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,11 +18,10 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 1,
-    "pass": 1,
+    "tests": 33,
+    "pass": 33,
     "fail": 0,
-    "scope": "Existing hydration native-menu/state/IPC integration only; exact final-main label diff verified separately",
-    "log": "20261201-menu-label/menu-checks.txt"
+    "scope": "31 model/window/dialogue/link cases + confirmation DOM + records DOM; records contains 32 layout combinations and celebration/race boundaries"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -44,14 +43,25 @@
   "packageStagingFiles": 591,
   "manifestNormalizedByPackager": true,
   "latestLiveChecks": {
-    "build": "1796125434",
-    "label": "喝水设置",
-    "settingsOpened": true,
-    "stateReadable": true,
-    "ledgerByteIdentical": true,
-    "settingsByteIdentical": true,
-    "entryCount": 53,
-    "personalActionsPerformed": false
+    "passed": true,
+    "day": "2026-12-01",
+    "selectedDate": "2026-12-01",
+    "total": 4000,
+    "count": 16,
+    "totalText": "4,000",
+    "countText": "16 条",
+    "goalText": "2,000 mL",
+    "sections": [
+      "饮水趋势",
+      "单日明细"
+    ],
+    "tableHeading": "时间饮水量",
+    "achieved": true,
+    "reducedMotion": false,
+    "liveCelebration": "manual replay and cleanup passed",
+    "ledgerAndSettingsByteIdentical": true,
+    "personalRecordActionsPerformed": false,
+    "appBuild": "1796130511"
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -78,8 +88,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "Requested native-menu label updated; pending user experience",
-  "evidence": "20261201-menu-label/README.md",
+  "userVisualAcceptance": "Records placement accepted. New softer badge, cherry status color and compact widget settings layout are preview-only pending feedback. User confirmed native widget currently synchronized.",
+  "evidence": "20261201-records-layout/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -99,7 +109,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "63fd8ba",
+  "sourceParentCommit": "8cdf7c8",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -118,7 +128,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "e49c97a",
+  "sourceCommit": "b73685a",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -301,5 +311,56 @@
     "mainChangedOnlyRequestedLabel": true,
     "sourceCommit": "e49c97a",
     "build": "1796125434"
+  },
+  "previousMenuLiveChecks": {
+    "build": "1796125434",
+    "label": "喝水设置",
+    "settingsOpened": true,
+    "stateReadable": true,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "entryCount": 53,
+    "personalActionsPerformed": false
+  },
+  "latestRecordsLayout": {
+    "sourceCommits": [
+      "8cdf7c8",
+      "b73685a"
+    ],
+    "build": "1796130511",
+    "sectionDatesInline": true,
+    "summaryColumns": [
+      "total",
+      "goal",
+      "record count"
+    ],
+    "shortSectionMarkers": true,
+    "automaticCelebration": "First visible achieved today or genuine added-cup crossing; once per renderer/day; respects reduced motion",
+    "celebrationMs": 1900,
+    "layouts": 32,
+    "additionalAchievedNarrowLayouts": 2,
+    "menuRaceStableBeforeFailed": true,
+    "menuRaceAfterPassed": true,
+    "recordClicksConfigureCalls": 0,
+    "legitimateSizeButtonConfigureCalls": 1,
+    "packagedDomPassed": true,
+    "installedLiveManualReplayPassed": true,
+    "personalRecordActionsPerformed": false,
+    "ledgerEntryCountPreserved": 53,
+    "ledgerAndSettingsByteIdentical": true,
+    "newSofterBadgeAndRoseCardColor": "Softer badge and fresh cherry text remain preview only; muted rose rejected. Widget settings layout/help preview added.",
+    "systemWidgetStaleDataReport": "User confirmed currently synchronized correctly after read-only investigation; no additional code or host restart. Root cause unconfirmed."
+  },
+  "latestNativeWidgetObservation": {
+    "currentUserConfirmedSynchronized": true,
+    "snapshotMatchesDefaultProfile": true,
+    "lastObservedTotal": 4000,
+    "lastObservedGoal": 2000,
+    "lastObservedStyle": "sprout",
+    "codeChanged": false,
+    "hostRestarted": false,
+    "permanentFixClaimed": false,
+    "causeConfirmed": false,
+    "evidence": "20261201-native-hydration-sync/runtime-map.md"
   }
 }

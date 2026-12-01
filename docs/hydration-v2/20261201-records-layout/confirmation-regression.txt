@@ -1,0 +1,9 @@
+✔ 喝水设置确认入口在嵌入桥中等待、父页面玻璃确认、取消静默、状态同步及浅深窄宽布局 (17418.527125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17454.949958
