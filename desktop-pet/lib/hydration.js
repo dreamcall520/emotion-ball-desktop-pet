@@ -124,6 +124,7 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
       count: entries.length, lastId: entries.at(-1)?.id, readError };
   }
 
+  let recordsRevision = 0;
   function save(next, notify = true) {
     if (readError) return false;
     const temporary = `${file}.${randomUUID()}.tmp`;
@@ -135,6 +136,7 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
       onError?.(error);
       return false;
     }
+    if (next.entries !== state.entries) recordsRevision++;
     state = next;
     if (notify) onChange?.(currentView(now()));
     return true;
@@ -193,6 +195,7 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
   schedule();
   return {
     view,
+    get recordsRevision() { return recordsRevision; },
     history(range = 7, date = now()) {
       if (![7, 30].includes(range)) throw new RangeError('仅支持近7天或30天');
       checkedDate(date);
@@ -240,7 +243,18 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
       schedule();
       return id;
     },
-    undo(id = view().lastId) {
+    clearToday(expectedDay, expectedIds) {
+      if (readError || expectedDay !== localDay(checkedDate(now())) || !Array.isArray(expectedIds) ||
+          !expectedIds.length || expectedIds.some(id => typeof id !== 'string' || !id)) return false;
+      const entries = state.entries.filter(entry => entry.day === expectedDay);
+      if (entries.length !== expectedIds.length || entries.some((entry, index) => entry.id !== expectedIds[index])) return false;
+      if (!save({ ...state, entries: state.entries.filter(entry => entry.day !== expectedDay) })) return false;
+      schedule();
+      return true;
+    },
+    undo(id = view().lastId, expectedDay) {
+      if (expectedDay !== undefined && (expectedDay !== localDay(checkedDate(now())) ||
+          state.entries.filter(entry => entry.day === expectedDay).at(-1)?.id !== id)) return false;
       if (typeof id !== 'string' || !id || !state.entries.some(entry => entry.id === id)) return false;
       return save({ ...state, entries: state.entries.filter(entry => entry.id !== id) });
     }

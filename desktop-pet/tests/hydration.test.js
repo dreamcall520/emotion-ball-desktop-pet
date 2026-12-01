@@ -41,6 +41,59 @@ test('真实杯量和记录时间原子保存，重启/撤销保留原始杯量'
   assert.deepEqual(fs.readdirSync(path.dirname(file)), ['hydration.json']);
 });
 
+test('清空今日仅移除已确认的今天记录，保留昨日、日目标和全部偏好', t => {
+  const { tracker, clock, file, options } = setup(t, new Date(2026, 10, 27, 10));
+  tracker.configure({ goal: 1750, cup: 375, style: 'sprout', interval: 90, reminders: true });
+  const yesterday = tracker.add(500);
+  clock.date = new Date(2026, 10, 28, 10);
+  const first = tracker.add(250), second = tracker.add(1001);
+  const before = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.equal(tracker.clearToday('2026-11-28', [first, second]), true);
+  const after = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.deepEqual(after.entries, before.entries.filter(entry => entry.id === yesterday));
+  assert.deepEqual({ ...after, entries: [] }, { ...before, entries: [] });
+  assert.equal(tracker.view().total, 0);
+  assert.equal(tracker.view().lastId, undefined);
+  assert.equal(createHydration(file, options).history().at(-2).total, 500);
+  assert.equal(tracker.history().at(-1).goal, 1750);
+  assert.equal(tracker.clearToday('2026-11-28', []), false);
+});
+
+test('确认后的记录变化或跨日拒绝删除，撤销快照不能误删新一杯或昨天记录', t => {
+  const { tracker, clock, file } = setup(t);
+  const first = tracker.add(250);
+  const day = tracker.view().day;
+  const second = tracker.add(375);
+  let before = fs.readFileSync(file, 'utf8');
+  assert.equal(tracker.clearToday(day, [first]), false);
+  assert.equal(tracker.undo(first, day), false);
+  assert.equal(tracker.clearToday(day, [first, first]), false);
+  assert.equal(tracker.clearToday(day, [first, 'unknown']), false);
+  assert.equal(fs.readFileSync(file, 'utf8'), before);
+  assert.equal(tracker.undo(second, day), true);
+  before = fs.readFileSync(file, 'utf8');
+  clock.date = new Date(2026, 10, 29, 0);
+  assert.equal(tracker.clearToday(day, [first]), false);
+  assert.equal(tracker.undo(first, day), false);
+  assert.equal(fs.readFileSync(file, 'utf8'), before);
+});
+
+test('清空今日写入失败不改变内存、原记录或偏好，恢复存储后才能成功', t => {
+  const { tracker, file, changes, errors } = setup(t);
+  const id = tracker.add(375), day = tracker.view().day;
+  const before = fs.readFileSync(file, 'utf8'), events = changes.length;
+  fs.unlinkSync(file); fs.mkdirSync(file);
+  fs.writeFileSync(path.join(file, 'do-not-touch'), 'original');
+  assert.equal(tracker.clearToday(day, [id]), false);
+  assert.equal(tracker.view().total, 375);
+  assert.equal(changes.length, events);
+  assert.equal(errors.length, 1);
+  assert.equal(fs.readFileSync(path.join(file, 'do-not-touch'), 'utf8'), 'original');
+  fs.rmSync(file, { recursive: true }); fs.writeFileSync(file, before);
+  assert.equal(tracker.clearToday(day, [id]), true);
+  assert.equal(tracker.view().total, 0);
+});
+
 test('本地零点换日保留昨日总量和目标，空日期明确补零', t => {
   const { tracker, clock, file, options } = setup(t, new Date(2026, 11, 31, 23, 59, 59));
   tracker.configure({ goal: 1800 });

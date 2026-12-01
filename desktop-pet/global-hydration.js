@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const actions = new Set(['add', 'undo', 'configure', 'reset-preferences', 'snooze', 'try-reminder', 'settings', 'records', 'close']);
+  const actions = new Set(['add', 'undo', 'undo-confirm', 'clear-today', 'configure', 'reset-preferences', 'snooze', 'try-reminder', 'settings', 'records', 'close']);
   const validRequestId = value => Number.isSafeInteger(value) || typeof value === 'string' && value.length > 0 && value.length <= 100;
   const formatAmount = value => Number.isFinite(value) ? value.toLocaleString('en-US') : '—';
   const element = (tag, text, className) => {
@@ -71,7 +71,7 @@
       try {
         const result = await api.hydrationAction(action, payload);
         if (result?.state) accept(result.state);
-        if (result?.ok !== true) notify(result?.error || '没有保存更改，请重试。');
+        if (result?.ok !== true && result?.cancelled !== true) notify(result?.error || '没有保存更改，请重试。');
         return result || { ok: false, error: '没有保存更改，请重试。', state: currentState() };
       } catch (_) {
         const error = '没有保存更改，请重试。'; notify(error);

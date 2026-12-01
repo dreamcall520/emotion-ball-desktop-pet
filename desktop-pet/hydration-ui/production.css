@@ -13,6 +13,13 @@ body { --card-edge: 180px; --card-radius: 23px; --card-padding: 12px; --illustra
 body[data-card-size="medium"] { --card-edge: 216px; --card-radius: 27px; --card-padding: 15px; --illustration-scale: .64; --illustration-bottom: 5px; }
 body[data-card-size="large"] { --card-edge: 264px; --card-radius: 31px; --card-padding: 18px; --illustration-scale: 1; --illustration-bottom: 9px; }
 .widget-stage-shell { width: var(--card-edge); }
+.record-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px auto 0; }
+.record-actions button { min-height: 29px; padding: 5px 10px; border: 1px solid #becde050; border-radius: 9px; background: #e7edf580; color: #465970; box-shadow: inset 0 1px 0 #ffffffb3; font-size: 11px; font-weight: 400; line-height: 1.5; white-space: nowrap; -webkit-app-region: no-drag; }
+.record-actions button:hover:not(:disabled) { background: #e3ecf6bf; border-color: #a7bedb80; }
+.record-actions button:focus-visible { outline: 2px solid #85aee880; outline-offset: 2px; }
+.record-actions button:disabled { opacity: .45; }
+body[data-appearance="dark"] .record-actions button { border-color: #71819d50; background: #414b6173; color: #d7dfeb; box-shadow: inset 0 1px 0 #ffffff0b; }
+body[data-appearance="dark"] .record-actions button:hover:not(:disabled) { background: #53658180; border-color: #91a6c580; }
 .widget-stage, .widget-stage > figure, .widget-stage .card { width: var(--card-edge); height: var(--card-edge); }
 .widget-stage .card { padding: calc(var(--card-padding) - 1px) var(--card-padding); border-radius: var(--card-radius); }
 .widget-stage .shape-stage { left: calc(50% - 88px); bottom: var(--illustration-bottom); transform: scale(var(--illustration-scale)); transform-origin: 50% 100%; }
@@ -79,6 +86,7 @@ body[data-mode="widget"] .widget-column { width: 100%; height: 100%; padding: 0;
 body[data-mode="widget"] .preview-section-header,
 body[data-mode="widget"] #settings-panel,
 body[data-mode="widget"] #records-panel,
+body[data-mode="widget"] .record-actions,
 body[data-mode="widget"] #open-records { display: none; }
 body[data-mode="widget"] .widget-stage-shell { width: 100%; height: 100%; margin: 0; padding: 0; }
 body[data-mode="widget"][data-menu-open="true"] .widget-stage { transform: translate(var(--card-offset-x, 0px), var(--card-offset-y, 0px)); }

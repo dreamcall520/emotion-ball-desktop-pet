@@ -110,6 +110,10 @@
             </div>
           </div>
         </div>
+        <div class="record-actions" role="group" aria-label="管理今日喝水记录">
+          <button type="button" id="undo-last-cup" data-record-action="undo-confirm" disabled>撤销上一杯</button>
+          <button type="button" id="clear-today-records" data-record-action="clear-today" disabled>清空今日记录</button>
+        </div>
         <button type="button" id="open-records" class="records-entry" aria-controls="records-panel" aria-expanded="false">
           <svg class="records-entry-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15V9m6 6V4m6 11v-7"/></svg>
           <span>喝水记录</span>

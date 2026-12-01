@@ -4,6 +4,7 @@
   const embedded = window.parent !== window;
   const listeners = new Set();
   const pending = new Map();
+  const confirmationActions = new Set(['undo-confirm', 'clear-today']);
   let snapshot = null;
   let sequence = 0;
   let queue = Promise.resolve();
@@ -14,6 +15,7 @@
   const lifetime = new AbortController();
 
   function notice(message) {
+    if (stopped) return;
     const node = document.getElementById('settings-toast');
     if (!node) return;
     clearTimeout(toastTimer);
@@ -48,7 +50,9 @@
     if (!embedded) return Promise.resolve({ ok: false, error: '请从球球设置中心打开。' });
     return new Promise(resolve => {
       const requestId = `hydration-${++sequence}`;
-      const timer = setTimeout(() => {
+      // These requests wait for the main process confirmation dialog. Keep the
+      // controls busy until it answers or this page closes, even after 15s.
+      const timer = confirmationActions.has(action) ? null : setTimeout(() => {
         pending.delete(requestId);
         resolve({ ok: false, error: '保存暂未完成，请重新打开页面确认。' });
       }, 15000);
@@ -64,15 +68,16 @@
       document.dispatchEvent(new Event('hydration:busy'));
       try {
         const result = await relay(name, payload);
+        if (stopped) return { ok: false, cancelled: true };
         if (result?.state) receive(result.state);
-        if (!result?.ok) notice(result?.error || '操作未完成，请重试。');
+        if (!result?.ok && !result?.cancelled) notice(result?.error || '操作未完成，请重试。');
         return result || { ok: false };
       } catch (_) {
         notice('操作未完成，请重新打开页面确认。');
         return { ok: false };
       } finally {
         busy = false;
-        document.dispatchEvent(new Event('hydration:busy'));
+        if (!stopped) document.dispatchEvent(new Event('hydration:busy'));
       }
     };
     const next = queue.then(run, run);
@@ -124,7 +129,7 @@
     clearTimeout(toastTimer);
     lifetime.abort();
     unsubscribe?.();
-    for (const item of pending.values()) { clearTimeout(item.timer); item.resolve({ ok: false }); }
+    for (const item of pending.values()) { clearTimeout(item.timer); item.resolve({ ok: false, cancelled: true }); }
     pending.clear();
     listeners.clear();
   }, { once: true });

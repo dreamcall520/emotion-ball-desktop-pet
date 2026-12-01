@@ -5563,6 +5563,111 @@ test('大杯量仅换显示单位，提醒中的原始毫升精度、记杯快�
   }
 });
 
+test('设置页撤销上一杯和清空今日均先确认，确认文案对应真实快照', async t => {
+  const f = await fixture(); t.after(() => f.app.emit('before-quit'));
+  f.call('openGlobalSettings("/hydration"); hydration.add(250); hydration.add(1001)');
+  const owner = f.call('globalSettingsWindow'); owner.webContents.mainFrame = {}; owner.emit('ready-to-show');
+  const act = action => f.invoke('hydration:action', action, owner.webContents);
+  assert.equal((await act('undo-confirm')).ok, true);
+  const undo = f.dialogs.at(-1);
+  assert.equal(undo[0], owner);
+  assert.equal(undo[1].message, '撤销上一杯 1.001 L？');
+  assert.match(undo[1].detail, /1,251 mL 变为 250 mL/);
+  assert.equal(undo[1].defaultId, 0);
+  assert.equal(undo[1].cancelId, 0);
+  assert.equal(f.call('hydration.view().total'), 250);
+  assert.equal((await act('clear-today')).ok, true);
+  const clear = f.dialogs.at(-1);
+  assert.equal(clear[0], owner);
+  assert.match(clear[1].detail, /今天的 1 条记录，共 250 mL/);
+  assert.match(clear[1].detail, /其他日期的记录会保留/);
+  assert.equal(clear[1].defaultId, 0);
+  assert.equal(f.call('hydration.view().total'), 0);
+  assert.equal(f.call('hydration.view().goal'), 2000);
+  assert.equal(JSON.parse(fs.readFileSync(f.hydrationFile, 'utf8')).entries.length, 0);
+});
+
+test('取消今日记录确认不修改账本，空记录和不可信来源不弹确认', async t => {
+  const f = await fixture({ consent: async () => ({ response: 0 }) }); t.after(() => f.app.emit('before-quit'));
+  f.call('openGlobalSettings("/hydration"); hydration.add(375)');
+  const owner = f.call('globalSettingsWindow'); owner.webContents.mainFrame = {}; owner.emit('ready-to-show');
+  const before = fs.readFileSync(f.hydrationFile, 'utf8');
+  for (const action of ['undo-confirm', 'clear-today']) {
+    assert.equal((await f.invoke('hydration:action', action, owner.webContents)).cancelled, true);
+    assert.equal(fs.readFileSync(f.hydrationFile, 'utf8'), before);
+    assert.equal((await f.invoke('hydration:action', action)).ok, false);
+    assert.equal((await f.invokeWithFrame('hydration:action', action, owner.webContents, {})).ok, false);
+  }
+  assert.equal(f.dialogs.length, 2);
+  owner.hide();
+  assert.equal((await f.invoke('hydration:action', 'clear-today', owner.webContents)).ok, false);
+  assert.equal(f.dialogs.length, 2);
+  owner.show(); f.call('hydration.undo()');
+  assert.equal((await f.invoke('hydration:action', 'clear-today', owner.webContents)).ok, false);
+  assert.equal(f.dialogs.length, 2);
+});
+
+test('确认期间新增记录或重复请求不误删，确认关闭或锁屏后也不能执行', async t => {
+  for (const change of ['add', 'add-undo', 'hide', 'lock', 'hide-show', 'lock-unlock', 'render', 'minimize']) {
+    let resolve;
+    const f = await fixture({ consent: () => new Promise(done => { resolve = done; }) });
+    t.after(() => f.app.emit('before-quit'));
+    f.call('openGlobalSettings("/hydration"); hydration.add(250)');
+    const owner = f.call('globalSettingsWindow'); owner.webContents.mainFrame = {}; owner.emit('ready-to-show');
+    const hideListeners = owner.listenerCount('hide'), lockListeners = f.powerMonitor.listenerCount('lock-screen');
+    const pending = f.invoke('hydration:action', 'clear-today', owner.webContents);
+    assert.equal(f.call('hydration.view().total'), 250, '点击首个入口不能直接清空');
+    assert.equal((await f.invoke('hydration:action', 'clear-today', owner.webContents)).ok, false);
+    assert.equal(f.dialogs.length, 1);
+    if (change === 'add') f.call('hydration.add(375)');
+    if (change === 'add-undo') f.call('addHydration(500); undoHydration()');
+    if (change.startsWith('hide')) owner.hide();
+    if (change === 'hide-show') owner.show();
+    if (change.startsWith('lock')) f.powerMonitor.emit('lock-screen');
+    if (change === 'lock-unlock') { f.powerMonitor.emit('unlock-screen'); f.call('openGlobalSettings("/hydration")'); }
+    if (change === 'render') owner.webContents.emit('render-process-gone');
+    if (change === 'minimize') owner.emit('minimize');
+    resolve({ response: 1 });
+    const result = await pending;
+    assert.equal(result.ok, false, change);
+    if (change === 'add' || change === 'add-undo') assert.match(result.error, /记录已更新/);
+    else assert.equal(result.cancelled, true);
+    assert.equal(f.call('hydration.view().total'), change === 'add' ? 625 : 250);
+    assert.equal(owner.listenerCount('hide'), hideListeners, '确认结束移除临时窗口监听');
+    assert.equal(f.powerMonitor.listenerCount('lock-screen'), lockListeners, '确认结束移除临时锁屏监听');
+  }
+});
+
+test('撤销确认等待期间出现新一杯则要求重新确认，不撤销另一杯', async t => {
+  let resolve;
+  const f = await fixture({ consent: () => new Promise(done => { resolve = done; }) });
+  t.after(() => f.app.emit('before-quit'));
+  f.call('openGlobalSettings("/hydration"); hydration.add(250)');
+  const owner = f.call('globalSettingsWindow'); owner.webContents.mainFrame = {}; owner.emit('ready-to-show');
+  const pending = f.invoke('hydration:action', 'undo-confirm', owner.webContents);
+  f.call('hydration.add(1001)');
+  resolve({ response: 1 });
+  const result = await pending;
+  assert.equal(result.ok, false);
+  assert.match(result.error, /记录已更新/);
+  assert.equal(f.call('hydration.view().total'), 1251);
+});
+
+test('撤销确认等待期间先增后撤也使旧确认失效，不以最终总量相同误判', async t => {
+  let resolve;
+  const f = await fixture({ consent: () => new Promise(done => { resolve = done; }) });
+  t.after(() => f.app.emit('before-quit'));
+  f.call('openGlobalSettings("/hydration"); hydration.add(250)');
+  const owner = f.call('globalSettingsWindow'); owner.webContents.mainFrame = {}; owner.emit('ready-to-show');
+  const pending = f.invoke('hydration:action', 'undo-confirm', owner.webContents);
+  f.call('addHydration(500); undoHydration()');
+  resolve({ response: 1 });
+  const result = await pending;
+  assert.equal(result.ok, false);
+  assert.match(result.error, /记录已更新/);
+  assert.equal(f.call('hydration.view().total'), 250);
+});
+
 const hydrationWidgetURL = (operationId = TASK_ID, cup = 250) =>
   `qiuqiu-hydration-development-widget://hydration-add?operation=${operationId}&cup=${cup}`;
 function deliverHydrationWidgetURL(app, value) {

@@ -11,6 +11,8 @@
   const close = byId('quick-menu-close');
   document.body.dataset.menuOpen = 'false';
   const cards = [...document.querySelectorAll('.widget-stage .card')];
+  const recordActions = [...document.querySelectorAll('[data-record-action]')];
+  let recordActionPending = false;
   const fields = Object.fromEntries([
     ['interval', [30, 60, 90, 120], 1440],
     ['goal', [0, 1000, 1500, 2000, 2500], 20000],
@@ -56,8 +58,9 @@
     if (systemWidget) systemWidget.hidden = state.nativeWidgetAvailable !== true;
     const color = state.colors?.[state.style] || state.color || 'original';
     for (const button of document.querySelectorAll('[data-settings-color]')) button.setAttribute('aria-pressed', String(button.dataset.settingsColor === color));
-    const disabled = ui.isBusy() || state.readError;
+    const disabled = ui.isBusy() || recordActionPending || state.readError;
     for (const control of document.querySelectorAll('.add, .water-color-option, #settings-restore, .setting-switch, .settings-panel select, .settings-panel input, [data-style], [data-settings-color], [data-card-size], [data-interval], #show-widget, [data-menu-action="add"], [data-menu-action="undo"], [data-menu-action="snooze"]')) control.disabled = disabled;
+    for (const button of recordActions) button.disabled = disabled || state.total <= 0 || (button.dataset.recordAction === 'undo-confirm' && !state.lastId);
     byId('try-reminder').disabled = disabled || state.bubblesEnabled === false;
     byId('try-reminder').title = state.bubblesEnabled === false ? '请先在常用设置开启互动气泡' : '通过球球气泡试一下喝水提醒';
     document.querySelector('main').setAttribute('aria-busy', String(ui.isBusy()));
@@ -165,6 +168,20 @@
   byId('widget-toggle').addEventListener('click', () => ui.action('configure', { card: !ui.getState().card }));
   byId('show-widget').addEventListener('click', () => ui.action('configure', { card: true }));
   byId('try-reminder').addEventListener('click', async () => { const result = await ui.action('try-reminder'); if (result.ok) ui.notice('已向球球发送提醒'); });
+  for (const button of recordActions) button.addEventListener('click', async () => {
+    const state = ui.getState();
+    const action = button.dataset.recordAction;
+    if (widget || recordActionPending || ui.isBusy() || !state || state.readError || state.total <= 0 || (action === 'undo-confirm' && !state.lastId)) return;
+    recordActionPending = true;
+    synchronize();
+    try {
+      const result = await ui.action(action);
+      if (result.ok) ui.notice(action === 'undo-confirm' ? '已撤销上一杯' : '已清空今日记录');
+    } finally {
+      recordActionPending = false;
+      synchronize();
+    }
+  });
   byId('settings-restore').addEventListener('pointerdown', event => event.preventDefault());
   byId('settings-restore').addEventListener('click', async () => {
     const result = await ui.action('reset-preferences');
