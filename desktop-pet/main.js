@@ -5449,6 +5449,7 @@ function registerDisplayRecovery() {
     if (Array.isArray(changedMetrics) && changedMetrics.length > 0 &&
       changedMetrics.every(metric => metric === 'workArea') && windowMotion.refreshWorkArea()) {
       repositionBubble();
+      hydrationCard?.reposition();
       return;
     }
     recover();
@@ -6116,14 +6117,16 @@ async function bootstrap() {
     onChange: packet => { calendarWindow?.updateWeather(); syncQuotaCardGroup(); syncQuotaFreeStack(); if (petWindow && !petWindow.isDestroyed()) petWindow.webContents.send('pet:weather', packet); },
     onError: (error, context) => writeError('天气', error, context) });
   if (process.platform === 'darwin' && app.isPackaged && (process.mas === true || IS_HYDRATION_DEV)) {
+    const nativeWidgetReloader = require('./lib/native-widget-reload').createNativeWidgetReloader();
     nativeWidgetSync = require('./lib/native-widget-sync').createNativeWidgetSync({
       userData: app.getPath('userData'), resourcesPath: process.resourcesPath,
-      onPublished: report => require('./lib/native-widget-reload').reloadNativeWidgetChanges(report),
+      onPublished: report => nativeWidgetReloader.queue(report),
+      onRefreshed: () => nativeWidgetReloader.flush(),
       onError: error => writeError('系统小组件同步', { code: error?.code || 'NATIVE_WIDGET_SYNC_FAILED' }) });
-    void Promise.resolve(nativeWidgetSync.start()).then(() => {
-      // App updates can change the widget view without changing the ledger.
-      if (IS_HYDRATION_DEV && !isQuitting) require('./lib/native-widget-reload').reloadNativeWidgetChanges({ ok: true, hydration: { changed: true } });
-    }).catch(() => writeError('系统小组件刷新', { code: 'NATIVE_WIDGET_STARTUP_REFRESH_FAILED' }));
+    // App updates may change the view without changing data. Merge this single
+    // startup request into the first drain; later retries keep only failed kinds.
+    if (IS_HYDRATION_DEV) nativeWidgetReloader.queue({ ok: true, hydration: { changed: true } });
+    void Promise.resolve(nativeWidgetSync.start()).catch(() => writeError('系统小组件刷新', { code: 'NATIVE_WIDGET_STARTUP_REFRESH_FAILED' }));
     powerMonitor.on('resume', () => nativeWidgetSync?.refresh());
   }
   if (pendingNativeWidgetAction) {

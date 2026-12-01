@@ -290,6 +290,14 @@ function createNativeWidgetSync(options = {}, dependencies = {}) {
     } catch (_) {
       report('SOURCE_READ');
     } finally {
+      if (!disposed && typeof options.onRefreshed === 'function') {
+        try {
+          // Retry pending refresh requests independently from the acknowledged
+          // source publication. Never await hooks or republish unchanged data.
+          const callback = options.onRefreshed();
+          Promise.resolve(callback).catch(() => report('REFRESH_CALLBACK'));
+        } catch (_) { report('REFRESH_CALLBACK'); }
+      }
       busy = false;
       if (dirty && !disposed) void drain();
       else settle();

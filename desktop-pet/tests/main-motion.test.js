@@ -3263,6 +3263,38 @@ test('锚点仍安全时工作区收缩会约束未来hop轨迹，并保持完�
   assert.equal(f.saved.length, 0);
 });
 
+for (const menuOpen of [false, true]) {
+  test(`工作区收缩保留球球动作时，喝水卡${menuOpen ? '及打开的菜单' : ''}仍完整回到可见区域`, async () => {
+    const f = await fixture();
+    assert.equal(f.call('configureHydration({card:true})'), true);
+    await flush();
+    const card = f.call('hydrationCard.getWindow()');
+    card.setBounds({ x: -220, y: 400, width: 180, height: 180 });
+    if (menuOpen) assert.equal(f.call('hydrationCard.setMenuVisible(true)'), true);
+    const ledger = fs.readFileSync(f.hydrationFile, 'utf8');
+    f.send('pet:motion-start', { token: 19, action: 'bow' });
+    f.at(300);
+    const display = f.screen.getPrimaryDisplay();
+    display.workArea.height = 500;
+    f.screen.emit('display-metrics-changed', {}, display, ['workArea']);
+    const visible = card.getBounds();
+    assert(visible.y >= display.workArea.y && visible.y + visible.height <= 500, '喝水卡和菜单不能留在缩小后的工作区外');
+    assert.equal(card.isVisible(), true);
+    assert.equal(f.timers.size, 1, '恢复喝水卡不打断球球动作');
+    assert.equal(f.commands.includes('stop'), false);
+    assert.equal(f.saved.length, 0, '不能把球球动作中间位置写入设置');
+    assert.equal(fs.readFileSync(f.hydrationFile, 'utf8'), ledger, '显示区域恢复不改饮水记录或偏好');
+    if (menuOpen) {
+      f.call('hydrationCard.setMenuVisible(false)');
+      const closed = card.getBounds();
+      assert.deepEqual([closed.width, closed.height], [180, 180]);
+      assert(closed.y >= 0 && closed.y + closed.height <= 500);
+    }
+    f.at(1600);
+    assert.equal(f.pet.messages.filter(item => item.channel === 'pet:motion-frame').at(-1).packet.frame.done, true);
+  });
+}
+
 test('当前半空位置安全但原始归位锚点越界时，仍停止并按原始位置回收', async () => {
   const f = await fixture();
   f.pet.bounds.y = 520;

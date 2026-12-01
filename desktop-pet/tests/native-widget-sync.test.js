@@ -9,6 +9,7 @@ const crypto = require('node:crypto');
 const { spawn } = require('node:child_process');
 const { EventEmitter } = require('node:events');
 const { createNativeWidgetSync } = require('../lib/native-widget-sync');
+const { createNativeWidgetReloader } = require('../lib/native-widget-reload');
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -433,4 +434,69 @@ test('hydration legacy aliases are explicit and invalid appearance publishes err
   await f.instance.refresh();
   selected = (await f.records()).at(-1).packet.hydration.value;
   assert.equal(selected.style, 'sprout'); assert.equal(selected.color, 'mint');
+});
+
+test('recovery: unchanged refresh retries a failed native request without publishing the source again', async t => {
+  let attempts = 0, successes = 0, available = false;
+  const reloader = createNativeWidgetReloader({ load: () => {
+    attempts++;
+    if (!available) throw Error('PRIVATE RELOAD /private/profile');
+    return { reload(kinds) { successes++; return kinds.length; } };
+  } });
+  const f = await fixture(t, {}, { onPublished: report => reloader.queue(report), onRefreshed: () => reloader.flush() });
+  await f.instance.start();
+  assert.equal((await f.records()).length, 1);
+  assert.equal(attempts, 1);
+  assert.deepEqual(f.errors.map(error => error.code), ['REFRESH_CALLBACK']);
+  assert.equal(JSON.stringify(f.errors.map(error => ({ code: error.code, message: error.message, stack: error.stack }))).includes('PRIVATE'), false);
+  available = true;
+  await f.instance.refresh();
+  assert.equal(attempts, 2);
+  assert.equal(successes, 1);
+  assert.equal((await f.records()).length, 1, 'successful bridge publication remains acknowledged');
+  await f.instance.refresh();
+  assert.equal(attempts, 2, 'successful native recovery is not repeated');
+  assert.equal((await f.records()).length, 1);
+});
+
+test('recovery: persistent native failure is attempted once after a coalesced drain', async t => {
+  let attempts = 0;
+  const reloader = createNativeWidgetReloader({ load: () => { attempts++; throw Error('PRIVATE'); } });
+  const f = await fixture(t, {}, { onPublished: report => reloader.queue(report), onRefreshed: () => reloader.flush() });
+  await f.instance.start();
+  assert.equal(attempts, 1);
+  await Promise.all([f.instance.refresh(), f.instance.refresh(), f.instance.refresh()]);
+  assert.equal(attempts, 2);
+  assert.equal((await f.records()).length, 1);
+  assert.deepEqual(f.errors.map(error => error.code), ['REFRESH_CALLBACK', 'REFRESH_CALLBACK']);
+});
+
+test('recovery: refresh completion hook does not block synchronization and sanitizes async failures', async t => {
+  let calls = 0;
+  const f = await fixture(t, {}, { onRefreshed() {
+    calls++;
+    if (calls === 1) return new Promise(() => {});
+    return Promise.reject(Error('PRIVATE REFRESH CALLBACK /private/profile'));
+  } });
+  await Promise.race([f.instance.start(), delay(2000).then(() => assert.fail('refresh hook blocked synchronization'))]);
+  assert.equal(calls, 1);
+  await f.instance.refresh();
+  await until(() => f.errors.length === 1, 'async refresh rejection not reported');
+  assert.equal(calls, 2);
+  assert.equal(f.errors[0].code, 'REFRESH_CALLBACK');
+  assert.equal(JSON.stringify({ ...f.errors[0], message: f.errors[0].message, stack: f.errors[0].stack }).includes('PRIVATE'), false);
+  f.instance.dispose();
+  await f.instance.refresh();
+  assert.equal(calls, 2);
+});
+
+test('recovery: dispose while publishing prevents the refresh completion hook', async t => {
+  let calls = 0;
+  const f = await fixture(t, {}, { onRefreshed() { calls++; } });
+  await f.setConfig({ delay: 250 });
+  const starting = f.instance.start();
+  await until(async () => (await f.records()).length === 1, 'helper did not start');
+  f.instance.dispose();
+  await starting;
+  assert.equal(calls, 0);
 });
