@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796097385",
+  "buildVersion": "1796119466",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "34ea50fd7a82347bdc91ccf5c07c679e96ef09782631554b261fec12b25d0a72",
+  "asarSha256": "e127d0c12c9e43f3e2f112293540c60d5c3541a8ad85bf0fdc53ed682cdfb98a",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,11 +18,11 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 352,
-    "pass": 352,
+    "tests": 406,
+    "pass": 406,
     "fail": 0,
-    "scope": "Current hydration model, complete main suite and preload contracts; packaged DOM recorded separately",
-    "log": "20261201-confirmation-style/main-checks.txt"
+    "scope": "Hydration model, complete main suite, preload contracts, native sync/reload, hydration window and window motion",
+    "log": "20261201-recovery-hardening/related-checks.txt"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -44,15 +44,19 @@
   "packageStagingFiles": 591,
   "manifestNormalizedByPackager": true,
   "latestLiveChecks": {
-    "recordButtonsVisible": true,
-    "undoAndClearParentGlassConfirmationsOpened": true,
-    "bothConfirmationsCancelled": true,
-    "cancelButtonAndEscapePassed": true,
+    "build": "1796119466",
+    "settingsOpened": true,
+    "cardLoaded": true,
+    "stateReadable": true,
+    "nativeWidgetAvailable": true,
+    "todayCount": 4,
+    "entryCount": 41,
     "ledgerByteIdentical": true,
     "settingsByteIdentical": true,
-    "entryCount": 41,
-    "personalDeletionPerformed": false,
-    "positiveDeleteScope": "isolated model/main tests only"
+    "personalRecordActionsPerformed": false,
+    "realWidgetCenterFailureInjected": false,
+    "scope": "Current developer App normal startup/readback only. Native failure/recovery and reduced work area verified with synthetic package fixtures; no actual system-rendering acceptance.",
+    "nativeSyncErrorsSinceStartup": 0
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -79,8 +83,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "Glass confirmation update delivered; pending user experience",
-  "evidence": "20261201-confirmation-style/README.md",
+  "userVisualAcceptance": "Recovery optimizations delivered; pending user experience",
+  "evidence": "20261201-recovery-hardening/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -100,7 +104,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "d5cac36",
+  "sourceParentCommit": "3a0b410",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -119,7 +123,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "d8d21e6",
+  "sourceCommit": "598b7ad",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -240,6 +244,36 @@
     ],
     "actualPersonalDeletionPerformed": false,
     "userVisualAcceptance": "pending experience",
-    "evidence": "20261201-confirmation-style/README.md"
+    "evidence": "20261201-confirmation-style/README.md",
+    "phase": "Previous confirmation candidate1796097385; all26 hydrationUI files remain byte-identical in current recovery build. ModalDOM was not rerun for this change."
+  },
+  "previousConfirmationLiveChecks": {
+    "recordButtonsVisible": true,
+    "undoAndClearParentGlassConfirmationsOpened": true,
+    "bothConfirmationsCancelled": true,
+    "cancelButtonAndEscapePassed": true,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "entryCount": 41,
+    "personalDeletionPerformed": false,
+    "positiveDeleteScope": "isolated model/main tests only"
+  },
+  "latestRecoveryHardening": {
+    "sourceCommit": "598b7ad",
+    "build": "1796119466",
+    "workAreaMotionEarlyReturnRepairsHydrationCard": true,
+    "cardMenuClampedWithoutStoppingSafePetMotion": true,
+    "failedNativeReloadKindsRetainedInProcess": true,
+    "pendingKindsRetriedUsingExistingRefreshCycle": true,
+    "sameInputNotRepublished": true,
+    "successClearsPendingKinds": true,
+    "newTimersAdded": false,
+    "startupHydrationRequestMergedIntoFirstDrain": true,
+    "systemWidgetLayoutControlAdded": false,
+    "packagedSyntheticCases": 4,
+    "confirmedUiFilesByteIdentical": 26,
+    "independentReviewPassed": true,
+    "originalSystemClamshellFaultRootCauseConfirmed": false,
+    "evidence": "20261201-recovery-hardening/README.md"
   }
 }

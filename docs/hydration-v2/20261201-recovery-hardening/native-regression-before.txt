@@ -1,0 +1,97 @@
+✖ recovery: queued reports merge supported kinds and a successful flush clears them (0.378833ms)
+✖ recovery: native failure retains all pending kinds without exposing its error text (0.063916ms)
+✖ recovery: invalid native counts retain pending work and each flush attempts it once (0.059708ms)
+✖ recovery: a report queued during a flush remains pending for the next flush (0.045167ms)
+✖ recovery: unchanged refresh retries a failed native request without publishing the source again (0.871375ms)
+✖ recovery: persistent native failure is attempted once after a coalesced drain (0.105209ms)
+✖ recovery: refresh completion hook does not block synchronization and sanitizes async failures (51.713125ms)
+✔ recovery: dispose while publishing prevents the refresh completion hook (51.389417ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2046.284875
+
+✖ failing tests:
+
+test at desktop-pet/tests/native-widget-reload.test.js:28:1
+✖ recovery: queued reports merge supported kinds and a successful flush clears them (0.378833ms)
+  TypeError [Error]: createNativeWidgetReloader is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/native-widget-reload.test.js:30:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at desktop-pet/tests/native-widget-reload.test.js:44:1
+✖ recovery: native failure retains all pending kinds without exposing its error text (0.063916ms)
+  TypeError [Error]: createNativeWidgetReloader is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/native-widget-reload.test.js:47:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at desktop-pet/tests/native-widget-reload.test.js:65:1
+✖ recovery: invalid native counts retain pending work and each flush attempts it once (0.059708ms)
+  TypeError [Error]: createNativeWidgetReloader is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/native-widget-reload.test.js:68:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at desktop-pet/tests/native-widget-reload.test.js:78:1
+✖ recovery: a report queued during a flush remains pending for the next flush (0.045167ms)
+  TypeError [Error]: createNativeWidgetReloader is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/native-widget-reload.test.js:80:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at desktop-pet/tests/native-widget-sync.test.js:439:1
+✖ recovery: unchanged refresh retries a failed native request without publishing the source again (0.871375ms)
+  TypeError [Error]: createNativeWidgetReloader is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/native-widget-sync.test.js:441:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at desktop-pet/tests/native-widget-sync.test.js:462:1
+✖ recovery: persistent native failure is attempted once after a coalesced drain (0.105209ms)
+  TypeError [Error]: createNativeWidgetReloader is not a function
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/native-widget-sync.test.js:464:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at desktop-pet/tests/native-widget-sync.test.js:474:1
+✖ recovery: refresh completion hook does not block synchronization and sanitizes async failures (51.713125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/tests/native-widget-sync.test.js:482:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

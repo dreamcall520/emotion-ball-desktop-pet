@@ -1,0 +1,14 @@
+{
+  "build": "1796119466",
+  "settingsOpened": true,
+  "cardLoaded": true,
+  "stateReadable": true,
+  "nativeWidgetAvailable": true,
+  "todayCount": 4,
+  "entryCount": 41,
+  "ledgerByteIdentical": true,
+  "settingsByteIdentical": true,
+  "personalRecordActionsPerformed": false,
+  "realWidgetCenterFailureInjected": false,
+  "scope": "Actual developer startup and read-only state/data readback only; recovery failures tested in isolated package fixtures"
+}
