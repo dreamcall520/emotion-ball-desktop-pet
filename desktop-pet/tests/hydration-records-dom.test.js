@@ -14,7 +14,8 @@ if (process.versions.electron && process.argv.includes('--hydration-records-chil
   const sourceRoot = process.env.PET_HYDRATION_SOURCE_ROOT || path.resolve(__dirname, '../..');
   const evidence = process.env.PET_HYDRATION_RECORDS_EVIDENCE;
   const errors = [];
-  const report = { passed: false, contract: 'first-visible-today-achievement', sourceRoot, hiddenWindow: true, syntheticStateOnly: true, documentVisibility: [], layouts: [], checks: {}, consoleErrors: errors };
+  const report = { passed: false, contract: 'first-visible-today-achievement', sourceRoot, hiddenWindow: true, syntheticStateOnly: true, menuRequestDelays: [], documentVisibility: [], layouts: [], checks: {}, consoleErrors: errors };
+  let loadSequence = 0;
   let win;
   const saveReport = () => {
     if (!evidence) return;
@@ -24,7 +25,17 @@ if (process.versions.electron && process.argv.includes('--hydration-records-chil
 
   app.whenReady().then(async () => {
     const root = path.join(sourceRoot, 'desktop-pet');
-    session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*'] }, (_details, done) => done({ cancel: true }));
+    session.defaultSession.webRequest.onBeforeRequest({ urls: ['file://*/*', 'http://*/*', 'https://*/*'] }, (details, done) => {
+      if (/^https?:/.test(details.url)) return done({ cancel: true });
+      if (!/\/hydration-ui\/menu\.js(?:[?#]|$)/.test(details.url)) return done({ cancel: false });
+      const delay = { load: loadSequence, url: details.url, requestedAt: Date.now(), requestedDelayMs: 100 };
+      report.menuRequestDelays.push(delay);
+      setTimeout(() => {
+        delay.releasedAt = Date.now();
+        delay.actualDelayMs = delay.releasedAt - delay.requestedAt;
+        done({ cancel: false });
+      }, 100);
+    });
     const host = path.join(app.getPath('userData'), 'records-host.html');
     fs.writeFileSync(host, `<!doctype html><html lang="zh-CN" data-appearance="light"><head><meta charset="utf-8">
       <base href="${pathToFileURL(root + path.sep).href}"><title>喝水记录隔离 DOM 验证</title>
@@ -65,8 +76,13 @@ if (process.versions.electron && process.argv.includes('--hydration-records-chil
         readError, appearance, uiTheme: 'blue', bubblesEnabled: true, nativeWidgetAvailable: false, days };
     };
     const load = async (state, { reveal = true } = {}) => {
+      const sequence = ++loadSequence;
       await win.loadFile(host);
-      await run(`window.testState=${JSON.stringify(state)};window.actionCalls=[];window.notifications=[];
+      await run(`window.testState=${JSON.stringify(state)};window.actionCalls=[];window.notifications=[];window.bodyCardSizeObservation=null;
+        window.cardSizeScan=setInterval(()=>{
+          const iframe=document.getElementById('hydration-settings-frame'),body=iframe?.contentDocument?.body,state=iframe?.contentWindow?.HydrationUI?.getState();
+          if(body?.dataset.cardSize&&state){window.bodyCardSizeObservation={value:body.dataset.cardSize,stateDay:state.day,at:Date.now()};clearInterval(window.cardSizeScan);}
+        },1);
         window.section=createHydrationSettingsSection({api:{hydrationGet:async()=>window.testState,
           hydrationAction:async(action,payload)=>{window.actionCalls.push({action,payload});return {ok:true,state:window.testState}},
           onHydrationState:callback=>{window.pushState=state=>{window.testState=state;callback(state)};return()=>{window.unsubscribed=true}},
@@ -75,6 +91,15 @@ if (process.versions.electron && process.argv.includes('--hydration-records-chil
       await until(() => Promise.resolve(win.webContents.mainFrame.frames.some(value => value.url.includes('/hydration-ui/panel.html'))), '记录内页加载');
       frame = win.webContents.mainFrame.frames.find(value => value.url.includes('/hydration-ui/panel.html'));
       await until(() => inner('Boolean(window.HydrationRecords?.getState().open&&window.HydrationUI?.getState())'), '真实父页面桥读取合成状态');
+      const delay = report.menuRequestDelays.find(value => value.load === sequence);
+      assert(delay, 'file:// menu.js 请求必须真实命中延迟拦截');
+      assert(delay.actualDelayMs >= 90, `menu.js 请求确实延迟约100ms：${delay.actualDelayMs}`);
+      const observation = await run('window.bodyCardSizeObservation');
+      delay.bodyCardSizeBeforeRelease = observation;
+      assert(observation, '父页面实际观察到body的cardSize属性与已接收状态');
+      assert.equal(observation.value, 'small');
+      assert.equal(observation.stateDay, state.day);
+      assert(observation.at < delay.releasedAt, `状态必须先于menu.js释放：${JSON.stringify(delay)}`);
       const nativeVisibility = await inner('({hidden:document.hidden,visibilityState:document.visibilityState})');
       report.documentVisibility.push({ ...nativeVisibility, overriddenForHiddenTestWindow: nativeVisibility.hidden });
       if (nativeVisibility.hidden) await inner('Object.defineProperty(document,"hidden",{configurable:true,value:false});Object.defineProperty(document,"visibilityState",{configurable:true,value:"visible"});document.dispatchEvent(new Event("visibilitychange"))');
@@ -239,6 +264,9 @@ if (process.versions.electron && process.argv.includes('--hydration-records-chil
     report.checks.layoutMatrix = 32;
     report.checks.emptyDaysAreZero = true;
     report.checks.zeroLineContinuous = true;
+    report.recordClicksActions = await run('window.actionCalls');
+    assert.deepEqual(report.recordClicksActions, [], '迟到menu.js时，记录日期/范围/图表点击也不发任何configure');
+    report.checks.recordClicksDoNotConfigure = true;
 
     await keyboard('ArrowLeft');
     assert.equal(await inner('window.HydrationRecords.getState().selectedDate'), dateBack(base.day, 1));
@@ -297,6 +325,43 @@ if (process.versions.electron && process.argv.includes('--hydration-records-chil
     assert.equal(await bursts(), initialBurst);
     win.setContentSize(840, 1000);
     await until(() => run('innerHeight===1000'), '烟花截图窗口尺寸');
+    await showSummary();
+    await capture('records-achieved-840-light.png');
+    await run('document.documentElement.dataset.appearance="dark"');
+    await until(() => inner('document.body.dataset.appearance==="dark"'), '深色达标标签');
+    await capture('records-achieved-840-dark.png');
+    win.setContentSize(390, 1000);
+    await until(() => run('innerWidth===390'), '窄宽达标标签窗口');
+    report.achievedNarrowLayouts = [];
+    for (const appearance of ['light', 'dark']) {
+      await run(`document.documentElement.dataset.appearance=${JSON.stringify(appearance)}`);
+      await until(() => inner(`document.body.dataset.appearance===${JSON.stringify(appearance)}`), '窄宽达标标签主题');
+      await showSummary();
+      const geometry = await inner(`(()=>{
+        const rect=node=>node.getBoundingClientRect().toJSON(),byId=id=>document.getElementById(id);
+        const oneLine=node=>{const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),rects=[];let text;
+          while(text=walker.nextNode()){if(!text.textContent.trim())continue;const range=document.createRange();range.selectNodeContents(text);rects.push(...range.getClientRects());}
+          return rects.length>0&&Math.min(...rects.map(r=>r.bottom))>Math.max(...rects.map(r=>r.top));};
+        const badge=byId('records-goal-achieved'),goal=byId('records-day-goal'),summary=document.querySelector('.record-day-summary'),column=document.querySelector('.record-summary-goal');
+        return {frameWidth:innerWidth,summary:rect(summary),goalColumn:rect(column),goal:rect(goal),badge:rect(badge),count:rect(byId('records-entry-count')),
+          goalText:goal.textContent,badgeText:badge.textContent,goalSingleLine:oneLine(goal),badgeSingleLine:oneLine(badge),
+          horizontal:document.documentElement.scrollWidth<=innerWidth+1,summaryFits:summary.scrollWidth<=summary.clientWidth+1};
+      })()`);
+      assert.equal(geometry.badgeText.trim(), '已达目标');
+      assert(geometry.goalSingleLine && geometry.badgeSingleLine, '目标值和达标标签各自不拆字');
+      assert(geometry.badge.height > 0 && geometry.badge.width > 0, '窄宽达标标签实际展示');
+      assert(geometry.goal.left >= geometry.goalColumn.left && geometry.goal.right <= geometry.goalColumn.right + 1, '目标值完整留在目标列');
+      assert(geometry.badge.left >= geometry.goalColumn.left && geometry.badge.right <= geometry.goalColumn.right + 1, '达标标签换行后仍留在目标列');
+      assert(geometry.badge.right <= geometry.count.left + 1, '达标标签不与记录数量重叠');
+      assert(geometry.horizontal && geometry.summaryFits, '窄宽达标状态无水平溢出');
+      report.achievedNarrowLayouts.push({ hostWidth: 390, appearance, ...geometry });
+      await capture(`records-achieved-390-${appearance}.png`);
+    }
+    await assertStill('窄宽主题切换不重复自动庆祝');
+    win.setContentSize(840, 1000);
+    await until(() => run('innerWidth===840'), '还原动效截图窗口');
+    await run('document.documentElement.dataset.appearance="light"');
+    await until(() => inner('document.body.dataset.appearance==="light"'), '还原动效截图浅色');
     await showSummary();
     const layer = await inner('(()=>{const node=document.getElementById("records-celebration");return {pointer:getComputedStyle(node).pointerEvents,aria:node.getAttribute("aria-hidden")}})()');
     assert.deepEqual(layer, { pointer: 'none', aria: 'true' });
@@ -413,6 +478,21 @@ if (process.versions.electron && process.argv.includes('--hydration-records-chil
     report.checks.reducedMotion = true;
     assert.deepEqual(await run('window.actionCalls'), []);
     assert.deepEqual(await run('window.notifications'), []);
+
+    // The actual size control still works. Keep it in its own fresh page so
+    // earlier zero-action assertions remain strict and do not filter configure.
+    await load(fixture({ count: 7, goal: 2000 }));
+    await inner('document.getElementById("widget-menu-toggle").scrollIntoView({block:"center",behavior:"instant"})');
+    await click('#widget-menu-toggle');
+    await until(() => inner('!document.getElementById("quick-menu").hidden&&document.querySelector("button[data-card-size=medium]").getBoundingClientRect().height>0'), '真实尺寸控件可见');
+    await click('button[data-card-size="medium"]');
+    await until(() => inner('!window.HydrationUI.isBusy()'), '尺寸修改完成');
+    await paint();
+    report.sizeButtonActions = await run('window.actionCalls');
+    assert.deepEqual(report.sizeButtonActions, [{ action: 'configure', payload: { cardSize: 'medium' } }], '真实尺寸按钮只发送一次对应配置');
+    assert.equal(report.menuRequestDelays.length, loadSequence, '每个隔离页面均延迟menu.js');
+    report.checks.bridgeStateBeforeDelayedMenu = true;
+    report.checks.actualSizeButtonStillConfiguresOnce = true;
     assert.deepEqual(errors, [], '真实 DOM 交互无控制台错误');
     assert.equal(win.isVisible(), false, '检查窗口始终隐藏');
     report.passed = true;

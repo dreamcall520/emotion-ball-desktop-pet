@@ -53,13 +53,13 @@
     }
     for (const button of document.querySelectorAll('[data-interval]')) button.setAttribute('aria-pressed', String(button.dataset.interval === 'custom' ? fields.interval.active : !fields.interval.active && +button.dataset.interval === state.interval));
     for (const button of document.querySelectorAll('[data-style]')) button.setAttribute('aria-pressed', String(button.dataset.style === state.style));
-    for (const button of document.querySelectorAll('[data-card-size]')) button.setAttribute('aria-pressed', String(button.dataset.cardSize === (state.cardSize || 'small')));
+    for (const button of document.querySelectorAll('button[data-card-size]')) button.setAttribute('aria-pressed', String(button.dataset.cardSize === (state.cardSize || 'small')));
     const systemWidget = byId('system-widget-info');
     if (systemWidget) systemWidget.hidden = state.nativeWidgetAvailable !== true;
     const color = state.colors?.[state.style] || state.color || 'original';
     for (const button of document.querySelectorAll('[data-settings-color]')) button.setAttribute('aria-pressed', String(button.dataset.settingsColor === color));
     const disabled = ui.isBusy() || recordActionPending || state.readError;
-    for (const control of document.querySelectorAll('.add, .water-color-option, #settings-restore, .setting-switch, .settings-panel select, .settings-panel input, [data-style], [data-settings-color], [data-card-size], [data-interval], #show-widget, [data-menu-action="add"], [data-menu-action="undo"], [data-menu-action="snooze"]')) control.disabled = disabled;
+    for (const control of document.querySelectorAll('.add, .water-color-option, #settings-restore, .setting-switch, .settings-panel select, .settings-panel input, [data-style], [data-settings-color], button[data-card-size], [data-interval], #show-widget, [data-menu-action="add"], [data-menu-action="undo"], [data-menu-action="snooze"]')) control.disabled = disabled;
     for (const button of recordActions) button.disabled = disabled || state.total <= 0 || (button.dataset.recordAction === 'undo-confirm' && !state.lastId);
     byId('try-reminder').disabled = disabled || state.bubblesEnabled === false;
     byId('try-reminder').title = state.bubblesEnabled === false ? '请先在常用设置开启互动气泡' : '通过球球气泡试一下喝水提醒';
@@ -207,7 +207,7 @@
   }
   for (const button of document.querySelectorAll('[data-interval]')) button.addEventListener('click', () => choose('interval', button.dataset.interval));
   for (const button of document.querySelectorAll('[data-style]')) button.addEventListener('click', () => ui.action('configure', { style: button.dataset.style }));
-  for (const button of document.querySelectorAll('[data-card-size]')) button.addEventListener('click', () => {
+  for (const button of document.querySelectorAll('button[data-card-size]')) button.addEventListener('click', () => {
     if (quick.contains(button)) closeMenu();
     void ui.action('configure', { cardSize: button.dataset.cardSize });
   });
