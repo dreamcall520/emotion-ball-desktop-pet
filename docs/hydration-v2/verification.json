@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796130511",
+  "buildVersion": "1796132268",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "bd036498a72ef1a5d07e31ade7d22d8bad794802daa0fec369d4fd5842bfe492",
+  "asarSha256": "151cd57e69b7cf39a09e7dca31af75f52a91c153b9c2c32c0e0c9b6c81b67541",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,10 +18,10 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 33,
-    "pass": 33,
+    "tests": 2,
+    "pass": 2,
     "fail": 0,
-    "scope": "31 model/window/dialogue/link cases + confirmation DOM + records DOM; records contains 32 layout combinations and celebration/race boundaries"
+    "scope": "Existing records DOM (32 layouts plus two achieved narrow cases) and six-style/three-size light-dark card layout"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -58,10 +58,28 @@
     "tableHeading": "时间饮水量",
     "achieved": true,
     "reducedMotion": false,
+    "badge": {
+      "color": "rgb(85, 126, 182)",
+      "background": "color(srgb 0.333333 0.494118 0.713726 / 0.16)",
+      "backgroundImage": "none",
+      "boxShadow": "none",
+      "circleCount": 0,
+      "path": "m3 8 3.5 3.5L13 5"
+    },
+    "widgetSettings": {
+      "heading": "添加到系统桌面",
+      "support": "小号 · 中号",
+      "tip": "右键桌面 → 编辑小组件，搜索「球球喝水开发版」。",
+      "available": true,
+      "shapes": 6,
+      "colors": 5,
+      "appearance": "light",
+      "statusColor": "rgb(223, 71, 115)"
+    },
     "liveCelebration": "manual replay and cleanup passed",
     "ledgerAndSettingsByteIdentical": true,
     "personalRecordActionsPerformed": false,
-    "appBuild": "1796130511"
+    "appBuild": "1796132268"
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -88,8 +106,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "Records placement accepted. New softer badge, cherry status color and compact widget settings layout are preview-only pending feedback. User confirmed native widget currently synchronized.",
-  "evidence": "20261201-records-layout/README.md",
+  "userVisualAcceptance": "Approved preview applied; current developer build opened, pending user experience",
+  "evidence": "20261201-approved-visuals/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -109,7 +127,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "8cdf7c8",
+  "sourceParentCommit": "b603052",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -128,7 +146,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "b73685a",
+  "sourceCommit": "46a8777",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -348,7 +366,7 @@
     "personalRecordActionsPerformed": false,
     "ledgerEntryCountPreserved": 53,
     "ledgerAndSettingsByteIdentical": true,
-    "newSofterBadgeAndRoseCardColor": "Softer badge and fresh cherry text remain preview only; muted rose rejected. Widget settings layout/help preview added.",
+    "newSofterBadgeAndRoseCardColor": "Approved and applied in46a8777/build1796132268",
     "systemWidgetStaleDataReport": "User confirmed currently synchronized correctly after read-only investigation; no additional code or host restart. Root cause unconfirmed."
   },
   "latestNativeWidgetObservation": {
@@ -361,6 +379,45 @@
     "hostRestarted": false,
     "permanentFixClaimed": false,
     "causeConfirmed": false,
-    "evidence": "20261201-native-hydration-sync/runtime-map.md"
+    "evidence": "20261201-native-hydration-sync/runtime-map.md",
+    "phase": "Previous read-only user-confirmed recovery; not a new native desktop visual test for this renderer-only refinement."
+  },
+  "previousRecordsRefinementNodeTests": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0,
+    "scope": "31 model/window/dialogue/link cases + confirmation DOM + records DOM; records contains 32 layout combinations and celebration/race boundaries"
+  },
+  "latestApprovedVisuals": {
+    "sourceCommit": "46a8777",
+    "build": "1796132268",
+    "htmlCssFilesChanged": 6,
+    "businessJavaScriptChanged": false,
+    "softBadge": true,
+    "cherryStatusLight": "#df4773",
+    "cherryStatusDark": "#ff9bb8",
+    "equalContainerGrid": true,
+    "inlineColorOptions": true,
+    "shortSystemWidgetHelp": true,
+    "sourceWidgetLayouts": 6,
+    "packagedWidgetLayouts": 6,
+    "sourceConfigActions": 3,
+    "packagedConfigActions": 3,
+    "nativeUnavailableHelpHidden": true,
+    "recordsAutomaticCelebrationPreserved": true,
+    "sourceRecordsLayouts": 32,
+    "additionalAchievedNarrowLayouts": 2,
+    "sourceCardLayouts": 36,
+    "packagedCardLayouts": 36,
+    "packagedFilesMatched": 591,
+    "independentReviewPassed": true,
+    "liveUiReadbackPassed": true,
+    "dataEntryCountPreserved": 53,
+    "ledgerAndSettingsByteIdentical": true,
+    "personalRecordActionsPerformed": false,
+    "reusedNativeBuild": "1795929615",
+    "formalPackageAndParallelSwiftPreserved": true,
+    "windowPositionEvidence": "AX helper returned generic titles and zero coordinates; exact original positions not independently verified",
+    "evidence": "20261201-approved-visuals/README.md"
   }
 }

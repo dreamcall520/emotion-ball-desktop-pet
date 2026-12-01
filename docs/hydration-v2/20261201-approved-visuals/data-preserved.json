@@ -1,0 +1,26 @@
+{
+  "before": {
+    "hydration.json": {
+      "sha256": "5025a96bf0a36603b55f91222786e21d83626b5568234d7343e6a83de38e1ed7",
+      "bytes": 7593,
+      "entryCount": 53
+    },
+    "settings.json": {
+      "sha256": "7aa93e7cfc11bd61cb7ec48e7e122097fb18844940e30f90c2b66db4fc562b16",
+      "bytes": 3544
+    }
+  },
+  "after": {
+    "hydration.json": {
+      "sha256": "5025a96bf0a36603b55f91222786e21d83626b5568234d7343e6a83de38e1ed7",
+      "bytes": 7593,
+      "entryCount": 53
+    },
+    "settings.json": {
+      "sha256": "7aa93e7cfc11bd61cb7ec48e7e122097fb18844940e30f90c2b66db4fc562b16",
+      "bytes": 3544
+    }
+  },
+  "byteIdentical": true,
+  "scope": "Immediate replacement/startup and UI readback only. Later user changes are retained, never rolled back."
+}
