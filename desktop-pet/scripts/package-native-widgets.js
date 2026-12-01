@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const plist = require('plist');
 const { createHash } = require('node:crypto');
+const { WIDGET_EXTENSION_NAME } = require('./build-native-widgets');
 const fail = code => Object.assign(new Error(code), { code });
 
 // Local macOS unrestricted code and App Store distribution can omit a profile,
@@ -50,15 +51,42 @@ function stageWidgetModule(staging, artifacts, io = fs) {
   io.copyFileSync(artifacts.widgetCenterPath, destination);
 }
 
+// App Store error 90632: an appex executable must match its bundle directory basename.
+function widgetExecutable(extensionPath, io = fs, requireBundleMatch = true) {
+  let info, executable;
+  try {
+    info = plist.parse(io.readFileSync(path.join(extensionPath, 'Contents/Info.plist'), 'utf8'));
+    const name = info.CFBundleExecutable;
+    if (typeof name !== 'string' || !name || name === '.' || name === '..' || /[\/\\\0\r\n]/.test(name)) throw Error();
+    if (requireBundleMatch && name !== path.basename(extensionPath, '.appex')) throw Error();
+    executable = path.join(extensionPath, 'Contents/MacOS', name);
+    const stat = io.lstatSync(executable);
+    if (!stat.isFile() || stat.isSymbolicLink()) throw Error();
+  } catch { throw fail('MAS_WIDGET_EXECUTABLE_INVALID'); }
+  return { info, executable };
+}
+
 function embedNativeWidgets(appPath, artifacts, signingDirectory, io = fs, provisioning = null) {
   if (!artifacts) return null;
-  const extensionPath = path.join(appPath, 'Contents/PlugIns/QiuqiuCalendarWidgets.appex');
+  const sourceExecutable = widgetExecutable(artifacts.extensionPath, io, false);
+  const extensionPath = path.join(appPath, 'Contents/PlugIns', WIDGET_EXTENSION_NAME + '.appex');
   const helperPath = path.join(appPath, 'Contents/Helpers/QiuqiuWidgetBridge');
   const configPath = path.join(appPath, 'Contents/Resources/QiuqiuWidgetBridge.json');
   io.mkdirSync(path.dirname(extensionPath), { recursive: true });
   io.mkdirSync(path.dirname(helperPath), { recursive: true });
   io.mkdirSync(path.dirname(configPath), { recursive: true });
   io.cpSync(artifacts.extensionPath, extensionPath, { recursive: true, dereference: false });
+  const copiedExecutable = path.join(extensionPath, 'Contents/MacOS', sourceExecutable.info.CFBundleExecutable);
+  const destinationExecutable = path.join(extensionPath, 'Contents/MacOS', WIDGET_EXTENSION_NAME);
+  if (copiedExecutable !== destinationExecutable) {
+    if (io.existsSync(destinationExecutable)) throw fail('MAS_WIDGET_EXECUTABLE_INVALID');
+    io.renameSync(copiedExecutable, destinationExecutable);
+  }
+  io.chmodSync(destinationExecutable, 0o755);
+  io.writeFileSync(path.join(extensionPath, 'Contents/Info.plist'), plist.build({
+    ...sourceExecutable.info, CFBundleExecutable: WIDGET_EXTENSION_NAME
+  }));
+  widgetExecutable(extensionPath, io);
   io.copyFileSync(artifacts.helperPath, helperPath);
   io.copyFileSync(artifacts.helperConfigPath, configPath);
   io.chmodSync(helperPath, 0o755);
@@ -100,6 +128,7 @@ function entitlementFileFor(file, appPath, mainFile, childFile, embedded) {
 
 function verifyNativeWidgets(embedded, run, childEntitlements, parse = plist.parse, io = fs) {
   if (!embedded) return null;
+  widgetExecutable(embedded.extensionPath, io);
   for (const [target, expected] of [[embedded.extensionPath, embedded.entitlements], [embedded.helperPath, childEntitlements]]) {
     run('codesign', ['--verify', '--strict', target]);
     const actual = parse(run('codesign', ['--display', '--entitlements', ':-', target]));
@@ -131,4 +160,4 @@ function verifyNativeWidgets(embedded, run, childEntitlements, parse = plist.par
       testFlightProvisioningValidated: provisioning.mode === 'testflight' } : {}) };
 }
 
-module.exports = { prepareWidgetDistributionSigning, prepareNativeWidgets, stageWidgetModule, embedNativeWidgets, entitlementFileFor, verifyNativeWidgets };
+module.exports = { widgetExecutable, prepareWidgetDistributionSigning, prepareNativeWidgets, stageWidgetModule, embedNativeWidgets, entitlementFileFor, verifyNativeWidgets };

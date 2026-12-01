@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const childProcess = require('node:child_process');
+const WIDGET_EXTENSION_NAME = 'QiuqiuCalendarWidgets';
 
 function normalizeNativeWidgetOptions(options = {}) {
   const { bundleId, teamId, version, buildVersion, targetArch = 'arm64' } = options;
@@ -54,12 +55,12 @@ function buildNativeWidgets(root, options) {
   if (!path.isAbsolute(root)) throw new Error('Native widget root must be absolute');
   const source = path.join(root, 'desktop-pet', 'native-widgets');
   const outputDirectory = path.join(root, 'desktop-pet', 'build', 'native-widgets');
-  const extensionPath = path.join(outputDirectory, 'QiuqiuWidgets.appex');
+  const extensionPath = path.join(outputDirectory, WIDGET_EXTENSION_NAME + '.appex');
   const executableDirectory = path.join(extensionPath, 'Contents', 'MacOS');
   fs.mkdirSync(executableDirectory, { recursive: true });
   fs.writeFileSync(path.join(extensionPath, 'Contents', 'Info.plist'), plist({
-    CFBundleDevelopmentRegion: 'zh_CN', CFBundleDisplayName: '球球', CFBundleName: 'QiuqiuWidgets',
-    CFBundleIdentifier: config.widgetBundleId, CFBundleExecutable: 'QiuqiuWidgets', CFBundlePackageType: 'XPC!',
+    CFBundleDevelopmentRegion: 'zh_CN', CFBundleDisplayName: '球球', CFBundleName: WIDGET_EXTENSION_NAME,
+    CFBundleIdentifier: config.widgetBundleId, CFBundleExecutable: WIDGET_EXTENSION_NAME, CFBundlePackageType: 'XPC!',
     CFBundleShortVersionString: config.version, CFBundleVersion: config.buildVersion,
     LSMinimumSystemVersion: '14.0', QiuqiuWidgetAppGroup: config.appGroup,
     QiuqiuWidgetURLScheme: config.urlScheme,
@@ -69,7 +70,7 @@ function buildNativeWidgets(root, options) {
   const widget = ['AccentModel.swift', 'MonthWidget.swift', 'TodoWidgets.swift', 'AccentWidgets.swift', 'WeatherWeekWidget.swift', 'DualClockWidget.swift', 'BrandedCalendarWidgets.swift'];
   const run = args => childProcess.execFileSync('xcrun', args, { cwd: source, stdio: 'inherit' });
   const flags = ['swiftc', '-parse-as-library', '-O', '-target', 'arm64-apple-macosx14.0'];
-  run([...flags, '-application-extension', '-Xlinker', '-e', '-Xlinker', '_NSExtensionMain', ...shared, ...widget, '-o', path.join(executableDirectory, 'QiuqiuWidgets')]);
+  run([...flags, '-application-extension', '-Xlinker', '-e', '-Xlinker', '_NSExtensionMain', ...shared, ...widget, '-o', path.join(executableDirectory, WIDGET_EXTENSION_NAME)]);
   const helperPath = path.join(outputDirectory, 'QiuqiuWidgetBridge');
   run([...flags, ...shared, 'WidgetBridgeSync.swift', 'WidgetBridgeMain.swift', '-o', helperPath]);
   const helperConfigPath = path.join(outputDirectory, 'QiuqiuWidgetBridge.json');
@@ -77,7 +78,7 @@ function buildNativeWidgets(root, options) {
   const widgetCenterPath = buildWidgetCenter(root, config);
   return { extensionPath, helperPath, helperConfigPath, widgetCenterPath, widgetBundleId: config.widgetBundleId, appGroup: config.appGroup, urlScheme: config.urlScheme };
 }
-module.exports = { buildNativeWidgets, buildWidgetCenter, normalizeNativeWidgetOptions };
+module.exports = { buildNativeWidgets, buildWidgetCenter, normalizeNativeWidgetOptions, WIDGET_EXTENSION_NAME };
 if (require.main === module) {
   try {
     const [root, options] = process.argv.slice(2);
