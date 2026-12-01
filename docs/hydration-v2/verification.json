@@ -139,6 +139,7 @@
     "preferencesPreserved": true,
     "duplicateRegisteredApps": false,
     "designPreviewAccepted": true,
-    "developerAppUserAcceptance": "pending experience"
+    "developerAppUserAcceptance": "pending experience",
+    "dataPreservationScope": "Immediate update/startup readback was byte-identical. Later runtime goal/card/style changes were retained; see post-check-runtime-observation.json."
   }
 }

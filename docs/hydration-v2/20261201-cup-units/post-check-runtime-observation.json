@@ -1,0 +1,20 @@
+{
+  "entryCount": 39,
+  "preferenceChangesAfterSuccessfulUpdateCheck": {
+    "goal": {
+      "before": 20000,
+      "current": 2000
+    },
+    "card": {
+      "before": false,
+      "current": true
+    },
+    "style": {
+      "before": "panel",
+      "current": "sprout"
+    }
+  },
+  "fileModifiedAtUTC": "2026-12-01T00:56:36.446964+00:00",
+  "restoredOldPreferences": false,
+  "note": "Update/startup byte check passed earlier. Later runtime preference changes are preserved; no configure action was used by the delivery readback."
+}
