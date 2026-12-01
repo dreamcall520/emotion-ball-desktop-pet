@@ -9,6 +9,7 @@ if (process.versions.electron && process.argv.includes('--bubble-dom-child')) {
   const { createBubbleWindow } = require(path.join(root, 'desktop-pet/lib/bubble-window'));
   const { DialogueDirector, PHRASES } = require(path.join(root, 'desktop-pet/lib/dialogue'));
   const { MOTIONS } = require(path.join(root, 'desktop-pet/lib/interaction-motion'));
+  const { formatCup } = require(path.join(root, 'desktop-pet/lib/hydration'));
   const { SHAPES } = require(path.join(root, 'desktop-pet/lib/customization'));
   app.setPath('userData', process.env.PET_BUBBLE_USER_DATA);
   app.setActivationPolicy('accessory');
@@ -204,19 +205,19 @@ if (process.versions.electron && process.argv.includes('--bubble-dom-child')) {
       const allowed = [{ id: 'again', label: '再来一次' }, { id: 'rest', label: '你歇会儿' }, { id: 'codex-dismiss', label: '知道啦' }];
       const hydrationArtifacts = process.env.PET_HYDRATION_BUBBLE_ARTIFACT_DIR, hydrationChecks = [];
       if (hydrationArtifacts) fs.mkdirSync(hydrationArtifacts, { recursive: true });
-      for (const appearance of ['light', 'dark']) for (const mode of ['standard', 'accessible']) for (const width of [224, 192]) for (const cup of [250, 5000]) {
+      for (const appearance of ['light', 'dark']) for (const mode of ['standard', 'accessible']) for (const width of [224, 192]) for (const cup of [250, 1000, 1001, 1250, 5000]) {
         area = { x: 0, y: 0, width: width + 16, height: 900 };
         await configure(mode, appearance, 'blue');
         await show(createDirector().offerHydration('喝口水吗？', [
-          { id: 'hydration-add', label: `记一杯 ${cup} mL` },
+          { id: 'hydration-add', label: `记一杯 ${formatCup(cup)}` },
           { id: 'hydration-snooze', label: '10 分钟后' }
         ], 10000));
         const result = await layout(`hydration-${appearance}-${mode}-${width}-${cup}`, 2);
         const lines = await run("[...document.querySelectorAll('#actions button')].map(button=>{const range=document.createRange();range.selectNodeContents(button);return range.getClientRects().length})");
         assert.deepEqual(lines, [1, 1], '喝水按钮完整显示单行，不拆开杯量、单位或稍后提醒');
-        if (width === 224 && cup === 250) assert(Math.abs(result.buttons[0].y - result.buttons[1].y) < 1, '常用杯量的两个喝水按钮保持同排');
-        hydrationChecks.push({ appearance, mode, width, cup, textLines: lines, sameRow: Math.abs(result.buttons[0].y - result.buttons[1].y) < 1 });
-        if (hydrationArtifacts && mode === 'standard' && cup === 250) fs.writeFileSync(path.join(hydrationArtifacts, `hydration-${appearance}-${width}.png`), (await controller.getWindow().webContents.capturePage(undefined, { stayHidden: true })).toPNG());
+        if (width === 224 && cup !== 1001) assert(Math.abs(result.buttons[0].y - result.buttons[1].y) < 1, '常用杯量及1L、1.25L、5L的两个喝水按钮保持同排');
+        hydrationChecks.push({ appearance, mode, width, cup, label: formatCup(cup), textLines: lines, sameRow: Math.abs(result.buttons[0].y - result.buttons[1].y) < 1 });
+        if (hydrationArtifacts && mode === 'standard' && [250, 1250].includes(cup)) fs.writeFileSync(path.join(hydrationArtifacts, `hydration-${appearance}-${width}-${cup}.png`), (await controller.getWindow().webContents.capturePage(undefined, { stayHidden: true })).toPNG());
       }
       if (hydrationArtifacts) fs.writeFileSync(path.join(hydrationArtifacts, 'hydration-layout.json'), JSON.stringify(hydrationChecks, null, 2));
       for (const width of [224, 192]) {

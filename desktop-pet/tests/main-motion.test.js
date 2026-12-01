@@ -5544,6 +5544,25 @@ test('喝水气泡使用显示时杯量，重复记录或撤销不再生效，�
   assert.equal(f.call('hydration.view().total'), 0);
 });
 
+test('大杯量仅换显示单位，提醒中的原始毫升精度、记杯快照和撤销保持', async t => {
+  const f = await fixture(); t.after(() => f.app.emit('before-quit'));
+  for (const [cup, label] of [[999, '999 mL'], [1000, '1 L'], [1001, '1.001 L'], [1250, '1.25 L'], [5000, '5 L']]) {
+    f.call(`configureHydration({cup:${cup}}); dialogue.dismiss(); hideBubble(); remindHydration()`);
+    const offered = f.bubble.shows.at(-1);
+    assert.equal(offered.actions[0].label, `记一杯 ${label}`);
+    assert.equal(f.call('hydrationMenu().submenu.find(item=>item.id==="hydration-add").label'), `记一杯 ${label}`);
+    f.call('configureHydration({cup:330})');
+    f.send('pet:bubble-reply', { id: offered.id, action: 'hydration-add' }, f.bubble);
+    assert.equal(f.call('hydration.view().total'), cup, '显示单位不能改变提醒中已确认的真实毫升量');
+    assert.equal(JSON.parse(fs.readFileSync(f.hydrationFile, 'utf8')).entries.at(-1).ml, cup);
+    const receipt = f.bubble.shows.at(-1);
+    assert.equal(receipt.text, `记下啦！＋${label}`);
+    f.send('pet:bubble-reply', { id: receipt.id, action: 'hydration-undo' }, f.bubble);
+    assert.equal(f.call('hydration.view().total'), 0);
+    assert.equal(f.call('hydration.view().cup'), 330, '记录与撤销不覆盖后来修改的杯量');
+  }
+});
+
 const hydrationWidgetURL = (operationId = TASK_ID, cup = 250) =>
   `qiuqiu-hydration-development-widget://hydration-add?operation=${operationId}&cup=${cup}`;
 function deliverHydrationWidgetURL(app, value) {

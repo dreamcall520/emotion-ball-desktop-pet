@@ -45,7 +45,7 @@ const {
   bounceOffset
 } = require('./lib/window-bounce');
 const { createActivityMonitor, createPowerGuard } = require('./lib/activity-monitor');
-const { createHydration } = require('./lib/hydration');
+const { createHydration, formatCup } = require('./lib/hydration');
 const { createHydrationWindow } = require('./lib/hydration-window');
 const { DialogueDirector } = require('./lib/dialogue');
 const { createBubbleWindow } = require('./lib/bubble-window');
@@ -3505,7 +3505,7 @@ function remindHydration() {
   const state = hydration?.view();
   if (!state || state.readError) return false;
   const offered = offerHydrationBubble('喝口水吗？', [
-    { id: 'hydration-add', label: `记一杯 ${state.cup} mL` },
+    { id: 'hydration-add', label: `记一杯 ${formatCup(state.cup)}` },
     { id: 'hydration-snooze', label: '10 分钟后' }
   ]);
   if (offered) hydrationBubbleCup = state.cup;
@@ -3517,7 +3517,7 @@ function addHydration(ml = hydration?.view().cup, operationId) {
   if (!id) return false;
   if (dialogue?.dismissHydration()) hideBubble();
   hydrationUndoId = id;
-  offerHydrationBubble(`记下啦！＋${ml} mL`, [{ id: 'hydration-undo', label: '撤销' }], 6500);
+  offerHydrationBubble(`记下啦！＋${formatCup(ml)}`, [{ id: 'hydration-undo', label: '撤销' }], 6500);
   return true;
 }
 
@@ -3559,7 +3559,7 @@ function hydrationMenu() {
   if (!state) return { id: 'hydration', label: '喝水', submenu: [] };
   return { id: 'hydration', label: '喝水', submenu: [
     { id: 'hydration-total', label: state.readError ? '暂时无法读取喝水记录' : `今日 ${state.total.toLocaleString('en-US')}${state.goal ? ` / ${state.goal.toLocaleString('en-US')}` : ''} mL`, enabled: false },
-    { id: 'hydration-add', label: `记一杯 ${state.cup} mL`, enabled: !state.readError, click: () => hydrationMenuAction('add') },
+    { id: 'hydration-add', label: `记一杯 ${formatCup(state.cup)}`, enabled: !state.readError, click: () => hydrationMenuAction('add') },
     { id: 'hydration-undo', label: '撤销上一杯', enabled: Boolean(state.lastId) && !state.readError, click: () => hydrationMenuAction('undo') },
     { id: 'hydration-snooze', label: '10 分钟后提醒', enabled: !state.readError, click: () => hydrationMenuAction('snooze') },
     { type: 'separator' },

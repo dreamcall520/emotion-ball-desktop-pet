@@ -18,6 +18,13 @@ const plainObject = value => value !== null && typeof value === 'object' &&
 const integer = (value, minimum, maximum) => Number.isSafeInteger(value) && value >= minimum && value <= maximum;
 const defaultColors = () => Object.fromEntries(Object.keys(CARD_STYLES).map(style => [style, 'original']));
 
+function formatCup(ml) {
+  if (ml < 1000) return `${ml} mL`;
+  const whole = Math.floor(ml / 1000);
+  const fraction = String(ml % 1000).padStart(3, '0').replace(/0+$/, '');
+  return `${whole}${fraction ? `.${fraction}` : ''} L`;
+}
+
 function checkedDate(value) {
   if (!(value instanceof Date) || !Number.isFinite(value.getTime())) throw new TypeError('喝水记录日期无效');
   return value;
@@ -240,4 +247,4 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
   };
 }
 
-module.exports = { createHydration, CUPS, GOALS, INTERVALS, CARD_STYLES, CARD_SIZES, COLORS, localDay };
+module.exports = { createHydration, formatCup, CUPS, GOALS, INTERVALS, CARD_STYLES, CARD_SIZES, COLORS, localDay };
