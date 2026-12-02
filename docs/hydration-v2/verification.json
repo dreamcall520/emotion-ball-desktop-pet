@@ -503,6 +503,34 @@
     "duplicateGeneratedAppTrashed": true,
     "registeredDeveloperApps": 1,
     "windowPositionsIndependentlyVerified": false,
-    "evidence": "20261202-size-control/README.md"
+    "evidence": "20261202-size-control/README.md",
+    "dataPreservationScope": "Immediate update/startup and live-check readback were byte-identical; later runtime preferences changed and were retained. See post-check-runtime-observation.json."
+  },
+  "latestPostCheckRuntimeObservation": {
+    "observedAt": "2026-12-02T02:06:30.876340+00:00",
+    "hydrationSha256": "2b4772831c80e0f9d90e9b43e1e6b68012877bb539c80f0a36861b2f217bc6b6",
+    "changedAfterSuccessfulLiveCheck": true,
+    "entryCount": 53,
+    "todayEntries": 0,
+    "settingsStillMatchesUpdate": true,
+    "hydrationPreferences": {
+      "cup": 800,
+      "goal": 8000,
+      "interval": 60,
+      "reminders": false,
+      "card": true,
+      "cardSize": "large",
+      "style": "glass",
+      "colors": {
+        "panel": "original",
+        "ball": "original",
+        "drop": "original",
+        "glass": "original",
+        "whale": "original",
+        "sprout": "original"
+      }
+    },
+    "causeConfirmed": false,
+    "restoredOldData": false
   }
 }
