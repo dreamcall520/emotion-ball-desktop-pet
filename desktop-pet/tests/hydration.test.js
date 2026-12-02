@@ -127,6 +127,31 @@ test('运行中没有喝水的日期也保存当天目标，历史目标不随�
   ]);
 });
 
+test('跨日目标保存临时失败后自动重试，恢复存储不漏当天目标或历史记录', t => {
+  const { tracker, clock, file, errors, options } = setup(t, new Date(2026, 11, 1, 23, 59));
+  tracker.configure({ goal: 1800 });
+  const yesterday = tracker.add(250);
+  const original = fs.readFileSync(file);
+  fs.unlinkSync(file);
+  fs.mkdirSync(file);
+  fs.writeFileSync(path.join(file, 'do-not-touch'), 'original');
+  clock.date = new Date(2026, 11, 2, 0, 0, 1);
+  assert.equal(tracker.view().goal, 1800);
+  assert.equal(errors.length, 1);
+  assert.equal(fs.readFileSync(path.join(file, 'do-not-touch'), 'utf8'), 'original');
+  fs.rmSync(file, { recursive: true });
+  fs.writeFileSync(file, original);
+
+  assert.equal(tracker.history().at(-1).goal, 1800);
+  assert.equal(tracker.view().readError, false);
+  const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.equal(saved.dailyGoals['2026-12-02'], 1800);
+  assert.deepEqual(saved.entries, JSON.parse(original).entries);
+  assert.equal(tracker.history().at(-2).entries[0].id, yesterday);
+  assert.equal(createHydration(file, options).history().at(-1).goal, 1800);
+  assert.equal(errors.length, 1);
+});
+
 test('旧未补零日期和旧样式可迁移，不捏造历史时间和目标', t => {
   const { file, options, clock } = setup(t, new Date(2026, 0, 3, 10));
   const old = { cup: 250, goal: 1500, interval: 60, reminders: false, card: true, style: 'waterline',

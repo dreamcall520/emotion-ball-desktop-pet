@@ -67,6 +67,7 @@ if (process.versions.electron && process.argv.includes('--hydration-layout-child
       for (const [cardSize, edge] of Object.entries(CARD_SIZES)) {
         tracker.configure({ cardSize });
         assert.equal(win.getBounds().width, edge);
+        await wait(() => run(`innerWidth===${edge}&&innerHeight===${edge}`));
         for (const style of Object.keys(CARD_STYLES)) {
           tracker.configure({ style }); await settle();
           const geometry = await run(`(() => {

@@ -365,9 +365,21 @@
   const scenes = [...document.querySelectorAll('.card')].map(createScene);
   function measureReadouts() {
     for (const scene of scenes) {
-      if (!scene.readouts.length) continue;
       const cardBounds = scene.card.getBoundingClientRect();
-      if (!cardBounds.height) continue;
+      if (!cardBounds.width || !cardBounds.height) continue;
+      const amount = scene.card.querySelector('.amount');
+      const value = amount.querySelector('.value');
+      const unit = amount.querySelector('.unit');
+      // Restore the size-specific font before measuring so a smaller previous
+      // readout does not persist when the value or visible card size changes.
+      value.style.removeProperty('font-size');
+      const available = amount.getBoundingClientRect().width - unit.getBoundingClientRect().width
+        - (parseFloat(getComputedStyle(amount).columnGap) || 0);
+      const width = value.getBoundingClientRect().width;
+      if (available > 0 && width > available) {
+        const fontSize = parseFloat(getComputedStyle(value).fontSize);
+        value.style.fontSize = `${Math.floor(fontSize * available / width * 100) / 100}px`;
+      }
       for (const readout of scene.readouts) {
         const bounds = readout.node.getBoundingClientRect();
         readout.y = (bounds.top - cardBounds.top + bounds.height / 2) * 264 / cardBounds.height;

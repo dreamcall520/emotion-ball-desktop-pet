@@ -61,11 +61,16 @@
     });
   }
 
-  function action(name, payload) {
+  function action(name, payload, options) {
+    // A blur autosave stays in the same serialized queue without disabling the
+    // control whose pointer-down just blurred the input before its click.
+    const blocking = !(name === 'configure' && options?.background === true);
     const run = async () => {
       if (stopped || !snapshot) return { ok: false, error: '喝水记录尚未读取完成。' };
-      busy = true;
-      document.dispatchEvent(new Event('hydration:busy'));
+      if (blocking) {
+        busy = true;
+        document.dispatchEvent(new Event('hydration:busy'));
+      }
       try {
         const result = await relay(name, payload);
         if (stopped) return { ok: false, cancelled: true };
@@ -76,8 +81,10 @@
         notice('操作未完成，请重新打开页面确认。');
         return { ok: false };
       } finally {
-        busy = false;
-        if (!stopped) document.dispatchEvent(new Event('hydration:busy'));
+        if (blocking) {
+          busy = false;
+          if (!stopped) document.dispatchEvent(new Event('hydration:busy'));
+        }
       }
     };
     const next = queue.then(run, run);

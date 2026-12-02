@@ -66,22 +66,28 @@
     document.querySelector('main').setAttribute('aria-busy', String(ui.isBusy()));
   }
 
-  async function commit(kind) {
+  function commit(kind, background = false) {
     const field = fields[kind];
-    if (!field.active || !field.dirty) return true;
+    if (!field.active || !field.dirty) return Promise.resolve(true);
     const raw = field.input.value.trim();
+    if (field.pending?.raw === raw) return field.pending.promise;
     const value = Number(raw);
     const minimum = kind === 'goal' ? 0 : 1;
     if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value) || value < minimum || value > field.maximum) {
       setError(field, `请输入 ${minimum}–${field.maximum.toLocaleString('en-US')} 的整数`);
-      return false;
+      return Promise.resolve(false);
     }
     setError(field);
-    const result = await ui.action('configure', { [kind]: value });
-    if (!result.ok) return false;
-    field.dirty = false;
-    synchronize();
-    return true;
+    const promise = ui.action('configure', { [kind]: value }, { background }).then(result => {
+      if (!result.ok) return false;
+      if (field.input.value.trim() === raw) field.dirty = false;
+      synchronize();
+      return true;
+    }).finally(() => {
+      if (field.pending?.promise === promise) field.pending = null;
+    });
+    field.pending = { raw, promise };
+    return promise;
   }
 
   async function choose(kind, raw) {
@@ -193,7 +199,7 @@
   for (const [kind, field] of Object.entries(fields)) {
     byId(`${kind}-select`).addEventListener('change', event => choose(kind, event.target.value));
     field.input.addEventListener('input', () => { field.dirty = true; setError(field); });
-    field.input.addEventListener('blur', () => { if (field.active && field.dirty) void commit(kind); });
+    field.input.addEventListener('blur', () => { if (field.active && field.dirty) void commit(kind, true); });
     field.input.addEventListener('keydown', event => {
       if (event.key === 'Enter') { event.preventDefault(); event.stopPropagation(); void commit(kind); }
       if (event.key === 'Escape') {

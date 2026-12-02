@@ -147,10 +147,10 @@ function createHydration(file, { now = () => new Date(), initialCard = false, on
   function observeToday(date = now()) {
     const day = localDay(date);
     if (day === observedDay) return;
-    observedDay = day;
     if (!readError && !own(state.dailyGoals, day)) {
-      save({ ...state, dailyGoals: { ...state.dailyGoals, [day]: state.goal } }, false);
+      if (!save({ ...state, dailyGoals: { ...state.dailyGoals, [day]: state.goal } }, false)) return;
     }
+    observedDay = day;
   }
 
   function view(date = now()) {
