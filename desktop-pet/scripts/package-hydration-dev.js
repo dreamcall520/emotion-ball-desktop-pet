@@ -12,6 +12,7 @@ const { buildNativeWidgets } = require('./build-native-widgets');
 const { stageWidgetModule, embedNativeWidgets } = require('./package-native-widgets');
 const { signHydrationDevelopment } = require('./sign-hydration-development');
 const { refreshBundledManifests } = require('./package-mas-development');
+const { MAS_ASAR_UNPACK } = require('./package-mas');
 
 async function packageHydration(root = path.resolve(__dirname, '../..')) {
   if (process.platform !== 'darwin' || process.arch !== 'arm64') throw new Error('喝水开发版需要在 Apple 芯片 Mac 上构建。');
@@ -30,6 +31,7 @@ async function packageHydration(root = path.resolve(__dirname, '../..')) {
     else process.env.PLUGIN_HOST_NODE_INCLUDE = pluginInclude;
   }
   const options = { ...buildPackagerOptions(root, makeIcon(root), findElectronZipDir()),
+    asar: { unpack: MAS_ASAR_UNPACK },
     dir: path.join(root, 'desktop-pet/build/hydration-dev-staging'),
     out: path.join(root, 'dist/hydration-dev'),
     name: '球球喝水开发版', executableName: 'QiuqiuHydrationDev',

@@ -10,6 +10,9 @@ const { createRequire } = require('node:module');
 const mac = require('../scripts/package-mac');
 const release = require('../scripts/mas-release-profile');
 const { refreshBundledManifests } = require('../scripts/package-mas-development');
+const { MAS_ASAR_UNPACK } = require('../scripts/package-mas');
+const { resolveBundledEventScript } = require('../lib/mas-bundled-event-script');
+const asar = require('@electron/asar');
 
 const scriptPath = path.resolve(__dirname, '../scripts/package-hydration-dev.js');
 const mainPath = path.resolve(__dirname, '../main.js');
@@ -65,13 +68,16 @@ function fixture(t, { profile = 'mas-first', platform = 'darwin', arch = 'arm64'
         fs.mkdirSync(staging, { recursive: true });
         fs.writeFileSync(path.join(staging, 'package.json'), JSON.stringify({ name: 'emotion-ball-desktop-pet',
           version: '0.0.0', main: 'desktop-pet/main.js', dependencies: { ws: '8.22.0' } }));
-        const hooks = path.join(staging, 'desktop-pet/assets/workbuddy-desktop-hook');
-        fs.mkdirSync(path.join(hooks, 'plugins/qiuqiu-task-events/scripts'), { recursive: true });
-        fs.writeFileSync(path.join(hooks, 'unexpected-dev-file'), 'must not ship');
-        fs.writeFileSync(path.join(hooks, 'plugins/qiuqiu-task-events/scripts/emit-metadata.sh'), 'approved fixed hook');
+        for (const [provider, plugin] of [['workbuddy', 'qiuqiu-task-events'], ['zcode', 'qiuqiu-zcode-task-events']]) {
+          const hooks = path.join(staging, 'desktop-pet/assets/' + provider + '-desktop-hook');
+          fs.mkdirSync(path.join(hooks, 'plugins/' + plugin + '/scripts'), { recursive: true });
+          fs.writeFileSync(path.join(hooks, 'unexpected-dev-file'), 'must not ship');
+          fs.writeFileSync(path.join(hooks, 'plugins/' + plugin + '/scripts/emit-metadata.sh'), 'approved fixed ' + provider + ' hook');
+        }
       }
     },
     './mas-release-profile': mockRelease,
+    './package-mas': { MAS_ASAR_UNPACK },
     './build-weather-location': { buildWeatherLocation: build('weather') },
     './build-calendar-events': { buildCalendarEvents: build('calendar') },
     './build-plugin-host': { buildPluginHost: build('plugin') },
@@ -120,7 +126,7 @@ test('喝水候选沿用实际商店首版配置、裁剪和插件桥，保留�
   assert.equal(options.dir, path.join(f.root, 'desktop-pet/build/hydration-dev-staging'));
   assert.equal(options.out, path.join(f.root, 'dist/hydration-dev'));
   assert.deepEqual(Array.from(options.extraResource), []);
-  assert.equal(options.asar.unpack, '**/*.node');
+  assert.equal(options.asar.unpack, MAS_ASAR_UNPACK);
   const staging = f.calls.find(x => x.name === 'staging');
   assert.equal(staging.settings.pluginNative, true);
   for (const name of ['weather', 'calendar', 'plugin']) assert(f.calls.findIndex(x => x.name === name) < f.calls.indexOf(staging));
@@ -142,6 +148,33 @@ test('喝水候选沿用实际商店首版配置、裁剪和插件桥，保留�
   assert(f.calls.findIndex(x => x.name === 'nested-sign') < f.calls.findIndex(x => x.name === 'refresh'));
   assert(f.calls.findIndex(x => x.name === 'refresh') < f.calls.findIndex(x => x.name === 'parent-sign'));
 });
+
+for (const [provider, plugin] of [['workbuddy', 'qiuqiu-task-events'], ['zcode', 'qiuqiu-zcode-task-events']]) {
+  test('喝水打包选项将 ' + provider + ' 固定提醒脚本物理解包，保留原生模块和非目标脚本边界', async t => {
+    const f = fixture(t); await f.run();
+    const options = f.options(), archive = path.join(f.root, 'contract.app/Contents/Resources/app.asar');
+    const nativePath = 'desktop-pet/native/contract.node', unrelatedPath = 'desktop-pet/assets/unrelated-contract.sh';
+    for (const relative of [nativePath, unrelatedPath]) {
+      const file = path.join(options.dir, relative);
+      fs.mkdirSync(path.dirname(file), { recursive:true });
+      fs.writeFileSync(file, 'synthetic contract asset', { mode:0o644 });
+    }
+    fs.mkdirSync(path.dirname(archive), { recursive:true });
+    await asar.createPackageWithOptions(options.dir, archive, { unpack:options.asar.unpack });
+    const relative = 'desktop-pet/assets/' + provider + '-desktop-hook/plugins/' + plugin + '/scripts/emit-metadata.sh';
+    const physical = archive + '.unpacked/' + relative;
+    assert.equal(fs.existsSync(physical), true, provider + ': runtime resolver requires a physical signed script');
+    assert.equal(asar.statFile(archive, relative).unpacked, true);
+    assert.deepEqual(fs.readFileSync(physical), fs.readFileSync(path.join(options.dir, relative)));
+    const resolved = resolveBundledEventScript({ assetRoot:path.join(archive, 'desktop-pet/assets/' + provider + '-desktop-hook'), pluginName:plugin });
+    assert.equal(resolved.path, physical);
+    assert.deepEqual(resolved.bytes, fs.readFileSync(physical));
+    assert.equal(asar.statFile(archive, nativePath).unpacked, true, 'Native-module unpacking remains available');
+    assert.notEqual(asar.statFile(archive, unrelatedPath).unpacked, true, 'The rule must not unpack every shell script');
+    assert.equal(fs.existsSync(archive + '.unpacked/' + unrelatedPath), false);
+    assert.equal(fs.statSync(physical).mode & 0o111, 0, 'Packaging must not grant executable mode to a non-executable fixture');
+  });
+}
 
 test('实际主进程从暂存配置进入 FIRST_RELEASE，关闭API初始化且保持喝水独立目录优先', async t => {
   const f = fixture(t); await f.run();
