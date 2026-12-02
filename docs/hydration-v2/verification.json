@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796176675",
+  "buildVersion": "1796178557",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "caa07b5fc419f07a1459d5b0893d48034e37ee74f45c7624675613fce2451d44",
+  "asarSha256": "f2f1662b1fb4e653ed967ea44ee634a012814e2615371235c10683e84d5470ef",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,10 +18,12 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 2,
-    "pass": 2,
+    "tests": 4272,
+    "pass": 4272,
     "fail": 0,
-    "scope": "Source and final package:6 width/theme layouts,18 size selections and3 synthetic configuration actions each."
+    "skipped": 0,
+    "scope": "Full repository suite, serial final run; no skipped checks",
+    "log": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/node-final-stable.txt"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -85,7 +87,7 @@
         "buttons": [
           {
             "size": "small",
-            "selected": true,
+            "selected": false,
             "rect": {
               "x": 543,
               "y": 159,
@@ -113,7 +115,7 @@
           },
           {
             "size": "large",
-            "selected": false,
+            "selected": true,
             "rect": {
               "x": 628.328125,
               "y": 159,
@@ -131,7 +133,7 @@
     "liveCelebration": "not attempted: selected personal day has not reached goal",
     "ledgerAndSettingsByteIdentical": true,
     "personalRecordActionsPerformed": false,
-    "appBuild": "1796176675"
+    "appBuild": "1796178557"
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -159,7 +161,7 @@
   "uploaded": false,
   "published": false,
   "userVisualAcceptance": "Requested screenshot fixes applied; developer App opened, pending experience",
-  "evidence": "20261202-size-control/README.md",
+  "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -179,7 +181,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "751e50c",
+  "sourceParentCommit": "9b4aec0",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -198,7 +200,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "4eaf501",
+  "sourceCommit": "a661073",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -532,5 +534,77 @@
     },
     "causeConfirmed": false,
     "restoredOldData": false
+  },
+  "previousSizeControlNodeTests": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "scope": "Source and final package:6 width/theme layouts,18 size selections and3 synthetic configuration actions each."
+  },
+  "latestGlobalQA": {
+    "functionalCommit": "a661073",
+    "testStabilityCommit": "683a915",
+    "build": "1796178557",
+    "fixed": [
+      "Blur autosave no longer swallows following click",
+      "Failed day-goal snapshot retries after storage recovery",
+      "Wide card readouts retain full amount and unit"
+    ],
+    "baseline": {
+      "tests": 4269,
+      "pass": 4269,
+      "fail": 0
+    },
+    "final": {
+      "tests": 4272,
+      "pass": 4272,
+      "fail": 0,
+      "skipped": 0
+    },
+    "intermediateFailures": [
+      {
+        "log": "node-final.txt",
+        "tests": 4272,
+        "pass": 4271,
+        "fail": 1,
+        "test": "customize-local-pets-dom",
+        "cause": "Previous dialog close callback stole keyboard focus after Tab"
+      },
+      {
+        "log": "node-final-serial.txt",
+        "tests": 4272,
+        "pass": 4271,
+        "fail": 1,
+        "test": "customize-scroll-dom",
+        "cause": "QA window lost foreground visibility; CDP wheel command did not complete"
+      }
+    ],
+    "testSetupFixedWithoutRelaxedAssertions": true,
+    "independentSourceReviewPassed": true,
+    "syntheticLedgerSequenceSteps": 180,
+    "sourceCardExplorationCases": 216,
+    "wideReadoutCases": 144,
+    "realClickDelaysMs": [
+      0,
+      10,
+      50,
+      180
+    ],
+    "sourceSettingsChecks": 90,
+    "packagedSettingsChecks": 90,
+    "packagedDomSuitesPassed": 5,
+    "packagedStorageRecoveryPassed": true,
+    "liveReadOnlyPassed": true,
+    "ledgerEntriesPreserved": 53,
+    "dataPreservationScope": "Fresh update/startup and live-readback snapshots only; no personal add or delete actions",
+    "pendingExperienceImprovements": [
+      "Persist dragged desktop-card position across restart",
+      "Decide reminder retry policy when pet is busy"
+    ],
+    "systemWidgetSharedSnapshotMatched": true,
+    "systemClamshellRenderingRetested": false,
+    "formalArtifactsAndParallelSwiftPreserved": true,
+    "reusedNativeBuild": "1795929615",
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/README.md"
   }
 }
