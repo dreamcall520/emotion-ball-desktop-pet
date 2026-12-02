@@ -1,0 +1,64 @@
+{
+  "appPath": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app",
+  "version": "1.0.4",
+  "buildVersion": "1796119466",
+  "bundleId": "local.xiaokun.qiuqiu.hydration-development",
+  "widgetBundleId": "local.xiaokun.qiuqiu.hydration-development.widgets",
+  "appGroup": "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development",
+  "urlScheme": "qiuqiu-hydration-development-widget",
+  "releaseProfile": "mas-first",
+  "acceptance": "mas",
+  "codexRuntime": "user-installed",
+  "bundled": false,
+  "installedProviderAcceptance": false,
+  "bundledManifestRefresh": {
+    "codexFiles": 0,
+    "workbuddyFiles": 0
+  },
+  "languageResources": {
+    "applied": true,
+    "retainedLanguages": [
+      "Base",
+      "en",
+      "en_GB",
+      "en_US",
+      "zh_CN",
+      "zh_TW",
+      "zh_HK",
+      "zh_MO",
+      "zh_SG",
+      "zh_Hans",
+      "zh_Hant"
+    ],
+    "removedDirectories": 267,
+    "removedBytes": 46403745,
+    "updatedPlists": 1
+  },
+  "nativeHydration": true,
+  "signature": {
+    "appPath": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app",
+    "signed": true,
+    "teamId": "SUUX53KQQV",
+    "appGroup": "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development",
+    "signedCodeItems": 31,
+    "parentEntitlementsValidated": true,
+    "extensionEntitlementsValidated": true,
+    "bridgeEntitlementsValidated": true,
+    "nativeModulesValidated": true,
+    "deepSignatureValidated": true,
+    "nativeModules": [
+      "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app/Contents/Resources/app.asar.unpacked/desktop-pet/native/calendar-events.node",
+      "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app/Contents/Resources/app.asar.unpacked/desktop-pet/native/plugin-host.node",
+      "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app/Contents/Resources/app.asar.unpacked/desktop-pet/native/weather-location.node",
+      "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app/Contents/Resources/app.asar.unpacked/desktop-pet/native/widget-center.node"
+    ],
+    "notarized": false,
+    "installed": false,
+    "uploaded": false
+  },
+  "notarized": false,
+  "published": false,
+  "reusedNativeBuild": "1795929615",
+  "nativeSourceAsarSha256": "34ea50fd7a82347bdc91ccf5c07c679e96ef09782631554b261fec12b25d0a72",
+  "nativeReuseReason": "Only JavaScript work-area recovery and failed native refresh request compensation changed; reuse verified hydration-only components."
+}

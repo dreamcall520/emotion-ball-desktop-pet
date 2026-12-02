@@ -1,0 +1,872 @@
+{
+  "branch": "feature/hydration-v2-20261128",
+  "base": "8a86e115c3cc6d8f8bce65f6e25459df443f4daf",
+  "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+  "bundleId": "local.xiaokun.qiuqiu.hydration-development",
+  "version": "1.0.4",
+  "buildVersion": "1796211880",
+  "executable": "QiuqiuHydrationDev",
+  "asarSha256": "49c58ec9ae5325eeeb9a5a8d524a4fc616f354398036429d6f96300b33e45e99",
+  "releaseProfile": "mas-first",
+  "acceptance": "mas",
+  "hydrationPreview": true,
+  "signature": {
+    "type": "Developer ID Application",
+    "teamId": "SUUX53KQQV",
+    "strictDeepVerified": true,
+    "notarized": false
+  },
+  "nodeTests": {
+    "tests": 35,
+    "pass": 35,
+    "fail": 0,
+    "scope": "Hydration and formal MAS packaging delta; not a rerun of the full repository",
+    "log": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/其他联动授权走查-20261202/reminder-packaging-green.tap"
+  },
+  "postRefreshRelatedTests": {
+    "tests": 319,
+    "pass": 319,
+    "fail": 0,
+    "phase": "Previous startup-refresh candidate: 319 related tests passed; retained as historical evidence.",
+    "log": "/tmp/qiuqiu-hydration-startup-refresh-tests-20261129.log"
+  },
+  "pureSwiftModel": {
+    "total": 64,
+    "pass": 64,
+    "scope": "Synthetic model and transforms, not system rendering"
+  },
+  "layout": {
+    "electron": "Six shapes, three sizes, light/dark, goal separation, popup and close",
+    "swiftSamples": 41,
+    "swiftScope": "Offscreen branch/layout samples, not actual system compositing"
+  },
+  "packageStagingFiles": 591,
+  "manifestNormalizedByPackager": true,
+  "latestLiveChecks": {
+    "calendar": {
+      "label": "日历",
+      "title": "在独立窗口打开",
+      "aria": "日历（独立窗口）",
+      "disabled": false
+    },
+    "companionLabels": [
+      "球球与互动",
+      "和球球聊聊",
+      "便签与待办",
+      "番茄钟",
+      "日历",
+      "喝水"
+    ],
+    "connections": {
+      "codex": true,
+      "zcode": true,
+      "workbuddy": true
+    },
+    "section": "喝水",
+    "providerActionsInvoked": false,
+    "modelMessagesSent": false,
+    "personalCalendarRead": false,
+    "passed": true,
+    "build": "1796211880",
+    "data": {
+      "entryCount": 57,
+      "hydrationUnchanged": true,
+      "settingsUnchanged": true,
+      "grantsUnchanged": true
+    },
+    "nativePickerAndLiveRemindersRetested": false
+  },
+  "earlierPackagedChecks": {
+    "interactions": 27,
+    "restart": 3,
+    "scope": "Earlier 20261129 candidate in isolated QA profile, not rerun as a whole on final mas-first package."
+  },
+  "nativeHydration": {
+    "kind": "QiuqiuNativeHydrationWater",
+    "families": [
+      "systemSmall",
+      "systemMedium"
+    ],
+    "appGroup": "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development",
+    "urlScheme": "qiuqiu-hydration-development-widget",
+    "followsStyleAndColor": true,
+    "continuousWaveAnimation": false,
+    "dataUpdateTransitions": true,
+    "reusedNativeBuild": "1795929615"
+  },
+  "localRegistration": true,
+  "openedForExperience": true,
+  "replacedProduction": false,
+  "merged": false,
+  "pushed": false,
+  "uploaded": false,
+  "published": false,
+  "userVisualAcceptance": "Developer candidate opened. Edge drag-out persistent half-body remains unresolved; user cannot reproduce now.",
+  "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/联动提醒打包补齐-20261202/README.md",
+  "latestRefinement": {
+    "packagedRelatedTests": 10,
+    "passed": 10,
+    "failed": 0,
+    "copy": "小目标达成啦 with outline heart",
+    "dropletOutline": "none",
+    "snoozeToastSingleLine": true,
+    "settingsHeaderNativeMouse": "3 points and search passed",
+    "cardToastNativeMouse": "passed",
+    "nativeMediumGoalAtHeader": true,
+    "menuCentered": true,
+    "cardPositionPreserved": true,
+    "closeButton": "round raised glass",
+    "threeFingerGesture": "pending user experience",
+    "evidence": "20261129-copy-focus/README.md",
+    "phase": "Previous desktop card/menu refinement; retained, not rerun in this bubble/native-menu change."
+  },
+  "installedStoreAsarPreserved": true,
+  "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
+  "sourceParentCommit": "0231e1ac11ae9a8403997fba532cdc6b80fb57aa",
+  "bubbleAndNativeMenuRefinement": {
+    "sourceBubbleAndBridgeTests": 21,
+    "sourceMainTests": 308,
+    "packagedBubbleTests": 1,
+    "hydrationLayouts": 16,
+    "nativeMenu": [
+      "today total",
+      "add",
+      "undo",
+      "snooze",
+      "separator",
+      "settings"
+    ],
+    "otherConfigurationInSettings": true,
+    "actualBubbleButtonsSingleLine": true,
+    "ledgerAndPreferencesPreserved": true,
+    "evidence": "20261129-bubble-menu/README.md"
+  },
+  "sourceCommit": "f878f1c84ecadb0d2bf435898923d2a51acec474",
+  "earlierFunctionalBaseline": {
+    "tests": 4240,
+    "pass": 4240,
+    "fail": 0,
+    "phase": "Previous functional candidate: 4240 tests passed; not rerun for this UI-only refinement.",
+    "log": "/tmp/qiuqiu-hydration-all-final-20261129.log"
+  },
+  "latestCupUnitChange": {
+    "sourceCommit": "2121adf",
+    "build": "1796086269",
+    "format": "<1000 mL stays mL; >=1000 mL exact L",
+    "recordingUnit": "integer mL unchanged",
+    "packagedBubbleTests": 1,
+    "packagedHydrationLayouts": 40,
+    "liveReminderCup": 250,
+    "ledgerByteIdentical": true,
+    "entriesPreserved": 39,
+    "preferencesPreserved": true,
+    "duplicateRegisteredApps": false,
+    "designPreviewAccepted": true,
+    "developerAppUserAcceptance": "pending experience",
+    "dataPreservationScope": "Immediate update/startup readback was byte-identical. Later runtime goal/card/style changes were retained; see post-check-runtime-observation.json."
+  },
+  "latestCodexRefreshFix": {
+    "buildVersion": "1796093654",
+    "behavior": "Normal background refresh preserves connection and last quota; first connect and genuine retries remain connecting",
+    "errorsMapped": [
+      "UNAUTHENTICATED",
+      "MISSING"
+    ],
+    "regressionBefore": {
+      "pass": 12,
+      "fail": 4
+    },
+    "regressionAfter": {
+      "pass": 16,
+      "fail": 0
+    },
+    "relatedTestsPassed": 1103,
+    "packagedElectronSamplesPassed": 10,
+    "readOnlyReview": "passed",
+    "newDataAfterRefreshDisplayed": true,
+    "staleHandlingPreserved": true,
+    "reusedNativeBuild": "1795929615",
+    "hydrationEntriesPreserved": 62,
+    "settingsHashMatches": true,
+    "actualDeveloperAccountRefreshRetested": false,
+    "accountTestBoundary": "Developer profile had Codex disabled; state retained. Packaged real preload/renderer verified with synthetic quota and zero network or real credentials.",
+    "evidence": "20261201-codex-refresh/README.md"
+  },
+  "earlierCodexRefreshTests": {
+    "tests": 1103,
+    "pass": 1103,
+    "fail": 0,
+    "scope": "Codex connection/model/transport, managed and installed runtime, hydration and main related suites; not full repository",
+    "log": "20261201-codex-refresh/related-tests.txt"
+  },
+  "earlierLiveChecks": {
+    "storeFirstRelease": true,
+    "apiBalanceInSidebar": false,
+    "nativeMouseOpensMenu": true,
+    "menuFullyVisible": true,
+    "closeButtonWorks": true,
+    "nativeDesktopSmallAndMedium": "Earlier actual desktop verification retained; this UI refinement reuses native build 1795929615.",
+    "recordAndPreferencesPreserved": true,
+    "scope": "Earlier interaction/WidgetKit checks retained as historical evidence; current unit-specific checks are in latestCupUnitChange."
+  },
+  "latestRecordActions": {
+    "sourceCommit": "24c82ba",
+    "build": "1796095099",
+    "buttons": [
+      "撤销上一杯",
+      "清空今日记录"
+    ],
+    "bothRequireConfirmation": true,
+    "deletionScope": "confirmed current local day only",
+    "historyAndPreferencesPreserved": true,
+    "staleConfirmationInvalidated": true,
+    "readOnlyReviewPassed": true,
+    "packagedEmbeddedDomPassed": true,
+    "confirmationWaitBeyond15Seconds": true,
+    "userVisualAcceptance": "pending experience"
+  },
+  "previousRecordActionLiveChecks": {
+    "recordButtonsVisible": true,
+    "undoAndClearNativeConfirmationOpened": true,
+    "bothConfirmationsCancelled": true,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "entryCount": 41,
+    "personalDeletionPerformed": false,
+    "largePositiveDeleteScope": "isolated model/main tests only"
+  },
+  "latestConfirmationStyle": {
+    "sourceCommit": "d8d21e6",
+    "build": "1796097385",
+    "parentPageGlassDialog": true,
+    "followsAppearance": true,
+    "structuredRecordDetails": true,
+    "beforeAfterAmountsSeparated": true,
+    "numberAndUnitUnbroken": true,
+    "defaultFocus": "cancel",
+    "cancelPaths": [
+      "cancel button",
+      "Escape",
+      "backdrop",
+      "page leave",
+      "lifecycle invalidation"
+    ],
+    "tokenBoundReply": true,
+    "independentReviewPassed": true,
+    "packagedEmbeddedDomPassed": true,
+    "packagedModalLayouts": 12,
+    "sizesCssPx": [
+      840,
+      480,
+      320
+    ],
+    "actualPersonalDeletionPerformed": false,
+    "userVisualAcceptance": "pending experience",
+    "evidence": "20261201-confirmation-style/README.md",
+    "phase": "Previous confirmation candidate1796097385; all26 hydrationUI files remain byte-identical in current recovery build. ModalDOM was not rerun for this change."
+  },
+  "previousConfirmationLiveChecks": {
+    "recordButtonsVisible": true,
+    "undoAndClearParentGlassConfirmationsOpened": true,
+    "bothConfirmationsCancelled": true,
+    "cancelButtonAndEscapePassed": true,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "entryCount": 41,
+    "personalDeletionPerformed": false,
+    "positiveDeleteScope": "isolated model/main tests only"
+  },
+  "latestRecoveryHardening": {
+    "sourceCommit": "598b7ad",
+    "build": "1796119466",
+    "workAreaMotionEarlyReturnRepairsHydrationCard": true,
+    "cardMenuClampedWithoutStoppingSafePetMotion": true,
+    "failedNativeReloadKindsRetainedInProcess": true,
+    "pendingKindsRetriedUsingExistingRefreshCycle": true,
+    "sameInputNotRepublished": true,
+    "successClearsPendingKinds": true,
+    "newTimersAdded": false,
+    "startupHydrationRequestMergedIntoFirstDrain": true,
+    "systemWidgetLayoutControlAdded": false,
+    "packagedSyntheticCases": 4,
+    "confirmedUiFilesByteIdentical": 26,
+    "independentReviewPassed": true,
+    "originalSystemClamshellFaultRootCauseConfirmed": false,
+    "evidence": "20261201-recovery-hardening/README.md"
+  },
+  "previousRecoveryNodeTests": {
+    "tests": 406,
+    "pass": 406,
+    "fail": 0,
+    "scope": "Hydration model, complete main suite, preload contracts, native sync/reload, hydration window and window motion",
+    "log": "20261201-recovery-hardening/related-checks.txt",
+    "phase": "Previous recovery candidate1796119466; not rerun for a one-label change"
+  },
+  "previousRecoveryLiveChecks": {
+    "build": "1796119466",
+    "settingsOpened": true,
+    "cardLoaded": true,
+    "stateReadable": true,
+    "nativeWidgetAvailable": true,
+    "todayCount": 4,
+    "entryCount": 41,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "personalRecordActionsPerformed": false,
+    "realWidgetCenterFailureInjected": false,
+    "scope": "Current developer App normal startup/readback only. Native failure/recovery and reduced work area verified with synthetic package fixtures; no actual system-rendering acceptance.",
+    "nativeSyncErrorsSinceStartup": 0
+  },
+  "latestMenuLabel": {
+    "label": "喝水设置",
+    "ellipsisRemoved": true,
+    "actionUnchanged": true,
+    "mainChangedOnlyRequestedLabel": true,
+    "sourceCommit": "e49c97a",
+    "build": "1796125434"
+  },
+  "previousMenuLiveChecks": {
+    "build": "1796125434",
+    "label": "喝水设置",
+    "settingsOpened": true,
+    "stateReadable": true,
+    "ledgerByteIdentical": true,
+    "settingsByteIdentical": true,
+    "entryCount": 53,
+    "personalActionsPerformed": false
+  },
+  "latestRecordsLayout": {
+    "sourceCommits": [
+      "8cdf7c8",
+      "b73685a"
+    ],
+    "build": "1796130511",
+    "sectionDatesInline": true,
+    "summaryColumns": [
+      "total",
+      "goal",
+      "record count"
+    ],
+    "shortSectionMarkers": true,
+    "automaticCelebration": "First visible achieved today or genuine added-cup crossing; once per renderer/day; respects reduced motion",
+    "celebrationMs": 1900,
+    "layouts": 32,
+    "additionalAchievedNarrowLayouts": 2,
+    "menuRaceStableBeforeFailed": true,
+    "menuRaceAfterPassed": true,
+    "recordClicksConfigureCalls": 0,
+    "legitimateSizeButtonConfigureCalls": 1,
+    "packagedDomPassed": true,
+    "installedLiveManualReplayPassed": true,
+    "personalRecordActionsPerformed": false,
+    "ledgerEntryCountPreserved": 53,
+    "ledgerAndSettingsByteIdentical": true,
+    "newSofterBadgeAndRoseCardColor": "Approved and applied in46a8777/build1796132268",
+    "systemWidgetStaleDataReport": "User confirmed currently synchronized correctly after read-only investigation; no additional code or host restart. Root cause unconfirmed."
+  },
+  "latestNativeWidgetObservation": {
+    "currentUserConfirmedSynchronized": true,
+    "snapshotMatchesDefaultProfile": true,
+    "lastObservedTotal": 4000,
+    "lastObservedGoal": 2000,
+    "lastObservedStyle": "sprout",
+    "codeChanged": false,
+    "hostRestarted": false,
+    "permanentFixClaimed": false,
+    "causeConfirmed": false,
+    "evidence": "20261201-native-hydration-sync/runtime-map.md",
+    "phase": "Previous read-only user-confirmed recovery; not a new native desktop visual test for this renderer-only refinement."
+  },
+  "previousRecordsRefinementNodeTests": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0,
+    "scope": "31 model/window/dialogue/link cases + confirmation DOM + records DOM; records contains 32 layout combinations and celebration/race boundaries"
+  },
+  "latestApprovedVisuals": {
+    "sourceCommit": "46a8777",
+    "build": "1796132268",
+    "htmlCssFilesChanged": 6,
+    "businessJavaScriptChanged": false,
+    "softBadge": true,
+    "cherryStatusLight": "#df4773",
+    "cherryStatusDark": "#ff9bb8",
+    "equalContainerGrid": true,
+    "inlineColorOptions": true,
+    "shortSystemWidgetHelp": true,
+    "sourceWidgetLayouts": 6,
+    "packagedWidgetLayouts": 6,
+    "sourceConfigActions": 3,
+    "packagedConfigActions": 3,
+    "nativeUnavailableHelpHidden": true,
+    "recordsAutomaticCelebrationPreserved": true,
+    "sourceRecordsLayouts": 32,
+    "additionalAchievedNarrowLayouts": 2,
+    "sourceCardLayouts": 36,
+    "packagedCardLayouts": 36,
+    "packagedFilesMatched": 591,
+    "independentReviewPassed": true,
+    "liveUiReadbackPassed": true,
+    "dataEntryCountPreserved": 53,
+    "ledgerAndSettingsByteIdentical": true,
+    "personalRecordActionsPerformed": false,
+    "reusedNativeBuild": "1795929615",
+    "formalPackageAndParallelSwiftPreserved": true,
+    "windowPositionEvidence": "AX helper returned generic titles and zero coordinates; exact original positions not independently verified",
+    "evidence": "20261201-approved-visuals/README.md"
+  },
+  "previousApprovedVisualNodeTests": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "scope": "Existing records DOM (32 layouts plus two achieved narrow cases) and six-style/three-size light-dark card layout",
+    "phase": "Historical approved visual candidate1796132268; records and card suites not rerun for this scoped fix."
+  },
+  "latestSizeControlFix": {
+    "sourceCommit": "4eaf501",
+    "build": "1796176675",
+    "scopedToEmbeddedSettings": true,
+    "beforeGeometryRegressionFailed": true,
+    "beforeButtonHeight": 26,
+    "availableInnerHeight": 22,
+    "afterButtonHeight": 22,
+    "sourceLayouts": 6,
+    "packagedLayouts": 6,
+    "sourceSizeSelections": 18,
+    "packagedSizeSelections": 18,
+    "sourceConfigurationActions": 3,
+    "packagedConfigurationActions": 3,
+    "searchName": "球球",
+    "businessJavaScriptChanged": false,
+    "nativeCodeChanged": false,
+    "liveGeometryReadbackPassed": true,
+    "ledgerEntryCountPreserved": 53,
+    "ledgerAndSettingsByteIdentical": true,
+    "formalArtifactsAndParallelSwiftPreserved": true,
+    "duplicateGeneratedAppTrashed": true,
+    "registeredDeveloperApps": 1,
+    "windowPositionsIndependentlyVerified": false,
+    "evidence": "20261202-size-control/README.md",
+    "dataPreservationScope": "Immediate update/startup and live-check readback were byte-identical; later runtime preferences changed and were retained. See post-check-runtime-observation.json."
+  },
+  "latestPostCheckRuntimeObservation": {
+    "observedAt": "2026-12-02T02:06:30.876340+00:00",
+    "hydrationSha256": "2b4772831c80e0f9d90e9b43e1e6b68012877bb539c80f0a36861b2f217bc6b6",
+    "changedAfterSuccessfulLiveCheck": true,
+    "entryCount": 53,
+    "todayEntries": 0,
+    "settingsStillMatchesUpdate": true,
+    "hydrationPreferences": {
+      "cup": 800,
+      "goal": 8000,
+      "interval": 60,
+      "reminders": false,
+      "card": true,
+      "cardSize": "large",
+      "style": "glass",
+      "colors": {
+        "panel": "original",
+        "ball": "original",
+        "drop": "original",
+        "glass": "original",
+        "whale": "original",
+        "sprout": "original"
+      }
+    },
+    "causeConfirmed": false,
+    "restoredOldData": false
+  },
+  "previousSizeControlNodeTests": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "scope": "Source and final package:6 width/theme layouts,18 size selections and3 synthetic configuration actions each."
+  },
+  "latestGlobalQA": {
+    "functionalCommit": "a661073",
+    "testStabilityCommit": "683a915",
+    "build": "1796178557",
+    "fixed": [
+      "Blur autosave no longer swallows following click",
+      "Failed day-goal snapshot retries after storage recovery",
+      "Wide card readouts retain full amount and unit"
+    ],
+    "baseline": {
+      "tests": 4269,
+      "pass": 4269,
+      "fail": 0
+    },
+    "final": {
+      "tests": 4272,
+      "pass": 4272,
+      "fail": 0,
+      "skipped": 0
+    },
+    "intermediateFailures": [
+      {
+        "log": "node-final.txt",
+        "tests": 4272,
+        "pass": 4271,
+        "fail": 1,
+        "test": "customize-local-pets-dom",
+        "cause": "Previous dialog close callback stole keyboard focus after Tab"
+      },
+      {
+        "log": "node-final-serial.txt",
+        "tests": 4272,
+        "pass": 4271,
+        "fail": 1,
+        "test": "customize-scroll-dom",
+        "cause": "QA window lost foreground visibility; CDP wheel command did not complete"
+      }
+    ],
+    "testSetupFixedWithoutRelaxedAssertions": true,
+    "independentSourceReviewPassed": true,
+    "syntheticLedgerSequenceSteps": 180,
+    "sourceCardExplorationCases": 216,
+    "wideReadoutCases": 144,
+    "realClickDelaysMs": [
+      0,
+      10,
+      50,
+      180
+    ],
+    "sourceSettingsChecks": 90,
+    "packagedSettingsChecks": 90,
+    "packagedDomSuitesPassed": 5,
+    "packagedStorageRecoveryPassed": true,
+    "liveReadOnlyPassed": true,
+    "ledgerEntriesPreserved": 53,
+    "dataPreservationScope": "Fresh update/startup and live-readback snapshots only; no personal add or delete actions",
+    "pendingExperienceImprovements": [
+      "Persist dragged desktop-card position across restart",
+      "Decide reminder retry policy when pet is busy"
+    ],
+    "systemWidgetSharedSnapshotMatched": true,
+    "systemClamshellRenderingRetested": false,
+    "formalArtifactsAndParallelSwiftPreserved": true,
+    "reusedNativeBuild": "1795929615",
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/README.md",
+    "phase": "Historical full QA on build 1796178557; not rerun as a full suite on current delivery."
+  },
+  "latestArchiveDelivery": {
+    "version": "1.0.4",
+    "build": "1796211880",
+    "architecture": "arm64",
+    "archive": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/喝水开发版-1.0.4-1796211880-20261202/球球喝水开发版-1.0.4-1796211880.zip",
+    "archiveBytes": 235790188,
+    "archiveSha256": "52e3858738029dc6945a9ff42a9af8959bfd73a06036da7a4629617ae3390e58",
+    "sourceApp": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+    "sourceCommit": "f878f1c84ecadb0d2bf435898923d2a51acec474",
+    "asarSha256": "49c58ec9ae5325eeeb9a5a8d524a4fc616f354398036429d6f96300b33e45e99",
+    "manifestEntriesMatched": 146,
+    "archiveMembers": 360,
+    "crcVerified": true,
+    "extractedStrictSignature": true,
+    "filesSymlinksAndModesMatched": true,
+    "testedAppUnchanged": true,
+    "rebuiltCode": false,
+    "notarized": false,
+    "published": false,
+    "verifiedAt": "2026-12-02T12:02:07.137058+00:00",
+    "cleanupGenerated": {
+      "items": 4,
+      "files": 664,
+      "logicalBytes": 537436296,
+      "trashEmptied": false,
+      "gitWorkingTreePreserved": true,
+      "nativeSwiftPreserved": 16,
+      "formalArtifactsPreserved": 2,
+      "signedAppAndArchivePreserved": true,
+      "completedAt": "2026-12-02T12:08:57.571856+00:00"
+    },
+    "supersededArchivesTrashed": 3,
+    "trashEmptied": false,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/联动提醒打包补齐-20261202/README.md"
+  },
+  "previousGlobalNodeTests": {
+    "tests": 4272,
+    "pass": 4272,
+    "fail": 0,
+    "skipped": 0,
+    "scope": "Full repository suite, serial final run; no skipped checks",
+    "log": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/node-final-stable.txt",
+    "phase": "Previous full4272 run on1796178557; not repeated for this scoped preview/swatch fix."
+  },
+  "latestPreviewPaletteFix": {
+    "passed": true,
+    "build": "1796184261",
+    "asarSha256": "920212a534d88de8509a556762606726b82ca8f7069b69c7ad3df5f66e7845e6",
+    "packagedDomSuites": 10,
+    "previewSamples": 128,
+    "paletteStates": 60,
+    "paletteComparisons": 300,
+    "directThemeSwitches": 4,
+    "desktopCardEnabled": false,
+    "settingsPreviewVisible": true,
+    "ledgerEntryCount": 54,
+    "dataMatchesImmediateUpdate": {
+      "hydration.json": true,
+      "settings.json": true
+    },
+    "nativeSharedSnapshotMatches": {
+      "style": true,
+      "color": true,
+      "cup": true,
+      "goal": true,
+      "today": true
+    },
+    "nativeSwiftMatched": 16,
+    "formalArtifactsMatched": 2,
+    "registration": [
+      {
+        "identifier": "local.xiaokun.qiuqiu.hydration-development",
+        "paths": [
+          "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app"
+        ]
+      }
+    ],
+    "verifiedAt": "2026-12-02T04:15:16.872952+00:00",
+    "sourceCommit": "4a2a810",
+    "previewIndependentOfDesktopCard": true,
+    "oldPlaceholderRemoved": true,
+    "originalSwatchFollowsContainer": true,
+    "allSamplesUseExistingPalette": true,
+    "sampleUpdateAfterAllStateListeners": true,
+    "currentNativeSyncFailureObserved": false,
+    "nativeRenderingChanged": false,
+    "reusedNativeBuild": "1795929615",
+    "systemHostRestarted": false,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水预览与水色一致性-20261202/README.md"
+  },
+  "previousScopedNodeTests": {
+    "tests": 111,
+    "pass": 111,
+    "fail": 0,
+    "scope": "Current source authorization/runtime/connection regression and settings DOM; final payload24 and Chromium5 recorded separately",
+    "logs": [
+      "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/related-green.tap",
+      "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/renderer-connection-green.tap"
+    ]
+  },
+  "latestCodexAuthorizationFix": {
+    "passed": true,
+    "build": "1796192230",
+    "sourceCommit": "ddf8844",
+    "asarSha256": "9937a8a15494faed796cd48e933089e966ce43d60b7916e7fa245748e041901b",
+    "checks": {
+      "related-green.tap": {
+        "tests": 73,
+        "pass": 73,
+        "fail": 0
+      },
+      "renderer-connection-green.tap": {
+        "tests": 38,
+        "pass": 38,
+        "fail": 0
+      },
+      "packaged-authorization.tap": {
+        "tests": 24,
+        "pass": 24,
+        "fail": 0
+      },
+      "packaged-ui.tap": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0
+      }
+    },
+    "realNativePickerOpenedAndCancelled": true,
+    "personalAccountSelected": false,
+    "modelMessageSent": false,
+    "dataMatchesImmediateUpdate": {
+      "hydration.json": true,
+      "settings.json": false
+    },
+    "functionalPreferencesPreserved": true,
+    "onlySavedPetPositionChanged": {
+      "matchedBeforeAfterRestoringOnlyYInMemory": true,
+      "beforeSha256": "e3178bdc81a17cf2ce31faa170f761c2d23fa9c96336a96d3370d924c3d6a63e",
+      "afterSha256": "e9d2cd3f357ec381a74cc1e2c4f17f44c1f60570756530fcb5844c387e93d227",
+      "changedField": "y",
+      "before": 125,
+      "after": 158,
+      "profileWrittenByThisDiagnostic": false
+    },
+    "pickerCancellationDataUnchanged": true,
+    "ledgerEntryCount": 54,
+    "nativeSwiftMatched": 16,
+    "formalArtifactsMatched": 2,
+    "reusedNativeBuild": "1795929615",
+    "registration": [
+      {
+        "identifier": "local.xiaokun.qiuqiu.hydration-development",
+        "paths": [
+          "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app"
+        ]
+      }
+    ],
+    "archive": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/喝水开发版-1.0.4-1796192230-20261202/球球喝水开发版-1.0.4-1796192230.zip",
+    "verifiedAt": "2026-12-02T06:30:18.792540+00:00",
+    "diagnosticGrantKind": "installed-codex-account-client-diagnostic-v1",
+    "nativeMasFallbackAllowed": false,
+    "accountConnectionManuallyPending": true,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/README.md"
+  },
+  "previousAuthorizationLiveChecks": {
+    "passed": true,
+    "day": "2026-12-02",
+    "selectedDate": "2026-12-02",
+    "total": 800,
+    "count": 1,
+    "totalText": "800",
+    "countText": "1 条",
+    "goalText": "8,000 mL",
+    "sections": [
+      "饮水趋势",
+      "单日明细"
+    ],
+    "tableHeading": "时间饮水量",
+    "achieved": false,
+    "reducedMotion": false,
+    "badge": {
+      "color": "rgb(85, 126, 182)",
+      "background": "color(srgb 0.333333 0.494118 0.713726 / 0.12)",
+      "backgroundImage": "none",
+      "boxShadow": "none",
+      "circleCount": 0,
+      "path": "m3 8 3.5 3.5L13 5"
+    },
+    "widgetSettings": {
+      "heading": "系统小组件",
+      "support": "小号 · 中号",
+      "tip": "右键桌面 → 编辑小组件，搜索「球球」。",
+      "available": true,
+      "shapes": 6,
+      "colors": 5,
+      "appearance": "light",
+      "statusColor": "rgb(223, 71, 115)",
+      "preview": {
+        "shape": "sprout",
+        "expectedShape": "sprout",
+        "desktopCardEnabled": false,
+        "visible": true,
+        "oldPlaceholder": false,
+        "toggle": "false",
+        "label": "显示 App 桌面卡片",
+        "originalSample": "linear-gradient(145deg, rgb(201, 232, 217), rgb(111, 159, 148))",
+        "expectedOriginalSample": "linear-gradient(150deg, rgb(201, 232, 217), rgb(111, 159, 148))"
+      },
+      "sizeAlignment": {
+        "bounds": {
+          "left": 543,
+          "right": 669,
+          "top": 159,
+          "bottom": 181
+        },
+        "buttons": [
+          {
+            "size": "small",
+            "selected": false,
+            "rect": {
+              "x": 543,
+              "y": 159,
+              "width": 40.6640625,
+              "height": 22,
+              "top": 159,
+              "right": 583.6640625,
+              "bottom": 181,
+              "left": 543
+            }
+          },
+          {
+            "size": "medium",
+            "selected": false,
+            "rect": {
+              "x": 585.6640625,
+              "y": 159,
+              "width": 40.6640625,
+              "height": 22,
+              "top": 159,
+              "right": 626.328125,
+              "bottom": 181,
+              "left": 585.6640625
+            }
+          },
+          {
+            "size": "large",
+            "selected": true,
+            "rect": {
+              "x": 628.328125,
+              "y": 159,
+              "width": 40.671875,
+              "height": 22,
+              "top": 159,
+              "right": 669,
+              "bottom": 181,
+              "left": 628.328125
+            }
+          }
+        ]
+      }
+    },
+    "liveCelebration": "not attempted: selected personal day has not reached goal",
+    "ledgerAndSettingsByteIdentical": true,
+    "personalRecordActionsPerformed": false,
+    "appBuild": "1796184261"
+  },
+  "latestCalendarSettingsEntry": {
+    "sourceCommit": "0231e1a",
+    "action": "/calendar-menu/calendar-settings",
+    "sourceDomSuites": 2,
+    "layoutCombinations": 8,
+    "installedEntryPresent": true,
+    "realPersonalCalendarRead": false,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/日历设置入口补齐-20261202/calendar-agent/verification.json"
+  },
+  "latestIntegrationAuthorization": {
+    "sourceCommit": "301ed96",
+    "sourceTests": 559,
+    "sourceTestsFail": 0,
+    "finalExtractedPayloadTests": 161,
+    "finalExtractedPayloadFail": 0,
+    "finalChromiumTests": 7,
+    "finalChromiumFail": 0,
+    "existingConnectionsRestored": {
+      "codex": true,
+      "zcode": true,
+      "workbuddy": true
+    },
+    "realProviderConfigurationChangedByValidation": false,
+    "scope": "Authorization source regression predates packaging-only delta; final payload and UI revalidated.",
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/其他联动授权走查-20261202/README.md"
+  },
+  "latestReminderPackagingFix": {
+    "sourceCommit": "f878f1c",
+    "finalBuild": "1796211880",
+    "providers": [
+      "workbuddy",
+      "zcode"
+    ],
+    "physicalFixedScriptsPresent": true,
+    "resolverPassed": true,
+    "syntheticInstallRestoreUninstallPassed": true,
+    "syntheticWorkBuddyNotificationEnableDisablePassed": true,
+    "realAccountOrSourceToolSettingsTouched": false,
+    "independentReviewTests": 81,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/联动提醒打包补齐-20261202/packaged-reminder-assets-verification.json"
+  },
+  "latestEdgeHalfInvestigation": {
+    "status": "not-reproduced-unresolved",
+    "userDescription": "持续半身，需再次操作才恢复",
+    "latestUserFeedback": "暂时复现不了",
+    "productPatch": false,
+    "isolatedRendererSequences": 17,
+    "spriteAlphaChecks": 8,
+    "nativePositionMoves": 28,
+    "relatedTests": 211,
+    "activeDisplays": 1,
+    "crossDpiNotValidated": true,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/贴边拖出半身排查-20261202/edge-agent/verification.json"
+  }
+}

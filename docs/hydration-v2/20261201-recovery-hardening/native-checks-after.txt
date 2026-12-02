@@ -1,0 +1,36 @@
+✔ parent requests only the timelines affected by a successful publication (0.548666ms)
+✔ unchanged, failed or malformed reports do not load a native module or refresh timelines (0.0585ms)
+✔ hydration publications reload only the new dedicated kind (0.055458ms)
+✔ recovery: queued reports merge supported kinds and a successful flush clears them (0.126833ms)
+✔ recovery: native failure retains all pending kinds without exposing its error text (0.543834ms)
+✔ recovery: invalid native counts retain pending work and each flush attempts it once (2.719125ms)
+✔ recovery: a report queued during a flush remains pending for the next flush (0.071417ms)
+✔ unsupported systems, development resources and missing helpers/configs are quiet no-ops (5.162208ms)
+✔ initial snapshot hashes canonical profile, preserves source bytes and skips acknowledged input (52.225334ms)
+✔ directory watch observes atomic saves and serializes the latest source change (103.766709ms)
+✔ missing, invalid root JSON and recovery publish explicit states without changing source (94.131417ms)
+✔ rejects symlinks/directories and enforces exact 4 MiB source boundary (81.715375ms)
+✔ realpath failure publishes only errors under temporary ID and recovers canonical ID (110.012625ms)
+✔ failed helper retries unchanged source and errors expose fixed metadata only (92.001583ms)
+✔ changes while helper runs are coalesced with one active child and final state retained (373.478916ms)
+✔ timeout kills only its own child and does not acknowledge the failed input (165.656625ms)
+✔ dispose during publication kills child and ignores late responses and queued refreshes (121.760833ms)
+✔ fallback poll catches changes when watcher has no events and does not respawn unchanged inputs (309.207666ms)
+✔ unserializable deeply nested JSON fails closed rather than preserving another snapshot (59.0805ms)
+✔ projects model fields and excludes notes, task bodies and hourly weather without mutating source (43.101334ms)
+✔ successful report callback runs once after acknowledgement and never after dispose (111.667166ms)
+✔ hydration changes synchronize selected appearance and daily amounts without IDs, timestamps or other preferences (139.6005ms)
+✔ hydration style and selected color publish independently, unselected colors and unrelated preferences do not (97.468083ms)
+✔ hydration legacy aliases are explicit and invalid appearance publishes error without leaking or reusing a ready value (160.627541ms)
+✔ recovery: unchanged refresh retries a failed native request without publishing the source again (46.226459ms)
+✔ recovery: persistent native failure is attempted once after a coalesced drain (44.473792ms)
+✔ recovery: refresh completion hook does not block synchronization and sanitizes async failures (41.5165ms)
+✔ recovery: dispose while publishing prevents the refresh completion hook (49.005666ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4256.941084

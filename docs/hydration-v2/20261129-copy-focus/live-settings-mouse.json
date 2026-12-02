@@ -1,0 +1,47 @@
+{
+  "condition": "Final packaged App 1795931036; unobstructed actual native mouse. Temporary window visibility, cursor and positions restored.",
+  "settingsDrag": [
+    {
+      "name": "topWhitespace",
+      "dx": 42,
+      "moved": true,
+      "accessibilityTrusted": true,
+      "dy": 22
+    },
+    {
+      "name": "betweenHeadingAndTools",
+      "dx": 42,
+      "dy": 22,
+      "moved": true,
+      "accessibilityTrusted": true
+    },
+    {
+      "name": "belowHeading",
+      "dy": 22,
+      "dx": 42,
+      "moved": true,
+      "accessibilityTrusted": true
+    }
+  ],
+  "threeFingerGesture": "not manually verified",
+  "search": {
+    "opened": true,
+    "region": "no-drag",
+    "closed": true
+  },
+  "toast": {
+    "x": 90,
+    "y": 156.125,
+    "lines": 1,
+    "accessibilityTrusted": true,
+    "dy": 22,
+    "dx": 42,
+    "moved": true
+  },
+  "drop": {
+    "outline": "none",
+    "total": 9250,
+    "goal": 20000
+  },
+  "passed": true
+}

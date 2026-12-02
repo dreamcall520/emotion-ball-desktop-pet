@@ -1,0 +1,16 @@
+{
+  "reviewer": "hydration_record_review",
+  "result": "passed",
+  "scope": "main startup/recovery and native retry queue, synchronization callback, and associated tests",
+  "independentlyPassedNativeTests": 28,
+  "independentlyPassedWorkAreaTests": 2,
+  "independentlyPassedSyntheticSourceCases": 4,
+  "reviewed": [
+    "pending kind merging and clearing",
+    "callback failure, reentry and dispose",
+    "sanitized errors",
+    "startup queue merged into first drain",
+    "no new timers, forced display reload or layout control"
+  ],
+  "boundary": "Source and synthetic integration only, not actual WidgetCenter visual acceptance"
+}

@@ -14,10 +14,11 @@ static const char *const KnownKinds[] = {
   "QiuqiuNativeCompanionMonthProbe", "QiuqiuNativeCompanionDateProbe", "QiuqiuNativeCompanionPanelProbe",
   "QiuqiuNativeWeatherCardProbe", "QiuqiuNativeWeatherWeekProbe",
   "QiuqiuNativeTodoTodayProbe", "QiuqiuNativeTodoListProbe", "QiuqiuNativeNextReminderProbe",
-  "QiuqiuNativeAccentTodoProbe", "QiuqiuNativeAccentOverviewProbe"
+  "QiuqiuNativeAccentTodoProbe", "QiuqiuNativeAccentOverviewProbe",
+  "QiuqiuNativeHydrationWater"
 };
 static napi_value Invalid(napi_env env) {
-  napi_throw_type_error(env, "WIDGET_KINDS_INVALID", "Expected an array of at most 16 supported widget kinds.");
+  napi_throw_type_error(env, "WIDGET_KINDS_INVALID", "Expected an array of at most 17 supported widget kinds.");
   return nullptr;
 }
 static napi_value Reload(napi_env env, napi_callback_info info) {
@@ -25,7 +26,7 @@ static napi_value Reload(napi_env env, napi_callback_info info) {
   if (napi_get_cb_info(env, info, &argc, args, nullptr, nullptr) != napi_ok || argc != 1) return Invalid(env);
   bool isArray = false; uint32_t length = 0;
   if (napi_is_array(env, args[0], &isArray) != napi_ok || !isArray ||
-      napi_get_array_length(env, args[0], &length) != napi_ok || length > 16) return Invalid(env);
+      napi_get_array_length(env, args[0], &length) != napi_ok || length > 17) return Invalid(env);
   std::vector<std::string> names;
   names.reserve(length);
   // Validate the entire array before issuing any reload.

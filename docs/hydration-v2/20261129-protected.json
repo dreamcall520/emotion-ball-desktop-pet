@@ -1,0 +1,32 @@
+{
+  "protected": [
+    {
+      "path": "/Applications/球球桌宠-商店沙盒开发候选.app/Contents/Resources/app.asar",
+      "sha256": "db25967af14cbd71983d30827fc38bff0eb004ef0a1292c8f13a922584c2e0b1"
+    },
+    {
+      "path": "/Applications/球球-系统小组件试验.app/Contents/MacOS/QiuqiuWidgetHost",
+      "sha256": "3579e94e6b7ee151a109591b20e420afa7963b467c6c861d4a23b8ec4772064f"
+    }
+  ],
+  "hydrationProfile": {
+    "entriesSha256": "b6ee873c806836f3c0d2dfd8d9a643ad8ec2219f68cd5fca2b515da55e67096c",
+    "entries": 1,
+    "preferences": {
+      "cup": 250,
+      "goal": 2000,
+      "interval": 60,
+      "style": "panel",
+      "colors": {
+        "panel": "original",
+        "ball": "original",
+        "drop": "original",
+        "glass": "original",
+        "whale": "original",
+        "sprout": "original"
+      },
+      "card": true,
+      "reminders": false
+    }
+  }
+}

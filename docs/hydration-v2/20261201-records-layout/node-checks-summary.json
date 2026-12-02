@@ -1,0 +1,10 @@
+{
+  "passed": 31,
+  "failed": 0,
+  "scope": [
+    "hydration model",
+    "hydration window",
+    "hydration dialogue",
+    "native widget link contract"
+  ]
+}

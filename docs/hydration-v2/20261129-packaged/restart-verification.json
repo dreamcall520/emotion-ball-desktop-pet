@@ -1,0 +1,9 @@
+{
+  "packaged": true,
+  "profile": "/private/tmp/qiuqiu-hydration-qa-20261129-1795924375",
+  "checks": [
+    "首次打开记录页等待数据和布局后准确定位",
+    "重启后保留真实330mL和一条明细",
+    "重启后组件和设置显示相同总量"
+  ]
+}

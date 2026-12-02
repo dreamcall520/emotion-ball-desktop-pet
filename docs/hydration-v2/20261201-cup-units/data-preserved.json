@@ -1,0 +1,9 @@
+{
+  "ledgerByteIdentical": true,
+  "entryCountBefore": 39,
+  "entryCountAfter": 39,
+  "preferencesEqual": true,
+  "afterSha256": "3a8b6c5b93565d0143cbc292646a0d08b0873f31708ec36ee3e331a2bf08e1cf",
+  "scope": "Immediately after update/startup and before later runtime preference changes",
+  "laterObservation": "post-check-runtime-observation.json"
+}

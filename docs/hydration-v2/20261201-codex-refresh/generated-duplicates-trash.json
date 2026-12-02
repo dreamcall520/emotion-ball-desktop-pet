@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-01T02:59:21.349858+00:00",
+  "items": [
+    {
+      "path": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/.codex-refresh-old-1796086269.app",
+      "exitCode": 0,
+      "stdout": "# Moved \"/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/.codex-refresh-old-1796086269.app\" to \"/Users/owen/.Trash/.codex-refresh-old-1796086269.app\"\n",
+      "stderr": "",
+      "sourceAbsent": true
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app",
+      "exitCode": 0,
+      "stdout": "# Moved \"/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app\" to \"/Users/owen/.Trash/球球喝水开发版.app\"\n",
+      "stderr": "",
+      "sourceAbsent": true
+    },
+    {
+      "path": "/var/folders/lz/8l_gc1mj1bggh0ysgcl21mrr0000gn/T/qiuqiu-codex-refresh-oaAQnB",
+      "exitCode": 0,
+      "stdout": "# Moved \"/var/folders/lz/8l_gc1mj1bggh0ysgcl21mrr0000gn/T/qiuqiu-codex-refresh-oaAQnB\" to \"/Users/owen/.Trash/qiuqiu-codex-refresh-oaAQnB\"\n",
+      "stderr": "",
+      "sourceAbsent": true
+    }
+  ],
+  "trashEmptied": false,
+  "canonicalKept": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app"
+}

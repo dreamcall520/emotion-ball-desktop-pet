@@ -15,22 +15,24 @@ const stable=value=>JSON.stringify(value,(_key,item)=>object(item)?Object.fromEn
 // This is a separate installation purpose. Read-only task-cache grants cannot
 // authorize its writes. External changes are JSON configuration and pairing
 // only. The fixed source-side filter remains inside the signed App bundle.
-function createMasWorkBuddyEventInstallation({app,dialog,storage,assetRoot,mas=process.mas===true,
+function createMasWorkBuddyEventInstallation({app,dialog,storage,assetRoot,mas=process.mas===true,diagnostic=false,
  home=()=>process.mas===true?os.userInfo().homedir:app.getPath('home'),io=fs}={}){
  if(!app||!dialog||!storage||!path.isAbsolute(assetRoot||''))throw new TypeError('app, dialog, dedicated storage and assetRoot required');
- const supported=mas===true&&typeof app.startAccessingSecurityScopedResource==='function';
+ const diagnosticProcess=diagnostic===true&&mas!==true;
+ const supported=diagnosticProcess||mas===true&&typeof app.startAccessingSecurityScopedResource==='function';
  let pending=Promise.resolve(),epoch=0,selectionEpoch=0,closed=false;
  let state={authorized:false,installed:false,status:'idle',requiresNewSession:true,eventVerified:false};
  const getState=()=>({...state});
  function queue(operation){const current=pending.catch(()=>{}).then(operation);pending=current.then(()=>{},()=>{});return current;}
  function check(signal,owner){if(closed||signal?.aborted||owner!==epoch)throw fail('CANCELLED');}
  const valid=grant=>grant?.purpose===PURPOSE&&typeof grant.directory==='string'&&path.isAbsolute(grant.directory)&&
-  !grant.directory.includes('\0')&&path.basename(grant.directory)==='.workbuddy'&&typeof grant.bookmark==='string'&&grant.bookmark.length>0;
+  !grant.directory.includes('\0')&&path.basename(grant.directory)==='.workbuddy'&&
+  (diagnosticProcess?grant.kind==='diagnostic-user-selected':grant.kind===undefined&&typeof grant.bookmark==='string'&&grant.bookmark.length>0);
  async function lease(grant){
   if(!supported||closed||!valid(grant))throw fail('DIRECTORY_ACCESS_REQUIRED');
-  const owner=epoch;let stop;
-  try{stop=app.startAccessingSecurityScopedResource(grant.bookmark);}catch{throw fail('DIRECTORY_ACCESS_REQUIRED');}
-  if(typeof stop!=='function')throw fail('DIRECTORY_ACCESS_REQUIRED');let released=false;
+  const owner=epoch;let stop=()=>{};
+  if(!diagnosticProcess){try{stop=app.startAccessingSecurityScopedResource(grant.bookmark);}catch{throw fail('DIRECTORY_ACCESS_REQUIRED');}
+   if(typeof stop!=='function')throw fail('DIRECTORY_ACCESS_REQUIRED');}let released=false;
   const release=()=>{if(!released){released=true;try{stop();}catch{}}};
   try{const stat=io.lstatSync(grant.directory);if(!stat.isDirectory()||stat.isSymbolicLink()||io.realpathSync(grant.directory)!==path.resolve(grant.directory))throw fail('DIRECTORY_ACCESS_REQUIRED');check(null,owner);}
   catch(error){release();throw fail(error.code==='CANCELLED'?'CANCELLED':'DIRECTORY_ACCESS_REQUIRED');}
@@ -108,10 +110,10 @@ function createMasWorkBuddyEventInstallation({app,dialog,storage,assetRoot,mas=p
   const before=await storage.load('workbuddy');current();try{const scope=await lease(before);scope.release();current();state.authorized=true;return{status:'stored'};}catch(error){if(error.code==='CANCELLED')throw error;}
   state.authorized=false;if(!interactive)return{status:'needs-authorization'};
   const picked=await dialog.showOpenDialog({title:'允许安装 WorkBuddy 动画提醒',buttonLabel:'允许安装提醒',defaultPath:path.join(home(),'.workbuddy'),
-   properties:['openDirectory','showHiddenFiles'],securityScopedBookmarks:true});current();
+   properties:['openDirectory','showHiddenFiles'],...(!diagnosticProcess?{securityScopedBookmarks:true}:{})});current();
   if(picked?.canceled)return{status:'cancelled'};
-  if(picked?.filePaths?.length!==1||picked?.bookmarks?.length!==1)throw fail('DIRECTORY_ACCESS_REQUIRED');
-  const grant={purpose:PURPOSE,directory:picked.filePaths[0],bookmark:picked.bookmarks[0]};try{const scope=await lease(grant);scope.release();}catch(error){if(error.code==='CANCELLED')throw error;return{status:'invalid-directory'};}current();
+  if(picked?.filePaths?.length!==1||!diagnosticProcess&&picked?.bookmarks?.length!==1)throw fail('DIRECTORY_ACCESS_REQUIRED');
+  const grant={purpose:PURPOSE,directory:picked.filePaths[0],...(diagnosticProcess?{kind:'diagnostic-user-selected'}:{bookmark:picked.bookmarks[0]})};try{const scope=await lease(grant);scope.release();}catch(error){if(error.code==='CANCELLED')throw error;return{status:'invalid-directory'};}current();
   await storage.save('workbuddy',grant);try{current();}catch(error){if(before)await storage.save('workbuddy',before);else await storage.remove('workbuddy');throw error;}
   epoch++;state.authorized=true;return{status:'stored'};
  });}

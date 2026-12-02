@@ -1,0 +1,34 @@
+{
+  "build": "1796095099",
+  "dialogs": [
+    {
+      "action": "undo-confirm",
+      "buttons": [
+        "",
+        ""
+      ],
+      "cancelled": true,
+      "message": "撤销上一杯 250 mL？ 记录于 11:12。今日饮水量将从 1,000 mL 变为 750 mL。",
+      "pid": 66174
+    },
+    {
+      "action": "clear-today",
+      "buttons": [
+        "",
+        ""
+      ],
+      "cancelled": true,
+      "message": "清空今日饮水记录？ 将移除今天的 4 条记录，共 1,000 mL。其他日期的记录会保留。",
+      "pid": 66174
+    }
+  ],
+  "ledgerByteIdentical": true,
+  "entryCount": 41,
+  "buttons": [
+    "撤销上一杯",
+    "清空今日记录"
+  ],
+  "settingsOpened": true,
+  "scope": "Actual developer App: both native confirmation dialogs opened and cancelled; positive deletion only tested in isolated profiles",
+  "todayCount": 4
+}

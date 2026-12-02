@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>喝水设置</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="character.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="segmented.css">
+  <link rel="stylesheet" href="embed.css">
+  <link rel="stylesheet" href="records.css">
+  <link rel="stylesheet" href="production.css">
+  <script defer src="bridge.js"></script>
+  <script defer src="rings.js"></script>
+  <script defer src="emotions.js"></script>
+  <script defer src="ball.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="segmented.js"></script>
+  <script defer src="menu.js"></script>
+  <script defer src="embed.js"></script>
+  <script defer src="records.js"></script>
+</head>
+<body data-mode="panel" data-ready="false" data-embedded="true" data-records-inline="true">
+  <main class="settings-preview">
+    <p id="loading-state" role="status">正在读取喝水记录…</p>
+    <div class="settings-workbench">
+      <section class="widget-column" aria-label="样式预览">
+        <header class="preview-section-header"><h2>样式预览</h2></header>
+        <div class="widget-stage-shell">
+          <button type="button" class="widget-menu-toggle" id="widget-menu-toggle" aria-label="喝水组件菜单" aria-haspopup="menu" aria-expanded="false" aria-controls="quick-menu">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="16" cy="10" r="1.3"/></svg>
+          </button>
+          <div class="widget-stage">
+            <figure>
+              <article class="card light full-card is-selected" data-shape="panel" aria-label="整卡水面喝水卡">
+                <header><h2>喝水</h2><button class="add" type="button" aria-label="记录 250 mL">+250 <small>mL</small></button></header>
+                <div class="reading"><p class="amount"><span class="value">0</span><span class="unit">mL</span></p><p class="goal">目标 2,000 mL</p></div>
+                <div class="shape-stage" aria-hidden="true"></div>
+              </article>
+              <figcaption class="sr-only">整卡水面</figcaption>
+            </figure>
+            <figure>
+              <article class="card light" data-shape="ball" aria-label="球球喝水卡">
+                <header><h2>喝水</h2><button class="add" type="button" aria-label="记录 250 mL">+250 <small>mL</small></button></header>
+                <div class="reading"><p class="amount"><span class="value">0.00</span><span class="unit">L</span></p><p class="goal">目标 2.00 L</p></div>
+                <div class="shape-stage" aria-hidden="true"><div class="character"></div></div>
+              </article>
+              <figcaption class="sr-only">球球</figcaption>
+            </figure>
+            <figure>
+              <article class="card light" data-shape="drop" aria-label="水滴喝水卡">
+                <header><h2>喝水</h2><button class="add" type="button" aria-label="记录 250 mL">+250 <small>mL</small></button></header>
+                <div class="reading"><p class="amount"><span class="value">0.00</span><span class="unit">L</span></p><p class="goal">目标 2.00 L</p></div>
+                <div class="shape-stage" aria-hidden="true"></div>
+              </article>
+              <figcaption class="sr-only">水滴</figcaption>
+            </figure>
+            <figure>
+              <article class="card light" data-shape="glass" aria-label="玻璃杯喝水卡">
+                <header><h2>喝水</h2><button class="add" type="button" aria-label="记录 250 mL">+250 <small>mL</small></button></header>
+                <div class="reading"><p class="amount"><span class="value">0.00</span><span class="unit">L</span></p><p class="goal">目标 2.00 L</p></div>
+                <div class="shape-stage" aria-hidden="true"></div>
+              </article>
+              <figcaption class="sr-only">玻璃杯</figcaption>
+            </figure>
+            <figure>
+              <article class="card light" data-shape="whale" aria-label="小鲸鱼喝水卡">
+                <header><h2>喝水</h2><button class="add" type="button" aria-label="记录 250 mL">+250 <small>mL</small></button></header>
+                <div class="reading"><p class="amount"><span class="value">0.00</span><span class="unit">L</span></p><p class="goal">目标 2.00 L</p></div>
+                <div class="shape-stage" aria-hidden="true"></div>
+              </article>
+              <figcaption class="sr-only">小鲸鱼</figcaption>
+            </figure>
+            <figure>
+              <article class="card light" data-shape="sprout" aria-label="水培小番茄喝水卡">
+                <header><h2>喝水</h2><button class="add" type="button" aria-label="记录 250 mL">+250 <small>mL</small></button></header>
+                <div class="reading"><p class="amount"><span class="value">0.00</span><span class="unit">L</span></p><p class="goal">目标 2.00 L</p></div>
+                <div class="shape-stage" aria-hidden="true"></div>
+              </article>
+              <figcaption class="sr-only">水培小番茄</figcaption>
+            </figure>
+          </div>
+          <div id="quick-menu" class="quick-menu" role="menu" aria-labelledby="quick-menu-title" hidden>
+            <div class="quick-menu-header">
+              <h3 id="quick-menu-title">桌面卡片</h3>
+              <button type="button" id="quick-menu-close" class="quick-menu-close" aria-label="关闭菜单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg></button>
+            </div>
+            <div class="menu-size-row"><span>卡片尺寸</span><div class="card-size-options" role="group" aria-label="桌面卡片尺寸">
+              <button type="button" data-card-size="small" aria-pressed="true">小</button>
+              <button type="button" data-card-size="medium" aria-pressed="false">中</button>
+              <button type="button" data-card-size="large" aria-pressed="false">大</button>
+            </div></div>
+            <div class="menu-group">
+              <button type="button" role="menuitem" data-menu-action="add"><span>记一杯</span><span class="menu-detail" data-cup-label>250 mL</span></button>
+              <button type="button" role="menuitem" data-menu-action="undo" hidden><span>撤销上一杯</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 3 9l4 4M3 9h8a5 5 0 0 1 5 5"/></svg></button>
+              <button type="button" role="menuitem" data-menu-action="snooze"><span>稍后提醒</span><span class="menu-detail">10 分钟</span></button>
+            </div>
+            <div class="menu-group">
+              <button type="button" role="menuitem" data-menu-action="records"><span>喝水记录</span><span class="menu-detail">查看趋势</span></button>
+              <button type="button" role="menuitem" data-menu-action="settings"><span>喝水设置</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+              <button type="button" role="menuitem" data-menu-action="hide"><span>隐藏桌面卡片</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="record-actions" role="group" aria-label="管理今日喝水记录">
+          <button type="button" id="undo-last-cup" data-record-action="undo-confirm" disabled>撤销上一杯</button>
+          <button type="button" id="clear-today-records" data-record-action="clear-today" disabled>清空今日记录</button>
+        </div>
+        <button type="button" id="open-records" class="records-entry" aria-controls="records-panel" aria-expanded="false">
+          <svg class="records-entry-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15V9m6 6V4m6 11v-7"/></svg>
+          <span>喝水记录</span>
+          <svg class="records-entry-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+        </button>
+      </section>
+      <section id="settings-panel" class="settings-panel" role="dialog" aria-modal="false" aria-labelledby="settings-title">
+        <header class="settings-header">
+          <h2 id="settings-title">喝水设置</h2>
+          <div class="settings-header-actions">
+            <button type="button" id="settings-restore" title="恢复喝水设置，保留今日记录">恢复默认</button>
+            <button type="button" id="settings-close" class="icon-button" aria-label="关闭设置"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg></button>
+          </div>
+        </header>
+        <div class="settings-tabs" role="tablist" aria-label="设置分类">
+          <span class="tab-liquid" aria-hidden="true"></span>
+          <button type="button" role="tab" id="settings-tab-habit" data-settings-tab="habit" aria-selected="true" aria-controls="habit-panel">提醒与记录</button>
+          <button type="button" role="tab" id="settings-tab-widget" data-settings-tab="widget" aria-selected="false" aria-controls="widget-panel" tabindex="-1">小组件</button>
+          <span class="tab-ink" aria-hidden="true"><span>提醒与记录</span><span>小组件</span></span>
+        </div>
+        <div id="habit-panel" class="settings-tabpanel" data-settings-panel="habit" role="tabpanel" aria-labelledby="settings-tab-habit">
+          <div class="setting-row reminder-setting">
+            <div><h3 id="reminder-label">球球提醒</h3><p class="setting-description">通过球球气泡提醒喝水</p></div>
+            <button type="button" id="reminders-toggle" class="setting-switch" role="switch" aria-checked="false" aria-labelledby="reminder-label"><span></span></button>
+          </div>
+          <fieldset class="interval-setting"><legend>提醒间隔</legend>
+          <div class="setting-row select-row interval-select-row">
+            <label for="interval-select">提醒间隔</label>
+            <select id="interval-select" aria-controls="interval-custom-row"><option value="30">30 分钟</option><option value="60" selected>1 小时</option><option value="90">90 分钟</option><option value="120">2 小时</option><option value="custom">自定义…</option></select>
+          </div>
+          <div class="interval-options">
+            <button type="button" data-interval="30" aria-pressed="false">30 分钟</button>
+            <button type="button" data-interval="60" aria-pressed="true">1 小时</button>
+            <button type="button" data-interval="90" aria-pressed="false">90 分钟</button>
+            <button type="button" data-interval="120" aria-pressed="false">2 小时</button>
+            <button type="button" data-interval="custom" aria-pressed="false" aria-controls="interval-custom-row" aria-expanded="false">自定义</button>
+          </div>
+          <div class="custom-entry" id="interval-custom-row" hidden>
+            <label for="interval-custom">自定义间隔</label>
+            <div class="number-field"><input id="interval-custom" type="number" inputmode="numeric" min="1" max="1440" step="1" value="60" aria-describedby="interval-error"><span class="unit">分钟</span></div>
+            <p class="field-error" id="interval-error" role="alert" hidden></p>
+          </div></fieldset>
+          <div class="reminder-time"><span>提醒时段</span><span>08:00 – 22:00</span></div>
+          <div class="try-reminder-row"><button type="button" id="try-reminder">试一下提醒<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button></div>
+          <div class="settings-rule" role="separator"></div>
+          <div class="setting-row select-row"><label for="goal-select">每日目标</label><select id="goal-select" aria-controls="goal-custom-row"><option value="0">不设目标</option><option value="1000">1,000 mL</option><option value="1500">1,500 mL</option><option value="2000" selected>2,000 mL</option><option value="2500">2,500 mL</option><option value="custom">自定义…</option></select></div>
+          <div class="custom-entry custom-amount" id="goal-custom-row" hidden>
+            <label for="goal-custom">自定义目标</label>
+            <div class="number-field"><input id="goal-custom" type="number" inputmode="numeric" min="1" max="20000" step="1" value="2000" aria-describedby="goal-error"><span class="unit">mL</span></div>
+            <p class="field-error" id="goal-error" role="alert" hidden></p>
+          </div>
+          <div class="setting-row select-row"><label for="cup-select">一杯容量</label><select id="cup-select" aria-controls="cup-custom-row"><option value="150">150 mL</option><option value="250" selected>250 mL</option><option value="350">350 mL</option><option value="500">500 mL</option><option value="custom">自定义…</option></select></div>
+          <div class="custom-entry custom-amount" id="cup-custom-row" hidden>
+            <label for="cup-custom">自定义杯量</label>
+            <div class="number-field"><input id="cup-custom" type="number" inputmode="numeric" min="1" max="5000" step="1" value="250" aria-describedby="cup-error"><span class="unit">mL</span></div>
+            <p class="field-error" id="cup-error" role="alert" hidden></p>
+          </div>
+        </div>
+        <div id="widget-panel" class="settings-tabpanel" data-settings-panel="widget" role="tabpanel" aria-labelledby="settings-tab-widget" hidden>
+          <div class="setting-row widget-setting"><h3 id="widget-label">显示 App 桌面卡片</h3><button type="button" id="widget-toggle" class="setting-switch" role="switch" aria-checked="true" aria-labelledby="widget-label"><span></span></button></div>
+          <div class="setting-row card-size-setting"><h3 id="card-size-label">卡片尺寸</h3><div class="card-size-options" role="group" aria-labelledby="card-size-label">
+            <button type="button" data-card-size="small" aria-pressed="true">小</button>
+            <button type="button" data-card-size="medium" aria-pressed="false">中</button>
+            <button type="button" data-card-size="large" aria-pressed="false">大</button>
+          </div></div>
+          <fieldset class="style-setting"><legend>组件样式</legend><div class="style-options">
+            <button type="button" data-style="panel" aria-pressed="true"><span class="style-thumb"><svg viewBox="0 0 64 42" aria-hidden="true"><rect x="13" y="3" width="38" height="36" rx="9" fill="#eef8fe" stroke="#a8c6d8"/><path d="M14 23q9-4 18 0t18 0v8q0 7-8 7H22q-8 0-8-7Z" fill="#a2cde8"/></svg></span><span>整卡水面</span></button>
+            <button type="button" data-style="ball" aria-pressed="false"><span class="style-thumb"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M13 25C11 8 22 3 32 3s21 8 19 23c-1 10-11 14-20 14S14 35 13 25Z" fill="#eceae4" stroke="#c5c7c5"/><path d="M14 25q9-3 18 0t18 0c-1 10-11 14-20 14S15 35 14 25Z" fill="#91bddc"/><path d="m28 12 2 5m7-6 1 5" fill="none" stroke="#3f4850" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>球球</span></button>
+            <button type="button" data-style="drop" aria-pressed="false"><span class="style-thumb"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M32 2C29 10 19 18 19 26a13 13 0 0 0 26 0C45 18 35 10 32 2Z" fill="#d7f0fa" stroke="#92bfd5"/><path d="M20 26q6-2 12 0t12 0a12 12 0 0 1-24 0Z" fill="#88badc"/><path d="M26 18q-4 6-3 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span>水滴</span></button>
+            <button type="button" data-style="glass" aria-pressed="false"><span class="style-thumb"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M18 7q14-3 28 0l-3 26q0 6-6 6H27q-6 0-6-6Z" fill="#f7fbff" stroke="#a5c3d5"/><path d="M20 23q12-2 24 0l-1 10q0 5-6 5H27q-5 0-5-5Z" fill="#9dcae4"/><ellipse cx="32" cy="7" rx="14" ry="2.4" fill="none" stroke="#a5c3d5"/><path d="m24 13 2 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span><span>玻璃杯</span></button>
+            <button type="button" data-style="whale" aria-pressed="false"><span class="style-thumb"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M9 22C12 9 32 8 41 18l7 9q8-1 10-11 7 7 0 13 6 4 1 8-7-7-13-1C31 46 5 36 9 22Z" fill="#94c5d9" stroke="#79afc8"/><circle cx="17" cy="24" r="1.5" fill="#416679"/><path d="M23 12q-4-4-2-8m1 5q4-5 7-3" fill="none" stroke="#a4d9eb" stroke-width="2" stroke-linecap="round"/></svg></span><span>小鲸鱼</span></button>
+            <button type="button" data-style="sprout" aria-pressed="false"><span class="style-thumb"><svg viewBox="0 0 64 42" aria-hidden="true"><path d="M23 23q9-2 18 0l-1 13q0 3-4 3h-9q-3 0-3-3Z" fill="#c6dfd8" stroke="#a4c2bb"/><path d="M32 35V9m0 8-8-6m8 10 7-6" fill="none" stroke="#6b9981" stroke-width="1.4"/><path d="M31 16Q19 17 19 8q10 0 12 8m2-2q0-10 9-9 1 8-9 9" fill="#90b99a"/><circle cx="39" cy="19" r="4" fill="#e99e88"/><path d="m36 16 3 1 2-2" fill="none" stroke="#709779" stroke-width="1.2"/></svg></span><span>小番茄</span></button>
+          </div></fieldset>
+          <fieldset class="color-setting"><legend>水色</legend><div class="settings-colors">
+            <button type="button" data-settings-color="original" aria-pressed="true" title="原色" aria-label="原色"><span class="color-sample color-original"></span><span>原色</span></button>
+            <button type="button" data-settings-color="blue" aria-pressed="false" title="晴空蓝" aria-label="晴空蓝"><span class="color-sample color-blue"></span><span>蓝色</span></button>
+            <button type="button" data-settings-color="mint" aria-pressed="false" title="青薄荷" aria-label="青薄荷"><span class="color-sample color-mint"></span><span>青绿</span></button>
+            <button type="button" data-settings-color="violet" aria-pressed="false" title="雾紫" aria-label="雾紫"><span class="color-sample color-violet"></span><span>雾紫</span></button>
+            <button type="button" data-settings-color="peach" aria-pressed="false" title="蜜桃" aria-label="蜜桃"><span class="color-sample color-peach"></span><span>蜜桃</span></button>
+          </div></fieldset>
+          <section id="system-widget-info" class="system-widget-info" aria-label="系统小组件" hidden>
+            <div><h3>系统小组件<span>小号 · 中号</span></h3><p>右键桌面 → 编辑小组件，搜索「球球」。</p></div>
+          </section>
+        </div>
+      </section>
+    </div>
+    <section id="records-panel" class="records-panel" aria-labelledby="records-title" hidden>
+      <header class="records-header">
+        <div class="records-heading">
+          <button type="button" id="records-back" class="records-back" aria-label="返回喝水设置"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+          <div><h2 id="records-title">喝水记录</h2><p class="records-demo-label">每天 00:00 开始新一天，历史记录保留</p></div>
+        </div>
+        <div class="records-controls">
+          <div class="records-range" role="group" aria-label="统计范围">
+            <button type="button" data-records-range="7" aria-pressed="true">近 7 天</button>
+            <button type="button" data-records-range="30" aria-pressed="false">近 30 天</button>
+          </div>
+          <div class="records-chart-modes" role="group" aria-label="趋势图类型">
+            <button type="button" data-records-type="bar" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15V9m6 6V4m6 11V7"/></svg><span>柱状图</span></button>
+            <button type="button" data-records-type="line" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 14 5-6 4 3 5-7"/><circle cx="3" cy="14" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="17" cy="4" r="1"/></svg><span>折线图</span></button>
+          </div>
+        </div>
+      </header>
+      <div class="records-period-row">
+        <div class="records-section-heading"><h3 id="records-trend-title">饮水趋势</h3><p id="records-period"></p></div>
+        <div class="records-legend"><span class="bar-legend">饮水量（mL）</span><span class="goal-legend">当日目标</span></div>
+      </div>
+      <div class="records-chart" role="group" aria-label="每日饮水量趋势">
+        <div id="records-y-axis" class="records-y-axis" aria-hidden="true"></div>
+        <div class="records-plot">
+          <svg id="records-grid" class="records-grid" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="records-bars" class="records-bars" role="group" aria-label="选择日期查看明细"></div>
+          <span id="records-active-value" class="active-value" aria-hidden="true"></span>
+        </div>
+        <div id="records-x-axis" class="records-x-axis" role="group" aria-label="日期标签"></div>
+      </div>
+      <section class="record-details" aria-labelledby="records-details-title">
+        <header class="record-details-header">
+          <div class="records-section-heading"><h3 id="records-details-title">单日明细</h3><p id="records-day-title"></p></div>
+        </header>
+        <div class="record-summary-shell">
+          <dl class="record-day-summary" aria-label="选中日期饮水汇总">
+            <div class="record-summary-item"><dt>当日总量</dt><dd class="record-day-total"><strong id="records-day-amount"></strong><span>mL</span></dd></div>
+            <div class="record-summary-item record-summary-goal"><dt>当日目标</dt><dd><div class="record-goal-value-row"><span id="records-day-goal"></span><button type="button" id="records-goal-achieved" class="records-goal-achieved" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3.5 3.5L13 5"/></svg>已达目标</button></div><p id="records-day-status"></p></dd></div>
+            <div class="record-summary-item"><dt>饮水记录</dt><dd id="records-entry-count"></dd></div>
+          </dl>
+          <div id="records-celebration" class="records-celebration" aria-hidden="true"></div>
+        </div>
+        <div id="records-list-heading" class="record-list-heading"><span>时间</span><span>饮水量</span></div>
+        <div class="record-list-body" role="region" aria-label="当天饮水明细" tabindex="0">
+          <ol id="records-entry-list"></ol>
+          <p id="records-empty" hidden>当天暂无记录</p>
+        </div>
+      </section>
+      <p id="records-celebration-announcement" class="sr-only" role="status" aria-live="polite"></p>
+      <p class="records-note">按电脑本地时间统计</p>
+    </section>
+    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+    <div id="settings-toast" class="settings-toast" role="status" hidden></div>
+  </main>
+</body>
+</html>

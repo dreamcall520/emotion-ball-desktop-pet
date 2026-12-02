@@ -1,0 +1,178 @@
+[
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 224,
+    "cup": 250,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 224,
+    "cup": 5000,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 192,
+    "cup": 250,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "standard",
+    "width": 192,
+    "cup": 5000,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 250,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 5000,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 250,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "light",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 5000,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 224,
+    "cup": 250,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 224,
+    "cup": 5000,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 192,
+    "cup": 250,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "standard",
+    "width": 192,
+    "cup": 5000,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 250,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": true
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 224,
+    "cup": 5000,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 250,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  },
+  {
+    "appearance": "dark",
+    "mode": "accessible",
+    "width": 192,
+    "cup": 5000,
+    "textLines": [
+      1,
+      1
+    ],
+    "sameRow": false
+  }
+]

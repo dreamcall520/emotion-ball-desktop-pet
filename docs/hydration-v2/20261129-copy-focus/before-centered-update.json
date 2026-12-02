@@ -1,0 +1,38 @@
+{
+  "ledgerSha256": "8b13481780a6fdf6e86f63fa2a536681dcdfa98a24f250e14971d708320ff956",
+  "entryCount": 37,
+  "preferences": {
+    "cup": 250,
+    "goal": 20000,
+    "interval": 60,
+    "reminders": false,
+    "card": true,
+    "cardSize": "small",
+    "style": "panel",
+    "colors": {
+      "panel": "original",
+      "ball": "original",
+      "drop": "original",
+      "glass": "original",
+      "whale": "original",
+      "sprout": "original"
+    }
+  },
+  "windows": [
+    {
+      "title": "球球桌宠",
+      "x": 1408,
+      "y": 833
+    },
+    {
+      "title": "球球喝水小组件",
+      "x": 63,
+      "y": -729
+    },
+    {
+      "title": "球球 · 设置中心",
+      "x": 208,
+      "y": 91
+    }
+  ]
+}

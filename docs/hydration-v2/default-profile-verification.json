@@ -1,0 +1,18 @@
+{
+  "pid": 81150,
+  "explicitUserDataSwitch": false,
+  "expectedProfile": "/Users/owen/Library/Application Support/球球喝水开发版",
+  "observedProfile": true,
+  "sampleHandles": [
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/data_0",
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/data_1",
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/data_2",
+    "/Users/owen/Library/Application Support/球球喝水开发版/GPUCache/data_3",
+    "/Users/owen/Library/Application Support/球球喝水开发版/DawnWebGPUCache/data_0"
+  ],
+  "normalPetWindowReady": true,
+  "settingsFrameReady": true,
+  "desktopWidgetReady": true,
+  "hydrationFileExists": true,
+  "noDemoEntriesInDefaultProfile": true
+}

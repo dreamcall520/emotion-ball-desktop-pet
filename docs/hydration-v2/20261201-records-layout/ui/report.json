@@ -1,0 +1,6206 @@
+{
+  "passed": true,
+  "contract": "first-visible-today-achievement",
+  "sourceRoot": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2",
+  "hiddenWindow": true,
+  "syntheticStateOnly": true,
+  "menuRequestDelays": [
+    {
+      "load": 1,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130386875,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130386976,
+      "actualDelayMs": 101,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130386896
+      }
+    },
+    {
+      "load": 2,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130388776,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130388876,
+      "actualDelayMs": 100,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130388788
+      }
+    },
+    {
+      "load": 3,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130394655,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130394755,
+      "actualDelayMs": 100,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130394666
+      }
+    },
+    {
+      "load": 4,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130397184,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130397284,
+      "actualDelayMs": 100,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130397194
+      }
+    },
+    {
+      "load": 5,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130397984,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130398083,
+      "actualDelayMs": 99,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130397992
+      }
+    },
+    {
+      "load": 6,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130400389,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130400489,
+      "actualDelayMs": 100,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130400402
+      }
+    },
+    {
+      "load": 7,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130401084,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130401185,
+      "actualDelayMs": 101,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130401097
+      }
+    },
+    {
+      "load": 8,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130401699,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130401800,
+      "actualDelayMs": 101,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130401708
+      }
+    },
+    {
+      "load": 9,
+      "url": "file:///Users/owen/Documents/%E4%B8%AA%E4%BA%BA%E5%88%9B%E4%BD%9C/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/hydration-ui/menu.js",
+      "requestedAt": 1796130402184,
+      "requestedDelayMs": 100,
+      "releasedAt": 1796130402285,
+      "actualDelayMs": 101,
+      "bodyCardSizeBeforeRelease": {
+        "value": "small",
+        "stateDay": "2026-12-01",
+        "at": 1796130402195
+      }
+    }
+  ],
+  "documentVisibility": [
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    },
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    },
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    },
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    },
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    },
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    },
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    },
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    },
+    {
+      "hidden": false,
+      "visibilityState": "visible",
+      "overriddenForHiddenTestWindow": false
+    }
+  ],
+  "layouts": [
+    {
+      "hostWidth": 840,
+      "appearance": "light",
+      "range": 7,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 503.1328125,
+            "right": 558.1328125,
+            "top": 522.125,
+            "width": 55,
+            "x": 503.1328125,
+            "y": 522.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 560.1328125,
+            "right": 620,
+            "top": 522.125,
+            "width": 59.8671875,
+            "x": 560.1328125,
+            "y": 522.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 634,
+            "right": 704,
+            "top": 522.125,
+            "width": 70,
+            "x": 634,
+            "y": 522.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 706,
+            "right": 776,
+            "top": 522.125,
+            "width": 70,
+            "x": 706,
+            "y": 522.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 612,
+        "height": 17.25,
+        "left": 615.890625,
+        "right": 779,
+        "top": 594.75,
+        "width": 163.109375,
+        "x": 615.890625,
+        "y": 594.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1277,
+        "height": 782.25,
+        "left": 0,
+        "right": 800,
+        "top": 494.75,
+        "width": 800,
+        "x": 0,
+        "y": 494.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 613.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 204.2265625,
+        "top": 596,
+        "width": 110.2265625,
+        "x": 94,
+        "y": 596
+      },
+      "periodRow": {
+        "bottom": 613.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 779,
+        "top": 576.5,
+        "width": 758,
+        "x": 21,
+        "y": 576.5
+      },
+      "summary": {
+        "bottom": 1012.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 779,
+        "top": 914,
+        "width": 758,
+        "x": 21,
+        "y": 914
+      },
+      "trend": {
+        "bottom": 611.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 593.5,
+        "width": 57,
+        "x": 21,
+        "y": 593.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 977.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 950.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 950.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 295.6640625,
+            "right": 371.0390625,
+            "top": 950.25,
+            "width": 75.375,
+            "x": 295.6640625,
+            "y": 950.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 626.5703125,
+            "right": 763.9921875,
+            "top": 950.25,
+            "width": 137.421875,
+            "x": 626.5703125,
+            "y": 950.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 800
+    },
+    {
+      "hostWidth": 840,
+      "appearance": "light",
+      "range": 7,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 503.1328125,
+            "right": 558.1328125,
+            "top": 522.125,
+            "width": 55,
+            "x": 503.1328125,
+            "y": 522.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 560.1328125,
+            "right": 620,
+            "top": 522.125,
+            "width": 59.8671875,
+            "x": 560.1328125,
+            "y": 522.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 634,
+            "right": 704,
+            "top": 522.125,
+            "width": 70,
+            "x": 634,
+            "y": 522.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 706,
+            "right": 776,
+            "top": 522.125,
+            "width": 70,
+            "x": 706,
+            "y": 522.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 612,
+        "height": 17.25,
+        "left": 608.890625,
+        "right": 779,
+        "top": 594.75,
+        "width": 170.109375,
+        "x": 608.890625,
+        "y": 594.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1277,
+        "height": 782.25,
+        "left": 0,
+        "right": 800,
+        "top": 494.75,
+        "width": 800,
+        "x": 0,
+        "y": 494.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 613.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 204.2265625,
+        "top": 596,
+        "width": 110.2265625,
+        "x": 94,
+        "y": 596
+      },
+      "periodRow": {
+        "bottom": 613.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 779,
+        "top": 576.5,
+        "width": 758,
+        "x": 21,
+        "y": 576.5
+      },
+      "summary": {
+        "bottom": 1012.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 779,
+        "top": 914,
+        "width": 758,
+        "x": 21,
+        "y": 914
+      },
+      "trend": {
+        "bottom": 611.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 593.5,
+        "width": 57,
+        "x": 21,
+        "y": 593.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 977.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 950.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 950.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 295.6640625,
+            "right": 371.0390625,
+            "top": 950.25,
+            "width": 75.375,
+            "x": 295.6640625,
+            "y": 950.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 626.5703125,
+            "right": 763.9921875,
+            "top": 950.25,
+            "width": 137.421875,
+            "x": 626.5703125,
+            "y": 950.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 800
+    },
+    {
+      "hostWidth": 840,
+      "appearance": "light",
+      "range": 30,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 503.0625,
+            "right": 558.0625,
+            "top": 522.125,
+            "width": 55,
+            "x": 503.0625,
+            "y": 522.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 560.0625,
+            "right": 620,
+            "top": 522.125,
+            "width": 59.9375,
+            "x": 560.0625,
+            "y": 522.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 634,
+            "right": 704,
+            "top": 522.125,
+            "width": 70,
+            "x": 634,
+            "y": 522.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 706,
+            "right": 776,
+            "top": 522.125,
+            "width": 70,
+            "x": 706,
+            "y": 522.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 612,
+        "height": 17.25,
+        "left": 615.890625,
+        "right": 779,
+        "top": 594.75,
+        "width": 163.109375,
+        "x": 615.890625,
+        "y": 594.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1277,
+        "height": 782.25,
+        "left": 0,
+        "right": 800,
+        "top": 494.75,
+        "width": 800,
+        "x": 0,
+        "y": 494.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 613.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 196.9453125,
+        "top": 596,
+        "width": 102.9453125,
+        "x": 94,
+        "y": 596
+      },
+      "periodRow": {
+        "bottom": 613.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 779,
+        "top": 576.5,
+        "width": 758,
+        "x": 21,
+        "y": 576.5
+      },
+      "summary": {
+        "bottom": 1012.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 779,
+        "top": 914,
+        "width": 758,
+        "x": 21,
+        "y": 914
+      },
+      "trend": {
+        "bottom": 611.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 593.5,
+        "width": 57,
+        "x": 21,
+        "y": 593.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 977.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 950.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 950.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 295.6640625,
+            "right": 371.0390625,
+            "top": 950.25,
+            "width": 75.375,
+            "x": 295.6640625,
+            "y": 950.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 626.5703125,
+            "right": 763.9921875,
+            "top": 950.25,
+            "width": 137.421875,
+            "x": 626.5703125,
+            "y": 950.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 800
+    },
+    {
+      "hostWidth": 840,
+      "appearance": "light",
+      "range": 30,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 503.0625,
+            "right": 558.0625,
+            "top": 522.125,
+            "width": 55,
+            "x": 503.0625,
+            "y": 522.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 560.0625,
+            "right": 620,
+            "top": 522.125,
+            "width": 59.9375,
+            "x": 560.0625,
+            "y": 522.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 634,
+            "right": 704,
+            "top": 522.125,
+            "width": 70,
+            "x": 634,
+            "y": 522.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 706,
+            "right": 776,
+            "top": 522.125,
+            "width": 70,
+            "x": 706,
+            "y": 522.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 612,
+        "height": 17.25,
+        "left": 608.890625,
+        "right": 779,
+        "top": 594.75,
+        "width": 170.109375,
+        "x": 608.890625,
+        "y": 594.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1277,
+        "height": 782.25,
+        "left": 0,
+        "right": 800,
+        "top": 494.75,
+        "width": 800,
+        "x": 0,
+        "y": 494.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 613.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 196.9453125,
+        "top": 596,
+        "width": 102.9453125,
+        "x": 94,
+        "y": 596
+      },
+      "periodRow": {
+        "bottom": 613.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 779,
+        "top": 576.5,
+        "width": 758,
+        "x": 21,
+        "y": 576.5
+      },
+      "summary": {
+        "bottom": 1012.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 779,
+        "top": 914,
+        "width": 758,
+        "x": 21,
+        "y": 914
+      },
+      "trend": {
+        "bottom": 611.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 593.5,
+        "width": 57,
+        "x": 21,
+        "y": 593.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 977.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 950.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 950.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 295.6640625,
+            "right": 371.0390625,
+            "top": 950.25,
+            "width": 75.375,
+            "x": 295.6640625,
+            "y": 950.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 626.5703125,
+            "right": 763.9921875,
+            "top": 950.25,
+            "width": 137.421875,
+            "x": 626.5703125,
+            "y": 950.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 800
+    },
+    {
+      "hostWidth": 840,
+      "appearance": "dark",
+      "range": 7,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 503.1328125,
+            "right": 558.1328125,
+            "top": 522.125,
+            "width": 55,
+            "x": 503.1328125,
+            "y": 522.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 560.1328125,
+            "right": 620,
+            "top": 522.125,
+            "width": 59.8671875,
+            "x": 560.1328125,
+            "y": 522.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 634,
+            "right": 704,
+            "top": 522.125,
+            "width": 70,
+            "x": 634,
+            "y": 522.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 706,
+            "right": 776,
+            "top": 522.125,
+            "width": 70,
+            "x": 706,
+            "y": 522.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 612,
+        "height": 17.25,
+        "left": 615.890625,
+        "right": 779,
+        "top": 594.75,
+        "width": 163.109375,
+        "x": 615.890625,
+        "y": 594.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1277,
+        "height": 782.25,
+        "left": 0,
+        "right": 800,
+        "top": 494.75,
+        "width": 800,
+        "x": 0,
+        "y": 494.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 613.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 204.2265625,
+        "top": 596,
+        "width": 110.2265625,
+        "x": 94,
+        "y": 596
+      },
+      "periodRow": {
+        "bottom": 613.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 779,
+        "top": 576.5,
+        "width": 758,
+        "x": 21,
+        "y": 576.5
+      },
+      "summary": {
+        "bottom": 1012.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 779,
+        "top": 914,
+        "width": 758,
+        "x": 21,
+        "y": 914
+      },
+      "trend": {
+        "bottom": 611.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 593.5,
+        "width": 57,
+        "x": 21,
+        "y": 593.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 977.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 950.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 950.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 295.6640625,
+            "right": 371.0390625,
+            "top": 950.25,
+            "width": 75.375,
+            "x": 295.6640625,
+            "y": 950.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 626.5703125,
+            "right": 763.9921875,
+            "top": 950.25,
+            "width": 137.421875,
+            "x": 626.5703125,
+            "y": 950.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 800
+    },
+    {
+      "hostWidth": 840,
+      "appearance": "dark",
+      "range": 7,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 503.1328125,
+            "right": 558.1328125,
+            "top": 522.125,
+            "width": 55,
+            "x": 503.1328125,
+            "y": 522.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 560.1328125,
+            "right": 620,
+            "top": 522.125,
+            "width": 59.8671875,
+            "x": 560.1328125,
+            "y": 522.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 634,
+            "right": 704,
+            "top": 522.125,
+            "width": 70,
+            "x": 634,
+            "y": 522.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 706,
+            "right": 776,
+            "top": 522.125,
+            "width": 70,
+            "x": 706,
+            "y": 522.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 612,
+        "height": 17.25,
+        "left": 608.890625,
+        "right": 779,
+        "top": 594.75,
+        "width": 170.109375,
+        "x": 608.890625,
+        "y": 594.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1277,
+        "height": 782.25,
+        "left": 0,
+        "right": 800,
+        "top": 494.75,
+        "width": 800,
+        "x": 0,
+        "y": 494.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 613.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 204.2265625,
+        "top": 596,
+        "width": 110.2265625,
+        "x": 94,
+        "y": 596
+      },
+      "periodRow": {
+        "bottom": 613.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 779,
+        "top": 576.5,
+        "width": 758,
+        "x": 21,
+        "y": 576.5
+      },
+      "summary": {
+        "bottom": 1012.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 779,
+        "top": 914,
+        "width": 758,
+        "x": 21,
+        "y": 914
+      },
+      "trend": {
+        "bottom": 611.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 593.5,
+        "width": 57,
+        "x": 21,
+        "y": 593.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 977.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 950.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 950.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 295.6640625,
+            "right": 371.0390625,
+            "top": 950.25,
+            "width": 75.375,
+            "x": 295.6640625,
+            "y": 950.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 626.5703125,
+            "right": 763.9921875,
+            "top": 950.25,
+            "width": 137.421875,
+            "x": 626.5703125,
+            "y": 950.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 800
+    },
+    {
+      "hostWidth": 840,
+      "appearance": "dark",
+      "range": 30,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 503.0625,
+            "right": 558.0625,
+            "top": 522.125,
+            "width": 55,
+            "x": 503.0625,
+            "y": 522.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 560.0625,
+            "right": 620,
+            "top": 522.125,
+            "width": 59.9375,
+            "x": 560.0625,
+            "y": 522.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 634,
+            "right": 704,
+            "top": 522.125,
+            "width": 70,
+            "x": 634,
+            "y": 522.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 706,
+            "right": 776,
+            "top": 522.125,
+            "width": 70,
+            "x": 706,
+            "y": 522.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 612,
+        "height": 17.25,
+        "left": 615.890625,
+        "right": 779,
+        "top": 594.75,
+        "width": 163.109375,
+        "x": 615.890625,
+        "y": 594.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1277,
+        "height": 782.25,
+        "left": 0,
+        "right": 800,
+        "top": 494.75,
+        "width": 800,
+        "x": 0,
+        "y": 494.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 613.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 196.9453125,
+        "top": 596,
+        "width": 102.9453125,
+        "x": 94,
+        "y": 596
+      },
+      "periodRow": {
+        "bottom": 613.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 779,
+        "top": 576.5,
+        "width": 758,
+        "x": 21,
+        "y": 576.5
+      },
+      "summary": {
+        "bottom": 1012.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 779,
+        "top": 914,
+        "width": 758,
+        "x": 21,
+        "y": 914
+      },
+      "trend": {
+        "bottom": 611.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 593.5,
+        "width": 57,
+        "x": 21,
+        "y": 593.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 977.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 950.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 950.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 295.6640625,
+            "right": 371.0390625,
+            "top": 950.25,
+            "width": 75.375,
+            "x": 295.6640625,
+            "y": 950.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 626.5703125,
+            "right": 763.9921875,
+            "top": 950.25,
+            "width": 137.421875,
+            "x": 626.5703125,
+            "y": 950.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 800
+    },
+    {
+      "hostWidth": 840,
+      "appearance": "dark",
+      "range": 30,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 503.0625,
+            "right": 558.0625,
+            "top": 522.125,
+            "width": 55,
+            "x": 503.0625,
+            "y": 522.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 560.0625,
+            "right": 620,
+            "top": 522.125,
+            "width": 59.9375,
+            "x": 560.0625,
+            "y": 522.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 634,
+            "right": 704,
+            "top": 522.125,
+            "width": 70,
+            "x": 634,
+            "y": 522.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 550.125,
+            "height": 28,
+            "left": 706,
+            "right": 776,
+            "top": 522.125,
+            "width": 70,
+            "x": 706,
+            "y": 522.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 612,
+        "height": 17.25,
+        "left": 608.890625,
+        "right": 779,
+        "top": 594.75,
+        "width": 170.109375,
+        "x": 608.890625,
+        "y": 594.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1277,
+        "height": 782.25,
+        "left": 0,
+        "right": 800,
+        "top": 494.75,
+        "width": 800,
+        "x": 0,
+        "y": 494.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 613.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 196.9453125,
+        "top": 596,
+        "width": 102.9453125,
+        "x": 94,
+        "y": 596
+      },
+      "periodRow": {
+        "bottom": 613.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 779,
+        "top": 576.5,
+        "width": 758,
+        "x": 21,
+        "y": 576.5
+      },
+      "summary": {
+        "bottom": 1012.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 779,
+        "top": 914,
+        "width": 758,
+        "x": 21,
+        "y": 914
+      },
+      "trend": {
+        "bottom": 611.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 593.5,
+        "width": 57,
+        "x": 21,
+        "y": 593.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 977.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 950.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 950.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 295.6640625,
+            "right": 371.0390625,
+            "top": 950.25,
+            "width": 75.375,
+            "x": 295.6640625,
+            "y": 950.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 978.25,
+            "height": 28,
+            "left": 626.5703125,
+            "right": 763.9921875,
+            "top": 950.25,
+            "width": 137.421875,
+            "x": 626.5703125,
+            "y": 950.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 800
+    },
+    {
+      "hostWidth": 640,
+      "appearance": "light",
+      "range": 7,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 303.1328125,
+            "right": 358.1328125,
+            "top": 843.125,
+            "width": 55,
+            "x": 303.1328125,
+            "y": 843.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 360.1328125,
+            "right": 420,
+            "top": 843.125,
+            "width": 59.8671875,
+            "x": 360.1328125,
+            "y": 843.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 434,
+            "right": 504,
+            "top": 843.125,
+            "width": 70,
+            "x": 434,
+            "y": 843.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 506,
+            "right": 576,
+            "top": 843.125,
+            "width": 70,
+            "x": 506,
+            "y": 843.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 933,
+        "height": 17.25,
+        "left": 415.890625,
+        "right": 579,
+        "top": 915.75,
+        "width": 163.109375,
+        "x": 415.890625,
+        "y": 915.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1598,
+        "height": 782.25,
+        "left": 0,
+        "right": 600,
+        "top": 815.75,
+        "width": 600,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 934.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 204.2265625,
+        "top": 917,
+        "width": 110.2265625,
+        "x": 94,
+        "y": 917
+      },
+      "periodRow": {
+        "bottom": 934.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 579,
+        "top": 897.5,
+        "width": 558,
+        "x": 21,
+        "y": 897.5
+      },
+      "summary": {
+        "bottom": 1333.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 579,
+        "top": 1235,
+        "width": 558,
+        "x": 21,
+        "y": 1235
+      },
+      "trend": {
+        "bottom": 932.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 914.5,
+        "width": 57,
+        "x": 21,
+        "y": 914.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1298.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 1271.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 1271.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 229,
+            "right": 304.375,
+            "top": 1271.25,
+            "width": 75.375,
+            "x": 229,
+            "y": 1271.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 469,
+            "right": 564,
+            "top": 1271.25,
+            "width": 95,
+            "x": 469,
+            "y": 1271.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 600
+    },
+    {
+      "hostWidth": 640,
+      "appearance": "light",
+      "range": 7,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 303.1328125,
+            "right": 358.1328125,
+            "top": 843.125,
+            "width": 55,
+            "x": 303.1328125,
+            "y": 843.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 360.1328125,
+            "right": 420,
+            "top": 843.125,
+            "width": 59.8671875,
+            "x": 360.1328125,
+            "y": 843.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 434,
+            "right": 504,
+            "top": 843.125,
+            "width": 70,
+            "x": 434,
+            "y": 843.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 506,
+            "right": 576,
+            "top": 843.125,
+            "width": 70,
+            "x": 506,
+            "y": 843.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 933,
+        "height": 17.25,
+        "left": 408.890625,
+        "right": 579,
+        "top": 915.75,
+        "width": 170.109375,
+        "x": 408.890625,
+        "y": 915.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1598,
+        "height": 782.25,
+        "left": 0,
+        "right": 600,
+        "top": 815.75,
+        "width": 600,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 934.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 204.2265625,
+        "top": 917,
+        "width": 110.2265625,
+        "x": 94,
+        "y": 917
+      },
+      "periodRow": {
+        "bottom": 934.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 579,
+        "top": 897.5,
+        "width": 558,
+        "x": 21,
+        "y": 897.5
+      },
+      "summary": {
+        "bottom": 1333.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 579,
+        "top": 1235,
+        "width": 558,
+        "x": 21,
+        "y": 1235
+      },
+      "trend": {
+        "bottom": 932.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 914.5,
+        "width": 57,
+        "x": 21,
+        "y": 914.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1298.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 1271.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 1271.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 229,
+            "right": 304.375,
+            "top": 1271.25,
+            "width": 75.375,
+            "x": 229,
+            "y": 1271.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 469,
+            "right": 564,
+            "top": 1271.25,
+            "width": 95,
+            "x": 469,
+            "y": 1271.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 600
+    },
+    {
+      "hostWidth": 640,
+      "appearance": "light",
+      "range": 30,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 303.0625,
+            "right": 358.0625,
+            "top": 843.125,
+            "width": 55,
+            "x": 303.0625,
+            "y": 843.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 360.0625,
+            "right": 420,
+            "top": 843.125,
+            "width": 59.9375,
+            "x": 360.0625,
+            "y": 843.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 434,
+            "right": 504,
+            "top": 843.125,
+            "width": 70,
+            "x": 434,
+            "y": 843.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 506,
+            "right": 576,
+            "top": 843.125,
+            "width": 70,
+            "x": 506,
+            "y": 843.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 933,
+        "height": 17.25,
+        "left": 415.890625,
+        "right": 579,
+        "top": 915.75,
+        "width": 163.109375,
+        "x": 415.890625,
+        "y": 915.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1598,
+        "height": 782.25,
+        "left": 0,
+        "right": 600,
+        "top": 815.75,
+        "width": 600,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 934.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 196.9453125,
+        "top": 917,
+        "width": 102.9453125,
+        "x": 94,
+        "y": 917
+      },
+      "periodRow": {
+        "bottom": 934.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 579,
+        "top": 897.5,
+        "width": 558,
+        "x": 21,
+        "y": 897.5
+      },
+      "summary": {
+        "bottom": 1333.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 579,
+        "top": 1235,
+        "width": 558,
+        "x": 21,
+        "y": 1235
+      },
+      "trend": {
+        "bottom": 932.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 914.5,
+        "width": 57,
+        "x": 21,
+        "y": 914.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1298.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 1271.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 1271.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 229,
+            "right": 304.375,
+            "top": 1271.25,
+            "width": 75.375,
+            "x": 229,
+            "y": 1271.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 469,
+            "right": 564,
+            "top": 1271.25,
+            "width": 95,
+            "x": 469,
+            "y": 1271.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 600
+    },
+    {
+      "hostWidth": 640,
+      "appearance": "light",
+      "range": 30,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 303.0625,
+            "right": 358.0625,
+            "top": 843.125,
+            "width": 55,
+            "x": 303.0625,
+            "y": 843.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 360.0625,
+            "right": 420,
+            "top": 843.125,
+            "width": 59.9375,
+            "x": 360.0625,
+            "y": 843.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 434,
+            "right": 504,
+            "top": 843.125,
+            "width": 70,
+            "x": 434,
+            "y": 843.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 506,
+            "right": 576,
+            "top": 843.125,
+            "width": 70,
+            "x": 506,
+            "y": 843.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 933,
+        "height": 17.25,
+        "left": 408.890625,
+        "right": 579,
+        "top": 915.75,
+        "width": 170.109375,
+        "x": 408.890625,
+        "y": 915.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1598,
+        "height": 782.25,
+        "left": 0,
+        "right": 600,
+        "top": 815.75,
+        "width": 600,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 934.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 196.9453125,
+        "top": 917,
+        "width": 102.9453125,
+        "x": 94,
+        "y": 917
+      },
+      "periodRow": {
+        "bottom": 934.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 579,
+        "top": 897.5,
+        "width": 558,
+        "x": 21,
+        "y": 897.5
+      },
+      "summary": {
+        "bottom": 1333.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 579,
+        "top": 1235,
+        "width": 558,
+        "x": 21,
+        "y": 1235
+      },
+      "trend": {
+        "bottom": 932.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 914.5,
+        "width": 57,
+        "x": 21,
+        "y": 914.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1298.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 1271.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 1271.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 229,
+            "right": 304.375,
+            "top": 1271.25,
+            "width": 75.375,
+            "x": 229,
+            "y": 1271.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 469,
+            "right": 564,
+            "top": 1271.25,
+            "width": 95,
+            "x": 469,
+            "y": 1271.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 600
+    },
+    {
+      "hostWidth": 640,
+      "appearance": "dark",
+      "range": 7,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 303.1328125,
+            "right": 358.1328125,
+            "top": 843.125,
+            "width": 55,
+            "x": 303.1328125,
+            "y": 843.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 360.1328125,
+            "right": 420,
+            "top": 843.125,
+            "width": 59.8671875,
+            "x": 360.1328125,
+            "y": 843.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 434,
+            "right": 504,
+            "top": 843.125,
+            "width": 70,
+            "x": 434,
+            "y": 843.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 506,
+            "right": 576,
+            "top": 843.125,
+            "width": 70,
+            "x": 506,
+            "y": 843.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 933,
+        "height": 17.25,
+        "left": 415.890625,
+        "right": 579,
+        "top": 915.75,
+        "width": 163.109375,
+        "x": 415.890625,
+        "y": 915.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1598,
+        "height": 782.25,
+        "left": 0,
+        "right": 600,
+        "top": 815.75,
+        "width": 600,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 934.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 204.2265625,
+        "top": 917,
+        "width": 110.2265625,
+        "x": 94,
+        "y": 917
+      },
+      "periodRow": {
+        "bottom": 934.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 579,
+        "top": 897.5,
+        "width": 558,
+        "x": 21,
+        "y": 897.5
+      },
+      "summary": {
+        "bottom": 1333.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 579,
+        "top": 1235,
+        "width": 558,
+        "x": 21,
+        "y": 1235
+      },
+      "trend": {
+        "bottom": 932.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 914.5,
+        "width": 57,
+        "x": 21,
+        "y": 914.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1298.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 1271.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 1271.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 229,
+            "right": 304.375,
+            "top": 1271.25,
+            "width": 75.375,
+            "x": 229,
+            "y": 1271.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 469,
+            "right": 564,
+            "top": 1271.25,
+            "width": 95,
+            "x": 469,
+            "y": 1271.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 600
+    },
+    {
+      "hostWidth": 640,
+      "appearance": "dark",
+      "range": 7,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 303.1328125,
+            "right": 358.1328125,
+            "top": 843.125,
+            "width": 55,
+            "x": 303.1328125,
+            "y": 843.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 360.1328125,
+            "right": 420,
+            "top": 843.125,
+            "width": 59.8671875,
+            "x": 360.1328125,
+            "y": 843.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 434,
+            "right": 504,
+            "top": 843.125,
+            "width": 70,
+            "x": 434,
+            "y": 843.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 506,
+            "right": 576,
+            "top": 843.125,
+            "width": 70,
+            "x": 506,
+            "y": 843.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 933,
+        "height": 17.25,
+        "left": 408.890625,
+        "right": 579,
+        "top": 915.75,
+        "width": 170.109375,
+        "x": 408.890625,
+        "y": 915.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1598,
+        "height": 782.25,
+        "left": 0,
+        "right": 600,
+        "top": 815.75,
+        "width": 600,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 934.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 204.2265625,
+        "top": 917,
+        "width": 110.2265625,
+        "x": 94,
+        "y": 917
+      },
+      "periodRow": {
+        "bottom": 934.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 579,
+        "top": 897.5,
+        "width": 558,
+        "x": 21,
+        "y": 897.5
+      },
+      "summary": {
+        "bottom": 1333.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 579,
+        "top": 1235,
+        "width": 558,
+        "x": 21,
+        "y": 1235
+      },
+      "trend": {
+        "bottom": 932.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 914.5,
+        "width": 57,
+        "x": 21,
+        "y": 914.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1298.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 1271.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 1271.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 229,
+            "right": 304.375,
+            "top": 1271.25,
+            "width": 75.375,
+            "x": 229,
+            "y": 1271.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 469,
+            "right": 564,
+            "top": 1271.25,
+            "width": 95,
+            "x": 469,
+            "y": 1271.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 600
+    },
+    {
+      "hostWidth": 640,
+      "appearance": "dark",
+      "range": 30,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 303.0625,
+            "right": 358.0625,
+            "top": 843.125,
+            "width": 55,
+            "x": 303.0625,
+            "y": 843.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 360.0625,
+            "right": 420,
+            "top": 843.125,
+            "width": 59.9375,
+            "x": 360.0625,
+            "y": 843.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 434,
+            "right": 504,
+            "top": 843.125,
+            "width": 70,
+            "x": 434,
+            "y": 843.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 506,
+            "right": 576,
+            "top": 843.125,
+            "width": 70,
+            "x": 506,
+            "y": 843.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 933,
+        "height": 17.25,
+        "left": 415.890625,
+        "right": 579,
+        "top": 915.75,
+        "width": 163.109375,
+        "x": 415.890625,
+        "y": 915.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1598,
+        "height": 782.25,
+        "left": 0,
+        "right": 600,
+        "top": 815.75,
+        "width": 600,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 934.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 196.9453125,
+        "top": 917,
+        "width": 102.9453125,
+        "x": 94,
+        "y": 917
+      },
+      "periodRow": {
+        "bottom": 934.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 579,
+        "top": 897.5,
+        "width": 558,
+        "x": 21,
+        "y": 897.5
+      },
+      "summary": {
+        "bottom": 1333.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 579,
+        "top": 1235,
+        "width": 558,
+        "x": 21,
+        "y": 1235
+      },
+      "trend": {
+        "bottom": 932.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 914.5,
+        "width": 57,
+        "x": 21,
+        "y": 914.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1298.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 1271.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 1271.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 229,
+            "right": 304.375,
+            "top": 1271.25,
+            "width": 75.375,
+            "x": 229,
+            "y": 1271.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 469,
+            "right": 564,
+            "top": 1271.25,
+            "width": 95,
+            "x": 469,
+            "y": 1271.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 600
+    },
+    {
+      "hostWidth": 640,
+      "appearance": "dark",
+      "range": 30,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 303.0625,
+            "right": 358.0625,
+            "top": 843.125,
+            "width": 55,
+            "x": 303.0625,
+            "y": 843.125
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 360.0625,
+            "right": 420,
+            "top": 843.125,
+            "width": 59.9375,
+            "x": 360.0625,
+            "y": 843.125
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 434,
+            "right": 504,
+            "top": 843.125,
+            "width": 70,
+            "x": 434,
+            "y": 843.125
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 871.125,
+            "height": 28,
+            "left": 506,
+            "right": 576,
+            "top": 843.125,
+            "width": 70,
+            "x": 506,
+            "y": 843.125
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 933,
+        "height": 17.25,
+        "left": 408.890625,
+        "right": 579,
+        "top": 915.75,
+        "width": 170.109375,
+        "x": 408.890625,
+        "y": 915.75
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1598,
+        "height": 782.25,
+        "left": 0,
+        "right": 600,
+        "top": 815.75,
+        "width": 600,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 934.25,
+        "height": 17.25,
+        "left": 94,
+        "right": 196.9453125,
+        "top": 917,
+        "width": 102.9453125,
+        "x": 94,
+        "y": 917
+      },
+      "periodRow": {
+        "bottom": 934.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 579,
+        "top": 897.5,
+        "width": 558,
+        "x": 21,
+        "y": 897.5
+      },
+      "summary": {
+        "bottom": 1333.5,
+        "height": 98.5,
+        "left": 21,
+        "right": 579,
+        "top": 1235,
+        "width": 558,
+        "x": 21,
+        "y": 1235
+      },
+      "trend": {
+        "bottom": 932.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 914.5,
+        "width": 57,
+        "x": 21,
+        "y": 914.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1298.84375,
+            "height": 27.59375,
+            "left": 36,
+            "right": 100.421875,
+            "top": 1271.25,
+            "width": 64.421875,
+            "x": 36,
+            "y": 1271.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 229,
+            "right": 304.375,
+            "top": 1271.25,
+            "width": 75.375,
+            "x": 229,
+            "y": 1271.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1299.25,
+            "height": 28,
+            "left": 469,
+            "right": 564,
+            "top": 1271.25,
+            "width": 95,
+            "x": 469,
+            "y": 1271.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 600
+    },
+    {
+      "hostWidth": 480,
+      "appearance": "light",
+      "range": 7,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 143.1328125,
+            "right": 198.1328125,
+            "top": 894.5,
+            "width": 55,
+            "x": 143.1328125,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 200.1328125,
+            "right": 260,
+            "top": 894.5,
+            "width": 59.8671875,
+            "x": 200.1328125,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 274,
+            "right": 344,
+            "top": 894.5,
+            "width": 70,
+            "x": 274,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 346,
+            "right": 416,
+            "top": 894.5,
+            "width": 70,
+            "x": 346,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 979.75,
+        "height": 17.25,
+        "left": 257.890625,
+        "right": 419,
+        "top": 962.5,
+        "width": 161.109375,
+        "x": 257.890625,
+        "y": 962.5
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1644,
+        "height": 828.25,
+        "left": 0,
+        "right": 440,
+        "top": 815.75,
+        "width": 440,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 200.2265625,
+        "top": 965,
+        "width": 110.2265625,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 982.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 419,
+        "top": 945.5,
+        "width": 398,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1379.5,
+        "height": 96.5,
+        "left": 21,
+        "right": 419,
+        "top": 1283,
+        "width": 398,
+        "x": 21,
+        "y": 1283
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1342.3984375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1318.25,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1318.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 180.859375,
+            "right": 247.328125,
+            "top": 1318.25,
+            "width": 66.46875,
+            "x": 180.859375,
+            "y": 1318.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 331.265625,
+            "right": 407.9921875,
+            "top": 1318.25,
+            "width": 76.7265625,
+            "x": 331.265625,
+            "y": 1318.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 440
+    },
+    {
+      "hostWidth": 480,
+      "appearance": "light",
+      "range": 7,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 143.1328125,
+            "right": 198.1328125,
+            "top": 894.5,
+            "width": 55,
+            "x": 143.1328125,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 200.1328125,
+            "right": 260,
+            "top": 894.5,
+            "width": 59.8671875,
+            "x": 200.1328125,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 274,
+            "right": 344,
+            "top": 894.5,
+            "width": 70,
+            "x": 274,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 346,
+            "right": 416,
+            "top": 894.5,
+            "width": 70,
+            "x": 346,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 979.75,
+        "height": 17.25,
+        "left": 250.890625,
+        "right": 419,
+        "top": 962.5,
+        "width": 168.109375,
+        "x": 250.890625,
+        "y": 962.5
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1644,
+        "height": 828.25,
+        "left": 0,
+        "right": 440,
+        "top": 815.75,
+        "width": 440,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 200.2265625,
+        "top": 965,
+        "width": 110.2265625,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 982.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 419,
+        "top": 945.5,
+        "width": 398,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1379.5,
+        "height": 96.5,
+        "left": 21,
+        "right": 419,
+        "top": 1283,
+        "width": 398,
+        "x": 21,
+        "y": 1283
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1342.3984375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1318.25,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1318.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 180.859375,
+            "right": 247.328125,
+            "top": 1318.25,
+            "width": 66.46875,
+            "x": 180.859375,
+            "y": 1318.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 331.265625,
+            "right": 407.9921875,
+            "top": 1318.25,
+            "width": 76.7265625,
+            "x": 331.265625,
+            "y": 1318.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 440
+    },
+    {
+      "hostWidth": 480,
+      "appearance": "light",
+      "range": 30,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 143.0625,
+            "right": 198.0625,
+            "top": 894.5,
+            "width": 55,
+            "x": 143.0625,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 200.0625,
+            "right": 260,
+            "top": 894.5,
+            "width": 59.9375,
+            "x": 200.0625,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 274,
+            "right": 344,
+            "top": 894.5,
+            "width": 70,
+            "x": 274,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 346,
+            "right": 416,
+            "top": 894.5,
+            "width": 70,
+            "x": 346,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 979.75,
+        "height": 17.25,
+        "left": 257.890625,
+        "right": 419,
+        "top": 962.5,
+        "width": 161.109375,
+        "x": 257.890625,
+        "y": 962.5
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1644,
+        "height": 828.25,
+        "left": 0,
+        "right": 440,
+        "top": 815.75,
+        "width": 440,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 192.9453125,
+        "top": 965,
+        "width": 102.9453125,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 982.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 419,
+        "top": 945.5,
+        "width": 398,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1379.5,
+        "height": 96.5,
+        "left": 21,
+        "right": 419,
+        "top": 1283,
+        "width": 398,
+        "x": 21,
+        "y": 1283
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1342.3984375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1318.25,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1318.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 180.859375,
+            "right": 247.328125,
+            "top": 1318.25,
+            "width": 66.46875,
+            "x": 180.859375,
+            "y": 1318.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 331.265625,
+            "right": 407.9921875,
+            "top": 1318.25,
+            "width": 76.7265625,
+            "x": 331.265625,
+            "y": 1318.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 440
+    },
+    {
+      "hostWidth": 480,
+      "appearance": "light",
+      "range": 30,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 143.0625,
+            "right": 198.0625,
+            "top": 894.5,
+            "width": 55,
+            "x": 143.0625,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 200.0625,
+            "right": 260,
+            "top": 894.5,
+            "width": 59.9375,
+            "x": 200.0625,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 274,
+            "right": 344,
+            "top": 894.5,
+            "width": 70,
+            "x": 274,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 346,
+            "right": 416,
+            "top": 894.5,
+            "width": 70,
+            "x": 346,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 979.75,
+        "height": 17.25,
+        "left": 250.890625,
+        "right": 419,
+        "top": 962.5,
+        "width": 168.109375,
+        "x": 250.890625,
+        "y": 962.5
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1644,
+        "height": 828.25,
+        "left": 0,
+        "right": 440,
+        "top": 815.75,
+        "width": 440,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 192.9453125,
+        "top": 965,
+        "width": 102.9453125,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 982.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 419,
+        "top": 945.5,
+        "width": 398,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1379.5,
+        "height": 96.5,
+        "left": 21,
+        "right": 419,
+        "top": 1283,
+        "width": 398,
+        "x": 21,
+        "y": 1283
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1342.3984375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1318.25,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1318.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 180.859375,
+            "right": 247.328125,
+            "top": 1318.25,
+            "width": 66.46875,
+            "x": 180.859375,
+            "y": 1318.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 331.265625,
+            "right": 407.9921875,
+            "top": 1318.25,
+            "width": 76.7265625,
+            "x": 331.265625,
+            "y": 1318.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 440
+    },
+    {
+      "hostWidth": 480,
+      "appearance": "dark",
+      "range": 7,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 143.1328125,
+            "right": 198.1328125,
+            "top": 894.5,
+            "width": 55,
+            "x": 143.1328125,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 200.1328125,
+            "right": 260,
+            "top": 894.5,
+            "width": 59.8671875,
+            "x": 200.1328125,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 274,
+            "right": 344,
+            "top": 894.5,
+            "width": 70,
+            "x": 274,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 346,
+            "right": 416,
+            "top": 894.5,
+            "width": 70,
+            "x": 346,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 979.75,
+        "height": 17.25,
+        "left": 257.890625,
+        "right": 419,
+        "top": 962.5,
+        "width": 161.109375,
+        "x": 257.890625,
+        "y": 962.5
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1644,
+        "height": 828.25,
+        "left": 0,
+        "right": 440,
+        "top": 815.75,
+        "width": 440,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 200.2265625,
+        "top": 965,
+        "width": 110.2265625,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 982.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 419,
+        "top": 945.5,
+        "width": 398,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1379.5,
+        "height": 96.5,
+        "left": 21,
+        "right": 419,
+        "top": 1283,
+        "width": 398,
+        "x": 21,
+        "y": 1283
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1342.3984375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1318.25,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1318.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 180.859375,
+            "right": 247.328125,
+            "top": 1318.25,
+            "width": 66.46875,
+            "x": 180.859375,
+            "y": 1318.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 331.265625,
+            "right": 407.9921875,
+            "top": 1318.25,
+            "width": 76.7265625,
+            "x": 331.265625,
+            "y": 1318.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 440
+    },
+    {
+      "hostWidth": 480,
+      "appearance": "dark",
+      "range": 7,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 143.1328125,
+            "right": 198.1328125,
+            "top": 894.5,
+            "width": 55,
+            "x": 143.1328125,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 200.1328125,
+            "right": 260,
+            "top": 894.5,
+            "width": 59.8671875,
+            "x": 200.1328125,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 274,
+            "right": 344,
+            "top": 894.5,
+            "width": 70,
+            "x": 274,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 346,
+            "right": 416,
+            "top": 894.5,
+            "width": 70,
+            "x": 346,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 979.75,
+        "height": 17.25,
+        "left": 250.890625,
+        "right": 419,
+        "top": 962.5,
+        "width": 168.109375,
+        "x": 250.890625,
+        "y": 962.5
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1644,
+        "height": 828.25,
+        "left": 0,
+        "right": 440,
+        "top": 815.75,
+        "width": 440,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 200.2265625,
+        "top": 965,
+        "width": 110.2265625,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 982.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 419,
+        "top": 945.5,
+        "width": 398,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1379.5,
+        "height": 96.5,
+        "left": 21,
+        "right": 419,
+        "top": 1283,
+        "width": 398,
+        "x": 21,
+        "y": 1283
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1342.3984375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1318.25,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1318.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 180.859375,
+            "right": 247.328125,
+            "top": 1318.25,
+            "width": 66.46875,
+            "x": 180.859375,
+            "y": 1318.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 331.265625,
+            "right": 407.9921875,
+            "top": 1318.25,
+            "width": 76.7265625,
+            "x": 331.265625,
+            "y": 1318.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 440
+    },
+    {
+      "hostWidth": 480,
+      "appearance": "dark",
+      "range": 30,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 143.0625,
+            "right": 198.0625,
+            "top": 894.5,
+            "width": 55,
+            "x": 143.0625,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 200.0625,
+            "right": 260,
+            "top": 894.5,
+            "width": 59.9375,
+            "x": 200.0625,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 274,
+            "right": 344,
+            "top": 894.5,
+            "width": 70,
+            "x": 274,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 346,
+            "right": 416,
+            "top": 894.5,
+            "width": 70,
+            "x": 346,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 979.75,
+        "height": 17.25,
+        "left": 257.890625,
+        "right": 419,
+        "top": 962.5,
+        "width": 161.109375,
+        "x": 257.890625,
+        "y": 962.5
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1644,
+        "height": 828.25,
+        "left": 0,
+        "right": 440,
+        "top": 815.75,
+        "width": 440,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 192.9453125,
+        "top": 965,
+        "width": 102.9453125,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 982.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 419,
+        "top": 945.5,
+        "width": 398,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1379.5,
+        "height": 96.5,
+        "left": 21,
+        "right": 419,
+        "top": 1283,
+        "width": 398,
+        "x": 21,
+        "y": 1283
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1342.3984375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1318.25,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1318.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 180.859375,
+            "right": 247.328125,
+            "top": 1318.25,
+            "width": 66.46875,
+            "x": 180.859375,
+            "y": 1318.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 331.265625,
+            "right": 407.9921875,
+            "top": 1318.25,
+            "width": 76.7265625,
+            "x": 331.265625,
+            "y": 1318.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 440
+    },
+    {
+      "hostWidth": 480,
+      "appearance": "dark",
+      "range": 30,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 143.0625,
+            "right": 198.0625,
+            "top": 894.5,
+            "width": 55,
+            "x": 143.0625,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 200.0625,
+            "right": 260,
+            "top": 894.5,
+            "width": 59.9375,
+            "x": 200.0625,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 274,
+            "right": 344,
+            "top": 894.5,
+            "width": 70,
+            "x": 274,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 346,
+            "right": 416,
+            "top": 894.5,
+            "width": 70,
+            "x": 346,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 979.75,
+        "height": 17.25,
+        "left": 250.890625,
+        "right": 419,
+        "top": 962.5,
+        "width": 168.109375,
+        "x": 250.890625,
+        "y": 962.5
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1644,
+        "height": 828.25,
+        "left": 0,
+        "right": 440,
+        "top": 815.75,
+        "width": 440,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 192.9453125,
+        "top": 965,
+        "width": 102.9453125,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 982.25,
+        "height": 36.75,
+        "left": 21,
+        "right": 419,
+        "top": 945.5,
+        "width": 398,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1379.5,
+        "height": 96.5,
+        "left": 21,
+        "right": 419,
+        "top": 1283,
+        "width": 398,
+        "x": 21,
+        "y": 1283
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1342.3984375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1318.25,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1318.25
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 180.859375,
+            "right": 247.328125,
+            "top": 1318.25,
+            "width": 66.46875,
+            "x": 180.859375,
+            "y": 1318.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1346.25,
+            "height": 28,
+            "left": 331.265625,
+            "right": 407.9921875,
+            "top": 1318.25,
+            "width": 76.7265625,
+            "x": 331.265625,
+            "y": 1318.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 440
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "light",
+      "range": 7,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 53.1328125,
+            "right": 108.1328125,
+            "top": 894.5,
+            "width": 55,
+            "x": 53.1328125,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 110.1328125,
+            "right": 170,
+            "top": 894.5,
+            "width": 59.8671875,
+            "x": 110.1328125,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 184,
+            "right": 254,
+            "top": 894.5,
+            "width": 70,
+            "x": 184,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 256,
+            "right": 326,
+            "top": 894.5,
+            "width": 70,
+            "x": 256,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 1007.5,
+        "height": 17.25,
+        "left": 167.890625,
+        "right": 329,
+        "top": 990.25,
+        "width": 161.109375,
+        "x": 167.890625,
+        "y": 990.25
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1745,
+        "height": 929.25,
+        "left": 0,
+        "right": 350,
+        "top": 815.75,
+        "width": 350,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 200.2265625,
+        "top": 965,
+        "width": 110.2265625,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 1007.5,
+        "height": 62,
+        "left": 21,
+        "right": 329,
+        "top": 945.5,
+        "width": 308,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1480.5,
+        "height": 172.25,
+        "left": 21,
+        "right": 329,
+        "top": 1308.25,
+        "width": 308,
+        "x": 21,
+        "y": 1308.25
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1367.6484375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1343.5,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1343.5
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 32,
+            "right": 98.46875,
+            "top": 1419.25,
+            "width": 66.46875,
+            "x": 32,
+            "y": 1419.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 190,
+            "right": 318,
+            "top": 1419.25,
+            "width": 128,
+            "x": 190,
+            "y": 1419.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 350
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "light",
+      "range": 7,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 53.1328125,
+            "right": 108.1328125,
+            "top": 894.5,
+            "width": 55,
+            "x": 53.1328125,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 110.1328125,
+            "right": 170,
+            "top": 894.5,
+            "width": 59.8671875,
+            "x": 110.1328125,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 184,
+            "right": 254,
+            "top": 894.5,
+            "width": 70,
+            "x": 184,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 256,
+            "right": 326,
+            "top": 894.5,
+            "width": 70,
+            "x": 256,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 1007.5,
+        "height": 17.25,
+        "left": 160.890625,
+        "right": 329,
+        "top": 990.25,
+        "width": 168.109375,
+        "x": 160.890625,
+        "y": 990.25
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1745,
+        "height": 929.25,
+        "left": 0,
+        "right": 350,
+        "top": 815.75,
+        "width": 350,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 200.2265625,
+        "top": 965,
+        "width": 110.2265625,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 1007.5,
+        "height": 62,
+        "left": 21,
+        "right": 329,
+        "top": 945.5,
+        "width": 308,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1480.5,
+        "height": 172.25,
+        "left": 21,
+        "right": 329,
+        "top": 1308.25,
+        "width": 308,
+        "x": 21,
+        "y": 1308.25
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1367.6484375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1343.5,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1343.5
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 32,
+            "right": 98.46875,
+            "top": 1419.25,
+            "width": 66.46875,
+            "x": 32,
+            "y": 1419.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 190,
+            "right": 318,
+            "top": 1419.25,
+            "width": 128,
+            "x": 190,
+            "y": 1419.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 350
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "light",
+      "range": 30,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 53.0625,
+            "right": 108.0625,
+            "top": 894.5,
+            "width": 55,
+            "x": 53.0625,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 110.0625,
+            "right": 170,
+            "top": 894.5,
+            "width": 59.9375,
+            "x": 110.0625,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 184,
+            "right": 254,
+            "top": 894.5,
+            "width": 70,
+            "x": 184,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 256,
+            "right": 326,
+            "top": 894.5,
+            "width": 70,
+            "x": 256,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 1007.5,
+        "height": 17.25,
+        "left": 167.890625,
+        "right": 329,
+        "top": 990.25,
+        "width": 161.109375,
+        "x": 167.890625,
+        "y": 990.25
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1745,
+        "height": 929.25,
+        "left": 0,
+        "right": 350,
+        "top": 815.75,
+        "width": 350,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 192.9453125,
+        "top": 965,
+        "width": 102.9453125,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 1007.5,
+        "height": 62,
+        "left": 21,
+        "right": 329,
+        "top": 945.5,
+        "width": 308,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1480.5,
+        "height": 172.25,
+        "left": 21,
+        "right": 329,
+        "top": 1308.25,
+        "width": 308,
+        "x": 21,
+        "y": 1308.25
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1367.6484375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1343.5,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1343.5
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 32,
+            "right": 98.46875,
+            "top": 1419.25,
+            "width": 66.46875,
+            "x": 32,
+            "y": 1419.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 190,
+            "right": 318,
+            "top": 1419.25,
+            "width": 128,
+            "x": 190,
+            "y": 1419.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 350
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "light",
+      "range": 30,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 53.0625,
+            "right": 108.0625,
+            "top": 894.5,
+            "width": 55,
+            "x": 53.0625,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 110.0625,
+            "right": 170,
+            "top": 894.5,
+            "width": 59.9375,
+            "x": 110.0625,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 184,
+            "right": 254,
+            "top": 894.5,
+            "width": 70,
+            "x": 184,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 256,
+            "right": 326,
+            "top": 894.5,
+            "width": 70,
+            "x": 256,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 1007.5,
+        "height": 17.25,
+        "left": 160.890625,
+        "right": 329,
+        "top": 990.25,
+        "width": 168.109375,
+        "x": 160.890625,
+        "y": 990.25
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1745,
+        "height": 929.25,
+        "left": 0,
+        "right": 350,
+        "top": 815.75,
+        "width": 350,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 192.9453125,
+        "top": 965,
+        "width": 102.9453125,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 1007.5,
+        "height": 62,
+        "left": 21,
+        "right": 329,
+        "top": 945.5,
+        "width": 308,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1480.5,
+        "height": 172.25,
+        "left": 21,
+        "right": 329,
+        "top": 1308.25,
+        "width": 308,
+        "x": 21,
+        "y": 1308.25
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1367.6484375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1343.5,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1343.5
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 32,
+            "right": 98.46875,
+            "top": 1419.25,
+            "width": 66.46875,
+            "x": 32,
+            "y": 1419.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 190,
+            "right": 318,
+            "top": 1419.25,
+            "width": 128,
+            "x": 190,
+            "y": 1419.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 350
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "dark",
+      "range": 7,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 53.1328125,
+            "right": 108.1328125,
+            "top": 894.5,
+            "width": 55,
+            "x": 53.1328125,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 110.1328125,
+            "right": 170,
+            "top": 894.5,
+            "width": 59.8671875,
+            "x": 110.1328125,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 184,
+            "right": 254,
+            "top": 894.5,
+            "width": 70,
+            "x": 184,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 256,
+            "right": 326,
+            "top": 894.5,
+            "width": 70,
+            "x": 256,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 1007.5,
+        "height": 17.25,
+        "left": 167.890625,
+        "right": 329,
+        "top": 990.25,
+        "width": 161.109375,
+        "x": 167.890625,
+        "y": 990.25
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1745,
+        "height": 929.25,
+        "left": 0,
+        "right": 350,
+        "top": 815.75,
+        "width": 350,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 200.2265625,
+        "top": 965,
+        "width": 110.2265625,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 1007.5,
+        "height": 62,
+        "left": 21,
+        "right": 329,
+        "top": 945.5,
+        "width": 308,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1480.5,
+        "height": 172.25,
+        "left": 21,
+        "right": 329,
+        "top": 1308.25,
+        "width": 308,
+        "x": 21,
+        "y": 1308.25
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1367.6484375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1343.5,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1343.5
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 32,
+            "right": 98.46875,
+            "top": 1419.25,
+            "width": 66.46875,
+            "x": 32,
+            "y": 1419.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 190,
+            "right": 318,
+            "top": 1419.25,
+            "width": 128,
+            "x": 190,
+            "y": 1419.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 350
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "dark",
+      "range": 7,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 53.1328125,
+            "right": 108.1328125,
+            "top": 894.5,
+            "width": 55,
+            "x": 53.1328125,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 110.1328125,
+            "right": 170,
+            "top": 894.5,
+            "width": 59.8671875,
+            "x": 110.1328125,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 184,
+            "right": 254,
+            "top": 894.5,
+            "width": 70,
+            "x": 184,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 256,
+            "right": 326,
+            "top": 894.5,
+            "width": 70,
+            "x": 256,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 1007.5,
+        "height": 17.25,
+        "left": 160.890625,
+        "right": 329,
+        "top": 990.25,
+        "width": 168.109375,
+        "x": 160.890625,
+        "y": 990.25
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1745,
+        "height": 929.25,
+        "left": 0,
+        "right": 350,
+        "top": 815.75,
+        "width": 350,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 200.2265625,
+        "top": 965,
+        "width": 110.2265625,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 1007.5,
+        "height": 62,
+        "left": 21,
+        "right": 329,
+        "top": 945.5,
+        "width": 308,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1480.5,
+        "height": 172.25,
+        "left": 21,
+        "right": 329,
+        "top": 1308.25,
+        "width": 308,
+        "x": 21,
+        "y": 1308.25
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1367.6484375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1343.5,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1343.5
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 32,
+            "right": 98.46875,
+            "top": 1419.25,
+            "width": 66.46875,
+            "x": 32,
+            "y": 1419.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 190,
+            "right": 318,
+            "top": 1419.25,
+            "width": 128,
+            "x": 190,
+            "y": 1419.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 350
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "dark",
+      "range": 30,
+      "chartType": "bar",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 53.0625,
+            "right": 108.0625,
+            "top": 894.5,
+            "width": 55,
+            "x": 53.0625,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 110.0625,
+            "right": 170,
+            "top": 894.5,
+            "width": 59.9375,
+            "x": 110.0625,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 184,
+            "right": 254,
+            "top": 894.5,
+            "width": 70,
+            "x": 184,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 256,
+            "right": 326,
+            "top": 894.5,
+            "width": 70,
+            "x": 256,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 1007.5,
+        "height": 17.25,
+        "left": 167.890625,
+        "right": 329,
+        "top": 990.25,
+        "width": 161.109375,
+        "x": 167.890625,
+        "y": 990.25
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1745,
+        "height": 929.25,
+        "left": 0,
+        "right": 350,
+        "top": 815.75,
+        "width": 350,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 192.9453125,
+        "top": 965,
+        "width": 102.9453125,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 1007.5,
+        "height": 62,
+        "left": 21,
+        "right": 329,
+        "top": 945.5,
+        "width": 308,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1480.5,
+        "height": 172.25,
+        "left": 21,
+        "right": 329,
+        "top": 1308.25,
+        "width": 308,
+        "x": 21,
+        "y": 1308.25
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1367.6484375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1343.5,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1343.5
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 32,
+            "right": 98.46875,
+            "top": 1419.25,
+            "width": 66.46875,
+            "x": 32,
+            "y": 1419.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 190,
+            "right": 318,
+            "top": 1419.25,
+            "width": 128,
+            "x": 190,
+            "y": 1419.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 350
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "dark",
+      "range": 30,
+      "chartType": "line",
+      "controls": [
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 53.0625,
+            "right": 108.0625,
+            "top": 894.5,
+            "width": 55,
+            "x": 53.0625,
+            "y": 894.5
+          },
+          "text": "近 7 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 110.0625,
+            "right": 170,
+            "top": 894.5,
+            "width": 59.9375,
+            "x": 110.0625,
+            "y": 894.5
+          },
+          "text": "近 30 天"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 184,
+            "right": 254,
+            "top": 894.5,
+            "width": 70,
+            "x": 184,
+            "y": 894.5
+          },
+          "text": "柱状图"
+        },
+        {
+          "oneLine": true,
+          "rect": {
+            "bottom": 922.5,
+            "height": 28,
+            "left": 256,
+            "right": 326,
+            "top": 894.5,
+            "width": 70,
+            "x": 256,
+            "y": 894.5
+          },
+          "text": "折线图"
+        }
+      ],
+      "horizontal": true,
+      "legend": {
+        "bottom": 1007.5,
+        "height": 17.25,
+        "left": 160.890625,
+        "right": 329,
+        "top": 990.25,
+        "width": 168.109375,
+        "x": 160.890625,
+        "y": 990.25
+      },
+      "list": {
+        "client": 170,
+        "scroll": 544
+      },
+      "panel": {
+        "bottom": 1745,
+        "height": 929.25,
+        "left": 0,
+        "right": 350,
+        "top": 815.75,
+        "width": 350,
+        "x": 0,
+        "y": 815.75
+      },
+      "panelFits": true,
+      "period": {
+        "bottom": 982.25,
+        "height": 17.25,
+        "left": 90,
+        "right": 192.9453125,
+        "top": 965,
+        "width": 102.9453125,
+        "x": 90,
+        "y": 965
+      },
+      "periodRow": {
+        "bottom": 1007.5,
+        "height": 62,
+        "left": 21,
+        "right": 329,
+        "top": 945.5,
+        "width": 308,
+        "x": 21,
+        "y": 945.5
+      },
+      "summary": {
+        "bottom": 1480.5,
+        "height": 172.25,
+        "left": 21,
+        "right": 329,
+        "top": 1308.25,
+        "width": 308,
+        "x": 21,
+        "y": 1308.25
+      },
+      "trend": {
+        "bottom": 980.5,
+        "height": 18,
+        "left": 21,
+        "right": 78,
+        "top": 962.5,
+        "width": 57,
+        "x": 21,
+        "y": 962.5
+      },
+      "values": [
+        {
+          "id": "records-day-amount",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1367.6484375,
+            "height": 24.1484375,
+            "left": 32,
+            "right": 87.8515625,
+            "top": 1343.5,
+            "width": 55.8515625,
+            "x": 32,
+            "y": 1343.5
+          },
+          "text": "4,000"
+        },
+        {
+          "id": "records-day-goal",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 32,
+            "right": 98.46875,
+            "top": 1419.25,
+            "width": 66.46875,
+            "x": 32,
+            "y": 1419.25
+          },
+          "text": "20,000 mL"
+        },
+        {
+          "id": "records-entry-count",
+          "oneLine": true,
+          "rect": {
+            "bottom": 1447.25,
+            "height": 28,
+            "left": 190,
+            "right": 318,
+            "top": 1419.25,
+            "width": 128,
+            "x": 190,
+            "y": 1419.25
+          },
+          "text": "16 条"
+        }
+      ],
+      "width": 350
+    }
+  ],
+  "checks": {
+    "layoutMatrix": 32,
+    "emptyDaysAreZero": true,
+    "zeroLineContinuous": true,
+    "recordClicksDoNotConfigure": true,
+    "dateClicksAndKeyboard": true,
+    "listScrollAndReadFailure": true,
+    "firstVisibleInitialAndManualReplay": true,
+    "automaticFirstCrossingAndDayGoalBoundaries": true,
+    "offscreenCrossingWaitsForVisibility": true,
+    "historyAndVisibilityCleanup": true,
+    "goalEditAndErrorRecoveryDoNotReplay": true,
+    "reducedMotion": true,
+    "bridgeStateBeforeDelayedMenu": true,
+    "actualSizeButtonStillConfiguresOnce": true
+  },
+  "consoleErrors": [],
+  "lastAttempt": {
+    "hostWidth": 390,
+    "appearance": "dark",
+    "range": 30,
+    "chartType": "line",
+    "controls": [
+      {
+        "oneLine": true,
+        "rect": {
+          "bottom": 922.5,
+          "height": 28,
+          "left": 53.0625,
+          "right": 108.0625,
+          "top": 894.5,
+          "width": 55,
+          "x": 53.0625,
+          "y": 894.5
+        },
+        "text": "近 7 天"
+      },
+      {
+        "oneLine": true,
+        "rect": {
+          "bottom": 922.5,
+          "height": 28,
+          "left": 110.0625,
+          "right": 170,
+          "top": 894.5,
+          "width": 59.9375,
+          "x": 110.0625,
+          "y": 894.5
+        },
+        "text": "近 30 天"
+      },
+      {
+        "oneLine": true,
+        "rect": {
+          "bottom": 922.5,
+          "height": 28,
+          "left": 184,
+          "right": 254,
+          "top": 894.5,
+          "width": 70,
+          "x": 184,
+          "y": 894.5
+        },
+        "text": "柱状图"
+      },
+      {
+        "oneLine": true,
+        "rect": {
+          "bottom": 922.5,
+          "height": 28,
+          "left": 256,
+          "right": 326,
+          "top": 894.5,
+          "width": 70,
+          "x": 256,
+          "y": 894.5
+        },
+        "text": "折线图"
+      }
+    ],
+    "horizontal": true,
+    "legend": {
+      "bottom": 1007.5,
+      "height": 17.25,
+      "left": 160.890625,
+      "right": 329,
+      "top": 990.25,
+      "width": 168.109375,
+      "x": 160.890625,
+      "y": 990.25
+    },
+    "list": {
+      "client": 170,
+      "scroll": 544
+    },
+    "panel": {
+      "bottom": 1745,
+      "height": 929.25,
+      "left": 0,
+      "right": 350,
+      "top": 815.75,
+      "width": 350,
+      "x": 0,
+      "y": 815.75
+    },
+    "panelFits": true,
+    "period": {
+      "bottom": 982.25,
+      "height": 17.25,
+      "left": 90,
+      "right": 192.9453125,
+      "top": 965,
+      "width": 102.9453125,
+      "x": 90,
+      "y": 965
+    },
+    "periodRow": {
+      "bottom": 1007.5,
+      "height": 62,
+      "left": 21,
+      "right": 329,
+      "top": 945.5,
+      "width": 308,
+      "x": 21,
+      "y": 945.5
+    },
+    "summary": {
+      "bottom": 1480.5,
+      "height": 172.25,
+      "left": 21,
+      "right": 329,
+      "top": 1308.25,
+      "width": 308,
+      "x": 21,
+      "y": 1308.25
+    },
+    "trend": {
+      "bottom": 980.5,
+      "height": 18,
+      "left": 21,
+      "right": 78,
+      "top": 962.5,
+      "width": 57,
+      "x": 21,
+      "y": 962.5
+    },
+    "values": [
+      {
+        "id": "records-day-amount",
+        "oneLine": true,
+        "rect": {
+          "bottom": 1367.6484375,
+          "height": 24.1484375,
+          "left": 32,
+          "right": 87.8515625,
+          "top": 1343.5,
+          "width": 55.8515625,
+          "x": 32,
+          "y": 1343.5
+        },
+        "text": "4,000"
+      },
+      {
+        "id": "records-day-goal",
+        "oneLine": true,
+        "rect": {
+          "bottom": 1447.25,
+          "height": 28,
+          "left": 32,
+          "right": 98.46875,
+          "top": 1419.25,
+          "width": 66.46875,
+          "x": 32,
+          "y": 1419.25
+        },
+        "text": "20,000 mL"
+      },
+      {
+        "id": "records-entry-count",
+        "oneLine": true,
+        "rect": {
+          "bottom": 1447.25,
+          "height": 28,
+          "left": 190,
+          "right": 318,
+          "top": 1419.25,
+          "width": 128,
+          "x": 190,
+          "y": 1419.25
+        },
+        "text": "16 条"
+      }
+    ],
+    "width": 350
+  },
+  "recordClicksActions": [],
+  "partiallyVisibleBadgeRatio": 0.5104166666666666,
+  "achievedNarrowLayouts": [
+    {
+      "hostWidth": 390,
+      "appearance": "light",
+      "badge": {
+        "bottom": 1432.25,
+        "height": 24,
+        "left": 32,
+        "right": 110,
+        "top": 1408.25,
+        "width": 78,
+        "x": 32,
+        "y": 1408.25
+      },
+      "badgeSingleLine": true,
+      "badgeText": "已达目标",
+      "count": {
+        "bottom": 1404.25,
+        "height": 28,
+        "left": 190,
+        "right": 318,
+        "top": 1376.25,
+        "width": 128,
+        "x": 190,
+        "y": 1376.25
+      },
+      "frameWidth": 350,
+      "goal": {
+        "bottom": 1404.25,
+        "height": 28,
+        "left": 32,
+        "right": 90.359375,
+        "top": 1376.25,
+        "width": 58.359375,
+        "x": 32,
+        "y": 1376.25
+      },
+      "goalColumn": {
+        "bottom": 1432.25,
+        "height": 78.25,
+        "left": 32,
+        "right": 175,
+        "top": 1354,
+        "width": 143,
+        "x": 32,
+        "y": 1354
+      },
+      "goalSingleLine": true,
+      "goalText": "2,000 mL",
+      "horizontal": true,
+      "summary": {
+        "bottom": 1445.25,
+        "height": 180,
+        "left": 21,
+        "right": 329,
+        "top": 1265.25,
+        "width": 308,
+        "x": 21,
+        "y": 1265.25
+      },
+      "summaryFits": true
+    },
+    {
+      "hostWidth": 390,
+      "appearance": "dark",
+      "badge": {
+        "bottom": 1432.25,
+        "height": 24,
+        "left": 32,
+        "right": 110,
+        "top": 1408.25,
+        "width": 78,
+        "x": 32,
+        "y": 1408.25
+      },
+      "badgeSingleLine": true,
+      "badgeText": "已达目标",
+      "count": {
+        "bottom": 1404.25,
+        "height": 28,
+        "left": 190,
+        "right": 318,
+        "top": 1376.25,
+        "width": 128,
+        "x": 190,
+        "y": 1376.25
+      },
+      "frameWidth": 350,
+      "goal": {
+        "bottom": 1404.25,
+        "height": 28,
+        "left": 32,
+        "right": 90.359375,
+        "top": 1376.25,
+        "width": 58.359375,
+        "x": 32,
+        "y": 1376.25
+      },
+      "goalColumn": {
+        "bottom": 1432.25,
+        "height": 78.25,
+        "left": 32,
+        "right": 175,
+        "top": 1354,
+        "width": 143,
+        "x": 32,
+        "y": 1354
+      },
+      "goalSingleLine": true,
+      "goalText": "2,000 mL",
+      "horizontal": true,
+      "summary": {
+        "bottom": 1445.25,
+        "height": 180,
+        "left": 21,
+        "right": 329,
+        "top": 1265.25,
+        "width": 308,
+        "x": 21,
+        "y": 1265.25
+      },
+      "summaryFits": true
+    }
+  ],
+  "celebrationKeyframeMs": [
+    400,
+    650,
+    1100,
+    1600
+  ],
+  "sizeButtonActions": [
+    {
+      "action": "configure",
+      "payload": {
+        "cardSize": "medium"
+      }
+    }
+  ]
+}

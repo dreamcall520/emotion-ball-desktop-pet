@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "day": "2026-12-01",
+  "selectedDate": "2026-12-01",
+  "total": 4000,
+  "count": 16,
+  "totalText": "4,000",
+  "countText": "16 条",
+  "goalText": "2,000 mL",
+  "sections": [
+    "饮水趋势",
+    "单日明细"
+  ],
+  "tableHeading": "时间饮水量",
+  "achieved": true,
+  "reducedMotion": false,
+  "badge": {
+    "color": "rgb(85, 126, 182)",
+    "background": "color(srgb 0.333333 0.494118 0.713726 / 0.16)",
+    "backgroundImage": "none",
+    "boxShadow": "none",
+    "circleCount": 0,
+    "path": "m3 8 3.5 3.5L13 5"
+  },
+  "widgetSettings": {
+    "heading": "添加到系统桌面",
+    "support": "小号 · 中号",
+    "tip": "右键桌面 → 编辑小组件，搜索「球球喝水开发版」。",
+    "available": true,
+    "shapes": 6,
+    "colors": 5,
+    "appearance": "light",
+    "statusColor": "rgb(223, 71, 115)"
+  },
+  "liveCelebration": "manual replay and cleanup passed",
+  "ledgerAndSettingsByteIdentical": true,
+  "personalRecordActionsPerformed": false,
+  "appBuild": "1796132268"
+}

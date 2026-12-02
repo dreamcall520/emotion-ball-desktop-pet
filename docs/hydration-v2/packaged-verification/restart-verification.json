@@ -1,0 +1,9 @@
+{
+  "packaged": true,
+  "profile": "/private/var/folders/lz/8l_gc1mj1bggh0ysgcl21mrr0000gn/T/qiuqiu-hydration-v2-package-qa-70kifhjb",
+  "checks": [
+    "首次打开记录页等待数据和布局后准确定位",
+    "重启后保留真实330mL和一条明细",
+    "重启后组件和设置显示相同总量"
+  ]
+}

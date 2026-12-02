@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "allNativeSwiftMatched": 16,
+  "pendingSwiftEditsPreserved": 6,
+  "protectedArtifactsMatched": 2,
+  "canonicalStrictSignature": true,
+  "canonicalBuild": "1796176675",
+  "canonicalAsarSha256": "caa07b5fc419f07a1459d5b0893d48034e37ee74f45c7624675613fce2451d44"
+}

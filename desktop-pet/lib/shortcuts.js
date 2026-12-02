@@ -1,11 +1,11 @@
-const DIRECT_ACTIONS = Object.freeze(['chat', 'custom', 'note', 'todo', 'pomodoro', 'weather', 'calendar']);
+const DIRECT_ACTIONS = Object.freeze(['chat', 'custom', 'note', 'todo', 'pomodoro', 'weather', 'calendar', 'hydration']);
 const SHORTCUT_ACTIONS = Object.freeze(['launcher', ...DIRECT_ACTIONS]);
-const PANEL_ACTIONS = Object.freeze(['chat', 'custom', 'note', 'todo', 'pomodoro', 'settings', 'weather', 'calendar']);
-const DEFAULT_PANEL_HIDDEN = Object.freeze(['weather', 'calendar']);
+const PANEL_ACTIONS = Object.freeze(['chat', 'custom', 'note', 'todo', 'pomodoro', 'settings', 'weather', 'calendar', 'hydration']);
+const DEFAULT_PANEL_HIDDEN = Object.freeze(['weather', 'calendar', 'hydration']);
 const MAX_PANEL_ACTIONS = 6;
 const DEFAULT_SHORTCUT_SETTINGS = Object.freeze({
   shape: 'floating', enabled: true, launcher: 'Ctrl+Alt+Q',
-  chat: '', custom: '', note: '', todo: '', pomodoro: '', weather: '', calendar: '',
+  chat: '', custom: '', note: '', todo: '', pomodoro: '', weather: '', calendar: '', hydration: '',
   noteBehavior: 'panel', todoBehavior: 'panel', order: PANEL_ACTIONS, hidden: DEFAULT_PANEL_HIDDEN
 });
 const MODIFIERS = Object.freeze({ ctrl: 'Ctrl', alt: 'Alt', shift: 'Shift', meta: 'Meta' });

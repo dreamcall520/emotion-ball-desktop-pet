@@ -1,0 +1,111 @@
+.settings-panel .settings-tabs {
+  position: relative;
+  isolation: isolate;
+  height: 37px;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid #ffffff82;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #bac8db20, #aab9d02a);
+  box-shadow: inset 0 .5px 1px #71839b1a;
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+}
+.settings-panel .settings-tabs::before { display: none; }
+.settings-panel .settings-tabs .tab-liquid {
+  position: absolute;
+  z-index: 0;
+  top: 3px;
+  bottom: 3px;
+  left: -1px;
+  width: var(--pill-width, calc((100% - 9px) / 2));
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff 12%, #fdfdff 66%, #f4f3fb);
+  box-shadow:
+    0 1px 2px #647b9d19,
+    -1px 0 calc(4px + var(--pill-energy, 0) * 5px) rgb(137 189 238 / calc(.07 + var(--pill-energy, 0) * .1)),
+    1px 1px calc(5px + var(--pill-energy, 0) * 6px) rgb(147 122 225 / calc(.08 + var(--pill-energy, 0) * .16));
+  transform: translateX(var(--pill-x, 4px)) scaleY(calc(1 - var(--pill-press, 0) * .035));
+  transform-origin: center;
+  will-change: transform, width;
+  pointer-events: none;
+}
+.settings-panel .tab-liquid::before,
+.settings-panel .tab-liquid::after { content: ''; position: absolute; border-radius: inherit; pointer-events: none; }
+.settings-panel .tab-liquid::before {
+  inset: -1px;
+  padding: 1px;
+  background: linear-gradient(120deg, #fff, #e6efff47 32%, #c7b9f33b 72%, #fff);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+}
+.settings-panel .tab-liquid::after {
+  z-index: -1;
+  inset: -4px -7px;
+  background: radial-gradient(ellipse at calc(50% + var(--pill-direction, 1) * 29%) 50%, #b9a8f58c, transparent 66%);
+  filter: blur(4px);
+  opacity: calc(var(--pill-energy, 0) * .6);
+}
+.settings-panel .settings-tabs button,
+.settings-panel .settings-tabs button[aria-selected="true"] {
+  position: relative;
+  z-index: 1;
+  height: 29px;
+  min-height: 29px;
+  border-radius: 999px;
+  color: #77849b;
+  background: transparent;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 18px;
+}
+.settings-panel .settings-tabs button:focus-visible { outline: 2px solid #729abd99; outline-offset: -2px; }
+.settings-panel .settings-tabs .tab-ink {
+  position: absolute;
+  z-index: 2;
+  inset: -1px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid transparent;
+  color: #293246;
+  font-size: 12px;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 18px;
+  clip-path: inset(4px calc(100% - var(--pill-x, 4px) - var(--pill-width, calc((100% - 9px) / 2))) 4px var(--pill-x, 4px) round 999px);
+  pointer-events: none;
+  user-select: none;
+}
+.settings-panel .tab-ink span { display: grid; place-items: center; min-width: 0; white-space: nowrap; }
+
+body[data-appearance="dark"] .settings-panel .settings-tabs {
+  border-color: #b7a6da29;
+  background: linear-gradient(180deg, #48425678, #2f2c427d);
+  box-shadow: inset 0 .5px 1px #d8cffa08;
+}
+body[data-appearance="dark"] .settings-panel .settings-tabs .tab-liquid {
+  border-color: #f9f7ff;
+  background: linear-gradient(145deg, #fff 12%, #fdfdff 66%, #f1edfc);
+  box-shadow:
+    0 1px 3px #080c271c,
+    -1px 0 calc(7px + var(--pill-energy, 0) * 7px) rgb(158 137 244 / calc(.19 + var(--pill-energy, 0) * .15)),
+    2px 1px calc(8px + var(--pill-energy, 0) * 9px) rgb(130 104 242 / calc(.24 + var(--pill-energy, 0) * .2));
+}
+body[data-appearance="dark"] .settings-panel .tab-liquid::before { background: linear-gradient(120deg, #fff, #d8c8ff76 45%, #bea1fda1 77%, #fff); }
+body[data-appearance="dark"] .settings-panel .settings-tabs button,
+body[data-appearance="dark"] .settings-panel .settings-tabs button[aria-selected="true"] { color: #a9a3b8; background: transparent; box-shadow: none; font-weight: 450; }
+body[data-appearance="dark"] .settings-panel .settings-tabs button:focus-visible { outline-color: #c8b6f4bb; }
+body[data-appearance="dark"] .settings-panel .settings-tabs .tab-ink { color: #242138; }
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-panel .settings-tabs .tab-liquid { transform: translateX(var(--pill-x, 4px)); will-change: auto; box-shadow: 0 1px 3px #8796b82b; }
+  body[data-appearance="dark"] .settings-panel .settings-tabs .tab-liquid { box-shadow: 0 0 8px #987df34a; }
+  .settings-panel .tab-liquid::after { display: none; }
+}

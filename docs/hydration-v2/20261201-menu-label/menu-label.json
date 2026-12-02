@@ -1,0 +1,6 @@
+{
+  "label": "喝水设置",
+  "ellipsisRemoved": true,
+  "mainChangedOnlyThisLabel": true,
+  "actionPreserved": "openGlobalSettings('/hydration')"
+}

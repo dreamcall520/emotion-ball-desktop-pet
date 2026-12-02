@@ -45,6 +45,8 @@ const {
   bounceOffset
 } = require('./lib/window-bounce');
 const { createActivityMonitor, createPowerGuard } = require('./lib/activity-monitor');
+const { createHydration, formatCup } = require('./lib/hydration');
+const { createHydrationWindow } = require('./lib/hydration-window');
 const { DialogueDirector } = require('./lib/dialogue');
 const { createBubbleWindow } = require('./lib/bubble-window');
 const { getMotion } = require('./lib/interaction-motion');
@@ -115,8 +117,32 @@ function weatherDialogue(event) {
 let weatherWindow = null;
 let nativeWidgetSync = null;
 let pendingNativeWidgetAction = null;
-function handleNativeWidgetURL(value) {
-  const action = require('./lib/native-widget-links').nativeWidgetAction(value);
+let pendingHydrationWidgetURLs = [];
+const hydrationWidgetDeliveries = new Map();
+function handleNativeWidgetURL(value, source = 'argv', deliveryId) {
+  const links = require('./lib/native-widget-links');
+  const hydrationAction = links.hydrationWidgetAction(value, IS_HYDRATION_DEV ? links.HYDRATION_WIDGET_SCHEME : 'qiuqiu-widget');
+  if (hydrationAction) {
+    if (hydrationAction.action === 'add' && !deliveryId) {
+      const previous = hydrationWidgetDeliveries.get(hydrationAction.operationId), now = Date.now();
+      // One launch may deliver the same URL through both argv and open-url.
+      // A later click from the same OS source is a new cup, even before WidgetKit refreshes.
+      if (previous && previous.source !== source && now - previous.at < 2000) return true;
+      deliveryId = randomUUID();
+      hydrationWidgetDeliveries.set(hydrationAction.operationId, { source, at: now });
+      if (hydrationWidgetDeliveries.size > 128) hydrationWidgetDeliveries.delete(hydrationWidgetDeliveries.keys().next().value);
+    }
+    if (!hydration || !weatherWindow || !petWindow) {
+      if (pendingHydrationWidgetURLs.length < 16) pendingHydrationWidgetURLs.push({ value, source, deliveryId });
+      return true;
+    }
+    if (screenLocked || isQuitting) return true;
+    if (hydrationAction.action === 'add' && !hydration.view().readError && hydrationAction.cup === hydration.view().cup) {
+      if (!addHydration(hydrationAction.cup, deliveryId)) hydrationWidgetDeliveries.delete(hydrationAction.operationId);
+    } else openGlobalSettings('/hydration');
+    return true;
+  }
+  const action = links.nativeWidgetAction(value);
   if (!action) return false;
   if (!calendarWindow || !notesCompanion || !weatherWindow) { pendingNativeWidgetAction = action; return true; }
   if (action === 'todos' || action === 'connect-todos') notesCompanion.openPanel({ tab: 'todo' });
@@ -125,6 +151,8 @@ function handleNativeWidgetURL(value) {
   return true;
 }
 const SoftOrbModel = require('./lib/soft-orb-model');
+const IS_HYDRATION_DEV = require('../package.json').hydrationPreview === true || process.argv.includes('--hydration-dev');
+const HYDRATION_APP_NAME = '球球喝水开发版';
 const APP_NAME = '球球桌宠';
 const ACCEPTANCE_KIND = require('../package.json').qiuqiuAcceptance;
 const IS_STORE_BUILD = process.mas === true || ['mas', 'calendar'].includes(ACCEPTANCE_KIND) || process.argv.includes('--mas-candidate');
@@ -160,6 +188,10 @@ let bounceState = null;
 let isQuitting = false;
 let activityMonitor = null;
 let dialogue = null;
+let hydration = null, hydrationCard = null, hydrationTimer = null, hydrationDay = null;
+let hydrationBubbleCup = null, hydrationUndoId = null;
+let hydrationRecordConfirmationPending = false;
+let hydrationRecordPrompt = null;
 let bubble = null;
 let thoughts = null, dogDream = null, dogSleepPose = 'sleep', dogSleepReady = null, dogDreamAvatar = 'chunye', dogDreamPetId = null, dogDreamSkinId = null, dogDreamSkinEnabled = false, dogSpriteDescriptor = null;
 let sheepOfferingWindow = null;
@@ -272,8 +304,14 @@ const windowMotion = createWindowMotion({
   }
 });
 
-app.setName(IS_ACCEPTANCE ? ACCEPTANCE_NAME : APP_NAME);
-if (IS_ACCEPTANCE && !IS_SMOKE_TEST) {
+app.setName(IS_HYDRATION_DEV ? HYDRATION_APP_NAME : IS_ACCEPTANCE ? ACCEPTANCE_NAME : APP_NAME);
+if (IS_HYDRATION_DEV && !app.commandLine.hasSwitch('user-data-dir')) {
+  const hydrationData = path.join(app.getPath('appData'), HYDRATION_APP_NAME);
+  fs.mkdirSync(hydrationData, { recursive: true, mode: 0o700 });
+  app.setPath('userData', hydrationData);
+  app.setPath('sessionData', hydrationData);
+}
+if (!IS_HYDRATION_DEV && IS_ACCEPTANCE && !IS_SMOKE_TEST) {
   const requestedQaData=FIRST_RELEASE&&process.mas===true&&process.qiuqiuMasDevelopmentCandidate===true?app.commandLine.getSwitchValue('user-data-dir'):'';
   const acceptanceData = FirstRelease.acceptanceDirectory(app.getPath('appData'), ACCEPTANCE_NAME,requestedQaData);
   fs.mkdirSync(acceptanceData, { recursive: true, mode: 0o700 });
@@ -390,6 +428,7 @@ function openShortcutAction(id) {
     weatherWindow?.openDetails();
   }
   else if (id === 'calendar') calendarWindow?.open();
+  else if (id === 'hydration') openGlobalSettings('/hydration');
 }
 
 function saveShortcutConfig(config) {
@@ -617,6 +656,7 @@ function globalSettingsSnapshot() {
       status: notificationState.status, generation: notificationState.generation, activeCount: notificationState.activeCount,
       message: notificationState.message } } : {}) } : null;
   return { firstRelease:FIRST_RELEASE, firstReleaseConnection, firstReleaseWorkbuddyConnection, firstReleaseZcodeConnection: FIRST_RELEASE ? { ...zcodeQuotaConnection?.getState(), chat: zcodeChatConnection?.getState(), notifications: zcodeNotifications?.getState() } : null, feedback: feedbackReporting ? { ...feedbackReporting.getState(), context: feedbackReporting.context() } : null, quotaCards: quotaCardConfig(), petSleepState: petWindow && !petWindow.isDestroyed() ? petSleepState : 'unknown', codexIconPreference: FIRST_RELEASE ? 'app-default' : (codexIconPreference?.getPreference() || 'codex-system'), codexIconDark: codexIconSystemDark(), codexStatus, version: app.getVersion(), entries: settingsEntries(settingsCommandTemplate()),
+    hydration: hydrationState(),
     shortcuts: shortcutRegistrar?.getConfig(), initialView: globalSettingsInitialView,
     summary: [
       { label: '球球状态', value: edgeTuck?.getPresentation().mode === 'hidden' ? '暂时隐藏' : '陪伴中' },
@@ -634,7 +674,7 @@ function fromGlobalSettings(event, requireVisible = true) {
 }
 
 function openGlobalSettings(view) {
-  const target = ['/codex-menu', '/zcode-menu', 'workbuddy-settings', 'workbuddy-tasks-authorization', 'workbuddy-chat-authorization', 'codex-reconnect', 'shortcuts', 'quota-cards', '/api-balance-menu', 'feedback'].includes(view) ? view : null;
+  const target = ['/hydration', 'hydration-records', '/codex-menu', '/zcode-menu', 'workbuddy-settings', 'workbuddy-tasks-authorization', 'workbuddy-chat-authorization', 'codex-reconnect', 'shortcuts', 'quota-cards', '/api-balance-menu', 'feedback'].includes(view) ? view : null;
   if (isQuitting || screenLocked) return;
   if (globalSettingsWindow && !globalSettingsWindow.isDestroyed()) {
     positionFunctionWindow(globalSettingsWindow);
@@ -1267,6 +1307,7 @@ function checkForUpdates(manual = false) {
 }
 
 function scheduleUpdateCheck(delay = 30000) {
+  if (IS_HYDRATION_DEV) return;
   if (IS_ACCEPTANCE && (!IS_STORE_BUILD || process.mas !== true)) return;
   clearTimeout(updateTimer);
   updateTimer = null;
@@ -2233,6 +2274,7 @@ function showBubble(payload) {
 }
 
 function hideBubble() {
+  dialogue?.dismissHydration();
   clearCalendarPreviewBubble();
   safelyInvokeWindow('气泡隐藏', () => bubble?.hide());
   repositionQuotaLabel();
@@ -2958,6 +3000,7 @@ function setColorMode(value) {
     return false;
   }
   colorModes.sync();
+  syncHydrationState();
   notesCompanion?.syncAppearance();
   refreshTrayMenu();
   return true;
@@ -2975,6 +3018,7 @@ function setUiTheme(value) {
     return false;
   }
   colorModes.sync();
+  syncHydrationState();
   refreshTrayMenu();
   return true;
 }
@@ -3019,6 +3063,7 @@ function setInterfaceAppearance(value) {
   // now follow this choice in standard and accessible modes alike.
   if (nativeTheme) nativeTheme.themeSource = value;
   colorModes.sync();
+  syncHydrationState();
   notesCompanion?.syncAppearance();
   syncQuotaLabel(codexCompanion?.getSnapshot());
   syncCodexDetails();
@@ -3429,6 +3474,193 @@ function codexMenu() {
   };
 }
 
+function hydrationState() {
+  if (!hydration) return null;
+  return { ...hydration.view(), days: hydration.history(30), appearance: getNotesAppearance(),
+    uiTheme: settings?.uiTheme || 'blue', bubblesEnabled: settings?.bubblesEnabled !== false,
+    nativeWidgetAvailable: process.platform === 'darwin' && app.isPackaged &&
+      fs.existsSync(path.join(process.resourcesPath, 'QiuqiuWidgetBridge.json')) };
+}
+
+function syncHydrationState() {
+  const state = hydrationState();
+  if (!state) return;
+  if (state.card && !screenLocked && !isQuitting) hydrationCard?.show();
+  hydrationCard?.sync(state);
+  if (globalSettingsWindow && !globalSettingsWindow.isDestroyed()) globalSettingsWindow.webContents.send('hydration:state', state);
+}
+
+function configureHydration(patch) {
+  return hydration?.configure(patch) === true;
+}
+
+function offerHydrationBubble(text, actions, duration) {
+  if (isQuitting || screenLocked || presentationSuppressed() || chatWindow?.isVisible() || dragState ||
+      !settings?.bubblesEnabled || !petWindow || petWindow.isDestroyed() || !petWindow.isVisible()) return false;
+  const payload = dialogue?.offerHydration(text, actions, performance.now(), duration);
+  if (!payload) return false;
+  if (showBubble(payload)) return true;
+  dialogue.dismissHydration();
+  return false;
+}
+
+function remindHydration() {
+  const state = hydration?.view();
+  if (!state || state.readError) return false;
+  const offered = offerHydrationBubble('喝口水吗？', [
+    { id: 'hydration-add', label: `记一杯 ${formatCup(state.cup)}` },
+    { id: 'hydration-snooze', label: '10 分钟后' }
+  ]);
+  if (offered) hydrationBubbleCup = state.cup;
+  return offered;
+}
+
+function addHydration(ml = hydration?.view().cup, operationId) {
+  const id = hydration?.add(ml, operationId);
+  if (!id) return false;
+  if (dialogue?.dismissHydration()) hideBubble();
+  hydrationUndoId = id;
+  offerHydrationBubble(`记下啦！＋${formatCup(ml)}`, [{ id: 'hydration-undo', label: '撤销' }], 6500);
+  return true;
+}
+
+function undoHydration(id = hydration?.view().lastId, expectedDay) {
+  if (!hydration?.undo(id, expectedDay)) return false;
+  if (id === hydrationUndoId && dialogue?.dismissHydration()) hideBubble();
+  return true;
+}
+
+function finishHydrationRecordPrompt(confirmed) {
+  const prompt = hydrationRecordPrompt;
+  if (!prompt) return;
+  hydrationRecordPrompt = null;
+  try {
+    if (!prompt.owner.isDestroyed() && !prompt.owner.webContents.isDestroyed()) {
+      prompt.owner.webContents.send('hydration:confirmation', { type: 'close', id: prompt.id });
+    }
+  } catch (_) {
+    // The owner may disappear between the lifetime check and the close event.
+  } finally {
+    prompt.release();
+    prompt.resolve({ response: confirmed ? 1 : 0 });
+  }
+}
+
+function showHydrationRecordPrompt(owner, content) {
+  return new Promise((resolve, reject) => {
+    const id = randomUUID();
+    hydrationRecordPrompt = { owner, id, resolve, release: quotaPopups.acquire() };
+    try { owner.webContents.send('hydration:confirmation', { type: 'open', id, ...content }); }
+    catch (error) { finishHydrationRecordPrompt(false); reject(error); }
+  });
+}
+
+async function confirmHydrationRecordAction(event, action) {
+  if (!fromGlobalSettings(event) || !hydration) return { ok: false, error: '请从喝水设置管理今日记录。' };
+  if (hydrationRecordConfirmationPending) return { ok: false, error: '请先处理当前的确认。' };
+  const owner = globalSettingsWindow;
+  const snapshot = hydrationState();
+  const recordsRevision = hydration.recordsRevision;
+  if (snapshot.readError) return { ok: false, state: snapshot, error: '无法读取喝水记录，请先检查本机记录文件。' };
+  const today = snapshot.days.find(day => day.date === snapshot.day);
+  if (!today?.entries.length) return { ok: false, state: snapshot, error: '今天还没有饮水记录。' };
+  const undo = action === 'undo-confirm';
+  const last = today.entries.at(-1);
+  const ids = today.entries.map(entry => entry.id);
+  let invalidated = false;
+  const invalidate = () => {
+    invalidated = true;
+    if (hydrationRecordPrompt?.owner === owner) finishHydrationRecordPrompt(false);
+  };
+  const invalidationEvents = [[owner, 'hide'], [owner, 'closed'], [owner, 'minimize'],
+    [owner.webContents, 'render-process-gone'], [owner.webContents, 'did-start-navigation'],
+    [powerMonitor, 'lock-screen'], [powerMonitor, 'suspend'], [app, 'before-quit']];
+  for (const [emitter, name] of invalidationEvents) emitter.on(name, invalidate);
+  const stillCurrent = () => !invalidated && owner === globalSettingsWindow && fromGlobalSettings(event);
+  hydrationRecordConfirmationPending = true;
+  try {
+    const answer = await showHydrationRecordPrompt(owner, {
+      kind: undo ? 'undo' : 'clear',
+      title: undo ? '撤销上一杯' : '清空今日记录',
+      description: undo ? '将移除上一杯的饮水记录。' : '将移除今天的全部饮水记录。',
+      details: undo ? [
+        { label: '记录时间', value: last.time ? `今天 ${last.time}` : '今天（时间未记录）' },
+        { label: '撤销杯量', value: formatCup(last.ml) }
+      ] : [
+        { label: '记录日期', value: `${Number(snapshot.day.slice(5, 7))}月${Number(snapshot.day.slice(8, 10))}日` },
+        { label: '记录数量', value: `${ids.length} 条` }
+      ],
+      change: { label: '今日总量', before: `${today.total.toLocaleString('en-US')} mL`,
+        after: `${(undo ? today.total - last.ml : 0).toLocaleString('en-US')} mL` },
+      note: undo ? '其他饮水记录和喝水设置将保留。' : '历史饮水记录和喝水设置将保留。',
+      confirmLabel: undo ? '确认撤销' : '确认清空'
+    });
+    if (!stillCurrent()) return { ok: false, cancelled: true };
+    if (answer.response !== 1) return { ok: false, cancelled: true, state: hydrationState() };
+    const current = hydrationState();
+    const currentToday = current.days.find(day => day.date === current.day);
+    if (current.readError || hydration.recordsRevision !== recordsRevision || current.day !== snapshot.day || !currentToday ||
+        (undo ? current.lastId !== last.id : currentToday.entries.length !== ids.length ||
+          currentToday.entries.some((entry, index) => entry.id !== ids[index]))) {
+      return { ok: false, state: current, error: '记录已更新，请重新确认。' };
+    }
+    const ok = undo ? undoHydration(last.id, snapshot.day) : hydration.clearToday(snapshot.day, ids);
+    if (ok && !undo) {
+      hydrationUndoId = null;
+      if (dialogue?.dismissHydration()) hideBubble();
+    }
+    return { ok, state: hydrationState(), ...(ok ? {} : { error: '没有修改成功，请检查本机存储后重试。' }) };
+  } catch (error) {
+    writeError('喝水记录确认', error);
+    return stillCurrent() ? { ok: false, state: hydrationState(), error: '暂时无法确认，请重试。' }
+      : { ok: false, cancelled: true };
+  } finally {
+    if (hydrationRecordPrompt?.owner === owner) finishHydrationRecordPrompt(false);
+    for (const [emitter, name] of invalidationEvents) emitter.removeListener(name, invalidate);
+    hydrationRecordConfirmationPending = false;
+  }
+}
+
+function performHydrationAction(action, payload) {
+  if (!hydration) return { ok: false, error: '喝水记录尚未准备好。' };
+  let ok = false;
+  if (action === 'settings' || action === 'records') {
+    openGlobalSettings(action === 'records' ? 'hydration-records' : '/hydration');
+    ok = true;
+  } else if (hydration.view().readError) return { ok: false, state: hydrationState(), error: '无法读取喝水记录，请先检查本机记录文件。' };
+  else if (action === 'add') ok = addHydration();
+  else if (action === 'undo') ok = undoHydration();
+  else if (action === 'configure') ok = configureHydration(payload);
+  else if (action === 'reset-preferences') ok = hydration.resetPreferences();
+  else if (action === 'close') ok = configureHydration({ card: false });
+  else if (action === 'snooze') { hydration.resetReminder(10, true); ok = true; }
+  else if (action === 'try-reminder') {
+    ok = remindHydration();
+    if (!ok) return { ok: false, state: hydrationState(), error: settings?.bubblesEnabled
+      ? '球球暂时无法显示气泡，请在球球可见且其他提醒结束后再试。' : '请先在常用设置开启互动气泡。' };
+  } else return { ok: false, error: '不支持此操作。' };
+  return { ok, state: hydrationState(), ...(ok ? {} : { error: action === 'undo'
+    ? '没有撤销成功，请检查记录或本机存储后重试。' : '没有保存成功，请检查输入或本机存储后重试。' }) };
+}
+
+function hydrationMenuAction(action, payload) {
+  const result = performHydrationAction(action, payload);
+  if (!result.ok) void dialog.showMessageBox({ type: 'warning', message: result.error });
+}
+
+function hydrationMenu() {
+  const state = hydration?.view();
+  if (!state) return { id: 'hydration', label: '喝水', submenu: [] };
+  return { id: 'hydration', label: '喝水', submenu: [
+    { id: 'hydration-total', label: state.readError ? '暂时无法读取喝水记录' : `今日 ${state.total.toLocaleString('en-US')}${state.goal ? ` / ${state.goal.toLocaleString('en-US')}` : ''} mL`, enabled: false },
+    { id: 'hydration-add', label: `记一杯 ${formatCup(state.cup)}`, enabled: !state.readError, click: () => hydrationMenuAction('add') },
+    { id: 'hydration-undo', label: '撤销上一杯', enabled: Boolean(state.lastId) && !state.readError, click: () => hydrationMenuAction('undo') },
+    { id: 'hydration-snooze', label: '10 分钟后提醒', enabled: !state.readError, click: () => hydrationMenuAction('snooze') },
+    { type: 'separator' },
+    { id: 'hydration-settings', label: '喝水设置', click: () => openGlobalSettings('/hydration') }
+  ] };
+}
+
 function settingsCommandTemplate() {
   return [...menuTemplate(),
     ...(FIRST_RELEASE ? [{ id: 'quota-fun-enabled', label: '额度趣味互动', type: 'checkbox', checked: settings?.quotaFunEnabled !== false,
@@ -3508,6 +3740,7 @@ function menuTemplate() {
       { label: '互动气泡', type: 'checkbox', checked: settings.bubblesEnabled,
         click: item => setCompanionSetting('bubblesEnabled', item.checked) }
     ] },
+    hydrationMenu(),
     codexMenu(),
     ...(zcodeLink ? [(() => {
       const item = zcodeLink.menu();
@@ -3550,8 +3783,8 @@ function menuTemplate() {
         click: item => setOpenAtLogin(item.checked) },
       { type: 'separator' },
       { label: '恢复默认位置', click: resetPosition },
-      { id: 'update-auto', label: '自动提醒新版本', type: 'checkbox', enabled: !IS_STORE_BUILD || process.mas === true, checked: settings.autoUpdateCheck !== false,
-        click: item => setAutoUpdateCheck(item.checked) }
+      ...(!IS_HYDRATION_DEV ? [{ id: 'update-auto', label: '自动提醒新版本', type: 'checkbox', enabled: !IS_STORE_BUILD || process.mas === true, checked: settings.autoUpdateCheck !== false,
+        click: item => setAutoUpdateCheck(item.checked) }] : [])
     ] },
     { type: 'separator' },
     { id: 'about-open', label: '关于球球', click: () => { void openAbout(); } },
@@ -3572,7 +3805,7 @@ function compactMenuTemplate() {
   const codex = items.find(item => item.id === 'codex-menu').submenu;
   const codexEnabled = codex.find(item => item.id === 'codex-enabled');
   return [find('chat-open'), { ...find('customize-open'), label: '来定制球球' }, find('custom-skin-promotion'),
-    notes && { ...notes, label: '便签与待办' }, find('pomodoro-open'), find('calendar-menu'),
+    notes && { ...notes, label: '便签与待办' }, find('pomodoro-open'), find('calendar-menu'), find('hydration'),
     ...(IS_STORE_BUILD?[]:[{ type: 'separator' }, codexEnabled, zcodeLink?.menu().submenu[0], find('workbuddy-enabled')]),
     ...(IS_STORE_BUILD ? [find('store-connections')] : []),
     { id: 'quota-cards-settings', label: '联动样式管理', click: () => openGlobalSettings('quota-cards') },
@@ -3639,6 +3872,17 @@ async function finishSmokeTest() {
       "Boolean(window.petDesktop.onActivity && document.getElementById('pet').dataset.mode)"
     );
     if (!companionReady) throw new Error('轻陪伴活动感知尚未接入');
+
+    if (process.env.PET_SMOKE_HYDRATION_ONLY === '1') {
+      await require('./scripts/verify-hydration-v2').verifyHydration({
+        app, getState: hydrationState, act: performHydrationAction,
+        openSettings: openGlobalSettings, getSettingsWindow: () => globalSettingsWindow,
+        getCardWindow: () => hydrationCard?.getWindow(), getBubbleWindow: () => bubble?.getWindow(),
+        menu: () => Menu.buildFromTemplate(hydrationMenu().submenu),
+        clearBubble: () => { dialogue.dismiss(); hideBubble(); }
+      });
+      app.exit(0); return;
+    }
 
     if (IS_SMOKE_TEST && process.env.PET_SMOKE_WEATHER_ONLY === '1') {
       await require('./scripts/verify-weather-integration').verifyWeatherIntegration({
@@ -4500,7 +4744,7 @@ function registerIpc() {
       }
       else if (action === 'tasks-authorize') {
         result = await workbuddyQuotaConnection.authorizeTasks(controller.signal);
-        if (['stored','ready','authorized','cancelled'].includes(result.status)) settings = saveSettings(settingsFile, { ...settings, workbuddyTasksEnabled: result.status !== 'cancelled' });
+        if (['stored','ready','authorized'].includes(result.status)) settings = saveSettings(settingsFile, { ...settings, workbuddyTasksEnabled: true });
       }
       else if (action === 'tasks-revoke') {
         try { settings = saveSettings(settingsFile, { ...settings, workbuddyTasksEnabled: false }); }
@@ -4508,7 +4752,7 @@ function registerIpc() {
       }
       else if (action === 'notifications-enable') {
         result = await workbuddyNotifications.enable(controller.signal);
-        if (['ready','cancelled'].includes(result.status)) settings = saveSettings(settingsFile, { ...settings, workbuddyNotificationsEnabled: result.status === 'ready' });
+        if (result.status === 'ready') settings = saveSettings(settingsFile, { ...settings, workbuddyNotificationsEnabled: true });
       }
       else if (action === 'notifications-disable') {
         try { settings = saveSettings(settingsFile, { ...settings, workbuddyNotificationsEnabled: false }); }
@@ -4517,7 +4761,8 @@ function registerIpc() {
       else result = await completeStoreWorkBuddyConnection(controller.signal);
       if (controller.signal.aborted) return { status: 'cancelled' };
       return { ...result, snapshot: globalSettingsSnapshot() };
-    } catch (_) { return { status: 'error', message: 'WorkBuddy 连接未完成，请重试。', snapshot: globalSettingsSnapshot() }; }
+    } catch (error) { return controller.signal.aborted || error?.code === 'CANCELLED'
+      ? { status: 'cancelled' } : { status: 'error', message: 'WorkBuddy 连接未完成，请重试。', snapshot: globalSettingsSnapshot() }; }
     finally { owner.removeListener('closed', abort); owner.removeListener('hide', abort); globalSettingsBusy = false; }
   });
   ipcMain.handle('pet:global-zcode-connection', async(event,action)=>{
@@ -4536,14 +4781,14 @@ function registerIpc() {
       }
       else if(action==='tasks-authorize'){
         result=await zcodeQuotaConnection.authorizeTasks(controller.signal);
-        if(['stored','ready','authorized','cancelled'].includes(result.status))settings=saveSettings(settingsFile,{...settings,zcodeTasksEnabled:result.status!=='cancelled'});
+        if(['stored','ready','authorized'].includes(result.status))settings=saveSettings(settingsFile,{...settings,zcodeTasksEnabled:true});
       }
       else if(action==='tasks-revoke'){
         try{settings=saveSettings(settingsFile,{...settings,zcodeTasksEnabled:false});}finally{result=await zcodeQuotaConnection.revokeTasks();}
       }
       else if(action==='notifications-enable'){
         result=await zcodeNotifications.enable(controller.signal);
-        if(['ready','cancelled'].includes(result.status))settings=saveSettings(settingsFile,{...settings,zcodeNotificationsEnabled:result.status==='ready'});
+        if(result.status==='ready')settings=saveSettings(settingsFile,{...settings,zcodeNotificationsEnabled:true});
       }
       else if(action==='notifications-disable'){
         try{settings=saveSettings(settingsFile,{...settings,zcodeNotificationsEnabled:false});}finally{result=await zcodeNotifications.disable();}
@@ -4551,7 +4796,7 @@ function registerIpc() {
       else result=await completeStoreZcodeConnection(controller.signal);
       if(controller.signal.aborted)return{status:'cancelled'};
       return{...result,snapshot:globalSettingsSnapshot()};
-    }catch(error){const safe=require('./lib/mas-zcode-errors').zcodeConnectionError(error);writeError('ZCode 联动',{action,code:safe.code});return{status:'error',...safe,snapshot:globalSettingsSnapshot()};}
+    }catch(error){if(controller.signal.aborted||error?.code==='CANCELLED')return{status:'cancelled'};const safe=require('./lib/mas-zcode-errors').zcodeConnectionError(error);writeError('ZCode 联动',{action,code:safe.code});return{status:'error',...safe,snapshot:globalSettingsSnapshot()};}
     finally{owner.removeListener('closed',abort);owner.removeListener('hide',abort);globalSettingsBusy=false;}
   });
   ipcMain.handle('pet:global-codex-connection', async (event, action) => {
@@ -4961,7 +5206,36 @@ function registerIpc() {
     else if (action?.command === 'provider-task' && action.provider === 'workbuddy') {
       if (workbuddyPresentation?.id === action.alertId && workbuddyPresentation.generation === action.generation) clearWorkBuddyPresentation();
     }
+    else if (action === 'hydration-add') {
+      if (!addHydration(hydrationBubbleCup)) void dialog.showMessageBox({ type: 'warning', message: '没有保存喝水记录，请检查本机存储后重试。' });
+    }
+    else if (action === 'hydration-snooze') {
+      performHydrationAction('snooze');
+      offerHydrationBubble('好呀，10 分钟后见。', [], 2400);
+    }
+    else if (action === 'hydration-undo') {
+      if (!undoHydration(hydrationUndoId)) void dialog.showMessageBox({ type: 'warning', message: '没有撤销成功，请检查记录或本机存储后重试。' });
+    }
     else sendCommand(action);
+  });
+
+  ipcMain.handle('hydration:get-state', event => {
+    if (!hydration || screenLocked || isQuitting || !(hydrationCard?.from(event, false) || fromGlobalSettings(event, false))) return null;
+    return hydrationState();
+  });
+  ipcMain.handle('hydration:action', (event, action, payload) => {
+    if (screenLocked || isQuitting || !(hydrationCard?.from(event) || fromGlobalSettings(event))) return { ok: false, error: '当前无法操作，请重新打开喝水设置。' };
+    if (action === 'undo-confirm' || action === 'clear-today') return confirmHydrationRecordAction(event, action);
+    return performHydrationAction(action, payload);
+  });
+  ipcMain.on('hydration:confirmation-reply', (event, payload) => {
+    const prompt = hydrationRecordPrompt;
+    if (!prompt || !fromGlobalSettings(event) || prompt.owner !== globalSettingsWindow ||
+        typeof payload?.id !== 'string' || payload.id !== prompt.id || typeof payload.confirmed !== 'boolean') return;
+    finishHydrationRecordPrompt(payload.confirmed);
+  });
+  ipcMain.on('hydration:menu-visible', (event, visible) => {
+    if (typeof visible === 'boolean' && !screenLocked && !isQuitting && hydrationCard?.from(event)) hydrationCard.setMenuVisible(visible);
   });
 
   ipcMain.on('pet:bubble-resize', (event, payload) => {
@@ -5169,6 +5443,7 @@ function registerDisplayRecovery() {
       persistWindowPosition();
     }
     repositionBubble();
+    hydrationCard?.reposition();
   };
   screen.on('display-added', recover);
   screen.on('display-removed', recover);
@@ -5176,6 +5451,7 @@ function registerDisplayRecovery() {
     if (Array.isArray(changedMetrics) && changedMetrics.length > 0 &&
       changedMetrics.every(metric => metric === 'workArea') && windowMotion.refreshWorkArea()) {
       repositionBubble();
+      hydrationCard?.reposition();
       return;
     }
     recover();
@@ -5247,6 +5523,14 @@ async function bootstrap() {
     }
   });
   settings = loadSettings(settingsFile);
+  hydration = createHydration(path.join(app.getPath('userData'), 'hydration.json'), {
+    initialCard: IS_HYDRATION_DEV,
+    onChange: () => { syncHydrationState(); refreshTrayMenu(); },
+    onError: error => writeError('喝水记录', error)
+  });
+  hydrationDay = hydration.view().day;
+  hydrationCard = createHydrationWindow({ BrowserWindow, screen, getState: hydrationState,
+    isSuppressed: () => screenLocked || isQuitting, onError: error => writeError('喝水小组件', error) });
   if(FIRST_RELEASE)settings=FirstRelease.settingsForFirstRelease(settings);
   if(IS_STORE_BUILD&&!FIRST_RELEASE){void storeRuntime.desktopIntegration.restore().catch(()=>{});void storeRuntime.zcodeDesktopIntegration.restore().catch(()=>{});void storeRuntime.restorePluginInstallations().catch(()=>{});}
   if(IS_STORE_BUILD)await storeRuntime.restoreChatPreferences({codex:settings.codexEnabled,zcode:settings.zcodeEnabled,workbuddy:settings.workbuddyEnabled});
@@ -5366,7 +5650,7 @@ async function bootstrap() {
     const { createDirectoryStorage } = require('./lib/mas-provider-runtime');
     const nativeZcodeDialog = { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed()
       ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) };
-    zcodeInstalledAccess = require('./lib/mas-installed-zcode-access').createMasInstalledZcodeAccess({app,dialog:nativeZcodeDialog,
+    zcodeInstalledAccess = require('./lib/mas-installed-zcode-access').createMasInstalledZcodeAccess({app,dialog:nativeZcodeDialog,diagnostic:process.mas!==true,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-installed-zcode-grants'))});
     zcodeRun = require('./lib/mas-installed-zcode').createMasInstalledZcodeRunner({access:zcodeInstalledAccess});
     masZcodeProvider = require('./lib/mas-zcode-provider').createMasZcodeProvider({run:zcodeRun,directoryAccess:zcodeInstalledAccess.directoryAccess,
@@ -5382,7 +5666,7 @@ async function bootstrap() {
       getAccountKey:()=>zcodeQuotaConnection.getAccountKey(),
       onChange:()=>{void selectDefaultStoreChatSource();notifyStoreConnections();if(!screenLocked)chatWindow?.update(chatSnapshot());},
       onDisable:()=>{if(!isQuitting&&chat?.zcodeDisabled)void chat.zcodeDisabled().catch(()=>{});}});
-    const zcodeInstaller = require('./lib/mas-zcode-event-installation').createMasZcodeEventInstallation({app,dialog:nativeZcodeDialog,
+    const zcodeInstaller = require('./lib/mas-zcode-event-installation').createMasZcodeEventInstallation({app,dialog:nativeZcodeDialog,diagnostic:process.mas!==true,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-zcode-event-grants')),assetRoot:path.join(__dirname,'assets/zcode-desktop-hook')});
     zcodeNotifications = require('./lib/mas-zcode-task-notifications').createMasZcodeTaskNotifications({installer:zcodeInstaller,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-zcode-event-pairing')),
@@ -5391,10 +5675,10 @@ async function bootstrap() {
       onChange:()=>syncZcodeAnimationSettings(),onAlert:enqueueZcodeAlert,onClear:()=>syncZcodeAnimationSettings()});
     zcodeNotificationTimer=setInterval(()=>{void zcodeQuotaConnection.refreshAccount();void zcodeChatConnection.refreshAccount();void zcodeNotifications.refreshAccount();pumpZcodePresentation();void selectDefaultStoreChatSource();},3000);
     zcodeNotificationTimer.unref?.();
-    workbuddyInstalledAccess = require('./lib/mas-installed-workbuddy-access').createMasInstalledWorkBuddyAccess({ app,
+    workbuddyInstalledAccess = require('./lib/mas-installed-workbuddy-access').createMasInstalledWorkBuddyAccess({ app, diagnostic:process.mas!==true,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed() ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-installed-workbuddy-grants')) });
-    workbuddyTaskAccess = require('./lib/mas-workbuddy-task-access').createMasWorkBuddyTaskAccess({ app,
+    workbuddyTaskAccess = require('./lib/mas-workbuddy-task-access').createMasWorkBuddyTaskAccess({ app, diagnostic:process.mas!==true,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed() ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-workbuddy-task-grants')) });
     workbuddyRun = require('./lib/mas-installed-workbuddy').createMasInstalledWorkBuddyRunner({ access: workbuddyInstalledAccess, taskAccess: workbuddyTaskAccess,
@@ -5478,7 +5762,7 @@ async function bootstrap() {
       onDisable: () => { if (!isQuitting && chat?.workbuddyDisabled) void chat.workbuddyDisabled().catch(() => {}); }
     });
     const restoreWorkBuddyChat = workbuddyChatConnection.restore().catch(() => writeError('WorkBuddy 聊天恢复', { code: 'CHAT_RESTORE_FAILED' }));
-    const eventInstaller = require('./lib/mas-workbuddy-event-installation').createMasWorkBuddyEventInstallation({ app,
+    const eventInstaller = require('./lib/mas-workbuddy-event-installation').createMasWorkBuddyEventInstallation({ app, diagnostic:process.mas!==true,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed()
         ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-workbuddy-event-grants')),
@@ -5772,6 +6056,7 @@ async function bootstrap() {
   const pause = () => { cancelCustomizationPromotion(); quotaPopups.cancelPending(); weatherWindow?.pause(); calendarWindow?.pause(); calendarHolidayReminders?.pause(); calendarTimeReminders?.pause();
     if(localPetImportSession)localPetImportSession.invalid=true;
     screenLocked = true;pauseDogDreamCycle();
+    hydrationCard?.hide();
     quotaCardGroupTransition?.cancel();
     codexIconPreference?.pause();
     workbuddyEnableToken++; workbuddyConsent?.cancel();
@@ -5807,7 +6092,7 @@ async function bootstrap() {
     safelyInvokeWindow('锁屏时 ZCode 窗口隐藏', () => zcodeLink?.hide());
     safelyInvokeWindow('锁屏时对白清理', () => dialogue.dismiss());
   };
-  const resume = () => { screenLocked = false; syncDogDream(); weatherWindow?.resume(); calendarWindow?.resume(); void codexIconPreference?.start(); notesCompanion?.resume(); edgeTuck?.resume(); activityMonitor.resume(); syncQuotaLabel(codexCompanion?.getSnapshot()); syncPomodoro(); scheduleUpdateCheck(); void calendarHolidayReminders?.resume(); void calendarTimeReminders?.resume(); };
+  const resume = () => { screenLocked = false; hydration?.resetReminder(); syncHydrationState(); syncDogDream(); weatherWindow?.resume(); calendarWindow?.resume(); void codexIconPreference?.start(); notesCompanion?.resume(); edgeTuck?.resume(); activityMonitor.resume(); syncQuotaLabel(codexCompanion?.getSnapshot()); syncPomodoro(); scheduleUpdateCheck(); void calendarHolidayReminders?.resume(); void calendarTimeReminders?.resume(); };
   const powerGuard = createPowerGuard({ pause, resume });
   powerMonitor.on('lock-screen', () => powerGuard.setLocked(true));
   powerMonitor.on('suspend', () => powerGuard.setSuspended(true));
@@ -5833,12 +6118,17 @@ async function bootstrap() {
     onLayout: () => { syncQuotaLabel(codexCompanion?.getSnapshot()); syncApiBalanceLabel(); syncQuotaFreeStack(); },
     onChange: packet => { calendarWindow?.updateWeather(); syncQuotaCardGroup(); syncQuotaFreeStack(); if (petWindow && !petWindow.isDestroyed()) petWindow.webContents.send('pet:weather', packet); },
     onError: (error, context) => writeError('天气', error, context) });
-  if (process.platform === 'darwin' && app.isPackaged && process.mas === true) {
+  if (process.platform === 'darwin' && app.isPackaged && (process.mas === true || IS_HYDRATION_DEV)) {
+    const nativeWidgetReloader = require('./lib/native-widget-reload').createNativeWidgetReloader();
     nativeWidgetSync = require('./lib/native-widget-sync').createNativeWidgetSync({
       userData: app.getPath('userData'), resourcesPath: process.resourcesPath,
-      onPublished: report => require('./lib/native-widget-reload').reloadNativeWidgetChanges(report),
+      onPublished: report => nativeWidgetReloader.queue(report),
+      onRefreshed: () => nativeWidgetReloader.flush(),
       onError: error => writeError('系统小组件同步', { code: error?.code || 'NATIVE_WIDGET_SYNC_FAILED' }) });
-    nativeWidgetSync.start();
+    // App updates may change the view without changing data. Merge this single
+    // startup request into the first drain; later retries keep only failed kinds.
+    if (IS_HYDRATION_DEV) nativeWidgetReloader.queue({ ok: true, hydration: { changed: true } });
+    void Promise.resolve(nativeWidgetSync.start()).catch(() => writeError('系统小组件刷新', { code: 'NATIVE_WIDGET_STARTUP_REFRESH_FAILED' }));
     powerMonitor.on('resume', () => nativeWidgetSync?.refresh());
   }
   if (pendingNativeWidgetAction) {
@@ -5846,6 +6136,9 @@ async function bootstrap() {
     handleNativeWidgetURL('qiuqiu-widget://' + action);
   }
   for (const value of process.argv) handleNativeWidgetURL(value);
+  const pendingHydrationURLs = pendingHydrationWidgetURLs;
+  pendingHydrationWidgetURLs = [];
+  for (const pending of pendingHydrationURLs) handleNativeWidgetURL(pending.value, pending.source, pending.deliveryId);
   const weatherPetWindow = petWindow, initialWeatherWindow = weatherWindow;
   const isCurrentWeatherOwner = () => !isQuitting && petWindow === weatherPetWindow &&
     weatherWindow === initialWeatherWindow && !weatherPetWindow.isDestroyed() &&
@@ -5879,6 +6172,15 @@ async function bootstrap() {
   if (process.argv.includes('--shortcuts-preview')) openShortcuts();
   if (process.argv.includes('--shortcut-settings-preview')) openShortcuts(true);
   if (process.argv.includes('--pomodoro-preview')) openPomodoro();
+  if (hydration.view().card) hydrationCard.show();
+  hydrationTimer = setInterval(() => {
+    if (screenLocked || isQuitting) return;
+    const day = hydration.view().day;
+    if (hydrationDay !== day) { hydrationDay = day; syncHydrationState(); refreshTrayMenu(); }
+    if (hydration.due()) remindHydration();
+  }, 1000);
+  nativeTheme?.on?.('updated', syncHydrationState);
+  if (process.argv.includes('--hydration-settings')) openGlobalSettings('/hydration');
   if (process.argv.includes('--settings-preview')) openGlobalSettings();
   if (IS_STORE_BUILD && process.argv.includes('--store-connections-preview')) openStoreConnections();
   if (process.argv.includes('--notes-preview')) notesCompanion.openPanel();
@@ -5902,13 +6204,14 @@ const hasSingleInstanceLock = app.requestSingleInstanceLock();
 if (!hasSingleInstanceLock) {
   app.quit();
 } else {
-  app.on('open-url', (event, value) => { if (handleNativeWidgetURL(value)) event.preventDefault(); });
+  app.on('open-url', (event, value) => { if (handleNativeWidgetURL(value, 'open-url')) event.preventDefault(); });
   app.on('second-instance', (_event, argv) => {
-    for (const value of argv) handleNativeWidgetURL(value);
+    for (const value of argv) handleNativeWidgetURL(value, 'second-instance');
     if (settings) restorePet();
     if (argv.includes('--shortcuts-preview')) openShortcuts();
     if (argv.includes('--shortcut-settings-preview')) openShortcuts(true);
     if (argv.includes('--settings-preview')) openGlobalSettings();
+    if (argv.includes('--hydration-settings')) openGlobalSettings('/hydration');
     if (argv.includes('--notes-preview')) notesCompanion?.openPanel();
     if (argv.includes('--calendar-preview')) calendarWindow?.open();
     if (argv.includes('--calendar-widgets-preview')) calendarWindow?.open({ page: 'widgets' });
@@ -5943,6 +6246,9 @@ if (!hasSingleInstanceLock) {
       return;
     }
     quitCleanupStarted = true;
+    clearInterval(hydrationTimer);
+    hydrationCard?.destroy();
+    nativeTheme?.removeListener?.('updated', syncHydrationState);
     nativeWidgetSync?.dispose();
     calendarHolidayReminders?.dispose(); calendarTimeReminders?.dispose();
     calendarWindow?.destroy();

@@ -25,8 +25,19 @@ if (process.versions.electron && process.argv.includes('--shortcut-dom-child')) 
     assert.equal(await run("(()=>{const b=document.querySelector('.settings-body');return getComputedStyle(b).overflowY==='auto'&&b.scrollWidth<=b.clientWidth})()"),true,'expanded feature bindings scroll within the settings body');
 
     const positions = await run("[...document.querySelectorAll('#settings [data-clear]')].map(n=>({x:n.getBoundingClientRect().right,width:n.getBoundingClientRect().width,visibility:getComputedStyle(n).visibility,icon:n.querySelector('use').getAttribute('href')}))");
-    assert.equal(positions.length,8); assert(positions.every(p=>Math.abs(p.width-28)<.5 && p.icon==='#i-trash'),JSON.stringify(positions));
+    assert.equal(positions.length,9); assert(positions.every(p=>Math.abs(p.width-28)<.5 && p.icon==='#i-trash'),JSON.stringify(positions));
     assert(positions.every(p=>Math.abs(p.x-positions[0].x)<.5),'删除列全部右边缘对齐'); assert.equal(positions[2].visibility,'hidden');
+    assert.equal(await run("document.querySelector('[data-record=hydration]').textContent"), '点击设置');
+    await run("document.querySelector('[data-record=hydration]').click();document.dispatchEvent(new KeyboardEvent('keydown',{key:'h',code:'KeyH',metaKey:true,bubbles:true}))"); await settle();
+    assert.equal(await run('current.config.hydration'), 'Meta+H');
+    const hydrationSaves = await run("calls.filter(c=>c.type==='save').length");
+    await run("document.querySelector('[data-record=hydration]').click();document.dispatchEvent(new KeyboardEvent('keydown',{key:'c',code:'KeyC',metaKey:true,bubbles:true}))"); await settle();
+    assert.equal(await run("calls.filter(c=>c.type==='save').length"), hydrationSaves, 'hydration duplicate binding cannot save');
+    await run("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));failNext=true;document.querySelector('[data-record=hydration]').click();document.dispatchEvent(new KeyboardEvent('keydown',{key:'i',code:'KeyI',metaKey:true,bubbles:true}))"); await settle();
+    assert.equal(await run('current.config.hydration'), 'Meta+H', 'hydration registration failure keeps the previous binding');
+    assert.match(await run("document.getElementById('error').textContent"), /被占用/);
+    await run("document.querySelector('[data-clear=hydration]').click()"); await settle();
+    assert.equal(await run('current.config.hydration'), '');
     await run("document.querySelector('[data-clear=chat]').click()"); await settle();
     assert.equal(await run("current.config.chat"),'');
     await run("document.querySelector('[data-record=custom]').click();document.dispatchEvent(new KeyboardEvent('keydown',{key:'K',code:'KeyK',metaKey:true,bubbles:true}))"); await settle();
@@ -76,7 +87,7 @@ if (process.versions.electron && process.argv.includes('--shortcut-dom-child')) 
     await run("document.querySelector('#settings .panel-header [data-close]').click()");
     assert.equal(await run("calls.at(-1).type"),'close');
     const { layoutShortcuts } = require('../lib/shortcut-layout');
-    const all = ['calendar', 'weather', 'todo', 'note', 'chat', 'custom', 'settings', 'pomodoro'];
+    const all = ['calendar', 'weather', 'todo', 'note', 'chat', 'custom', 'settings', 'pomodoro', 'hydration'];
     for (const shape of ['floating', 'list']) for (const count of [0, 1, 6]) {
       const order = [...all], selected = order.slice(0, count), hidden = order.filter(id => !selected.includes(id));
       const layout = layoutShortcuts({ petBounds: { x: 680, y: 410, width: 80, height: 80 }, workArea: { x: 0, y: 24, width: 1440, height: 876 }, shape, order, hidden });
@@ -105,6 +116,20 @@ if (process.versions.electron && process.argv.includes('--shortcut-dom-child')) 
         fs.writeFileSync(path.join(out, `shortcut-panel-${shape}-custom-order.png`), (await win.webContents.capturePage(undefined, { stayHidden: true })).toPNG());
       }
     }
+    for (const shape of ['floating', 'list']) {
+      const order = ['hydration', 'calendar', 'todo', 'chat', 'note', 'weather', 'custom', 'settings', 'pomodoro'];
+      const hidden = order.slice(6);
+      const layout = layoutShortcuts({ petBounds: { x: 680, y: 410, width: 80, height: 80 }, workArea: { x: 0, y: 24, width: 1440, height: 876 }, shape, order, hidden });
+      win.setSize(layout.bounds.width, layout.bounds.height);
+      await run(`current={...current,view:${JSON.stringify(layout.shape)},session:current.session+1,layout:${JSON.stringify(layout)},config:{...current.config,shape:${JSON.stringify(shape)},order:${JSON.stringify(order)},hidden:${JSON.stringify(hidden)}},animation:{phase:'opening',duration:1}};receive(current);true`); await settle();
+      const container = shape === 'floating' ? '#floating' : '#list-actions';
+      assert.equal(await run(`document.querySelector('${container} [data-action=hydration]').hidden`), false);
+      assert.equal(await run(`document.querySelector('${container} [data-action=hydration] use').getAttribute('href')`), '#i-hydration');
+      await run(`document.querySelector('${container} [data-action=hydration]').click()`);
+      assert.equal(await run('calls.at(-1).id'), 'hydration');
+      await run("document.dispatchEvent(new KeyboardEvent('keydown',{key:'1',bubbles:true}))");
+      assert.equal(await run('calls.at(-1).id'), 'hydration', 'number key follows hydration at the first configured position');
+    }
     for (const count of [2, 3, 4, 5]) {
       const order = ['chat', 'custom', 'calendar', 'note', 'todo', 'weather', 'settings', 'pomodoro'];
       const selected = order.slice(0, count), hidden = order.filter(id => !selected.includes(id));
@@ -118,8 +143,11 @@ if (process.versions.electron && process.argv.includes('--shortcut-dom-child')) 
     win.destroy(); process.stdout.write('SHORTCUT_SETTINGS_DOM_OK\n'); app.exit(0);
   }).catch(error=>{process.stderr.write(error.stack+'\n');app.exit(1)});
 } else {
-  require('node:test')('standalone shortcut settings autosave, rollback and aligned trash controls in Chromium', {timeout:30000},()=>{
-    const result=require('node:child_process').spawnSync(require('electron'),[__filename,'--shortcut-dom-child'],{encoding:'utf8',timeout:25000});
+  require('node:test')('standalone shortcut settings autosave, rollback and aligned trash controls in Chromium', {timeout:30000},t=>{
+    const profile=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'qiuqiu-shortcuts-dom-'));
+    t.after(()=>fs.rmSync(profile,{recursive:true,force:true}));
+    const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;
+    const result=require('node:child_process').spawnSync(require('electron'),[__filename,'--shortcut-dom-child',`--user-data-dir=${profile}`],{encoding:'utf8',timeout:25000,env});
     assert.equal(result.status,0,result.stdout+result.stderr);assert.match(result.stdout,/SHORTCUT_SETTINGS_DOM_OK/);
   });
 }

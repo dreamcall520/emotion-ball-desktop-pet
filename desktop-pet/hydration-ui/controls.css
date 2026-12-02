@@ -1,0 +1,170 @@
+.card header { position: relative; z-index: 3; }
+.card header { gap: 8px; }
+.card-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  min-width: 0;
+  padding: 0;
+}
+.card .card-heading h2 {
+  color: #3e5869;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.card.dark .card-heading h2 { color: #e0eaf3; }
+.header-divider { width: 1px; height: 10px; background: currentColor; color: #91a8ba; opacity: .4; }
+.card.dark .header-divider { color: #b2c1d4; opacity: .36; }
+.card .header-goal {
+  margin: 0;
+  color: #6b7882;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+.card.dark .header-goal { color: #b5c1ce; }
+.goal-label { font-size: 9px; font-weight: 400; opacity: .7; }
+.goal-number { color: inherit; font-size: 10.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.goal-status { display: inline-flex; align-items: center; gap: 5px; color: #df4773; font-weight: 500; white-space: nowrap; }
+.card.dark .goal-status { color: #ff9bb8; }
+.goal-status[hidden] { display: none; }
+.goal-status svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.water-color-trigger {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 28px;
+  padding: 0;
+  margin-left: -4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+.current-water-color {
+  display: block;
+  width: 17px;
+  height: 22px;
+  filter: drop-shadow(0 1.2px 1px #31587530);
+}
+.current-water-color svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.water-color-trigger:hover { background: #ffffff7d; }
+.water-color-trigger:focus-visible { outline: none; background: #ffffff7d; }
+.card.dark .water-color-trigger:hover { background: #ffffff12; }
+.card.dark .water-color-trigger:focus-visible { background: #ffffff12; }
+.water-color-trigger[aria-expanded="true"] { background: #ffffff9c; }
+.card.dark .water-color-trigger[aria-expanded="true"] { background: #ffffff1b; }
+.water-palette {
+  position: absolute;
+  top: 35px;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 178px;
+  padding: 10px;
+  border: 1px solid #ffffffdc;
+  border-radius: 14px;
+  background: #f8fcfff0;
+  box-shadow: inset 0 1px 0 #fff, 0 7px 20px #38566f25;
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+}
+.water-palette[hidden] { display: none; }
+.card.dark .water-palette {
+  background: #27384aef;
+  border-color: #e0efff30;
+  box-shadow: inset 0 1px 0 #ffffff18, 0 8px 20px #07101e66;
+}
+.water-color-option {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid #ffffffdf;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--option-start), var(--option-end));
+  box-shadow: 0 0 0 1px #8c9dad26, inset 0 1px 1px #ffffff70;
+}
+.water-color-option[aria-pressed="true"] { outline: 1.5px solid #556e85; outline-offset: 2px; }
+.card.dark .water-color-option[aria-pressed="true"] { outline-color: #d3e4f4; }
+.water-color-option:hover { transform: scale(1.08); }
+
+.card .add {
+  --add-fill-start: #ffffff3b;
+  --add-fill-end: #ffffff14;
+  --add-edge: #96b5c53b;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: 0 0 74px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 74px;
+  height: 27px;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--add-edge);
+  border-radius: 999px;
+  color: #385567;
+  background: linear-gradient(150deg, var(--add-fill-start), var(--add-fill-end));
+  background-color: transparent;
+  box-shadow: 0 1px 2px #5473880b;
+  backdrop-filter: blur(7px) saturate(1.1);
+  -webkit-backdrop-filter: blur(7px) saturate(1.1);
+  font-size: 11px;
+  font-weight: 430;
+  letter-spacing: 0;
+  line-height: 1;
+  transition: background-color 140ms, transform 120ms;
+}
+.card .add::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, #ffffffbf, transparent 32% 68%, #ffffff75);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+.card .add-symbol { position: relative; top: -.3px; margin-right: 1px; font-size: 15px; font-weight: 300; opacity: .8; }
+.card .add-quantity { font-size: 11px; font-weight: 460; letter-spacing: -.15px; }
+.card .add small { margin-left: 0; font-size: 9px; font-weight: 400; opacity: .75; }
+.card .add:hover {
+  background-color: #ffffff29;
+  box-shadow: 0 1px 2px #5473880b;
+}
+.card .add:active { transform: scale(.985); }
+.card.dark .add {
+  --add-fill-start: #ffffff14;
+  --add-fill-end: #ffffff04;
+  --add-edge: #b9d2e42e;
+  color: #d9e8f2;
+  background: linear-gradient(150deg, var(--add-fill-start), var(--add-fill-end));
+  background-color: transparent;
+  border-color: var(--add-edge);
+  box-shadow: 0 1px 2px #030c1f12;
+}
+.card.dark .add::after {
+  background: linear-gradient(140deg, #e3f2ff6b, transparent 32% 68%, #bdd9f12e);
+}
+.card.dark .add:hover { background-color: #ffffff0d; }
+@media (prefers-reduced-motion: reduce) {
+  .card .add { transition: none; }
+}

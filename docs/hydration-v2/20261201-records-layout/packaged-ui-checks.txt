@@ -1,0 +1,9 @@
+✔ 喝水记录真实DOM：浅深布局、趋势明细联动、达标重播与首次自动庆祝边界 (16027.89925ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16071.678791

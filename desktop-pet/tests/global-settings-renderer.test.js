@@ -463,11 +463,25 @@ if (process.versions.electron && process.argv.includes('--settings-dom-child')) 
     await run("document.querySelector('dialog[open] button[value=cancel]').click()");
     await run(`new Promise((resolve,reject)=>{const end=Date.now()+3000;const check=()=>{if(linkActions.includes('cancel'))resolve();else if(Date.now()>end)reject(Error('Codex directory cancellation did not reach the connection API'));else setTimeout(check,10)};check()})`);
     assert.deepEqual(await run('linkActions'),['app','account','cancel']);
+    await run("window.qiuqiuSettings.codexConnection=async action=>{linkActions.push(action);return {status:'unavailable'}};document.querySelector('[data-action=store-codex-connection]').click()");
+    await run("document.querySelector('dialog[open] button[value=confirm]').click()");
+    await run(`new Promise((resolve,reject)=>{const end=Date.now()+3000;const check=()=>{const message=document.querySelector('.store-codex-error [role=status]')?.textContent||'';if(!document.querySelector('dialog[open]')&&/当前运行环境|操作未完成/.test(message))resolve();else if(Date.now()>end)reject(Error('Codex unsupported authorization did not finish'));else setTimeout(check,10)};check()})`);
+    assert.equal(await run("document.querySelector('.store-codex-error [role=status]').textContent"),'当前运行环境不支持本机授权，请更新球球后重试。');
+    assert.equal(await run("linkActions.at(-1)"),'app','unsupported App step must not continue to account or connect');
     await run("snapshot.firstReleaseWorkbuddyConnection={connected:false,enabled:false,status:'needs-authorization',message:'',tasks:{authorized:false,status:'needs-authorization',message:''}};snapshot.version='wb-link';window.wbLinkActions=[];window.qiuqiuSettings.workbuddyConnection=async action=>{wbLinkActions.push(action);return {status:action==='app'?'app-authorized':action==='account'?'stored':'ready'}};window.dispatchEvent(new Event('focus'))");
     await run('new Promise(resolve=>setTimeout(resolve,30))');
     await run("navigate('workbuddy-settings')");
     assert.equal(await run("document.querySelector('[data-workbuddy-tasks]')"),null,'task module stays hidden until the main connection is authorized');
     assert.equal(await run("document.querySelector('.store-codex-error [role=status]').textContent"),'尚未连接本机 WorkBuddy。');
+    await run("window.wbUsualConnection=window.qiuqiuSettings.workbuddyConnection;void 0");
+    for (const [status,message] of [['unavailable','当前运行环境不支持本机授权，请更新球球后重试。'],['busy','球球正在处理连接，请稍后重试。']]) {
+      await run(`window.qiuqiuSettings.workbuddyConnection=async action=>{wbLinkActions.push(action);return {status:${JSON.stringify(status)}}};window.wbPriorButton=document.querySelector('[data-action=store-workbuddy-connection]');wbPriorButton.click()`);
+      await run("document.querySelector('dialog[open] button[value=confirm]').click()");
+      await run(`new Promise((resolve,reject)=>{const end=Date.now()+3000;const check=()=>{if(!document.querySelector('dialog[open]')&&document.querySelector('[data-action=store-workbuddy-connection]')!==window.wbPriorButton)resolve();else if(Date.now()>end)reject(Error('WorkBuddy authorization result did not render'));else setTimeout(check,10)};check()})`);
+      assert.equal(await run("document.querySelector('.store-codex-error [role=status]').textContent"),message);
+      assert.equal(await run('wbLinkActions.at(-1)'),'app');
+    }
+    await run("window.qiuqiuSettings.workbuddyConnection=window.wbUsualConnection;window.wbLinkActions=[]");
     await run("snapshot.codexIconPreference='app-default';snapshot.version='wb-art';window.dispatchEvent(new Event('focus'))");
     await run('new Promise(resolve=>setTimeout(resolve,30))');
     await run(`Promise.all([...document.querySelectorAll('#navigation img.nav-icon')].map(img=>img.complete?Promise.resolve():new Promise(resolve=>img.onload=resolve)))`);

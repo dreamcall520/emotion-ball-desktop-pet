@@ -1,0 +1,12 @@
+{
+  "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+  "build": "1796095099",
+  "nativeBuild": "1795929615",
+  "hashes": {
+    "Contents/Resources/app.asar": "39358ceec3a3aa64ee2d44f898fc63a25bbe8116078814eba2e0557a90fb3d24",
+    "Contents/Helpers/QiuqiuWidgetBridge": "d935983c9870e0ebba3ebad6107490b3b308ad30a2a852d22e528ea0aae19c68",
+    "Contents/Resources/QiuqiuWidgetBridge.json": "f8dfe14d97c1938e4049e411bbb804b7d0215d3d3cfda25a8d790138de0b753a",
+    "Contents/PlugIns/QiuqiuCalendarWidgets.appex/Contents/MacOS/QiuqiuWidgets": "297063d3672f6e7ab8ea9b804526a6f7298ecea9021714444f27ee7635fef49c",
+    "Contents/Resources/app.asar.unpacked/desktop-pet/native/widget-center.node": "ae5e0fa8a264bc197bd569e0bd906cac24b82cdf357eba2635e017920a6d64ad"
+  }
+}

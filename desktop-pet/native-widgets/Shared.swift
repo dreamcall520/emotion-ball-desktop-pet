@@ -38,8 +38,14 @@ enum WidgetStore {
         let proposed = configuration["urlScheme"] as? String ?? "qiuqiu-widget"
         let scheme = proposed.range(of: #"^[a-z][a-z0-9+.-]{1,63}$"#, options: .regularExpression) != nil ? proposed : "qiuqiu-widget"
         var url = URLComponents(); url.scheme = scheme
-        url.host = ["calendar", "todos", "connect-weather"].contains(action) ? action : "calendar"
+        url.host = ["calendar", "todos", "connect-weather", "hydration", "hydration-add"].contains(action) ? action : "calendar"
         return url.url!
+    }
+    static func hydrationAddLink(operationID: UUID, cup: Int) -> URL {
+        var value = URLComponents(url: link("hydration-add"), resolvingAgainstBaseURL: false)!
+        value.queryItems = [URLQueryItem(name: "operation", value: operationID.uuidString.lowercased()),
+                            URLQueryItem(name: "cup", value: String(cup))]
+        return value.url!
     }
     static func read(_ name: String) -> [String: Any] {
         guard let url = directory?.appendingPathComponent(name), let data = try? Data(contentsOf: url),

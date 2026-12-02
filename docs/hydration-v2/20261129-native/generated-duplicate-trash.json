@@ -1,0 +1,13 @@
+{
+  "reason": "Remove this task generated duplicate after checking canonical current app and payload",
+  "matched": [
+    "Contents/Resources/app.asar",
+    "Contents/Info.plist"
+  ],
+  "runningCanonical": true,
+  "unregisterExit": 1,
+  "trash": {
+    "source": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/dist/hydration-dev/球球喝水开发版-darwin-arm64/球球喝水开发版.app",
+    "trash": "/Users/owen/.Trash/球球喝水开发版 12-54-47-981.app"
+  }
+}

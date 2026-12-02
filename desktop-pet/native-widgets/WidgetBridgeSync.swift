@@ -24,6 +24,7 @@ struct WidgetSyncInput {
     let todo: WidgetSourceInput
     let config: WidgetSourceInput
     let cache: WidgetSourceInput
+    let hydration: WidgetSourceInput
     init(_ data: Data) throws {
         guard data.count <= 16 * 1024 * 1024,
               let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -34,11 +35,13 @@ struct WidgetSyncInput {
         todo = try WidgetSourceInput(object["todo"])
         config = try WidgetSourceInput(object["weatherConfig"])
         cache = try WidgetSourceInput(object["weatherCache"])
+        hydration = try WidgetSourceInput(object["hydration"] ?? ["state": "missing"])
     }
 }
 
 enum WidgetBridgeSync {
     static let todoKinds = ["QiuqiuNativeTodoTodayProbe", "QiuqiuNativeTodoListProbe", "QiuqiuNativeNextReminderProbe", "QiuqiuNativeAccentOverviewProbe", "QiuqiuNativeAccentTodoProbe", "QiuqiuNativeCompanionPanelProbe"]
+    static let hydrationKinds = ["QiuqiuNativeHydrationWater"]
     static let weatherKinds = ["QiuqiuNativeWeatherCardProbe", "QiuqiuNativeWeatherWeekProbe"]
     static func encoded<T: Encodable>(_ value: T) throws -> Data {
         let e = JSONEncoder(); e.dateEncodingStrategy = .secondsSince1970; e.outputFormatting = .sortedKeys
@@ -98,6 +101,25 @@ enum WidgetBridgeSync {
             var s = baseline; s.state = "error"; return s
         }
     }
+    static func comparable(_ value: HydrationWidgetSnapshot) throws -> Data {
+        var copy = value; copy.syncedAt = nil
+        return try encoded(copy)
+    }
+    static func emptyHydration(_ sourceID: String, state: String = "waiting") -> HydrationWidgetSnapshot {
+        var value = HydrationWidgetSnapshot(state: state); value.sourceID = sourceID; return value
+    }
+    static func hydration(_ input: WidgetSourceInput, old: HydrationWidgetSnapshot, sourceID: String, now: Date) -> HydrationWidgetSnapshot {
+        if input.state == "data", let data = input.data {
+            do {
+                var value = try HydrationWidgetModel.decodeSource(data, now: now); value.sourceID = sourceID
+                if (try? comparable(value)) == (try? comparable(old)) { value.syncedAt = old.syncedAt }
+                return value
+            } catch { var value = old; value.state = "error"; return value }
+        }
+        var value = old
+        value.state = input.state == "missing" && !old.hasData ? "waiting" : "error"
+        return value
+    }
     // The caller supplies only its own profile. The extension never opens profile files.
     static func sync(_ input: WidgetSyncInput, now: Date = Date(), reload: (String) -> Void = { _ in }) throws -> [String: Any] {
         guard let folder = WidgetStore.directory else { throw TodoReadError.invalid }
@@ -107,26 +129,34 @@ enum WidgetBridgeSync {
         defer { close(lock) }
         guard flock(lock, LOCK_EX) == 0 else { throw TodoReadError.invalid }
         defer { _ = flock(lock, LOCK_UN) }
-        let previousTodo = TodoSnapshot.read(), previousWeather = WidgetWeatherSnapshot.read()
+        let previousTodo = TodoSnapshot.read(), previousWeather = WidgetWeatherSnapshot.read(), previousHydration = HydrationWidgetSnapshot.read()
         let todoSwitched = previousTodo.sourceID != input.sourceID
         let weatherSwitched = previousWeather.profileID != input.sourceID
+        let hydrationSwitched = previousHydration.sourceID != input.sourceID
         let baselineTodo = todoSwitched ? emptyTodo(input.sourceID) : previousTodo
         let baselineWeather = weatherSwitched ? emptyWeather(input.sourceID) : previousWeather
+        let baselineHydration = hydrationSwitched ? emptyHydration(input.sourceID) : previousHydration
         // Persist the empty new-source state before decoding any incoming personal payload.
         if todoSwitched { try baselineTodo.write() }
         if weatherSwitched { try baselineWeather.write() }
+        if hydrationSwitched { try baselineHydration.write() }
         let nextTodo = todo(input.todo, old: baselineTodo, sourceID: input.sourceID, now: now)
         let nextWeather = weather(config: input.config, cache: input.cache, old: baselineWeather, sourceID: input.sourceID, now: now)
+        let nextHydration = hydration(input.hydration, old: baselineHydration, sourceID: input.sourceID, now: now)
+        let hydrationChanged = try comparable(previousHydration) != comparable(nextHydration)
         let todoChanged = try comparable(previousTodo) != comparable(nextTodo)
         let weatherChanged = try encoded(previousWeather) != encoded(nextWeather)
         if todoChanged { try nextTodo.write() }
         if weatherChanged { try nextWeather.write() }
+        if hydrationChanged { try nextHydration.write() }
         if todoChanged { todoKinds.forEach(reload) }
         if weatherChanged { weatherKinds.forEach(reload) }
-        let failed = nextTodo.state == "error" || nextWeather.state == "error"
+        if hydrationChanged { hydrationKinds.forEach(reload) }
+        let failed = nextTodo.state == "error" || nextWeather.state == "error" || nextHydration.state == "error"
         return ["ok": true, "state": failed ? "partial" : "synced",
                 "todo": ["state": nextTodo.state, "count": nextTodo.syncedAt == nil ? NSNull() : nextTodo.items.count, "revision": nextTodo.revision, "changed": todoChanged] as [String: Any],
                 "weather": ["state": nextWeather.state, "count": nextWeather.hasData ? nextWeather.days.count : NSNull(), "changed": weatherChanged] as [String: Any],
-                "changed": todoChanged || weatherChanged]
+                "hydration": ["state": nextHydration.state, "changed": hydrationChanged] as [String: Any],
+                "changed": todoChanged || weatherChanged || hydrationChanged]
     }
 }

@@ -10,11 +10,12 @@
     { id: 'todo', name: '待办', icon: 'todo' },
     { id: 'pomodoro', name: '番茄钟', icon: 'clock' },
     { id: 'weather', name: '天气', icon: 'weather' },
-    { id: 'calendar', name: '日历', icon: 'calendar' }
+    { id: 'calendar', name: '日历', icon: 'calendar' },
+    { id: 'hydration', name: '喝水', icon: 'hydration' }
   ];
   const floatingActions = [...actions.slice(0, 5), { id: 'settings', name: '设置', icon: 'settings' }, ...actions.slice(5)];
-  const defaultOrder = floatingActions.map(action => action.id), defaultHidden = ['weather', 'calendar'];
-  const defaults = { shape: 'floating', enabled: true, launcher: 'Ctrl+Alt+Q', chat: '', custom: '', note: '', todo: '', pomodoro: '', weather: '', calendar: '', noteBehavior: 'panel', todoBehavior: 'panel', order: defaultOrder, hidden: defaultHidden };
+  const defaultOrder = floatingActions.map(action => action.id), defaultHidden = ['weather', 'calendar', 'hydration'];
+  const defaults = { shape: 'floating', enabled: true, launcher: 'Ctrl+Alt+Q', chat: '', custom: '', note: '', todo: '', pomodoro: '', weather: '', calendar: '', hydration: '', noteBehavior: 'panel', todoBehavior: 'panel', order: defaultOrder, hidden: defaultHidden };
   const startBehaviors = { note: 'noteBehavior', todo: 'todoBehavior' };
   const bindingIds = ['launcher', ...actions.map(action => action.id)];
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "day": "2026-12-01",
+  "selectedDate": "2026-12-01",
+  "total": 4000,
+  "count": 16,
+  "totalText": "4,000",
+  "countText": "16 条",
+  "goalText": "2,000 mL",
+  "sections": [
+    "饮水趋势",
+    "单日明细"
+  ],
+  "tableHeading": "时间饮水量",
+  "achieved": true,
+  "reducedMotion": false,
+  "liveCelebration": "manual replay and cleanup passed",
+  "ledgerAndSettingsByteIdentical": true,
+  "personalRecordActionsPerformed": false,
+  "appBuild": "1796130511"
+}

@@ -1,0 +1,2 @@
+AssertionError [ERR_ASSERTION]: 840/light/small: small选中背景应位于轨道上下内边距之内
+    at /Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/docs/hydration-v2/20261202-size-control/check-widget-settings.cjs:122:13

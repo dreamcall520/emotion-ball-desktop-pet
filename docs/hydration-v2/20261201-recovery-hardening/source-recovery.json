@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "source": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet",
+  "syntheticStateOnly": true,
+  "realAppStarted": false,
+  "actualWidgetCenterCalled": false,
+  "workAreaCases": [
+    {
+      "menuOpen": false,
+      "visibleBounds": {
+        "x": -220,
+        "y": 320,
+        "width": 180,
+        "height": 180
+      },
+      "closedBounds": {
+        "x": -220,
+        "y": 320,
+        "width": 180,
+        "height": 180
+      },
+      "hiddenStayedHidden": true
+    },
+    {
+      "menuOpen": true,
+      "visibleBounds": {
+        "x": -254,
+        "y": 190,
+        "width": 248,
+        "height": 310
+      },
+      "closedBounds": {
+        "x": -220,
+        "y": 320,
+        "width": 180,
+        "height": 180
+      },
+      "hiddenStayedHidden": true
+    }
+  ],
+  "refreshCases": [
+    {
+      "mode": "hydration-development",
+      "publications": 1,
+      "attempts": 2,
+      "requested": [
+        [
+          "QiuqiuNativeHydrationWater"
+        ]
+      ],
+      "unchangedDataNotRepublished": true,
+      "noReloadAfterSuccess": true,
+      "errorsSanitized": true
+    },
+    {
+      "mode": "store",
+      "publications": 1,
+      "attempts": 2,
+      "requested": [
+        [
+          "QiuqiuNativeTodoTodayProbe",
+          "QiuqiuNativeTodoListProbe",
+          "QiuqiuNativeNextReminderProbe",
+          "QiuqiuNativeAccentOverviewProbe",
+          "QiuqiuNativeAccentTodoProbe",
+          "QiuqiuNativeCompanionPanelProbe"
+        ]
+      ],
+      "unchangedDataNotRepublished": true,
+      "noReloadAfterSuccess": true,
+      "errorsSanitized": true
+    }
+  ]
+}

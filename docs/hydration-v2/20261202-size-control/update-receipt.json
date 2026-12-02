@@ -1,0 +1,15 @@
+{
+  "build": "1796176675",
+  "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+  "asarSha256": "caa07b5fc419f07a1459d5b0893d48034e37ee74f45c7624675613fce2451d44",
+  "strictSignature": true,
+  "wholeAppReplacement": true,
+  "oldApp": {
+    "source": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+    "trash": "/Users/owen/.Trash/球球喝水开发版 09-59-05-535.app"
+  },
+  "entryCountBefore": 53,
+  "appWasRunning": true,
+  "windowPositionsCaptured": 1,
+  "windowPositionsRetainedFromPreparedUpdate": false
+}

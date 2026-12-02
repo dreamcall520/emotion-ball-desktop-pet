@@ -14,7 +14,7 @@ group = 'SUUX53KQQV.qiuqiu.widgetprobe.acceptance'
 (out / 'QiuqiuWidgetBridge.json').write_text(json.dumps({'schema': 1, 'appGroup': group, 'urlScheme': 'qiuqiu-widget'}))
 # This tests the group store directly, not inheritance from a MAS containing process.
 (out / 'test.entitlements.plist').write_bytes(plistlib.dumps({'com.apple.security.application-groups': [group]}))
-shared = ['Shared.swift', 'TodoModel.swift', 'WeatherModel.swift', 'WidgetBridgeSync.swift']
+shared = ['Shared.swift', 'TodoModel.swift', 'WeatherModel.swift', 'HydrationModel.swift', 'WidgetBridgeSync.swift']
 for filename, main in [('BridgeAcceptance', 'tests/BridgeAcceptance.swift'), ('QiuqiuWidgetBridge', 'WidgetBridgeMain.swift')]:
     binary = out / filename
     subprocess.run(['xcrun', 'swiftc', '-parse-as-library', '-O', '-target', 'arm64-apple-macosx14.0', *[str(source / name) for name in shared], str(source / main), '-o', str(binary)], check=True)
@@ -44,7 +44,7 @@ rc, value = sync(invalid)
 check('cli_rejects_nonhash_source_identity', rc == 2 and value == {'ok': False, 'state': 'invalid'})
 rc, value = sync(request)
 check('cli_rejected_requests_preserve_previous_snapshots', rc == 0 and value['changed'] is False)
-check('stdout_metadata_keys_only', set(value) == {'ok', 'state', 'todo', 'weather', 'changed'} and set(value['todo']) == {'state', 'count', 'revision', 'changed'} and set(value['weather']) == {'state', 'count', 'changed'})
+check('stdout_metadata_keys_only', set(value) == {'ok', 'state', 'todo', 'weather', 'hydration', 'changed'} and set(value['todo']) == {'state', 'count', 'revision', 'changed'} and set(value['weather']) == {'state', 'count', 'changed'})
 result = {'scope': 'dedicated synthetic group only; not MAS sandbox inheritance, native rendering, install or submission', 'core': core_results, 'cli': {'checks': checks, 'passed': sum(c['passed'] for c in checks), 'total': len(checks)}, 'sourceHashes': {name: hashlib.sha256((source / name).read_bytes()).hexdigest() for name in shared + ['WidgetBridgeMain.swift']}}
 (out / 'review.json').write_text(json.dumps(result, indent=2))
 print(json.dumps({'core': [core_results['passed'], core_results['total']], 'cli': [result['cli']['passed'], result['cli']['total']]}))

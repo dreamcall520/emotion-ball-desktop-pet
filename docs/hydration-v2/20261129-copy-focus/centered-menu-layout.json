@@ -1,0 +1,143 @@
+{
+  "scope": "Hidden isolated Electron window; actual renderer geometry; no real mouse, user App or profile interaction",
+  "checks": [
+    {
+      "cardSize": "small",
+      "original": {
+        "x": 500,
+        "y": 300,
+        "width": 180,
+        "height": 180
+      },
+      "expanded": {
+        "x": 466,
+        "y": 235,
+        "width": 248,
+        "height": 310
+      },
+      "viewport": [
+        248,
+        310
+      ],
+      "menu": {
+        "x": 10,
+        "y": 16,
+        "width": 228,
+        "height": 278,
+        "top": 16,
+        "right": 238,
+        "bottom": 294,
+        "left": 10
+      },
+      "card": {
+        "x": 34,
+        "y": 65,
+        "width": 180,
+        "height": 180,
+        "top": 65,
+        "right": 214,
+        "bottom": 245,
+        "left": 34
+      },
+      "menuVisible": true,
+      "restored": {
+        "x": 500,
+        "y": 300,
+        "width": 180,
+        "height": 180
+      }
+    },
+    {
+      "cardSize": "medium",
+      "original": {
+        "x": 500,
+        "y": 300,
+        "width": 216,
+        "height": 216
+      },
+      "expanded": {
+        "x": 484,
+        "y": 253,
+        "width": 248,
+        "height": 310
+      },
+      "viewport": [
+        248,
+        310
+      ],
+      "menu": {
+        "x": 10,
+        "y": 16,
+        "width": 228,
+        "height": 278,
+        "top": 16,
+        "right": 238,
+        "bottom": 294,
+        "left": 10
+      },
+      "card": {
+        "x": 16,
+        "y": 47,
+        "width": 216,
+        "height": 216,
+        "top": 47,
+        "right": 232,
+        "bottom": 263,
+        "left": 16
+      },
+      "menuVisible": true,
+      "restored": {
+        "x": 500,
+        "y": 300,
+        "width": 216,
+        "height": 216
+      }
+    },
+    {
+      "cardSize": "large",
+      "original": {
+        "x": 500,
+        "y": 300,
+        "width": 264,
+        "height": 264
+      },
+      "expanded": {
+        "x": 500,
+        "y": 277,
+        "width": 264,
+        "height": 310
+      },
+      "viewport": [
+        264,
+        310
+      ],
+      "menu": {
+        "x": 18,
+        "y": 16,
+        "width": 228,
+        "height": 278,
+        "top": 16,
+        "right": 246,
+        "bottom": 294,
+        "left": 18
+      },
+      "card": {
+        "x": 0,
+        "y": 23,
+        "width": 264,
+        "height": 264,
+        "top": 23,
+        "right": 264,
+        "bottom": 287,
+        "left": 0
+      },
+      "menuVisible": true,
+      "restored": {
+        "x": 500,
+        "y": 300,
+        "width": 264,
+        "height": 264
+      }
+    }
+  ]
+}

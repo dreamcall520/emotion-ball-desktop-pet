@@ -1,0 +1,151 @@
+{
+  "checks": [
+    {
+      "name": "valid_empty_ledger_is_ready_zero",
+      "passed": true
+    },
+    {
+      "name": "defaults_from_saved_ledger",
+      "passed": true
+    },
+    {
+      "name": "today_matches_real_daily_sum",
+      "passed": true
+    },
+    {
+      "name": "tomorrow_is_zero_without_app_running",
+      "passed": true
+    },
+    {
+      "name": "legacy_unpadded_day_normalizes_without_faking_time",
+      "passed": true
+    },
+    {
+      "name": "reject_bool_cup",
+      "passed": true
+    },
+    {
+      "name": "reject_zero_cup",
+      "passed": true
+    },
+    {
+      "name": "reject_cup_over_limit",
+      "passed": true
+    },
+    {
+      "name": "reject_negative_goal",
+      "passed": true
+    },
+    {
+      "name": "reject_fractional_goal",
+      "passed": true
+    },
+    {
+      "name": "reject_bool_schema",
+      "passed": true
+    },
+    {
+      "name": "reject_unknown_schema",
+      "passed": true
+    },
+    {
+      "name": "reject_bad_calendar_date",
+      "passed": true
+    },
+    {
+      "name": "reject_bool_ml",
+      "passed": true
+    },
+    {
+      "name": "reject_zero_ml",
+      "passed": true
+    },
+    {
+      "name": "reject_fractional_ml",
+      "passed": true
+    },
+    {
+      "name": "reject_missing_day",
+      "passed": true
+    },
+    {
+      "name": "reject_malformed_rows",
+      "passed": true
+    },
+    {
+      "name": "reject_oversized_source",
+      "passed": true
+    },
+    {
+      "name": "zero_goal_fill_is_finite",
+      "passed": true
+    },
+    {
+      "name": "fill_clamps_over_goal",
+      "passed": true
+    },
+    {
+      "name": "timeline_has_seven_local_midnights",
+      "passed": true
+    },
+    {
+      "name": "DST_spring_uses_23_hour_day",
+      "passed": true
+    },
+    {
+      "name": "DST_fall_uses_25_hour_day",
+      "passed": true
+    },
+    {
+      "name": "same_source_keeps_sync_time_when_data_unchanged",
+      "passed": true
+    },
+    {
+      "name": "bad_source_retains_prior_payload_with_error",
+      "passed": true
+    },
+    {
+      "name": "error_same_day_can_display_cached_value",
+      "passed": true
+    },
+    {
+      "name": "error_next_day_is_unknown_not_zero",
+      "passed": true
+    },
+    {
+      "name": "ready_next_day_displays_genuine_zero",
+      "passed": true
+    },
+    {
+      "name": "unconnected_view_has_no_fabricated_zero",
+      "passed": true
+    },
+    {
+      "name": "first_missing_source_waits_without_fake_record",
+      "passed": true
+    },
+    {
+      "name": "missing_known_source_marks_error",
+      "passed": true
+    },
+    {
+      "name": "profile_switch_clears_old_day_totals",
+      "passed": true
+    },
+    {
+      "name": "older_bridge_envelope_stays_compatible",
+      "passed": true
+    },
+    {
+      "name": "add_link_has_fixed_host_and_exact_operation_cup",
+      "passed": true
+    },
+    {
+      "name": "snapshot_contains_no_entry_ids_or_times",
+      "passed": true
+    }
+  ],
+  "passed": 36,
+  "scope": "pure synthetic model and bridge transforms; no App Group IO, installation or system rendering",
+  "total": 36
+}

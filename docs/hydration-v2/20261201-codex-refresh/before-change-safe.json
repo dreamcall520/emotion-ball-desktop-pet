@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-01T02:52:31.903734+00:00",
+  "head": "8e678a6c229779c9200e8c6ccabf324f393d79e4",
+  "status": " M desktop-pet/native-widgets/AccentWidgets.swift\n M desktop-pet/native-widgets/BrandedCalendarWidgets.swift\n M desktop-pet/native-widgets/DualClockWidget.swift\n M desktop-pet/native-widgets/MonthWidget.swift\n M desktop-pet/native-widgets/TodoWidgets.swift\n M desktop-pet/native-widgets/WeatherWeekWidget.swift\n",
+  "protectedFiles": [
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/AccentWidgets.swift",
+      "sha256": "c9088bc254af48458a3af4b07ccf185cae4efb7a313702844dfa3a8e9669fec4",
+      "size": 16805,
+      "mode": 33188
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/BrandedCalendarWidgets.swift",
+      "sha256": "e885b8544b980d06a216a1564150c3cd2fbd053cf660f1d695d772dbf322f54e",
+      "size": 15485,
+      "mode": 33188
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/DualClockWidget.swift",
+      "sha256": "b02c32177bbdf15604911f1fe05a4396c479a3b8c53d6c49ef5bb5ca41ac9cca",
+      "size": 8585,
+      "mode": 33188
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/MonthWidget.swift",
+      "sha256": "b91de8313dfe20b657867e0d88a531a518412bec0df3a97fa65516ced67118cd",
+      "size": 13557,
+      "mode": 33188
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/TodoWidgets.swift",
+      "sha256": "88f744354f42e4153e8eba409b3f210320e3c4fca5b22a03889ab7f332b725af",
+      "size": 12761,
+      "mode": 33188
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/WeatherWeekWidget.swift",
+      "sha256": "17e2502a9462576d0d23697632bb9c6494fb300191ed527d38657c7dd10012c4",
+      "size": 11111,
+      "mode": 33188
+    },
+    {
+      "path": "/Applications/球球桌宠-商店沙盒开发候选.app/Contents/Resources/app.asar",
+      "sha256": "2a64e0ded85adb819a5dd99d9f018b9de6460b0129498d69eef7cec95abb224e",
+      "size": 134455595,
+      "mode": 33188
+    },
+    {
+      "path": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/1.0.4日历正式提审-20261201/Qiuqiu-1.0.4-1796084073-mas-arm64.pkg",
+      "sha256": "aa19636ef02b476a46ce934b9937ee72ee2fd8aa57198b9b6fc57616dd67f51a",
+      "size": 234436005,
+      "mode": 33188
+    },
+    {
+      "path": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app/Contents/Resources/app.asar",
+      "sha256": "6afae4125fb2189575213a4bd4f015d91917313e110113bdd6b2be5aa87d80c4",
+      "size": 134734626,
+      "mode": 33188
+    }
+  ],
+  "hydration": {
+    "path": "/Users/owen/Library/Application Support/球球喝水开发版/hydration.json",
+    "sha256": "92d04b8740e654f5e26e13cad2e721c729f1d380d378f599d16b4dcfee813035",
+    "entryCount": 62,
+    "entriesSHA256": "2dd4c9a3d507b61b874a183aca8d289ddf1b4bfc9de71042f1dbb86dbbd94844",
+    "preferencesSHA256": "5d4687c7fc018e9e114eab310cae9b73e5bfa28d21cee124ca14f57162fe2291"
+  }
+}

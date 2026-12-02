@@ -17,6 +17,14 @@
   let snapshot = null, selected = 'common', busy = false, last = '', request = 0, apiSectionRequested = false, codexTab = 'codex';
   let latestSleepState, quotaSectionRequested = false, workbuddyNotice = null, workbuddyTasksNotice = null, workbuddyNotificationsNotice = null;
   let zcodeNotice = null;
+  let hydrationRecordsRequested = false;
+  const hydrationSection = window.createHydrationSettingsSection?.({ api, notify: feedback, onState: state => {
+    if (snapshot) { request++; snapshot.hydration = state; last = JSON.stringify(snapshot); }
+  }, navigate: view => {
+    selected = '/hydration'; hydrationRecordsRequested = view === 'hydration-records';
+    $('search').value = ''; $('search-panel').hidden = true; $('search-toggle').setAttribute('aria-expanded', 'false');
+    render(); if (!hydrationRecordsRequested) document.querySelector('main').scrollTop = 0;
+  } });
   const quotaCardsView = () => 'quota-cards';
   const isApiView = view => ['api', 'openai-api', '/codex-menu/openai-api-menu'].includes(view);
   const descriptions = {
@@ -39,6 +47,7 @@
     '定制球球': '形象、配色、透明度、启动外观与额度展示样式。',
     '快捷键设置': '查看快捷键、修改组合键和快捷入口行为。',
     '番茄钟': '设置专注与休息时长、钟面和提醒。',
+    '喝水': '记录每日饮水量，设置提醒、桌面小组件并查看历史趋势。',
     '启用天气': '查询所选城市的天气预报与空气质量，关闭后停止后台刷新。',
     '显示天气卡': '与现有卡片一起排列，可排序、固定展示或收纳。',
     '天气与城市设置': '选择当前位置或固定城市，查看今天与未来7天预报。',
@@ -59,6 +68,8 @@
     '天气': ['M5 16a4 4 0 0 1 1-7.9A6 6 0 0 1 18 10a3 3 0 0 1 0 6H5Z', 'M18 3v2M22 7h-2M14 3l1 2'],
     '常用设置': ['m12 3 2.6 5.6 6.1.8-4.5 4.3 1.1 6.1-5.3-3-5.3 3 1.1-6.1-4.5-4.3 6.1-.8Z'],
     '番茄钟': ['M9 3h6M12 3v3M18 7l2-2', 'M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 10v4l-2 2'],
+    '日历': ['M7 3v4M17 3v4M4 9h16', 'M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z', 'M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01'],
+    '喝水': ['M12 3C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-12Z', 'M8 14a4 4 0 0 0 1 4'],
     '快捷键': ['M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z', 'M7 9h.01M12 9h.01M17 9h.01M7 12h.01M12 12h.01M17 12h.01M8 16h8'],
     '球球与互动': ['M8 4h8a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5h-5l-5 3v-4a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5Z', 'M8 10h.01M16 10h.01M9 13q3 3 6 0'],
     '便签与待办': ['M7 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z', 'M8 8h8M8 12h5M8 16l2 2 5-5'],
@@ -229,10 +240,18 @@
   }
   function render() {
     if (!snapshot) return;
+    hydrationSection?.update(snapshot.hydration);
+    hydrationSection?.hide();
     const focusId = document.activeElement?.dataset?.action;
     $('version').textContent = `球球 v${snapshot.version} · 本地设置`;
     const categories = groups();
-    const nav = [{ id: 'common', label: '常用设置' }, ...categories.map(category => category.id === '/zcode-menu' ? { ...category, label: 'ZCode' } : category),
+    const nav = [{ id: 'common', label: '常用设置' }, ...categories.flatMap(category => {
+      if (category.id === '/calendar-menu') {
+        const settings = category.children.find(item => item.id === '/calendar-menu/calendar-settings' && item.actionable);
+        return settings ? [{ ...settings, label: '日历', external: true }] : [];
+      }
+      return category.id === '/zcode-menu' ? { ...category, label: 'ZCode' } : category;
+    }),
       { id: 'shortcuts', label: '快捷键' }, { id: 'quota-cards', label: '联动样式管理' }, { id: 'feedback', label: '意见反馈' },
       ...snapshot.entries.filter(entry => externalIds.has(entry.id)).map(entry => ({ ...entry,
         label: ({ '/chat-open': '和球球聊聊', '/customize-open': '定制球球' })[entry.id] || entry.label, external: true }))];
@@ -244,7 +263,7 @@
     };
     const navigationGroups = [
       ['', ['常用设置']],
-      ['日常陪伴', ['球球与互动', '和球球聊聊', '便签与待办', '番茄钟']],
+      ['日常陪伴', ['球球与互动', '和球球聊聊', '便签与待办', '番茄钟', '日历', '喝水']],
       ['外观与显示', ['定制球球', '球球尺寸', '贴边与显示', '界面配色']],
       ['应用与联动', ['天气', 'Codex', 'ZCode', 'WorkBuddy', 'API 余额', '联动样式管理']],
       ['快捷与常规', ['快捷键', '常规设置', '意见反馈']]
@@ -281,6 +300,12 @@
     }));
     const query = $('search').value.trim().toLocaleLowerCase();
     $('section-title').textContent = query ? '搜索结果' : nav.find(item => item.id === selected).label;
+    if (!query && selected === '/hydration' && hydrationSection) {
+      $('empty').hidden = true;
+      hydrationSection.show(hydrationRecordsRequested ? 'records' : 'settings');
+      hydrationRecordsRequested = false;
+      return;
+    }
     const sections = [];
     let count = 0;
     const allEntries = snapshot.entries.flatMap(entry => entry.children ? entry.children : []);
@@ -352,6 +377,7 @@
       count++;
     }
     for (const category of displayed) {
+      if (category.id === '/hydration' && hydrationSection) continue;
       if (!query && selected !== category.id) continue;
       const statusEntry = category.children.find(item => item.id.endsWith('/codex-status'));
       const items = category.children.filter(item => item !== statusEntry && !item.id.endsWith('/codex-tasks-open')).flatMap(item => leaves(item)).filter(item =>
@@ -441,6 +467,10 @@
     if (!query && selected === 'quota-cards') { sections.unshift(quotaCardSettings()); count++; }
     const quotaFun=publicQuotaFunEntry();
     if (quotaFun && (!query && selected === 'quota-cards' || query && '额度趣味互动 互动游戏 游戏'.includes(query))) { sections.push(publicQuotaFunSection(quotaFun)); count++; }
+    if (hydrationSection && (!query && selected === 'common' || query && '喝水 饮水 喝水记录 提醒间隔 每日目标 一杯容量 桌面小组件 历史 趋势'.includes(query))) {
+      const hydrationCommon = hydrationSection.commonSection(snapshot.hydration);
+      if (hydrationCommon) { sections.splice(!query && sections.length ? 1 : sections.length, 0, hydrationCommon); count++; }
+    }
     $('content').replaceChildren(...sections);
     if (panel) window.renderSettingsShortcuts(panel, snapshot.shortcuts, shortcutApi, 'panel');
     if (behaviors) window.renderSettingsShortcuts(behaviors, snapshot.shortcuts, shortcutApi, true);
@@ -533,8 +563,10 @@
     if(!connected)info.append(el('p','连接后可查看额度和趋势，并使用当前账号聊天。','description store-codex-summary'));
     const button=el('button',connected?'解除连接':'连接',connected?'action':'action store-codex-primary');button.type='button';button.disabled=busy;button.dataset.action='store-zcode-connection';
     button.onclick=()=>void manageStoreZcode(connected?'disconnect':'app');row.append(info,button);section.append(row);
-    const note=zcodeNotice||(['error','needs-authorization'].includes(state.status)&&state.message?state.message:!connected?'尚未连接本机 ZCode。':null);
-    if(note){const box=el('div','','store-codex-error'),message=el('p',note,'description');message.setAttribute('role','status');box.append(message);section.append(box);}
+    const note=zcodeNotice?.message||(['error','needs-authorization'].includes(state.status)&&state.message?state.message:!connected?'尚未连接本机 ZCode。':null);
+    if(note){const box=el('div','','store-codex-error'),message=el('p',note,'description');message.setAttribute('role','status');box.append(message);
+      if(zcodeNotice?.status==='invalid-directory'&&!busy){const retry=el('button','重新选择','action');retry.type='button';retry.onclick=()=>void manageStoreZcode('account');box.append(retry);}
+      section.append(box);}
     if (state.chat?.message && ['error','waiting-account','needs-authorization','needs-connection','account-changed'].includes(state.chat.status)) {
       const chatNotice=el('p',state.chat.message,'description');chatNotice.setAttribute('role','status');section.append(chatNotice);
     }
@@ -569,18 +601,27 @@
     if(taskEntry){const view=el('button','查看任务','action');view.type='button';view.dataset.action=taskEntry.id;view.disabled=busy||!taskEntry.enabled;view.onclick=()=>void act(taskEntry);actions.append(view);}
     actions.append(button);row.append(info,actions);section.append(row);return section;
   }
+  function storeZcodeNotice(result) {
+    if(result?.status==='cancelled')return null;
+    const messages={'invalid-app':'请选择已安装的 ZCode.app。','invalid-directory':'请选择 ZCode 账号目录，保留系统预选的位置。',
+      'needs-app':'应用授权已失效，请重新连接。','busy':'球球正在处理连接，请稍后重试。',
+      'unavailable':'当前运行环境不支持本机授权，请更新球球后重试。'};
+    return {status:result?.status,message:messages[result?.status]||result?.message||'ZCode 连接未完成，请稍后重试。'};
+  }
   async function manageStoreZcode(action) {
     if(busy)return;busy=true;request++;
     try{
       let result;
-      if(action==='app'){
-        if(await confirmStoreCodex('连接本机应用',['使用本机 ZCode 查询额度，并在球球中聊天。'],'允许使用此应用',{target:'ZCode',path:'本机应用'})!=='confirm')return;
-        result=await api.zcodeConnection('app');
-        if(result?.status!=='app-authorized'){zcodeNotice=result?.status==='cancelled'?null:'请选择已安装的 ZCode.app。';return;}
+      if(action==='app'||action==='account'){
+        if(action==='app'){
+          if(await confirmStoreCodex('连接本机应用',['使用本机 ZCode 查询额度，并在球球中聊天。'],'允许使用此应用',{target:'ZCode',path:'本机应用'})!=='confirm')return;
+          result=await api.zcodeConnection('app');
+          if(result?.status!=='app-authorized'){zcodeNotice=storeZcodeNotice(result);return;}
+        }
         const terms=[['本机连接','查询套餐额度，体验和付费来源分别展示。','沿用本机登录，不展示凭据，可随时断开。'],['聊天发送','你发的消息和当前对话上下文交给 ZCode 官方。','问天气时可附城市和天气摘要，会消耗套餐额度。'],['任务与提醒','默认开启本机任务和动画提醒，可分别关闭。','只读任务名称、状态和时间，不读取聊天正文。','安装提醒时另选目录，并备份原设置。']];
-        if(await confirmStoreCodex('授权 ZCode 联动',[],'同意并选择目录',{terms})!=='confirm'){await api.zcodeConnection('cancel');return;}
+        if(await confirmStoreCodex('授权 ZCode 联动',[],'同意并选择目录',{terms})!=='confirm'){await api.zcodeConnection('cancel');zcodeNotice=null;return;}
         result=await api.zcodeConnection('account');
-        if(result?.status!=='stored'){zcodeNotice=result?.status==='cancelled'?null:'请选择 ZCode 账号目录，保留系统预选的位置。';return;}
+        if(result?.status!=='stored'){if(result?.status==='cancelled')await api.zcodeConnection('cancel');zcodeNotice=storeZcodeNotice(result);return;}
         action='connect';
       }else{
         const copy={disconnect:['解除 ZCode 连接？',['停止额度、聊天、任务和动画提醒，撤销本地授权。'],'解除连接'],
@@ -591,8 +632,8 @@
         if(copy&&await confirmStoreCodex(...copy)!=='confirm')return;
       }
       result=await api.zcodeConnection(action);if(result?.snapshot)snapshot=result.snapshot;
-      zcodeNotice=['error','partial','invalid-app','invalid-directory','needs-authorization','needs-connection'].includes(result?.status)?result.message||'连接未完成，请重试。':null;
-    }catch(_){zcodeNotice='ZCode 操作未完成，请重试。';}
+      zcodeNotice=['error','partial','invalid-app','invalid-directory','needs-authorization','needs-connection','busy','unavailable'].includes(result?.status)?storeZcodeNotice(result):null;
+    }catch(_){zcodeNotice=storeZcodeNotice();}
     finally{busy=false;render();void refresh();}
   }
 
@@ -711,7 +752,7 @@
   }
   function storeWorkbuddyNotice(result) {
     if (result?.status === 'cancelled') return null;
-    const messages = {'invalid-app':'请选择已安装的 WorkBuddy.app。','invalid-directory':'请选择 WorkBuddy 账号目录，并保留系统预选的位置。','needs-app':'应用授权已失效，请重新连接。','busy':'球球正在处理连接，请稍后重试。'};
+    const messages = {'invalid-app':'请选择已安装的 WorkBuddy.app。','invalid-directory':'请选择 WorkBuddy 账号目录，并保留系统预选的位置。','needs-app':'应用授权已失效，请重新连接。','busy':'球球正在处理连接，请稍后重试。','unavailable':'当前运行环境不支持本机授权，请更新球球后重试。'};
     return {status:result?.status,message:messages[result?.status] || result?.message || '连接未完成，请稍后重试。'};
   }
   async function connectStoreWorkbuddy(step = snapshot.firstReleaseWorkbuddyConnection?.connected === true ? 'confirm' : 'app') {
@@ -832,6 +873,7 @@
       'invalid-app':'请选择已安装的 ChatGPT.app。',
       'invalid-directory':'选错目录了。在系统窗口按 ⌘⇧G，输入 ~/.codex。',
       'needs-app':'应用授权已失效，请重新连接。',
+      'unavailable':'当前运行环境不支持本机授权，请更新球球后重试。',
       'busy':'球球正在处理连接或回复，请稍后重试。'
     };
     return { status, message:messages[status] || result?.message || '操作未完成，请稍后重试。' };
@@ -879,6 +921,7 @@
         else if (!snapshot && value.initialView === 'feedback') selected = 'feedback';
         else if (!snapshot && value.initialView === 'shortcuts') selected = 'shortcuts';
         else if (!snapshot && value.initialView === '/api-balance-menu') selected = '/api-balance-menu';
+        else if (!snapshot && ['/hydration', 'hydration-records'].includes(value.initialView)) { selected = '/hydration'; hydrationRecordsRequested = value.initialView === 'hydration-records'; }
         else if (!snapshot && isApiView(value.initialView)) { selected = '/codex-menu'; codexTab = 'api'; apiSectionRequested = true; } snapshot = value; last = serialized; render(); if (reconnect) void connectStoreCodex('confirm'); if (authorizeTasks) void manageStoreWorkbuddyTasks(); if (authorizeChat) void connectStoreWorkbuddy(); }
     } catch (_) { $('feedback').textContent = '暂时无法读取设置，请重新打开窗口。'; }
   }
@@ -895,6 +938,12 @@
     if (event.key === 'Escape' && !$('search-panel').hidden) { event.preventDefault(); setSearchOpen(false); }
   });
   api.onNavigate(view => {
+    if (['/hydration', 'hydration-records'].includes(view)) {
+      selected = '/hydration'; hydrationRecordsRequested = view === 'hydration-records';
+      $('search').value = ''; $('search-panel').hidden = true; $('search-toggle').setAttribute('aria-expanded', 'false');
+      render(); if (view === '/hydration') document.querySelector('main').scrollTop = 0;
+      return;
+    }
     if (['workbuddy-settings','/workbuddy-enabled','workbuddy-tasks-authorization','workbuddy-chat-authorization'].includes(view)) { selected = 'workbuddy-settings'; setSearchOpen(false); document.querySelector('main').scrollTop = 0; if(view==='workbuddy-tasks-authorization')void manageStoreWorkbuddyTasks(); if(view==='workbuddy-chat-authorization')void connectStoreWorkbuddy(); return; }
     if (view === 'codex-reconnect') {
       selected = '/codex-menu'; setSearchOpen(false); void connectStoreCodex('confirm'); return;

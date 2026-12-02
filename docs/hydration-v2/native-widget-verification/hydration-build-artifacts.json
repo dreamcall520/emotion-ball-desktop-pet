@@ -1,0 +1,10 @@
+{
+  "extensionPath": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/build/native-widgets-hydration/QiuqiuWidgets.appex",
+  "helperPath": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/build/native-widgets-hydration/QiuqiuWidgetBridge",
+  "helperConfigPath": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/build/native-widgets-hydration/QiuqiuWidgetBridge.json",
+  "widgetCenterPath": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/build/native-widgets-hydration/widget-center.node",
+  "widgetBundleId": "local.xiaokun.qiuqiu.hydration-development.widgets",
+  "appGroup": "SUUX53KQQV.local.xiaokun.qiuqiu.hydration-development",
+  "urlScheme": "qiuqiu-hydration-development-widget",
+  "hydrationOnly": true
+}

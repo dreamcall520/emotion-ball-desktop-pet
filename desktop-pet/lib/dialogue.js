@@ -229,6 +229,23 @@ class DialogueDirector {
     return { id, text: alert.text, actions: actions.map(action => ({ ...action })), durationMs };
   }
 
+  offerHydration(text, actions, nowMs, durationMs = 15000) {
+    if (!this.enabled || typeof text !== 'string' || !Number.isFinite(nowMs)) return null;
+    this._expire(nowMs);
+    if (this._current) return null;
+    const allowed = new Set(['hydration-add', 'hydration-snooze', 'hydration-undo']);
+    const buttons = actions.filter(action => allowed.has(action.id)).map(action => ({ ...action }));
+    const id = this._nextId++;
+    this._current = { id, event: 'hydration', priority: -1, actions: buttons, expiresAt: nowMs + durationMs };
+    return { id, text, actions: buttons, durationMs, variant: 'hydration' };
+  }
+
+  dismissHydration() {
+    if (this._current?.event !== 'hydration') return false;
+    this.dismiss();
+    return true;
+  }
+
   offerCalendarReminder(text, nowMs, durationMs = 8000) {
     if (!this.enabled || !Number.isFinite(nowMs) || !validCodexText(text, 200) ||
       !Number.isFinite(durationMs) || durationMs <= 0) return null;

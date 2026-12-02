@@ -53,13 +53,19 @@
     if (panelOnly || bindingsOnly) row('启用快捷面板', enabled);
     if (panelOnly || bindingsOnly) choice('面板形态', 'shape', [['floating', '悬浮按钮'], ['list', '列表面板']]);
     let active = null;
-    const labels = { launcher: '唤起快捷面板', chat: '和球球聊聊', custom: '定制球球', note: '便签', todo: '待办', pomodoro: '番茄钟', weather: '天气', calendar: '日历' };
-    const panelLabels = { chat: '和球球聊聊', custom: '定制球球', note: '便签', todo: '待办', pomodoro: '番茄钟', settings: '设置中心', weather: '天气', calendar: '日历' };
+    const labels = { launcher: '唤起快捷面板', chat: '和球球聊聊', custom: '定制球球', note: '便签', todo: '待办', pomodoro: '番茄钟', weather: '天气', calendar: '日历', hydration: '喝水' };
+    const panelLabels = { chat: '和球球聊聊', custom: '定制球球', note: '便签', todo: '待办', pomodoro: '番茄钟', settings: '设置中心', weather: '天气', calendar: '日历', hydration: '喝水' };
     const panelOrder = () => {
       const order = [...new Set((Array.isArray(draft.order) ? draft.order : []).filter(id => Object.hasOwn(panelLabels, id)))];
       return [...order, ...Object.keys(panelLabels).filter(id => !order.includes(id))];
     };
-    const panelHidden = () => (Array.isArray(draft.hidden) ? draft.hidden : ['weather', 'calendar']).filter(id => Object.hasOwn(panelLabels, id));
+    const panelHidden = () => {
+      const defaults = ['weather', 'calendar', 'hydration'];
+      const hidden = (Array.isArray(draft.hidden) ? draft.hidden : defaults).filter(id => Object.hasOwn(panelLabels, id));
+      // New optional entries stay hidden until the saved order includes them.
+      const savedOrder = Array.isArray(draft.order) ? draft.order : [];
+      return [...new Set([...hidden, ...defaults.filter(id => !savedOrder.includes(id))])];
+    };
     let panelGroup = null;
     function paintPanel() {
       if (!panelGroup) return;

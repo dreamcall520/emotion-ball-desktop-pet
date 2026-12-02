@@ -1,0 +1,18 @@
+{
+  "desktop-pet/native-widgets/MonthWidget.swift": "b91de8313dfe20b657867e0d88a531a518412bec0df3a97fa65516ced67118cd",
+  "desktop-pet/native-widgets/AccentModel.swift": "123cca286da6a72235552be0bca1ccdeb2ec8130d6dfb18467a3bca737cc783f",
+  "desktop-pet/native-widgets/HydrationModel.swift": "9161bcfd61e27f81c8eeade7e4b2469291eda08c125aaa4205c419efc90759a3",
+  "desktop-pet/native-widgets/WidgetBridgeSync.swift": "3ddce273406e81c048e1eaa5e06d22256d4eb66397c450f9b7cdfaa318ff1a4a",
+  "desktop-pet/native-widgets/Shared.swift": "8807d8c9ea1ec8c3e173a121a6c62e74ada8f3e02d286358144a277a25046832",
+  "desktop-pet/native-widgets/HydrationShapes.swift": "f72f9fea8b5cc1e78f412274358f84d3fe9f03c3f412c512ba0429ac92eeedc5",
+  "desktop-pet/native-widgets/TodoWidgets.swift": "88f744354f42e4153e8eba409b3f210320e3c4fca5b22a03889ab7f332b725af",
+  "desktop-pet/native-widgets/DualClockWidget.swift": "b02c32177bbdf15604911f1fe05a4396c479a3b8c53d6c49ef5bb5ca41ac9cca",
+  "desktop-pet/native-widgets/HydrationWidget.swift": "4e49223df68c05d1bd44375788c339b1ef7c11f643c4838b7b63688bb63bbdef",
+  "desktop-pet/native-widgets/WeatherModel.swift": "2e5f175310a698775ee89e59861f8403a65364e32610a8553d199d864acb3fae",
+  "desktop-pet/native-widgets/WeatherWeekWidget.swift": "17e2502a9462576d0d23697632bb9c6494fb300191ed527d38657c7dd10012c4",
+  "desktop-pet/native-widgets/WidgetBridgeMain.swift": "10e09557fb7b5363946cf6b315a987007b1fcfe66502e866cfbd9e4c6c22a482",
+  "desktop-pet/native-widgets/AccentWidgets.swift": "c9088bc254af48458a3af4b07ccf185cae4efb7a313702844dfa3a8e9669fec4",
+  "desktop-pet/native-widgets/BrandedCalendarWidgets.swift": "e885b8544b980d06a216a1564150c3cd2fbd053cf660f1d695d772dbf322f54e",
+  "desktop-pet/native-widgets/WidgetCenter.swift": "19f9f458838a00ccfbea8c22846a37dda020a5c9b0e4d9009646424af03ebe6e",
+  "desktop-pet/native-widgets/TodoModel.swift": "f9986628bb5a74a7ccb697bfd874a2fa6f85db63fd64f9ef987b9d5e90dbb25c"
+}

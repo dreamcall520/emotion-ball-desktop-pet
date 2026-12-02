@@ -126,7 +126,7 @@ test('启动有占用时只降级对应快捷键，保留配置和其他可用�
   assert.equal(state.ok, false);
   assert.equal(state.errors[0].field, 'launcher');
   assert.deepEqual(state.config, { ...defaults, note: 'Alt+N' });
-  assert.deepEqual(registrar.getState().active, { launcher: false, chat: false, custom: false, note: true, todo: false, pomodoro: false, weather: false, calendar: false });
+  assert.deepEqual(registrar.getState().active, { launcher: false, chat: false, custom: false, note: true, todo: false, pomodoro: false, weather: false, calendar: false, hydration: false });
   globalShortcut.fire('Alt+N');
   assert.deepEqual(actions, ['note']);
   globalShortcut.blocked.clear();
@@ -307,8 +307,8 @@ test('快捷面板 order/hidden 保持既有六项，显式排序隐藏可保存
   const legacyPanel = normalizeShortcutSettings({ ...defaults, order: ['todo', 'chat', 'custom', 'note', 'pomodoro', 'settings'], hidden: ['chat'], chat: 'Meta+C' });
   assert.deepEqual(panelActions(legacyPanel), ['todo', 'custom', 'note', 'pomodoro', 'settings'], 'new entries stay hidden for a saved legacy order/hidden choice');
   assert.equal(legacyPanel.chat, 'Meta+C');
-  const order = ['calendar', 'weather', 'todo', 'note', 'chat', 'custom', 'settings', 'pomodoro'];
-  const hidden = ['settings', 'pomodoro'];
+  const order = ['calendar', 'weather', 'todo', 'note', 'chat', 'custom', 'settings', 'pomodoro', 'hydration'];
+  const hidden = ['settings', 'pomodoro', 'hydration'];
   const config = { ...defaults, chat: 'Meta+C', calendar: 'Meta+L', order, hidden };
   assert.deepEqual(validateShortcutSettings(config).config.order, order);
   assert.deepEqual(validateShortcutSettings(config).config.hidden, hidden);
@@ -317,7 +317,7 @@ test('快捷面板 order/hidden 保持既有六项，显式排序隐藏可保存
   assert.equal(invalid.ok, false); assert.equal(invalid.errors[0].code, 'panel_limit');
   const cleaned = normalizeShortcutSettings({ ...config, order: ['calendar', 'calendar', 'bogus'], hidden: ['bogus'], chat: 'Meta+C' });
   assert.equal(cleaned.chat, 'Meta+C'); assert.equal(cleaned.calendar, 'Meta+L');
-  assert.equal(cleaned.order[0], 'calendar'); assert.equal(new Set(cleaned.order).size, 8);
+  assert.equal(cleaned.order[0], 'calendar'); assert.equal(new Set(cleaned.order).size, 9);
   assert.equal(panelActions(cleaned).length, 6);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qiuqiu-panel-items-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -336,4 +336,63 @@ test('快捷面板 order/hidden 保持既有六项，显式排序隐藏可保存
   assert.equal(registrar.apply({ ...allHidden, hidden: [] }, () => assert.fail('over-limit save cannot persist')).ok, false);
   assert.deepEqual(registrar.getConfig().hidden, PANEL_ACTIONS);
   registrar.dispose();
+});
+
+test('喝水入口迁移追加为未显示可选项，保留旧六项、排序、隐藏和独立快捷键', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qiuqiu-hydration-shortcut-migration-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'settings.json');
+  const oldOrder = ['calendar', 'todo', 'chat', 'weather', 'settings', 'custom', 'pomodoro', 'note'];
+  const legacy = { enabled: false, shape: 'list', launcher: '', chat: 'Meta+J', note: 'Meta+N',
+    calendar: 'Meta+L', order: oldOrder, hidden: ['settings', 'note'] };
+  fs.writeFileSync(file, JSON.stringify({ shortcutSettings: legacy }));
+  const loaded = loadSettings(file).shortcutSettings;
+  assert.equal(defaults.hydration, '');
+  assert.equal(loaded.hydration, '');
+  assert.deepEqual(loaded.order, [...oldOrder, 'hydration']);
+  assert.deepEqual(loaded.hidden, ['settings', 'note', 'hydration']);
+  assert.deepEqual(panelActions(loaded, 'list'), ['calendar', 'todo', 'chat', 'weather', 'custom', 'pomodoro']);
+  for (const key of ['chat', 'note', 'calendar']) assert.equal(loaded[key], legacy[key]);
+  const optedIn = { ...loaded, order: ['hydration', ...oldOrder], hidden: ['chat', 'settings', 'note'] };
+  assert.equal(validateShortcutSettings(optedIn).ok, true);
+  saveSettings(file, { shortcutSettings: optedIn });
+  assert.deepEqual(loadSettings(file).shortcutSettings, optedIn);
+  assert.deepEqual(panelActions(optedIn, 'floating'), ['hydration', 'calendar', 'todo', 'weather', 'custom', 'pomodoro']);
+  const invalid = validateShortcutSettings({ ...optedIn, hidden: ['settings', 'note'] });
+  assert.equal(invalid.ok, false);
+  assert.equal(invalid.errors[0].code, 'panel_limit');
+  assert.deepEqual(panelActions(normalizeShortcutSettings({})), ['chat', 'custom', 'note', 'todo', 'pomodoro', 'settings']);
+});
+
+test('喝水全局键保存后注册，冲突或保存失败不覆盖旧键，录制暂停且面板隐藏不清键', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qiuqiu-hydration-shortcut-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'settings.json');
+  const globalShortcut = fakeGlobalShortcut(), actions = [];
+  const config = { ...defaults, enabled: false, launcher: '', note: 'Meta+N' };
+  const registrar = createShortcutRegistrar({ globalShortcut, config, onAction: action => actions.push(action) });
+  t.after(() => registrar.dispose()); registrar.start();
+  const duplicate = registrar.apply({ ...config, hydration: config.note }, () => assert.fail('duplicate cannot persist'));
+  assert.equal(duplicate.ok, false); assert.equal(duplicate.errors[0].field, 'hydration');
+  assert.equal(duplicate.errors[0].conflictWith, 'note');
+  globalShortcut.blocked.add('Meta+H');
+  assert.equal(registrar.apply({ ...config, hydration: 'Meta+H' }, () => assert.fail('OS conflict cannot persist')).ok, false);
+  assert.equal(registrar.getConfig().hydration, ''); globalShortcut.blocked.clear();
+  assert.equal(registrar.apply({ ...config, hydration: 'Meta+H' }, () => { throw new Error('disk'); }).ok, false);
+  assert.equal(registrar.getConfig().hydration, '');
+  assert.equal(globalShortcut.registered.has('Meta+H'), false);
+  const save = shortcutSettings => saveSettings(file, { shortcutSettings });
+  assert.equal(registrar.apply({ ...config, hydration: 'meta+h' }, save).ok, true);
+  assert.equal(loadSettings(file).shortcutSettings.hydration, 'Meta+H');
+  globalShortcut.fire('Meta+H'); globalShortcut.fire('Meta+N');
+  assert.deepEqual(actions, ['hydration', 'note']);
+  registrar.setRecording(true); globalShortcut.fire('Meta+H'); assert.equal(actions.length, 2);
+  registrar.setRecording(false);
+  const hidden = { ...registrar.getConfig(), hidden: [...PANEL_ACTIONS] };
+  assert.equal(registrar.apply(hidden, save).ok, true);
+  globalShortcut.fire('Meta+H'); assert.equal(actions.at(-1), 'hydration');
+  assert.equal(registrar.apply({ ...hidden, hydration: '' }, save).ok, true);
+  assert.equal(loadSettings(file).shortcutSettings.hydration, '');
+  assert.equal(globalShortcut.registered.has('Meta+H'), false);
+  globalShortcut.fire('Meta+H'); assert.equal(actions.length, 3);
 });

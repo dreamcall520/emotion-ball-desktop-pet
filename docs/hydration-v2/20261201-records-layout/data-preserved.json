@@ -1,0 +1,26 @@
+{
+  "before": {
+    "hydration.json": {
+      "sha256": "9ec61aa69edd4bec4c1a774c5d444925d7e4b8c92b78ffb1f1fa3c4475ff4341",
+      "bytes": 7592,
+      "entryCount": 53
+    },
+    "settings.json": {
+      "sha256": "acc9e3b577d322e701774c6e030fad468e5a19197e862c58315cf9ed6e7db546",
+      "bytes": 3544
+    }
+  },
+  "after": {
+    "hydration.json": {
+      "sha256": "9ec61aa69edd4bec4c1a774c5d444925d7e4b8c92b78ffb1f1fa3c4475ff4341",
+      "bytes": 7592,
+      "entryCount": 53
+    },
+    "settings.json": {
+      "sha256": "acc9e3b577d322e701774c6e030fad468e5a19197e862c58315cf9ed6e7db546",
+      "bytes": 3544
+    }
+  },
+  "byteIdentical": true,
+  "scope": "Immediate replacement/startup/UI check only; later user-driven container/color changes are retained, never rolled back."
+}

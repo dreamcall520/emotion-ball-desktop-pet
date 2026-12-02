@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "errors": [],
+  "checks": [
+    "true zero initial data",
+    "save-success add and linked record",
+    "save-failure preserves amount",
+    "custom cup commit",
+    "six-style selector and per-style color",
+    "continuous 7 and 30 day zero line",
+    "unknown historical goal is not fabricated",
+    "read error displays dash and disables writes",
+    "390px no horizontal overflow",
+    "264px widget complete context menu",
+    "iframe ready/action/result/height bridge",
+    "iframe rejects child-origin state injection",
+    "unknown entry time is displayed explicitly"
+  ],
+  "jsSyntaxFiles": 11
+}

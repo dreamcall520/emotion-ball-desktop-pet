@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "checks": [
+    "only selected panel painted",
+    "CSS-hidden iframe stops gallery RAF",
+    "hidden state updates number and target without RAF",
+    "restore paints current 60 percent fill",
+    "style switch paints only sprout",
+    "add preserves rise animation and 70 percent fill",
+    "reduced-motion static update to 80 percent without RAF",
+    "motion preference restore resumes"
+  ],
+  "start": {
+    "frames": 12,
+    "paints": {
+      "panel": 13
+    }
+  },
+  "running": {
+    "frames": 27,
+    "paints": {
+      "panel": 28
+    }
+  },
+  "hiddenStart": 28,
+  "switchStart": {
+    "frames": 40,
+    "paints": {
+      "panel": 38,
+      "sprout": 5
+    }
+  },
+  "switched": {
+    "frames": 50,
+    "paints": {
+      "panel": 38,
+      "sprout": 15
+    }
+  },
+  "reducedStart": 113,
+  "errors": []
+}

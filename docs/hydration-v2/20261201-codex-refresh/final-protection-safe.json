@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-01T03:00:40.644294+00:00",
+  "protectedFiles": [
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/AccentWidgets.swift",
+      "hashAndModeMatch": true
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/BrandedCalendarWidgets.swift",
+      "hashAndModeMatch": true
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/DualClockWidget.swift",
+      "hashAndModeMatch": true
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/MonthWidget.swift",
+      "hashAndModeMatch": true
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/TodoWidgets.swift",
+      "hashAndModeMatch": true
+    },
+    {
+      "path": "/Users/owen/Documents/个人创作/emotion-ball-desktop-pet/.worktrees/hydration-v2/desktop-pet/native-widgets/WeatherWeekWidget.swift",
+      "hashAndModeMatch": true
+    },
+    {
+      "path": "/Applications/球球桌宠-商店沙盒开发候选.app/Contents/Resources/app.asar",
+      "hashAndModeMatch": true
+    },
+    {
+      "path": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/1.0.4日历正式提审-20261201/Qiuqiu-1.0.4-1796084073-mas-arm64.pkg",
+      "hashAndModeMatch": true
+    }
+  ],
+  "developerAppRunningPid": 60196,
+  "dailyAppRunningPidUnchanged": 45332,
+  "signatureValid": true,
+  "oldDeveloperAppAndDistDuplicateRecycled": true,
+  "parallelNativeSourceKept": true,
+  "reviewSubmissionChanged": false,
+  "gitReview": "independent review passed; related 1103 and packaged renderer 10 samples passed"
+}

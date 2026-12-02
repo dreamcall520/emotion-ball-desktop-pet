@@ -1,0 +1,77 @@
+#hydration-settings-frame {
+  display: block;
+  width: 100%;
+  height: 1080px;
+  border: 0;
+  background: transparent;
+  color-scheme: normal;
+}
+.hydration-common-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.hydration-common-total { color: var(--accent-text); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.hydration-common-total small { margin-left: 4px; color: var(--muted); font-size: 10px; font-weight: 400; }
+.hydration-common-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 14px; }
+.hydration-common-footer .description { margin: 0; }
+.hydration-details-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; padding: 2px 0; color: var(--accent-text); font-size: 11px; }
+.hydration-details-link svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hydration-details-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.hydration-confirmation {
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 25px;
+  overflow: auto;
+  color: var(--text);
+  border: 1px solid var(--module-edge);
+  border-radius: 26px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--surface) 89%, transparent), color-mix(in srgb, var(--raised) 85%, transparent));
+  box-shadow: 0 18px 60px #34456326, inset 0 1px 0 #ffffff6b;
+  backdrop-filter: blur(26px) saturate(1.15);
+  -webkit-app-region: no-drag;
+}
+.hydration-confirmation::backdrop { background: #25344d2b; backdrop-filter: blur(5px); }
+.hydration-confirmation-heading { display: flex; align-items: center; gap: 11px; }
+.hydration-confirmation-heading h2 { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.35; letter-spacing: .01em; }
+.hydration-confirmation-mark {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; height: 34px;
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent); border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--accent-text);
+}
+.hydration-confirmation-mark svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hydration-confirmation-description { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.hydration-confirmation-details { display: grid; gap: 11px; margin: 22px 0 17px; }
+.hydration-confirmation-details > div { display: grid; grid-template-columns: minmax(76px, 1fr) auto; align-items: baseline; gap: 10px 16px; }
+.hydration-confirmation-details dt { color: var(--muted); font-size: 12px; }
+.hydration-confirmation-details dd { min-width: 0; margin: 0; text-align: right; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hydration-confirmation-summary { padding: 14px 15px 15px; border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 15px; background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.hydration-confirmation-summary-label { margin: 0 0 8px; color: var(--muted); font-size: 11px; }
+.hydration-confirmation-values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.hydration-confirmation-amount { font-size: clamp(18px, 4.5vw, 22px); font-weight: 550; line-height: 1.4; letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hydration-confirmation-result { display: inline-flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.hydration-confirmation-arrow { color: var(--muted); font-size: 17px; font-weight: 400; }
+.hydration-confirmation-amount.is-after { color: var(--accent-text); font-weight: 650; }
+.hydration-confirmation-note { margin: 13px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.hydration-confirmation-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; margin-top: 24px; }
+.hydration-confirmation-buttons button {
+  flex: 0 0 auto; min-height: 36px; min-width: 76px; padding: 7px 15px; border-radius: 11px;
+  border: 1px solid var(--control-selected-edge); font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap;
+}
+.hydration-confirmation-cancel { background: color-mix(in srgb, var(--control-selected) 70%, transparent); color: var(--text); }
+.hydration-confirmation-cancel:hover { background: var(--control-hover); }
+.hydration-confirmation-buttons .hydration-confirmation-confirm { border-color: transparent; background: #5d81ba; color: #fff; box-shadow: 0 2px 5px #476ca51a; }
+.hydration-confirmation-confirm:hover { background: #5074ad; }
+.hydration-confirmation[data-kind=clear] .hydration-confirmation-confirm { background: #af746c; box-shadow: 0 2px 5px #985d551a; }
+.hydration-confirmation[data-kind=clear] .hydration-confirmation-confirm:hover { background: #a16861; }
+.hydration-confirmation-buttons button:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 3px; }
+:root[data-appearance=dark] .hydration-confirmation { box-shadow: 0 18px 60px #1115224d, inset 0 1px 0 #a1b7de14; }
+:root[data-appearance=dark] .hydration-confirmation::backdrop { background: #10162459; }
+:root[data-appearance=dark] .hydration-confirmation-confirm { background: #6d8eba; }
+:root[data-appearance=dark] .hydration-confirmation-confirm:hover { background: #7b9bc7; }
+:root[data-appearance=dark] .hydration-confirmation[data-kind=clear] .hydration-confirmation-confirm { background: #aa776f; }
+:root[data-appearance=dark] .hydration-confirmation[data-kind=clear] .hydration-confirmation-confirm:hover { background: #b9867e; }
+@media (max-width: 380px) {
+  .hydration-confirmation { padding: 21px; border-radius: 23px; }
+  .hydration-confirmation-heading { gap: 9px; }
+  .hydration-confirmation-heading h2 { font-size: 18px; }
+  .hydration-confirmation-summary { padding-inline: 12px; }
+}

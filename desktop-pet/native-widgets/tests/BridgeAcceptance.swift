@@ -22,7 +22,7 @@ import Foundation
         func sync(_ x: WidgetSyncInput) throws -> [String: Any] { try WidgetBridgeSync.sync(x, now: now, reload: { reloads.append($0) }) }
         guard WidgetStore.group == "SUUX53KQQV.qiuqiu.widgetprobe.acceptance" else { throw TodoReadError.invalid }
         // Overwrite only the dedicated synthetic acceptance snapshots; never any real profile.
-        try WidgetBridgeSync.emptyTodo(sourceA).write(); try WidgetBridgeSync.emptyWeather(sourceA).write()
+        try WidgetBridgeSync.emptyTodo(sourceA).write(); try WidgetBridgeSync.emptyWeather(sourceA).write(); try WidgetBridgeSync.emptyHydration(sourceA).write()
         var report = try sync(input())
         check("missing_is_waiting_without_fabricated_count", TodoSnapshot.read().state == "waiting" && WidgetWeatherSnapshot.read().state == "waiting" && (report["todo"] as? [String: Any])?["count"] is NSNull)
         report = try sync(input(todo: datum(todo), config: datum(config()), cache: datum(cache())))

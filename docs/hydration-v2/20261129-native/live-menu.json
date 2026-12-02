@@ -1,0 +1,29 @@
+{
+  "nativeMouseOpened": true,
+  "width": 248,
+  "height": 310,
+  "total": 4250,
+  "allVisible": true,
+  "hasTotal": false,
+  "closeLabel": "关闭菜单",
+  "card": {
+    "x": 0,
+    "y": 0,
+    "width": 180,
+    "height": 180,
+    "top": 0,
+    "right": 180,
+    "bottom": 180,
+    "left": 0
+  },
+  "menu": {
+    "x": 10,
+    "y": 10,
+    "width": 228,
+    "height": 278,
+    "top": 10,
+    "right": 238,
+    "bottom": 288,
+    "left": 10
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "build": "1796130511",
+  "sourceCommit": "b73685a",
+  "actualAppOpened": true,
+  "packagedDomPassed": true,
+  "currentLedgerPreserved": true,
+  "pending": [
+    "soft badge visual approval",
+    "fresh cherry status text visual approval",
+    "compact widget settings layout and help visual approval"
+  ],
+  "nativeWidgetUserConfirmedSynchronized": true
+}
