@@ -1,0 +1,1 @@
+PET_WIDGET_SETTINGS_OK layouts=6 actions=3

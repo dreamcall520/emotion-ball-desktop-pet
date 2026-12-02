@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796132268",
+  "buildVersion": "1796176675",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "151cd57e69b7cf39a09e7dca31af75f52a91c153b9c2c32c0e0c9b6c81b67541",
+  "asarSha256": "caa07b5fc419f07a1459d5b0893d48034e37ee74f45c7624675613fce2451d44",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -21,7 +21,7 @@
     "tests": 2,
     "pass": 2,
     "fail": 0,
-    "scope": "Existing records DOM (32 layouts plus two achieved narrow cases) and six-style/three-size light-dark card layout"
+    "scope": "Source and final package:6 width/theme layouts,18 size selections and3 synthetic configuration actions each."
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -44,23 +44,23 @@
   "manifestNormalizedByPackager": true,
   "latestLiveChecks": {
     "passed": true,
-    "day": "2026-12-01",
-    "selectedDate": "2026-12-01",
-    "total": 4000,
-    "count": 16,
-    "totalText": "4,000",
-    "countText": "16 条",
-    "goalText": "2,000 mL",
+    "day": "2026-12-02",
+    "selectedDate": "2026-12-02",
+    "total": 0,
+    "count": 0,
+    "totalText": "0",
+    "countText": "0 条",
+    "goalText": "8,000 mL",
     "sections": [
       "饮水趋势",
       "单日明细"
     ],
     "tableHeading": "时间饮水量",
-    "achieved": true,
+    "achieved": false,
     "reducedMotion": false,
     "badge": {
       "color": "rgb(85, 126, 182)",
-      "background": "color(srgb 0.333333 0.494118 0.713726 / 0.16)",
+      "background": "color(srgb 0.333333 0.494118 0.713726 / 0.12)",
       "backgroundImage": "none",
       "boxShadow": "none",
       "circleCount": 0,
@@ -69,17 +69,69 @@
     "widgetSettings": {
       "heading": "添加到系统桌面",
       "support": "小号 · 中号",
-      "tip": "右键桌面 → 编辑小组件，搜索「球球喝水开发版」。",
+      "tip": "右键桌面 → 编辑小组件，搜索「球球」。",
       "available": true,
       "shapes": 6,
       "colors": 5,
       "appearance": "light",
-      "statusColor": "rgb(223, 71, 115)"
+      "statusColor": "rgb(223, 71, 115)",
+      "sizeAlignment": {
+        "bounds": {
+          "left": 543,
+          "right": 669,
+          "top": 159,
+          "bottom": 181
+        },
+        "buttons": [
+          {
+            "size": "small",
+            "selected": true,
+            "rect": {
+              "x": 543,
+              "y": 159,
+              "width": 40.6640625,
+              "height": 22,
+              "top": 159,
+              "right": 583.6640625,
+              "bottom": 181,
+              "left": 543
+            }
+          },
+          {
+            "size": "medium",
+            "selected": false,
+            "rect": {
+              "x": 585.6640625,
+              "y": 159,
+              "width": 40.6640625,
+              "height": 22,
+              "top": 159,
+              "right": 626.328125,
+              "bottom": 181,
+              "left": 585.6640625
+            }
+          },
+          {
+            "size": "large",
+            "selected": false,
+            "rect": {
+              "x": 628.328125,
+              "y": 159,
+              "width": 40.671875,
+              "height": 22,
+              "top": 159,
+              "right": 669,
+              "bottom": 181,
+              "left": 628.328125
+            }
+          }
+        ]
+      }
     },
-    "liveCelebration": "manual replay and cleanup passed",
+    "liveCelebration": "not attempted: selected personal day has not reached goal",
     "ledgerAndSettingsByteIdentical": true,
     "personalRecordActionsPerformed": false,
-    "appBuild": "1796132268"
+    "appBuild": "1796176675"
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -106,8 +158,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "Approved preview applied; current developer build opened, pending user experience",
-  "evidence": "20261201-approved-visuals/README.md",
+  "userVisualAcceptance": "Requested screenshot fixes applied; developer App opened, pending experience",
+  "evidence": "20261202-size-control/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -127,7 +179,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "b603052",
+  "sourceParentCommit": "751e50c",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -146,7 +198,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "46a8777",
+  "sourceCommit": "4eaf501",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -419,5 +471,38 @@
     "formalPackageAndParallelSwiftPreserved": true,
     "windowPositionEvidence": "AX helper returned generic titles and zero coordinates; exact original positions not independently verified",
     "evidence": "20261201-approved-visuals/README.md"
+  },
+  "previousApprovedVisualNodeTests": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "scope": "Existing records DOM (32 layouts plus two achieved narrow cases) and six-style/three-size light-dark card layout",
+    "phase": "Historical approved visual candidate1796132268; records and card suites not rerun for this scoped fix."
+  },
+  "latestSizeControlFix": {
+    "sourceCommit": "4eaf501",
+    "build": "1796176675",
+    "scopedToEmbeddedSettings": true,
+    "beforeGeometryRegressionFailed": true,
+    "beforeButtonHeight": 26,
+    "availableInnerHeight": 22,
+    "afterButtonHeight": 22,
+    "sourceLayouts": 6,
+    "packagedLayouts": 6,
+    "sourceSizeSelections": 18,
+    "packagedSizeSelections": 18,
+    "sourceConfigurationActions": 3,
+    "packagedConfigurationActions": 3,
+    "searchName": "球球",
+    "businessJavaScriptChanged": false,
+    "nativeCodeChanged": false,
+    "liveGeometryReadbackPassed": true,
+    "ledgerEntryCountPreserved": 53,
+    "ledgerAndSettingsByteIdentical": true,
+    "formalArtifactsAndParallelSwiftPreserved": true,
+    "duplicateGeneratedAppTrashed": true,
+    "registeredDeveloperApps": 1,
+    "windowPositionsIndependentlyVerified": false,
+    "evidence": "20261202-size-control/README.md"
   }
 }
