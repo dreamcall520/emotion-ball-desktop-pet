@@ -1,0 +1,127 @@
+.feature-guide,
+.feature-guide + .c-footer {
+  max-width: 1000px;
+}
+
+.feature-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: clamp(40px, 6vw, 80px);
+}
+
+.feature-hero .lede {
+  max-width: 32em;
+  font-size: 17px;
+}
+
+.feature-hero .c-actions {
+  gap: 12px;
+}
+
+.feature-example {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 26px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+}
+
+.feature-screenshot-link {
+  display: block;
+  width: min(264px, 100%);
+  cursor: zoom-in;
+}
+
+.feature-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--shadow-control);
+}
+
+.feature-example figcaption,
+.feature-guide .feature-note {
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.feature-help {
+  padding-block: clamp(32px, 5vw, 60px);
+  border-block: 1px solid var(--line);
+}
+
+.feature-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 4vw, 48px);
+  margin: 32px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-steps h3 {
+  font-size: 18px;
+}
+
+.feature-steps p {
+  margin-top: 10px;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.feature-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 20px;
+  padding-block: 22px;
+  font-size: 15px;
+}
+
+.feature-related a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent);
+}
+
+.feature-related a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .feature-hero {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding-block: 38px 32px;
+  }
+
+  .feature-hero .lede {
+    font-size: 16px;
+  }
+
+  .feature-hero .c-actions {
+    margin-top: 22px;
+  }
+
+  .feature-example {
+    padding-top: 18px;
+    border-radius: 20px;
+  }
+
+  .feature-steps {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-block: 22px;
+  }
+}

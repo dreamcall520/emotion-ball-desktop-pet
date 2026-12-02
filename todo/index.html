@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script src="../site-protection.js?v=20261008-content"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>球球待办与提醒｜Mac 桌面的每日待办清单</title>
+  <meta name="description" content="在 Mac 上用球球桌宠整理每日待办清单。截止日期与提醒时间可以分别设置，提醒响起可稍后 10 分钟处理，完成的事项可归档。">
+  <link rel="canonical" href="https://qiuqiu.pet/todo/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="球球官网">
+  <meta property="og:title" content="球球待办与提醒｜Mac 桌面的每日待办清单">
+  <meta property="og:description" content="在 Mac 上用球球桌宠整理每日待办清单。截止日期与提醒时间可以分别设置，提醒响起可稍后 10 分钟处理，完成的事项可归档。">
+  <meta property="og:url" content="https://qiuqiu.pet/todo/">
+  <meta property="og:image" content="https://qiuqiu.pet/assets/hero-social.jpg">
+  <meta property="og:image:alt" content="银白玻璃间的球球桌宠">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="球球待办与提醒｜Mac 桌面的每日待办清单">
+  <meta name="twitter:description" content="在 Mac 上用球球桌宠整理每日待办清单。截止日期与提醒时间可以分别设置，提醒响起可稍后 10 分钟处理，完成的事项可归档。">
+  <meta name="twitter:image" content="https://qiuqiu.pet/assets/hero-social.jpg">
+  <meta name="twitter:image:alt" content="银白玻璃间的球球桌宠">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://qiuqiu.pet/todo/","name":"球球待办与提醒｜Mac 桌面的每日待办清单","description":"在 Mac 上用球球桌宠整理每日待办清单。截止日期与提醒时间可以分别设置，提醒响起可稍后 10 分钟处理，完成的事项可归档。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","url":"https://qiuqiu.pet/","name":"球球官网"}}</script>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/brand-72.webp?v=20261122-classic" type="image/webp" sizes="72x72">
+  <link rel="manifest" href="../site.webmanifest">
+  <script>
+    try {
+      const theme = localStorage.getItem('emotion-ball-site-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../community.css">
+  <link rel="stylesheet" href="../flow-border.css">
+  <link rel="stylesheet" href="../feature-guide.css?v=20261203">
+</head>
+<body class="community-body" data-protect-media>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="c-header glass flow-border">
+    <a class="c-brand" href="/" aria-label="球球桌宠首页">
+      <img src="../assets/brand-72.webp?v=20261122-classic" width="30" height="30" alt="">球球桌宠
+    </a>
+    <nav class="c-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/product/">功能介绍</a>
+        <a href="/notes/">桌面便签</a>
+        <a href="/todo/" aria-current="page">待办与提醒</a>
+    </nav>
+    <details class="c-mobile">
+      <summary>菜单 ⌄</summary>
+      <nav aria-label="移动端导航">
+        <a href="/">首页</a>
+        <a href="/product/">功能介绍</a>
+        <a href="/notes/">桌面便签</a>
+        <a href="/todo/" aria-current="page">待办与提醒</a>
+      </nav>
+    </details>
+    <label class="visually-hidden" for="theme">页面外观</label>
+    <select id="theme" class="theme-select" data-theme-select>
+      <option value="auto">跟随系统</option>
+      <option value="light">浅色</option>
+      <option value="dark">深色</option>
+    </select>
+  </header>
+  <main class="c-wrap feature-guide" id="main" tabindex="-1">
+    <section class="feature-hero" aria-labelledby="feature-title">
+      <div>
+        <h1 id="feature-title">球球待办与提醒</h1>
+        <p class="lede">把要做的事列在桌面旁。给任务定一个截止日期，再选合适的时间让球球提醒你。</p>
+        <div class="c-actions">
+          <a class="c-button primary" href="/product/#download">下载球球桌宠</a>
+          <a class="c-button" href="/product/#notes" data-feature-demo>体验便签与待办演示</a>
+        </div>
+      </div>
+      <figure class="feature-example">
+        <a class="feature-screenshot-link" href="../assets/screenshots/todo-panel-0402.webp" aria-label="查看待办界面原图">
+          <img src="../assets/screenshots/todo-panel-0402.webp" width="760" height="1040" fetchpriority="high" alt="球球待办列表中有两条今日事项，一条已勾选完成；输入框下方分别提供截止日期和提醒。">
+        </a>
+        <figcaption>官网版 0.4.02 实际界面 · 示例记录</figcaption>
+      </figure>
+    </section>
+    <section class="feature-help" aria-labelledby="guide-title">
+      <h2 id="guide-title">安排一项有截止日期的待办</h2>
+      <ol class="feature-steps">
+          <li>
+            <h3>写下要做的事</h3>
+            <p>右键点击球球，或从 Mac 菜单栏打开「便签与待办」，切到「待办」。在底部写下任务，例如“周五前整理读书笔记”，按回车添加。</p>
+          </li>
+          <li>
+            <h3>分别设置截止和提醒</h3>
+            <p>如果计划周五交稿，可以把截止日期设在周五，再把提醒设在周四下午。只设置截止日期时，球球会在清单上显示日期；要收到提醒，还需设置具体提醒时间。</p>
+          </li>
+          <li>
+            <h3>收到提醒，处理或稍后再看</h3>
+            <p>提醒出现时，如果手头的事还没做完，可以选择稍后 10 分钟。完成任务后点击清单左侧的圆圈，已完成事项可以归档。</p>
+          </li>
+      </ol>
+      <p class="feature-note">提醒需要球球保持运行。待办记录保存在当前 Mac。</p>
+    </section>
+    <aside class="feature-related">
+      <p>只想记个想法，随时翻看？</p>
+      <a href="/notes/">查看球球桌面便签 <span aria-hidden="true">→</span></a>
+    </aside>
+  </main>
+  <footer class="c-footer">
+    <span>球球桌宠 · 由春野设计与开发</span>
+    <nav aria-label="页尾导航">
+      <a href="/thanks/">致谢与支持</a>
+      <a href="/shop/">球球商城</a>
+      <a href="/feedback/">意见反馈</a>
+      <a href="/privacy/">隐私说明</a>
+    </nav>
+  </footer>
+  <script defer src="../community.js"></script>
+  <script defer src="../analytics.js?v=20261203-seo" data-ga4-id="G-4SKBHMHFLJ"></script>
+</body>
+</html>

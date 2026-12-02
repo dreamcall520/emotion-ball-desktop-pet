@@ -278,10 +278,38 @@ test('product pages configure GA4 while dedicated App Store privacy remains trac
     ga4Ids.add(value);
     if (tags[0][0].includes('data-website-id=')) umamiCount++;
   }
-  assert.equal(publicFiles.filter(file => file !== 'privacy/mac-app-store/index.html').length, 12);
+  assert.equal(publicFiles.filter(file => file !== 'privacy/mac-app-store/index.html').length, 14);
   assert.equal(umamiCount, 4);
   assert.equal(ga4Ids.size, 1, 'all public pages use the same measurement ID');
   for (const file of readdirSync(root, { recursive: true }).filter(file => file.endsWith('.html') && !publicFiles.includes(file))) {
     assert.doesNotMatch(readFileSync(path.join(root, file), 'utf8'), /analytics\.js/, `${file}: no analytics outside public pages`);
   }
+});
+
+test('App Store CTA and feature demos send one GA4 event per activation with allowlisted fields', () => {
+  const state = page({ configure(c) {
+    c.location.pathname = '/notes/';
+    c.document.currentScript.dataset = { ga4Id };
+  } });
+  const link = { href: 'https://qiuqiu.pet/product/#notes', dataset: { featureDemo: '' } };
+  const click = (type, button) => state.listeners[type]({ type, button, target: { closest: () => link } });
+  const events = name => state.gaCommands().filter(command => command[1] === name);
+  click('click', 0);
+  click('auxclick', 2);
+  assert.equal(events('demo_click').length, 1);
+  link.href += '?private=ignored';
+  click('click', 0);
+  assert.equal(events('demo_click').length, 1);
+  link.href = 'https://apps.apple.com/cn/app/%E7%90%83%E7%90%83%E6%A1%8C%E5%AE%A0/id6829348954?mt=12';
+  for (const position of ['hero', 'navigation', 'download']) {
+    link.dataset = { storePosition: position };
+    click('auxclick', 1);
+    assert.equal(events('download_click').at(-1)[2].position, position);
+  }
+  link.dataset = {};
+  click('click', 0);
+  assert.equal(events('download_click').length, 3);
+  assert.equal(events('download_click')[0][2].download_source, 'app_store');
+  assert.equal(events('page_view').length, 1);
+  assert.equal(state.calls.length, 0);
 });

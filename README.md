@@ -27,7 +27,7 @@
 
 ## 搜索与站点地图
 
-12 个公开页面分别维护标题、描述、canonical 与 OG/Twitter 分享信息，首页和功能页提供基本结构化数据。`sitemap.xml` 仅列正式页面；页面正文或搜索元信息有实际更新时，同步该页的 `lastmod`，不要按每日构建机械刷新。完整演示页使用 `noindex, follow, indexifembedded`，不独立出现在搜索结果中，同时允许 Google 理解产品页嵌入的演示；不要在 `robots.txt` 中禁止抓取演示资源。检查：`node --test tests/seo.test.cjs`。Google Search Console 的所有权验证、sitemap 提交及收录状态须在后台单独回读。
+公开页面分别维护标题、描述、canonical 与 OG/Twitter 分享信息。首页使用 WebSite，产品页使用 SoftwareApplication，便签与待办页使用 WebPage。`sitemap.xml` 仅列正式页面；页面正文或搜索元信息有实际更新时，同步该页的 `lastmod`，不要按每日构建机械刷新。完整演示页使用 `noindex, follow, indexifembedded`，不独立出现在搜索结果中，同时允许 Google 理解产品页嵌入的演示；不要在 `robots.txt` 中禁止抓取演示资源。发布前运行 `python3 scripts/generate-sitemap.py`，再运行 `python3 scripts/generate-sitemap.py --check` 和 `node --test tests/seo.test.cjs`。Google Search Console 的所有权验证、sitemap 提交及收录状态须在后台单独回读。
 
 根目录 `google8197da8dce207df0.html` 是 `https://qiuqiu.pet/` 的 Search Console 所有权验证文件，必须保留原文件名与内容，成功验证后也不要移除；不加入 sitemap。
 
@@ -63,10 +63,11 @@ Umami Cloud 网站“球球官网”，website ID 为 `fe855bb0-9000-49aa-820b-b
 
 ### GA4 访问来源与下载点击
 
-GA4 媒体资源“球球官网”，网站数据流“球球官网 Web”，衡量 ID `G-4SKBHMHFLJ`、数据流 ID `16143253967`，报告时区为中国时间、币种 CNY。与既有 Umami 并行，覆盖 sitemap 中的 12 个正式页面；演示、测试和 Google 验证文件不加载统计。各页 `analytics.js` 的 `data-ga4-id` 配置同一个真实衡量 ID，空值时不加载 Google 脚本。GA4 使用第一方 Cookie 区分浏览器与会话，不代表真实人数或登录身份；不启用 Google Signals、广告个性化和增强型衡量。
+GA4 媒体资源“球球官网”，网站数据流“球球官网 Web”，衡量 ID `G-4SKBHMHFLJ`、数据流 ID `16143253967`，报告时区为中国时间、币种 CNY。与既有 Umami 并行，覆盖 Sitemap 中除商店版隐私政策以外的正式页面；演示、测试和 Google 验证文件不加载统计。各页 `analytics.js` 的 `data-ga4-id` 配置同一个真实衡量 ID，空值时不加载 Google 脚本。GA4 使用第一方 Cookie 区分浏览器与会话，不代表真实人数或登录身份；不启用 Google Signals、广告个性化和增强型衡量。
 
 - 手动发送每页一次 `page_view`，只包含正式页面路径、固定官网标题和外部来源 origin。已知 `utm_source`/`utm_medium` 组合可以归因微信、小红书等渠道，其它查询参数、hash、来源路径及任意营销字段不上传。来源缺失时可能记为直接访问。
-- `download_click` 统计带现有标记的 GitHub 当前下载入口及官网现有微云入口，参数为 `architecture`、`position`、`download_source`、`version`；历史日志下载不计。微云入口对应 Apple 0.4.09，版本参数与实际分享文件一致。点击不等于下载完成或安装成功。
+- `download_click` 统计已标记的当前 GitHub、微云及 Mac App Store 入口。商店按钮记为 `download_source=app_store`，省略版本。
+- 便签与待办页的演示入口触发 `demo_click`。自然搜索的落地页和下载转化可在 GA4 以会话默认渠道 Organic Search 筛选，按落地页查看会话与事件。点击数不能直接用于计算完成安装的人数。
 - 原 Umami 四页 PV 汇总与 GitHub 下载事件保持，不扩大旧口径；两平台覆盖页数、来源和下载范围不同，不直接相加或强求一致。
 - 仅在正式 HTTPS 域名加载，尊重 DNT、旧 `umami.disabled` 及统一 `localStorage['qiuqiu.analytics.disabled']='1'`；退出后重新加载页面生效。统计不发送聊天、便签、反馈文本、截图、邮箱或桌宠本机资料，失败不阻断下载或页面使用。
 - GA4 从接入后开始累计，历史访问不能补回；来源看“流量获取”，点击看 `download_click` 事件。必须以真实事件送达和后台实时回读验收，安装提示或前端请求成功不能单独证明后台已收数。

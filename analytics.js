@@ -10,7 +10,7 @@
   const umamiEnabled = uuid.test(websiteId);
   const ga4Enabled = /^G-[A-Z0-9]{6,20}$/.test(ga4Id);
   const pagePath = (location.pathname || '/').replace(/\/index\.html$/, '/');
-  const pages = ['/', '/product/', '/updates/', '/privacy/', '/feedback/', '/thanks/', '/shop/',
+  const pages = ['/', '/notes/', '/todo/', '/product/', '/updates/', '/privacy/', '/feedback/', '/thanks/', '/shop/',
     '/shop/handle-cup/', '/shop/cup/', '/shop/vest/', '/shop/mousepad/', '/works/'];
 
   // Empty provider IDs, previews, demos and opt-outs never load third-party scripts.
@@ -125,6 +125,19 @@
     const link = event.target.closest?.('a[href]');
     if (!link) return;
     const { downloadArch: architecture, downloadPosition: position } = link.dataset;
+    // Count only marked links to this product. Historical release links have no marker.
+    const storePosition = link.dataset.storePosition;
+    const appStore = 'https://apps.apple.com/cn/app/%E7%90%83%E7%90%83%E6%A1%8C%E5%AE%A0/id6829348954?mt=12';
+    if (link.href === appStore && ['hero', 'navigation', 'download'].includes(storePosition)) {
+      gaTrack('event', 'download_click', { ...page, send_to: ga4Id, architecture: 'arm64',
+        position: storePosition, download_source: 'app_store' });
+      return;
+    }
+    if (link.dataset.featureDemo !== undefined && ['/notes/', '/todo/'].includes(pagePath) &&
+        link.href === 'https://qiuqiu.pet/product/#notes') {
+      gaTrack('event', 'demo_click', { ...page, send_to: ga4Id });
+      return;
+    }
     const release = /^https:\/\/github\.com\/dreamcall520\/emotion-ball-desktop-pet\/releases\/download\/v([\d.]+)(?:-intel)?\/Qiuqiu-([\d.]+)-macOS-(arm64|x64)(?:-share\.zip|\.dmg)$/;
     const match = release.exec(link.href);
     if (match?.[3] === architecture && ['hero', 'download'].includes(position)) {

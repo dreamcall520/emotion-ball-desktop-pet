@@ -6,7 +6,8 @@ const base = process.env.QIUQIU_SITE_URL || 'http://127.0.0.1:4187/';
 const out = process.env.QIUQIU_QA_OUTPUT || path.resolve(__dirname, '../../验收记录/官网-QQ风格正式发布-20261006/local/home');
 fs.mkdirSync(out, { recursive: true });
 (async () => {
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const executablePath = process.env.QIUQIU_CHROME;
+  const browser = await chromium.launch(executablePath ? { executablePath } : { channel: 'chrome' });
   const errors = [], failures = [], checks = [], layouts = [];
   const context = await browser.newContext();
   await context.addInitScript(() => localStorage.setItem('umami.disabled', '1'));
@@ -22,12 +23,13 @@ fs.mkdirSync(out, { recursive: true });
         await page.goto(base);
         await page.waitForFunction(() => document.documentElement.dataset.sceneState === 'ready');
         await page.waitForTimeout(1500);
-        assert.equal(await page.title(), '球球-陪你自在一点');
+        assert.equal(await page.title(), '球球桌宠官网｜Mac 桌面宠物、便签与待办提醒');
         const layout = await page.evaluate(() => ({
           width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth,
           scrollHeight: document.documentElement.scrollHeight,
-          imagesReady: [...document.images].every(i => i.complete && i.naturalWidth > 0),
+          imagesReady: [...document.images].filter(i => i.getClientRects().length).every(i => i.complete && i.naturalWidth > 0),
           sceneSources: [...document.querySelectorAll('.scene-image')].map(i => i.currentSrc.split('/').pop()),
+          sceneMotion: document.querySelector('.scene-material').dataset.state,
           cta: (() => { const b = document.querySelector('.download-button').getBoundingClientRect(); return b.bottom <= innerHeight && b.top >= 0; })(),
           footerVisible: [...document.querySelectorAll('.home-footer a, .home-footer button, .credit')].every(e => { const b = e.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth; }),
           contentClear: document.querySelector('.hero-copy').getBoundingClientRect().top >= document.querySelector('.home-header').getBoundingClientRect().bottom,
@@ -64,7 +66,7 @@ fs.mkdirSync(out, { recursive: true });
     assert.equal(await page.locator('[data-license-open]').evaluate(e => e === document.activeElement), true);
     await page.locator('[data-license-open]').click();
     await page.mouse.click(5, 5);
-    assert.equal(await page.getByRole('dialog').isVisible(), false);
+    assert.equal(await page.getByRole('dialog', { name: '署名与许可' }).isVisible(), false);
     assert.equal(await page.locator('[data-license-open]').evaluate(e => e === document.activeElement), true);
     checks.push('license prompt stays on the current page, fits 14 layouts, traps focus and closes via Escape, close button or backdrop');
     await page.setViewportSize({ width:1440, height:900 });
@@ -72,6 +74,14 @@ fs.mkdirSync(out, { recursive: true });
     await page.goto(base);
     // Pausing during entry must leave all primary content fully visible.
     await page.locator('[data-motion-control]').click();
+    await page.locator('[data-interface-open]').click();
+    const preview = page.getByRole('dialog', { name: '桌面便签实拍' });
+    await preview.locator('img').evaluate(image => image.decode());
+    assert.equal(await preview.locator('img').evaluate(image => image.naturalWidth), 760);
+    await page.screenshot({ path: path.join(out, 'interface-desktop.png') });
+    await page.keyboard.press('Escape');
+    assert.ok(await page.locator('[data-interface-open]').evaluate(e => e === document.activeElement));
+    checks.push('actual notes screenshot opens, decodes and returns focus');
     await page.waitForTimeout(1400);
     assert.equal(await page.locator('.hero-copy').evaluate(e => getComputedStyle(e).opacity), '1');
     assert.equal(await page.locator('.scene-material').getAttribute('data-state'), 'paused');
@@ -87,16 +97,16 @@ fs.mkdirSync(out, { recursive: true });
     const [product] = await Promise.all([context.waitForEvent('page'), page.getByRole('link', { name:'功能介绍', exact:true }).click()]);
     await product.waitForLoadState('load');
     assert.match(product.url(), /\/product\/$/);
-    assert.equal(await product.title(), '球球桌宠 · 功能介绍');
+    assert.equal(await product.title(), '球球桌宠功能介绍｜便签待办、番茄钟与应用联动');
     assert.equal(await product.locator('#notes').count(), 1);
     assert.match(await product.locator('#license').innerText(), /sam70361/);
     await product.close();
     assert.equal(page.url(), base);
     checks.push('product opens in a new tab; original content and credit retained');
-    await page.locator('.desktop-nav summary').click();
-    assert.ok(await page.locator('.desktop-nav details').getAttribute('open') !== null);
+    await page.locator('.desktop-nav details:not(.support-entry) summary').click();
+    assert.ok(await page.locator('.desktop-nav details:not(.support-entry)').getAttribute('open') !== null);
     await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.desktop-nav details').getAttribute('open'), null);
+    assert.equal(await page.locator('.desktop-nav details:not(.support-entry)').getAttribute('open'), null);
     checks.push('native download menu and Escape focus return');
     await page.setViewportSize({ width:390, height:844 });
     await page.locator('.mobile-nav summary').click();

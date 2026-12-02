@@ -40,6 +40,7 @@ function page({ webgl = true, reduced = false, theme = 'light' } = {}) {
   const nodes = { '[data-motion-control]': motion, '[data-theme-control]': button,
     '[data-pet-touch]': element(), '[data-pet-reply]': element(), '.scene-material': canvas,
     '.scene-dark-source': dark, 'meta[name="theme-color"]': meta,
+    '#interface-dialog': element(), '[data-interface-open]': element(),
     '#license-dialog': element(), '[data-license-open]': element(), '.home-main': element() };
   const gl = new Proxy({
     getShaderParameter: () => true, getProgramParameter: () => true,

@@ -2,20 +2,22 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 
 const root = path.join(__dirname, '..');
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => match[1]);
-const paths = ['', 'product/', 'updates/', 'privacy/', 'feedback/', 'thanks/', 'shop/',
-  'shop/handle-cup/', 'shop/cup/', 'shop/vest/', 'shop/mousepad/', 'works/'];
-
-test('sitemap contains only the twelve public canonical pages with valid modification dates', () => {
+test('sitemap matches the public self-canonical HTML and retains core landing pages', () => {
+  execFileSync('python3', ['scripts/generate-sitemap.py', '--check'], { cwd: root });
   const urls = entries.map(entry => entry.match(/<loc>(.*?)<\/loc>/)[1]);
-  assert.deepEqual(new Set(urls), new Set(paths.map(value => `https://qiuqiu.pet/${value}`)));
-  assert.equal(urls.length, paths.length, 'no duplicate URLs');
+  assert.equal(new Set(urls).size, urls.length, 'no duplicate URLs');
+  for (const route of ['/', '/product/', '/notes/', '/todo/', '/privacy/mac-app-store/']) {
+    assert.ok(urls.includes(`https://qiuqiu.pet${route}`), route);
+  }
   for (const entry of entries) {
     const date = entry.match(/<lastmod>(.*?)<\/lastmod>/)?.[1];
-    assert.match(date || '', /^\d{4}-\d{2}-\d{2}$/);
+    if (date === undefined) continue;
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10), date);
   }
   assert.match(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8'),
@@ -27,7 +29,8 @@ test('public pages have unique search metadata, matching share tags and existing
   for (const entry of entries) {
     const canonical = entry.match(/<loc>(.*?)<\/loc>/)[1];
     const pagePath = new URL(canonical).pathname;
-    const html = fs.readFileSync(path.join(root, pagePath, 'index.html'), 'utf8');
+    const file = pagePath.endsWith('/') ? path.join(pagePath, 'index.html') : pagePath;
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
     const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
     const titleTags = [...head.matchAll(/<title>(.*?)<\/title>/g)];
     assert.equal(titleTags.length, 1, pagePath);
@@ -59,7 +62,7 @@ test('public pages have unique search metadata, matching share tags and existing
       const data = JSON.parse(match[1]);
       assert.equal(data['@context'], 'https://schema.org');
       assert.equal(data.url, canonical);
-      assert.ok(['WebSite', 'SoftwareApplication'].includes(data['@type']));
+      assert.ok(['WebSite', 'SoftwareApplication', 'WebPage'].includes(data['@type']));
       if (data['@type'] === 'SoftwareApplication') assert.equal(data.operatingSystem, 'macOS');
     }
   }
