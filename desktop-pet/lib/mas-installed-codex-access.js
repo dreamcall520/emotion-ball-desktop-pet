@@ -3,22 +3,31 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
 const KIND = 'installed-codex-account-client-v1';
+const DIAGNOSTIC_KIND = 'installed-codex-account-client-diagnostic-v1';
 const fail = code => Object.assign(new Error(code), { code });
 
 // Separate storage from task-read grants. A single atomic save commits both
 // selections, so cancellation/failure never replaces an already usable pair.
-function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas === true, home = () => process.mas === true ? os.userInfo().homedir : app.getPath('home') } = {}) {
+function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas === true, diagnostic = false,
+  home = () => process.mas === true ? os.userInfo().homedir : app.getPath('home') } = {}) {
   if (!app || !dialog || !storage) throw new TypeError('app, dialog and storage are required');
-  const supported = mas === true && typeof app.startAccessingSecurityScopedResource === 'function';
+  // Local candidates still require both explicit selections. Their grants are
+  // distinct from MAS bookmarks and can never supply native sandbox authority.
+  const diagnosticProcess = diagnostic === true && mas !== true;
+  const recordKind = diagnosticProcess ? DIAGNOSTIC_KIND : KIND;
+  const supported = diagnosticProcess || mas === true && typeof app.startAccessingSecurityScopedResource === 'function';
   let pending = Promise.resolve(), pendingApp;
-  function valid(record) { return record?.kind === KIND && record.app?.purpose === 'installed-app' && record.account?.purpose === 'codex-account-client'; }
+  function valid(record) { return record?.kind === recordKind && record.app?.purpose === 'installed-app' && record.account?.purpose === 'codex-account-client'; }
   async function lease(grant, kind) {
-    if (!supported || !grant || typeof grant.bookmark !== 'string' || !grant.bookmark ||
+    if (!supported || !grant ||
+      (diagnosticProcess ? grant.kind !== 'diagnostic-user-selected' : typeof grant.bookmark !== 'string' || !grant.bookmark) ||
       typeof grant.directory !== 'string' || !path.isAbsolute(grant.directory) || grant.directory.includes('\0') ||
       (kind === 'app' ? !['Codex.app','ChatGPT.app'].includes(path.basename(grant.directory)) : path.basename(grant.directory) !== '.codex')) throw fail('DIRECTORY_ACCESS_REQUIRED');
-    let stop;
-    try { stop = app.startAccessingSecurityScopedResource(grant.bookmark); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
-    if (typeof stop !== 'function') throw fail('DIRECTORY_ACCESS_REQUIRED');
+    let stop = () => {};
+    if (!diagnosticProcess) {
+      try { stop = app.startAccessingSecurityScopedResource(grant.bookmark); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
+      if (typeof stop !== 'function') throw fail('DIRECTORY_ACCESS_REQUIRED');
+    }
     let done = false;
     const release = () => { if (!done) { done = true; stop(); } };
     try {
@@ -42,7 +51,7 @@ function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas
       check();
       if (!supported) return { status: 'unavailable' };
       const before = await storage.load('codex');
-      const next = valid(before) ? structuredClone(before) : { kind: KIND };
+      const next = valid(before) ? structuredClone(before) : { kind: recordKind };
       if (step === 'app') pendingApp = undefined;
       if (step === 'account' && pendingApp) next.app = pendingApp;
       for (const kind of ['app','account']) {
@@ -62,12 +71,13 @@ function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas
             '官方组件可能更新目录中的日志、会话或缓存。任务日志只读同步是独立授权。' } : {}),
           properties: isApp ? ['openFile'] : ['openDirectory','showHiddenFiles'],
           ...(isApp?{filters:[{name:'应用程序',extensions:['app']}]}:{}),
-          securityScopedBookmarks: true
+          ...(!diagnosticProcess ? { securityScopedBookmarks: true } : {})
         });
         check();
         if (selected?.canceled) return { status: 'cancelled' };
-        if (selected?.filePaths?.length !== 1 || selected?.bookmarks?.length !== 1) throw fail('DIRECTORY_ACCESS_REQUIRED');
-        const grant = { directory: selected.filePaths[0], bookmark: selected.bookmarks[0], purpose: isApp ? 'installed-app' : 'codex-account-client' };
+        if (selected?.filePaths?.length !== 1 || !diagnosticProcess && selected?.bookmarks?.length !== 1) throw fail('DIRECTORY_ACCESS_REQUIRED');
+        const grant = { directory: selected.filePaths[0], purpose: isApp ? 'installed-app' : 'codex-account-client',
+          ...(diagnosticProcess ? { kind: 'diagnostic-user-selected' } : { bookmark: selected.bookmarks[0] }) };
         let verification;
         try { verification = await lease(grant, kind); }
         catch (error) {

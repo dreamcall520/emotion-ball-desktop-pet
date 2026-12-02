@@ -82,7 +82,7 @@ function createMasProviderRuntime({ app, dialog, BrowserWindow, session, shell, 
   const managedAbort=new AbortController();
   const managedProfile=path.join(app.getPath('userData'),'store-codex-profile');
   const managedWorkspace=path.join(app.getPath('userData'),'store-codex-chat-workspace');
-  const installedAccess = installedCodex ? installedCodexAccess || require('./mas-installed-codex-access').createMasInstalledCodexAccess({app,dialog,mas:!diagnostic,storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-installed-codex-grants'))}) : null;
+  const installedAccess = installedCodex ? installedCodexAccess || require('./mas-installed-codex-access').createMasInstalledCodexAccess({app,dialog,mas:!diagnostic,diagnostic,storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-installed-codex-grants'))}) : null;
   const installedRpcs=new Set();
   async function codexRuntimeRpc(options={}) {
     if(!installedCodex)return createManagedCodexRpc({resourcesPath,profileHome:managedProfile,workspaceDir:managedWorkspace,...options});

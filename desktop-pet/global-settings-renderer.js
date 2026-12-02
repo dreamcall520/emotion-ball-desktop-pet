@@ -855,6 +855,7 @@
       'invalid-app':'请选择已安装的 ChatGPT.app。',
       'invalid-directory':'选错目录了。在系统窗口按 ⌘⇧G，输入 ~/.codex。',
       'needs-app':'应用授权已失效，请重新连接。',
+      'unavailable':'当前运行环境不支持本机授权，请更新球球后重试。',
       'busy':'球球正在处理连接或回复，请稍后重试。'
     };
     return { status, message:messages[status] || result?.message || '操作未完成，请稍后重试。' };
