@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796192230",
+  "buildVersion": "1796211880",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "9937a8a15494faed796cd48e933089e966ce43d60b7916e7fa245748e041901b",
+  "asarSha256": "49c58ec9ae5325eeeb9a5a8d524a4fc616f354398036429d6f96300b33e45e99",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -14,18 +14,14 @@
     "type": "Developer ID Application",
     "teamId": "SUUX53KQQV",
     "strictDeepVerified": true,
-    "signedCodeItems": 31,
     "notarized": false
   },
   "nodeTests": {
-    "tests": 111,
-    "pass": 111,
+    "tests": 35,
+    "pass": 35,
     "fail": 0,
-    "scope": "Current source authorization/runtime/connection regression and settings DOM; final payload24 and Chromium5 recorded separately",
-    "logs": [
-      "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/related-green.tap",
-      "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/renderer-connection-green.tap"
-    ]
+    "scope": "Hydration and formal MAS packaging delta; not a rerun of the full repository",
+    "log": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/其他联动授权走查-20261202/reminder-packaging-green.tap"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -47,106 +43,38 @@
   "packageStagingFiles": 591,
   "manifestNormalizedByPackager": true,
   "latestLiveChecks": {
-    "passed": true,
-    "day": "2026-12-02",
-    "selectedDate": "2026-12-02",
-    "total": 800,
-    "count": 1,
-    "totalText": "800",
-    "countText": "1 条",
-    "goalText": "8,000 mL",
-    "sections": [
-      "饮水趋势",
-      "单日明细"
+    "calendar": {
+      "label": "日历",
+      "title": "在独立窗口打开",
+      "aria": "日历（独立窗口）",
+      "disabled": false
+    },
+    "companionLabels": [
+      "球球与互动",
+      "和球球聊聊",
+      "便签与待办",
+      "番茄钟",
+      "日历",
+      "喝水"
     ],
-    "tableHeading": "时间饮水量",
-    "achieved": false,
-    "reducedMotion": false,
-    "badge": {
-      "color": "rgb(85, 126, 182)",
-      "background": "color(srgb 0.333333 0.494118 0.713726 / 0.12)",
-      "backgroundImage": "none",
-      "boxShadow": "none",
-      "circleCount": 0,
-      "path": "m3 8 3.5 3.5L13 5"
+    "connections": {
+      "codex": true,
+      "zcode": true,
+      "workbuddy": true
     },
-    "widgetSettings": {
-      "heading": "系统小组件",
-      "support": "小号 · 中号",
-      "tip": "右键桌面 → 编辑小组件，搜索「球球」。",
-      "available": true,
-      "shapes": 6,
-      "colors": 5,
-      "appearance": "light",
-      "statusColor": "rgb(223, 71, 115)",
-      "preview": {
-        "shape": "sprout",
-        "expectedShape": "sprout",
-        "desktopCardEnabled": false,
-        "visible": true,
-        "oldPlaceholder": false,
-        "toggle": "false",
-        "label": "显示 App 桌面卡片",
-        "originalSample": "linear-gradient(145deg, rgb(201, 232, 217), rgb(111, 159, 148))",
-        "expectedOriginalSample": "linear-gradient(150deg, rgb(201, 232, 217), rgb(111, 159, 148))"
-      },
-      "sizeAlignment": {
-        "bounds": {
-          "left": 543,
-          "right": 669,
-          "top": 159,
-          "bottom": 181
-        },
-        "buttons": [
-          {
-            "size": "small",
-            "selected": false,
-            "rect": {
-              "x": 543,
-              "y": 159,
-              "width": 40.6640625,
-              "height": 22,
-              "top": 159,
-              "right": 583.6640625,
-              "bottom": 181,
-              "left": 543
-            }
-          },
-          {
-            "size": "medium",
-            "selected": false,
-            "rect": {
-              "x": 585.6640625,
-              "y": 159,
-              "width": 40.6640625,
-              "height": 22,
-              "top": 159,
-              "right": 626.328125,
-              "bottom": 181,
-              "left": 585.6640625
-            }
-          },
-          {
-            "size": "large",
-            "selected": true,
-            "rect": {
-              "x": 628.328125,
-              "y": 159,
-              "width": 40.671875,
-              "height": 22,
-              "top": 159,
-              "right": 669,
-              "bottom": 181,
-              "left": 628.328125
-            }
-          }
-        ]
-      }
+    "section": "喝水",
+    "providerActionsInvoked": false,
+    "modelMessagesSent": false,
+    "personalCalendarRead": false,
+    "passed": true,
+    "build": "1796211880",
+    "data": {
+      "entryCount": 57,
+      "hydrationUnchanged": true,
+      "settingsUnchanged": true,
+      "grantsUnchanged": true
     },
-    "liveCelebration": "not attempted: selected personal day has not reached goal",
-    "ledgerAndSettingsByteIdentical": true,
-    "personalRecordActionsPerformed": false,
-    "appBuild": "1796184261"
+    "nativePickerAndLiveRemindersRetested": false
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -173,8 +101,8 @@
   "pushed": false,
   "uploaded": false,
   "published": false,
-  "userVisualAcceptance": "Requested screenshot fixes applied; developer App opened, pending experience",
-  "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/README.md",
+  "userVisualAcceptance": "Developer candidate opened. Edge drag-out persistent half-body remains unresolved; user cannot reproduce now.",
+  "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/联动提醒打包补齐-20261202/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -194,7 +122,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "9d4436f",
+  "sourceParentCommit": "0231e1ac11ae9a8403997fba532cdc6b80fb57aa",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -213,7 +141,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "ddf8844",
+  "sourceCommit": "f878f1c84ecadb0d2bf435898923d2a51acec474",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -619,20 +547,20 @@
     "formalArtifactsAndParallelSwiftPreserved": true,
     "reusedNativeBuild": "1795929615",
     "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/README.md",
-    "phase": "Historical broad QA on1796178557; current scoped checks are latestPreviewPaletteFix."
+    "phase": "Historical full QA on build 1796178557; not rerun as a full suite on current delivery."
   },
   "latestArchiveDelivery": {
     "version": "1.0.4",
-    "build": "1796192230",
+    "build": "1796211880",
     "architecture": "arm64",
-    "archive": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/喝水开发版-1.0.4-1796192230-20261202/球球喝水开发版-1.0.4-1796192230.zip",
-    "archiveBytes": 235775929,
-    "archiveSha256": "1db51f75c16af7dc0f24b04ac4619742a53991cdcf2b1089148704a212a0627d",
+    "archive": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/喝水开发版-1.0.4-1796211880-20261202/球球喝水开发版-1.0.4-1796211880.zip",
+    "archiveBytes": 235790188,
+    "archiveSha256": "52e3858738029dc6945a9ff42a9af8959bfd73a06036da7a4629617ae3390e58",
     "sourceApp": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
-    "sourceCommit": "ddf8844",
-    "asarSha256": "9937a8a15494faed796cd48e933089e966ce43d60b7916e7fa245748e041901b",
-    "manifestEntriesMatched": 135,
-    "archiveMembers": 329,
+    "sourceCommit": "f878f1c84ecadb0d2bf435898923d2a51acec474",
+    "asarSha256": "49c58ec9ae5325eeeb9a5a8d524a4fc616f354398036429d6f96300b33e45e99",
+    "manifestEntriesMatched": 146,
+    "archiveMembers": 360,
     "crcVerified": true,
     "extractedStrictSignature": true,
     "filesSymlinksAndModesMatched": true,
@@ -640,19 +568,21 @@
     "rebuiltCode": false,
     "notarized": false,
     "published": false,
-    "verifiedAt": "2026-12-02T06:24:51.403295+00:00",
-    "cleanup": {
-      "items": 5,
-      "files": 666,
-      "logicalBytes": 773205105,
+    "verifiedAt": "2026-12-02T12:02:07.137058+00:00",
+    "cleanupGenerated": {
+      "items": 4,
+      "files": 664,
+      "logicalBytes": 537436296,
       "trashEmptied": false,
       "gitWorkingTreePreserved": true,
       "nativeSwiftPreserved": 16,
       "formalArtifactsPreserved": 2,
       "signedAppAndArchivePreserved": true,
-      "completedAt": "2026-12-02T06:26:09.588307+00:00"
+      "completedAt": "2026-12-02T12:08:57.571856+00:00"
     },
-    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/README.md"
+    "supersededArchivesTrashed": 3,
+    "trashEmptied": false,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/联动提醒打包补齐-20261202/README.md"
   },
   "previousGlobalNodeTests": {
     "tests": 4272,
@@ -710,11 +640,14 @@
     "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水预览与水色一致性-20261202/README.md"
   },
   "previousScopedNodeTests": {
-    "tests": 10,
-    "pass": 10,
+    "tests": 111,
+    "pass": 111,
     "fail": 0,
-    "scope": "Final ASAR targeted DOM suites including preview visibility, palette state/theme boundaries, prior card/records/dialogue regression and global settings renderer",
-    "log": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水预览与水色一致性-20261202/packaged-dom-tests.txt"
+    "scope": "Current source authorization/runtime/connection regression and settings DOM; final payload24 and Chromium5 recorded separately",
+    "logs": [
+      "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/related-green.tap",
+      "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/renderer-connection-green.tap"
+    ]
   },
   "latestCodexAuthorizationFix": {
     "passed": true,
@@ -779,5 +712,161 @@
     "nativeMasFallbackAllowed": false,
     "accountConnectionManuallyPending": true,
     "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水Codex授权排查-20261202/README.md"
+  },
+  "previousAuthorizationLiveChecks": {
+    "passed": true,
+    "day": "2026-12-02",
+    "selectedDate": "2026-12-02",
+    "total": 800,
+    "count": 1,
+    "totalText": "800",
+    "countText": "1 条",
+    "goalText": "8,000 mL",
+    "sections": [
+      "饮水趋势",
+      "单日明细"
+    ],
+    "tableHeading": "时间饮水量",
+    "achieved": false,
+    "reducedMotion": false,
+    "badge": {
+      "color": "rgb(85, 126, 182)",
+      "background": "color(srgb 0.333333 0.494118 0.713726 / 0.12)",
+      "backgroundImage": "none",
+      "boxShadow": "none",
+      "circleCount": 0,
+      "path": "m3 8 3.5 3.5L13 5"
+    },
+    "widgetSettings": {
+      "heading": "系统小组件",
+      "support": "小号 · 中号",
+      "tip": "右键桌面 → 编辑小组件，搜索「球球」。",
+      "available": true,
+      "shapes": 6,
+      "colors": 5,
+      "appearance": "light",
+      "statusColor": "rgb(223, 71, 115)",
+      "preview": {
+        "shape": "sprout",
+        "expectedShape": "sprout",
+        "desktopCardEnabled": false,
+        "visible": true,
+        "oldPlaceholder": false,
+        "toggle": "false",
+        "label": "显示 App 桌面卡片",
+        "originalSample": "linear-gradient(145deg, rgb(201, 232, 217), rgb(111, 159, 148))",
+        "expectedOriginalSample": "linear-gradient(150deg, rgb(201, 232, 217), rgb(111, 159, 148))"
+      },
+      "sizeAlignment": {
+        "bounds": {
+          "left": 543,
+          "right": 669,
+          "top": 159,
+          "bottom": 181
+        },
+        "buttons": [
+          {
+            "size": "small",
+            "selected": false,
+            "rect": {
+              "x": 543,
+              "y": 159,
+              "width": 40.6640625,
+              "height": 22,
+              "top": 159,
+              "right": 583.6640625,
+              "bottom": 181,
+              "left": 543
+            }
+          },
+          {
+            "size": "medium",
+            "selected": false,
+            "rect": {
+              "x": 585.6640625,
+              "y": 159,
+              "width": 40.6640625,
+              "height": 22,
+              "top": 159,
+              "right": 626.328125,
+              "bottom": 181,
+              "left": 585.6640625
+            }
+          },
+          {
+            "size": "large",
+            "selected": true,
+            "rect": {
+              "x": 628.328125,
+              "y": 159,
+              "width": 40.671875,
+              "height": 22,
+              "top": 159,
+              "right": 669,
+              "bottom": 181,
+              "left": 628.328125
+            }
+          }
+        ]
+      }
+    },
+    "liveCelebration": "not attempted: selected personal day has not reached goal",
+    "ledgerAndSettingsByteIdentical": true,
+    "personalRecordActionsPerformed": false,
+    "appBuild": "1796184261"
+  },
+  "latestCalendarSettingsEntry": {
+    "sourceCommit": "0231e1a",
+    "action": "/calendar-menu/calendar-settings",
+    "sourceDomSuites": 2,
+    "layoutCombinations": 8,
+    "installedEntryPresent": true,
+    "realPersonalCalendarRead": false,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/日历设置入口补齐-20261202/calendar-agent/verification.json"
+  },
+  "latestIntegrationAuthorization": {
+    "sourceCommit": "301ed96",
+    "sourceTests": 559,
+    "sourceTestsFail": 0,
+    "finalExtractedPayloadTests": 161,
+    "finalExtractedPayloadFail": 0,
+    "finalChromiumTests": 7,
+    "finalChromiumFail": 0,
+    "existingConnectionsRestored": {
+      "codex": true,
+      "zcode": true,
+      "workbuddy": true
+    },
+    "realProviderConfigurationChangedByValidation": false,
+    "scope": "Authorization source regression predates packaging-only delta; final payload and UI revalidated.",
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/其他联动授权走查-20261202/README.md"
+  },
+  "latestReminderPackagingFix": {
+    "sourceCommit": "f878f1c",
+    "finalBuild": "1796211880",
+    "providers": [
+      "workbuddy",
+      "zcode"
+    ],
+    "physicalFixedScriptsPresent": true,
+    "resolverPassed": true,
+    "syntheticInstallRestoreUninstallPassed": true,
+    "syntheticWorkBuddyNotificationEnableDisablePassed": true,
+    "realAccountOrSourceToolSettingsTouched": false,
+    "independentReviewTests": 81,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/联动提醒打包补齐-20261202/packaged-reminder-assets-verification.json"
+  },
+  "latestEdgeHalfInvestigation": {
+    "status": "not-reproduced-unresolved",
+    "userDescription": "持续半身，需再次操作才恢复",
+    "latestUserFeedback": "暂时复现不了",
+    "productPatch": false,
+    "isolatedRendererSequences": 17,
+    "spriteAlphaChecks": 8,
+    "nativePositionMoves": 28,
+    "relatedTests": 211,
+    "activeDisplays": 1,
+    "crossDpiNotValidated": true,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/贴边拖出半身排查-20261202/edge-agent/verification.json"
   }
 }
