@@ -6,7 +6,8 @@ if (process.versions.electron && process.argv.includes('--zcode-settings-child')
   const { app, BrowserWindow } = require('electron');
   app.whenReady().then(async () => {
     const win = new BrowserWindow({ width: 840, height: 820, show: false, webPreferences: { contextIsolation: false } });
-    await win.loadFile(path.join(__dirname, '../global-settings.html'));
+    const sourceRoot = process.env.PET_SETTINGS_SOURCE_ROOT || path.resolve(__dirname, '../..');
+    await win.loadFile(path.join(sourceRoot, 'desktop-pet/global-settings.html'));
     const run = code => win.webContents.executeJavaScript(code);
     await run(`window.zcodeActions=[];window.zcodeEntryActions=[];window.zcodeSnapshot={firstRelease:true,version:'zcode-settings',initialView:'/zcode-menu',
       firstReleaseZcodeConnection:{enabled:false,connected:false,status:'disconnected',chat:{authorized:false,status:'disabled',message:'聊天需完成当前官方账号的连接授权。'},tasks:{authorized:false,status:'needs-authorization'},notifications:{enabled:false,connected:false,status:'disabled',message:'动画提醒尚未启用。'}},
@@ -25,7 +26,7 @@ if (process.versions.electron && process.argv.includes('--zcode-settings-child')
     // The HTML's first load precedes this isolated fixture API. Remove its
     // partial brand canvas before running the renderer with the injected API.
     await run(`document.getElementById('brand-pet').replaceChildren();true`);
-    await run(fs.readFileSync(path.join(__dirname, '../global-settings-renderer.js'), 'utf8'));
+    await run(fs.readFileSync(path.join(sourceRoot, 'desktop-pet/global-settings-renderer.js'), 'utf8'));
     const until = expression => run(`new Promise((resolve,reject)=>{const end=Date.now()+3000;const next=()=>{if(${expression})resolve();else if(Date.now()>end)reject(Error('settings did not settle: '+${JSON.stringify(expression)}));else setTimeout(next,10)};next()})`);
     const click = async selector => { await until(`(()=>{const element=document.querySelector(${JSON.stringify(selector)});return element&&!element.disabled})()`);return run(`window.zcodePriorConnection=document.querySelector('[data-action=store-zcode-connection]');document.querySelector(${JSON.stringify(selector)}).click()`); };
     await until(`document.querySelector('[data-action=store-zcode-connection]')`);
@@ -39,6 +40,26 @@ if (process.versions.electron && process.argv.includes('--zcode-settings-child')
     await click('dialog[open] button[value=cancel]');
     await until(`!document.querySelector('dialog[open]')&&document.querySelector('[data-action=store-zcode-connection]')!==window.zcodePriorConnection`);
     assert.deepEqual(await run('zcodeActions'), []);
+    await run('window.zcodeUsualConnection=window.qiuqiuSettings.zcodeConnection;void 0');
+    for(const [status,message] of [['unavailable','当前运行环境不支持本机授权，请更新球球后重试。'],['busy','球球正在处理连接，请稍后重试。']]){
+      await run(`window.qiuqiuSettings.zcodeConnection=async action=>{zcodeActions.push(action);return {status:${JSON.stringify(status)}}};true`);
+      await click('[data-action=store-zcode-connection]');await click('dialog[open] button[value=confirm]');
+      await until(`!document.querySelector('dialog[open]')&&document.querySelector('[data-action=store-zcode-connection]')!==window.zcodePriorConnection`);
+      assert.equal(await run(`document.querySelector('.store-codex-error [role=status]').textContent`),message);
+      assert.equal(await run('zcodeActions.at(-1)'),'app');
+    }
+    await run(`window.qiuqiuSettings.zcodeConnection=async action=>{zcodeActions.push(action);return {status:action==='app'?'app-authorized':action==='account'?'invalid-directory':'cancelled'}};window.zcodeActions=[];true`);
+    await click('[data-action=store-zcode-connection]');await click('dialog[open] button[value=confirm]');
+    await until(`document.querySelector('dialog[open] .store-codex-terms')`);await click('dialog[open] button[value=confirm]');
+    await until(`!document.querySelector('dialog[open]')&&document.querySelector('[data-action=store-zcode-connection]')!==window.zcodePriorConnection`);
+    assert.equal(await run(`document.querySelector('.store-codex-error button')?.textContent`),'重新选择');
+    await click('.store-codex-error button');
+    await until(`document.querySelector('dialog[open] .store-codex-terms')`);
+    await run(`window.qiuqiuSettings.zcodeConnection=async action=>{zcodeActions.push(action);return {status:'cancelled'}};true`);
+    await click('dialog[open] button[value=confirm]');
+    await until(`zcodeActions.includes('cancel')&&!document.querySelector('dialog[open]')&&document.querySelector('[data-action=store-zcode-connection]')!==window.zcodePriorConnection`);
+    assert.deepEqual(await run('zcodeActions'),['app','account','account','cancel'],'retry preserves the App step and cancelled directory clears staged authority');
+    await run('window.qiuqiuSettings.zcodeConnection=window.zcodeUsualConnection;window.zcodeActions=[];true');
     await click('[data-action=store-zcode-connection]');
     await click('dialog[open] button[value=confirm]');
     await until(`document.querySelector('dialog[open] .store-codex-terms')`);

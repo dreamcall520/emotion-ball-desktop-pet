@@ -556,8 +556,10 @@
     if(!connected)info.append(el('p','连接后可查看额度和趋势，并使用当前账号聊天。','description store-codex-summary'));
     const button=el('button',connected?'解除连接':'连接',connected?'action':'action store-codex-primary');button.type='button';button.disabled=busy;button.dataset.action='store-zcode-connection';
     button.onclick=()=>void manageStoreZcode(connected?'disconnect':'app');row.append(info,button);section.append(row);
-    const note=zcodeNotice||(['error','needs-authorization'].includes(state.status)&&state.message?state.message:!connected?'尚未连接本机 ZCode。':null);
-    if(note){const box=el('div','','store-codex-error'),message=el('p',note,'description');message.setAttribute('role','status');box.append(message);section.append(box);}
+    const note=zcodeNotice?.message||(['error','needs-authorization'].includes(state.status)&&state.message?state.message:!connected?'尚未连接本机 ZCode。':null);
+    if(note){const box=el('div','','store-codex-error'),message=el('p',note,'description');message.setAttribute('role','status');box.append(message);
+      if(zcodeNotice?.status==='invalid-directory'&&!busy){const retry=el('button','重新选择','action');retry.type='button';retry.onclick=()=>void manageStoreZcode('account');box.append(retry);}
+      section.append(box);}
     if (state.chat?.message && ['error','waiting-account','needs-authorization','needs-connection','account-changed'].includes(state.chat.status)) {
       const chatNotice=el('p',state.chat.message,'description');chatNotice.setAttribute('role','status');section.append(chatNotice);
     }
@@ -592,18 +594,27 @@
     if(taskEntry){const view=el('button','查看任务','action');view.type='button';view.dataset.action=taskEntry.id;view.disabled=busy||!taskEntry.enabled;view.onclick=()=>void act(taskEntry);actions.append(view);}
     actions.append(button);row.append(info,actions);section.append(row);return section;
   }
+  function storeZcodeNotice(result) {
+    if(result?.status==='cancelled')return null;
+    const messages={'invalid-app':'请选择已安装的 ZCode.app。','invalid-directory':'请选择 ZCode 账号目录，保留系统预选的位置。',
+      'needs-app':'应用授权已失效，请重新连接。','busy':'球球正在处理连接，请稍后重试。',
+      'unavailable':'当前运行环境不支持本机授权，请更新球球后重试。'};
+    return {status:result?.status,message:messages[result?.status]||result?.message||'ZCode 连接未完成，请稍后重试。'};
+  }
   async function manageStoreZcode(action) {
     if(busy)return;busy=true;request++;
     try{
       let result;
-      if(action==='app'){
-        if(await confirmStoreCodex('连接本机应用',['使用本机 ZCode 查询额度，并在球球中聊天。'],'允许使用此应用',{target:'ZCode',path:'本机应用'})!=='confirm')return;
-        result=await api.zcodeConnection('app');
-        if(result?.status!=='app-authorized'){zcodeNotice=result?.status==='cancelled'?null:'请选择已安装的 ZCode.app。';return;}
+      if(action==='app'||action==='account'){
+        if(action==='app'){
+          if(await confirmStoreCodex('连接本机应用',['使用本机 ZCode 查询额度，并在球球中聊天。'],'允许使用此应用',{target:'ZCode',path:'本机应用'})!=='confirm')return;
+          result=await api.zcodeConnection('app');
+          if(result?.status!=='app-authorized'){zcodeNotice=storeZcodeNotice(result);return;}
+        }
         const terms=[['本机连接','查询套餐额度，体验和付费来源分别展示。','沿用本机登录，不展示凭据，可随时断开。'],['聊天发送','你发的消息和当前对话上下文交给 ZCode 官方。','问天气时可附城市和天气摘要，会消耗套餐额度。'],['任务与提醒','默认开启本机任务和动画提醒，可分别关闭。','只读任务名称、状态和时间，不读取聊天正文。','安装提醒时另选目录，并备份原设置。']];
-        if(await confirmStoreCodex('授权 ZCode 联动',[],'同意并选择目录',{terms})!=='confirm'){await api.zcodeConnection('cancel');return;}
+        if(await confirmStoreCodex('授权 ZCode 联动',[],'同意并选择目录',{terms})!=='confirm'){await api.zcodeConnection('cancel');zcodeNotice=null;return;}
         result=await api.zcodeConnection('account');
-        if(result?.status!=='stored'){zcodeNotice=result?.status==='cancelled'?null:'请选择 ZCode 账号目录，保留系统预选的位置。';return;}
+        if(result?.status!=='stored'){if(result?.status==='cancelled')await api.zcodeConnection('cancel');zcodeNotice=storeZcodeNotice(result);return;}
         action='connect';
       }else{
         const copy={disconnect:['解除 ZCode 连接？',['停止额度、聊天、任务和动画提醒，撤销本地授权。'],'解除连接'],
@@ -614,8 +625,8 @@
         if(copy&&await confirmStoreCodex(...copy)!=='confirm')return;
       }
       result=await api.zcodeConnection(action);if(result?.snapshot)snapshot=result.snapshot;
-      zcodeNotice=['error','partial','invalid-app','invalid-directory','needs-authorization','needs-connection'].includes(result?.status)?result.message||'连接未完成，请重试。':null;
-    }catch(_){zcodeNotice='ZCode 操作未完成，请重试。';}
+      zcodeNotice=['error','partial','invalid-app','invalid-directory','needs-authorization','needs-connection','busy','unavailable'].includes(result?.status)?storeZcodeNotice(result):null;
+    }catch(_){zcodeNotice=storeZcodeNotice();}
     finally{busy=false;render();void refresh();}
   }
 
@@ -734,7 +745,7 @@
   }
   function storeWorkbuddyNotice(result) {
     if (result?.status === 'cancelled') return null;
-    const messages = {'invalid-app':'请选择已安装的 WorkBuddy.app。','invalid-directory':'请选择 WorkBuddy 账号目录，并保留系统预选的位置。','needs-app':'应用授权已失效，请重新连接。','busy':'球球正在处理连接，请稍后重试。'};
+    const messages = {'invalid-app':'请选择已安装的 WorkBuddy.app。','invalid-directory':'请选择 WorkBuddy 账号目录，并保留系统预选的位置。','needs-app':'应用授权已失效，请重新连接。','busy':'球球正在处理连接，请稍后重试。','unavailable':'当前运行环境不支持本机授权，请更新球球后重试。'};
     return {status:result?.status,message:messages[result?.status] || result?.message || '连接未完成，请稍后重试。'};
   }
   async function connectStoreWorkbuddy(step = snapshot.firstReleaseWorkbuddyConnection?.connected === true ? 'confirm' : 'app') {

@@ -4743,7 +4743,7 @@ function registerIpc() {
       }
       else if (action === 'tasks-authorize') {
         result = await workbuddyQuotaConnection.authorizeTasks(controller.signal);
-        if (['stored','ready','authorized','cancelled'].includes(result.status)) settings = saveSettings(settingsFile, { ...settings, workbuddyTasksEnabled: result.status !== 'cancelled' });
+        if (['stored','ready','authorized'].includes(result.status)) settings = saveSettings(settingsFile, { ...settings, workbuddyTasksEnabled: true });
       }
       else if (action === 'tasks-revoke') {
         try { settings = saveSettings(settingsFile, { ...settings, workbuddyTasksEnabled: false }); }
@@ -4751,7 +4751,7 @@ function registerIpc() {
       }
       else if (action === 'notifications-enable') {
         result = await workbuddyNotifications.enable(controller.signal);
-        if (['ready','cancelled'].includes(result.status)) settings = saveSettings(settingsFile, { ...settings, workbuddyNotificationsEnabled: result.status === 'ready' });
+        if (result.status === 'ready') settings = saveSettings(settingsFile, { ...settings, workbuddyNotificationsEnabled: true });
       }
       else if (action === 'notifications-disable') {
         try { settings = saveSettings(settingsFile, { ...settings, workbuddyNotificationsEnabled: false }); }
@@ -4760,7 +4760,8 @@ function registerIpc() {
       else result = await completeStoreWorkBuddyConnection(controller.signal);
       if (controller.signal.aborted) return { status: 'cancelled' };
       return { ...result, snapshot: globalSettingsSnapshot() };
-    } catch (_) { return { status: 'error', message: 'WorkBuddy 连接未完成，请重试。', snapshot: globalSettingsSnapshot() }; }
+    } catch (error) { return controller.signal.aborted || error?.code === 'CANCELLED'
+      ? { status: 'cancelled' } : { status: 'error', message: 'WorkBuddy 连接未完成，请重试。', snapshot: globalSettingsSnapshot() }; }
     finally { owner.removeListener('closed', abort); owner.removeListener('hide', abort); globalSettingsBusy = false; }
   });
   ipcMain.handle('pet:global-zcode-connection', async(event,action)=>{
@@ -4779,14 +4780,14 @@ function registerIpc() {
       }
       else if(action==='tasks-authorize'){
         result=await zcodeQuotaConnection.authorizeTasks(controller.signal);
-        if(['stored','ready','authorized','cancelled'].includes(result.status))settings=saveSettings(settingsFile,{...settings,zcodeTasksEnabled:result.status!=='cancelled'});
+        if(['stored','ready','authorized'].includes(result.status))settings=saveSettings(settingsFile,{...settings,zcodeTasksEnabled:true});
       }
       else if(action==='tasks-revoke'){
         try{settings=saveSettings(settingsFile,{...settings,zcodeTasksEnabled:false});}finally{result=await zcodeQuotaConnection.revokeTasks();}
       }
       else if(action==='notifications-enable'){
         result=await zcodeNotifications.enable(controller.signal);
-        if(['ready','cancelled'].includes(result.status))settings=saveSettings(settingsFile,{...settings,zcodeNotificationsEnabled:result.status==='ready'});
+        if(result.status==='ready')settings=saveSettings(settingsFile,{...settings,zcodeNotificationsEnabled:true});
       }
       else if(action==='notifications-disable'){
         try{settings=saveSettings(settingsFile,{...settings,zcodeNotificationsEnabled:false});}finally{result=await zcodeNotifications.disable();}
@@ -4794,7 +4795,7 @@ function registerIpc() {
       else result=await completeStoreZcodeConnection(controller.signal);
       if(controller.signal.aborted)return{status:'cancelled'};
       return{...result,snapshot:globalSettingsSnapshot()};
-    }catch(error){const safe=require('./lib/mas-zcode-errors').zcodeConnectionError(error);writeError('ZCode 联动',{action,code:safe.code});return{status:'error',...safe,snapshot:globalSettingsSnapshot()};}
+    }catch(error){if(controller.signal.aborted||error?.code==='CANCELLED')return{status:'cancelled'};const safe=require('./lib/mas-zcode-errors').zcodeConnectionError(error);writeError('ZCode 联动',{action,code:safe.code});return{status:'error',...safe,snapshot:globalSettingsSnapshot()};}
     finally{owner.removeListener('closed',abort);owner.removeListener('hide',abort);globalSettingsBusy=false;}
   });
   ipcMain.handle('pet:global-codex-connection', async (event, action) => {
@@ -5648,7 +5649,7 @@ async function bootstrap() {
     const { createDirectoryStorage } = require('./lib/mas-provider-runtime');
     const nativeZcodeDialog = { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed()
       ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) };
-    zcodeInstalledAccess = require('./lib/mas-installed-zcode-access').createMasInstalledZcodeAccess({app,dialog:nativeZcodeDialog,
+    zcodeInstalledAccess = require('./lib/mas-installed-zcode-access').createMasInstalledZcodeAccess({app,dialog:nativeZcodeDialog,diagnostic:process.mas!==true,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-installed-zcode-grants'))});
     zcodeRun = require('./lib/mas-installed-zcode').createMasInstalledZcodeRunner({access:zcodeInstalledAccess});
     masZcodeProvider = require('./lib/mas-zcode-provider').createMasZcodeProvider({run:zcodeRun,directoryAccess:zcodeInstalledAccess.directoryAccess,
@@ -5664,7 +5665,7 @@ async function bootstrap() {
       getAccountKey:()=>zcodeQuotaConnection.getAccountKey(),
       onChange:()=>{void selectDefaultStoreChatSource();notifyStoreConnections();if(!screenLocked)chatWindow?.update(chatSnapshot());},
       onDisable:()=>{if(!isQuitting&&chat?.zcodeDisabled)void chat.zcodeDisabled().catch(()=>{});}});
-    const zcodeInstaller = require('./lib/mas-zcode-event-installation').createMasZcodeEventInstallation({app,dialog:nativeZcodeDialog,
+    const zcodeInstaller = require('./lib/mas-zcode-event-installation').createMasZcodeEventInstallation({app,dialog:nativeZcodeDialog,diagnostic:process.mas!==true,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-zcode-event-grants')),assetRoot:path.join(__dirname,'assets/zcode-desktop-hook')});
     zcodeNotifications = require('./lib/mas-zcode-task-notifications').createMasZcodeTaskNotifications({installer:zcodeInstaller,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-zcode-event-pairing')),
@@ -5673,10 +5674,10 @@ async function bootstrap() {
       onChange:()=>syncZcodeAnimationSettings(),onAlert:enqueueZcodeAlert,onClear:()=>syncZcodeAnimationSettings()});
     zcodeNotificationTimer=setInterval(()=>{void zcodeQuotaConnection.refreshAccount();void zcodeChatConnection.refreshAccount();void zcodeNotifications.refreshAccount();pumpZcodePresentation();void selectDefaultStoreChatSource();},3000);
     zcodeNotificationTimer.unref?.();
-    workbuddyInstalledAccess = require('./lib/mas-installed-workbuddy-access').createMasInstalledWorkBuddyAccess({ app,
+    workbuddyInstalledAccess = require('./lib/mas-installed-workbuddy-access').createMasInstalledWorkBuddyAccess({ app, diagnostic:process.mas!==true,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed() ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-installed-workbuddy-grants')) });
-    workbuddyTaskAccess = require('./lib/mas-workbuddy-task-access').createMasWorkBuddyTaskAccess({ app,
+    workbuddyTaskAccess = require('./lib/mas-workbuddy-task-access').createMasWorkBuddyTaskAccess({ app, diagnostic:process.mas!==true,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed() ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-workbuddy-task-grants')) });
     workbuddyRun = require('./lib/mas-installed-workbuddy').createMasInstalledWorkBuddyRunner({ access: workbuddyInstalledAccess, taskAccess: workbuddyTaskAccess,
@@ -5760,7 +5761,7 @@ async function bootstrap() {
       onDisable: () => { if (!isQuitting && chat?.workbuddyDisabled) void chat.workbuddyDisabled().catch(() => {}); }
     });
     const restoreWorkBuddyChat = workbuddyChatConnection.restore().catch(() => writeError('WorkBuddy 聊天恢复', { code: 'CHAT_RESTORE_FAILED' }));
-    const eventInstaller = require('./lib/mas-workbuddy-event-installation').createMasWorkBuddyEventInstallation({ app,
+    const eventInstaller = require('./lib/mas-workbuddy-event-installation').createMasWorkBuddyEventInstallation({ app, diagnostic:process.mas!==true,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed()
         ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-workbuddy-event-grants')),

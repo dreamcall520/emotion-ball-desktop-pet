@@ -58,7 +58,7 @@ for(const provider of ['zcode','workbuddy'])test(provider+' individual revoke/di
  await handler(event,'tasks-authorize');await handler(event,'notifications-enable');
  assert.equal(context.settings[provider+'TasksEnabled'],true);assert.equal(context.settings[provider+'NotificationsEnabled'],true);
  outcome='cancelled';await handler(event,'tasks-authorize');await handler(event,'notifications-enable');
- assert.equal(context.settings[provider+'TasksEnabled'],false);assert.equal(context.settings[provider+'NotificationsEnabled'],false);
+ assert.equal(context.settings[provider+'TasksEnabled'],true);assert.equal(context.settings[provider+'NotificationsEnabled'],true);
  assert.equal(owner.listenerCount('hide'),0);assert.equal(owner.listenerCount('closed'),0);
 });
 

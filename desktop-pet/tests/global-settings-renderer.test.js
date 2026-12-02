@@ -473,6 +473,15 @@ if (process.versions.electron && process.argv.includes('--settings-dom-child')) 
     await run("navigate('workbuddy-settings')");
     assert.equal(await run("document.querySelector('[data-workbuddy-tasks]')"),null,'task module stays hidden until the main connection is authorized');
     assert.equal(await run("document.querySelector('.store-codex-error [role=status]').textContent"),'尚未连接本机 WorkBuddy。');
+    await run("window.wbUsualConnection=window.qiuqiuSettings.workbuddyConnection;void 0");
+    for (const [status,message] of [['unavailable','当前运行环境不支持本机授权，请更新球球后重试。'],['busy','球球正在处理连接，请稍后重试。']]) {
+      await run(`window.qiuqiuSettings.workbuddyConnection=async action=>{wbLinkActions.push(action);return {status:${JSON.stringify(status)}}};window.wbPriorButton=document.querySelector('[data-action=store-workbuddy-connection]');wbPriorButton.click()`);
+      await run("document.querySelector('dialog[open] button[value=confirm]').click()");
+      await run(`new Promise((resolve,reject)=>{const end=Date.now()+3000;const check=()=>{if(!document.querySelector('dialog[open]')&&document.querySelector('[data-action=store-workbuddy-connection]')!==window.wbPriorButton)resolve();else if(Date.now()>end)reject(Error('WorkBuddy authorization result did not render'));else setTimeout(check,10)};check()})`);
+      assert.equal(await run("document.querySelector('.store-codex-error [role=status]').textContent"),message);
+      assert.equal(await run('wbLinkActions.at(-1)'),'app');
+    }
+    await run("window.qiuqiuSettings.workbuddyConnection=window.wbUsualConnection;window.wbLinkActions=[]");
     await run("snapshot.codexIconPreference='app-default';snapshot.version='wb-art';window.dispatchEvent(new Event('focus'))");
     await run('new Promise(resolve=>setTimeout(resolve,30))');
     await run(`Promise.all([...document.querySelectorAll('#navigation img.nav-icon')].map(img=>img.complete?Promise.resolve():new Promise(resolve=>img.onload=resolve)))`);
