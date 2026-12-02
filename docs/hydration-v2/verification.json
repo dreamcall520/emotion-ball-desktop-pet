@@ -4,9 +4,9 @@
   "app": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
   "bundleId": "local.xiaokun.qiuqiu.hydration-development",
   "version": "1.0.4",
-  "buildVersion": "1796178557",
+  "buildVersion": "1796184261",
   "executable": "QiuqiuHydrationDev",
-  "asarSha256": "f2f1662b1fb4e653ed967ea44ee634a012814e2615371235c10683e84d5470ef",
+  "asarSha256": "920212a534d88de8509a556762606726b82ca8f7069b69c7ad3df5f66e7845e6",
   "releaseProfile": "mas-first",
   "acceptance": "mas",
   "hydrationPreview": true,
@@ -18,12 +18,11 @@
     "notarized": false
   },
   "nodeTests": {
-    "tests": 4272,
-    "pass": 4272,
+    "tests": 10,
+    "pass": 10,
     "fail": 0,
-    "skipped": 0,
-    "scope": "Full repository suite, serial final run; no skipped checks",
-    "log": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/node-final-stable.txt"
+    "scope": "Final ASAR targeted DOM suites including preview visibility, palette state/theme boundaries, prior card/records/dialogue regression and global settings renderer",
+    "log": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水预览与水色一致性-20261202/packaged-dom-tests.txt"
   },
   "postRefreshRelatedTests": {
     "tests": 319,
@@ -48,10 +47,10 @@
     "passed": true,
     "day": "2026-12-02",
     "selectedDate": "2026-12-02",
-    "total": 0,
-    "count": 0,
-    "totalText": "0",
-    "countText": "0 条",
+    "total": 800,
+    "count": 1,
+    "totalText": "800",
+    "countText": "1 条",
     "goalText": "8,000 mL",
     "sections": [
       "饮水趋势",
@@ -69,7 +68,7 @@
       "path": "m3 8 3.5 3.5L13 5"
     },
     "widgetSettings": {
-      "heading": "添加到系统桌面",
+      "heading": "系统小组件",
       "support": "小号 · 中号",
       "tip": "右键桌面 → 编辑小组件，搜索「球球」。",
       "available": true,
@@ -77,6 +76,17 @@
       "colors": 5,
       "appearance": "light",
       "statusColor": "rgb(223, 71, 115)",
+      "preview": {
+        "shape": "sprout",
+        "expectedShape": "sprout",
+        "desktopCardEnabled": false,
+        "visible": true,
+        "oldPlaceholder": false,
+        "toggle": "false",
+        "label": "显示 App 桌面卡片",
+        "originalSample": "linear-gradient(145deg, rgb(201, 232, 217), rgb(111, 159, 148))",
+        "expectedOriginalSample": "linear-gradient(150deg, rgb(201, 232, 217), rgb(111, 159, 148))"
+      },
       "sizeAlignment": {
         "bounds": {
           "left": 543,
@@ -133,7 +143,7 @@
     "liveCelebration": "not attempted: selected personal day has not reached goal",
     "ledgerAndSettingsByteIdentical": true,
     "personalRecordActionsPerformed": false,
-    "appBuild": "1796178557"
+    "appBuild": "1796184261"
   },
   "earlierPackagedChecks": {
     "interactions": 27,
@@ -161,7 +171,7 @@
   "uploaded": false,
   "published": false,
   "userVisualAcceptance": "Requested screenshot fixes applied; developer App opened, pending experience",
-  "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/README.md",
+  "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水预览与水色一致性-20261202/README.md",
   "latestRefinement": {
     "packagedRelatedTests": 10,
     "passed": 10,
@@ -181,7 +191,7 @@
   },
   "installedStoreAsarPreserved": true,
   "otherWidgetHost": "Hash differs from earlier baseline; this task did not write or revert that installation.",
-  "sourceParentCommit": "9b4aec0",
+  "sourceParentCommit": "a8cef53",
   "bubbleAndNativeMenuRefinement": {
     "sourceBubbleAndBridgeTests": 21,
     "sourceMainTests": 308,
@@ -200,7 +210,7 @@
     "ledgerAndPreferencesPreserved": true,
     "evidence": "20261129-bubble-menu/README.md"
   },
-  "sourceCommit": "a661073",
+  "sourceCommit": "4a2a810",
   "earlierFunctionalBaseline": {
     "tests": 4240,
     "pass": 4240,
@@ -605,29 +615,87 @@
     "systemClamshellRenderingRetested": false,
     "formalArtifactsAndParallelSwiftPreserved": true,
     "reusedNativeBuild": "1795929615",
-    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/README.md"
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/README.md",
+    "phase": "Historical broad QA on1796178557; current scoped checks are latestPreviewPaletteFix."
   },
   "latestArchiveDelivery": {
     "version": "1.0.4",
-    "build": "1796178557",
-    "archive": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/喝水开发版-1.0.4-1796178557-20261202/球球喝水开发版-1.0.4-1796178557.zip",
-    "archiveBytes": 235775598,
-    "archiveSha256": "18d19ad798ed71fe188d47b2e323a4e7a33dccd9d50e69f8f8e0757ca8306222",
-    "extractedSignatureVerified": true,
+    "build": "1796184261",
+    "architecture": "arm64",
+    "archive": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/喝水开发版-1.0.4-1796184261-20261202/球球喝水开发版-1.0.4-1796184261.zip",
+    "archiveBytes": 235775633,
+    "archiveSha256": "bc4368f29d92e68df29d58c0430cfa8bc278c18292ea9568f522b382bb5c6e31",
+    "sourceApp": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app",
+    "sourceCommit": "4a2a810",
+    "asarSha256": "920212a534d88de8509a556762606726b82ca8f7069b69c7ad3df5f66e7845e6",
+    "manifestEntriesMatched": 135,
+    "archiveMembers": 329,
+    "crcVerified": true,
+    "extractedStrictSignature": true,
     "filesSymlinksAndModesMatched": true,
-    "sourceAppUnchanged": true,
-    "codeRebuilt": false,
-    "recycledItems": 7,
-    "recycledLogicalBytes": 293419844,
+    "testedAppUnchanged": true,
+    "rebuiltCode": false,
+    "notarized": false,
+    "published": false,
+    "verifiedAt": "2026-12-02T04:08:48.432878+00:00",
+    "recycledItems": 5,
+    "recycledLogicalBytes": 773203554,
     "trashEmptied": false,
-    "sourceAndParallelSwiftPreserved": true,
-    "formalArtifactsPreserved": true,
-    "entryCount": 53,
-    "personalDataMatches": {
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水预览与水色一致性-20261202/README.md"
+  },
+  "previousGlobalNodeTests": {
+    "tests": 4272,
+    "pass": 4272,
+    "fail": 0,
+    "skipped": 0,
+    "scope": "Full repository suite, serial final run; no skipped checks",
+    "log": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/node-final-stable.txt",
+    "phase": "Previous full4272 run on1796178557; not repeated for this scoped preview/swatch fix."
+  },
+  "latestPreviewPaletteFix": {
+    "passed": true,
+    "build": "1796184261",
+    "asarSha256": "920212a534d88de8509a556762606726b82ca8f7069b69c7ad3df5f66e7845e6",
+    "packagedDomSuites": 10,
+    "previewSamples": 128,
+    "paletteStates": 60,
+    "paletteComparisons": 300,
+    "directThemeSwitches": 4,
+    "desktopCardEnabled": false,
+    "settingsPreviewVisible": true,
+    "ledgerEntryCount": 54,
+    "dataMatchesImmediateUpdate": {
       "hydration.json": true,
       "settings.json": true
     },
-    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水新包与历史清理-20261202/README.md",
-    "manifestEntriesMatched": 135
+    "nativeSharedSnapshotMatches": {
+      "style": true,
+      "color": true,
+      "cup": true,
+      "goal": true,
+      "today": true
+    },
+    "nativeSwiftMatched": 16,
+    "formalArtifactsMatched": 2,
+    "registration": [
+      {
+        "identifier": "local.xiaokun.qiuqiu.hydration-development",
+        "paths": [
+          "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/output/喝水组件开发版-20261128/球球喝水开发版.app"
+        ]
+      }
+    ],
+    "verifiedAt": "2026-12-02T04:15:16.872952+00:00",
+    "sourceCommit": "4a2a810",
+    "previewIndependentOfDesktopCard": true,
+    "oldPlaceholderRemoved": true,
+    "originalSwatchFollowsContainer": true,
+    "allSamplesUseExistingPalette": true,
+    "sampleUpdateAfterAllStateListeners": true,
+    "currentNativeSyncFailureObserved": false,
+    "nativeRenderingChanged": false,
+    "reusedNativeBuild": "1795929615",
+    "systemHostRestarted": false,
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水预览与水色一致性-20261202/README.md"
   }
 }
