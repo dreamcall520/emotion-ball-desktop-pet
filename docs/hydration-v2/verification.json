@@ -606,5 +606,28 @@
     "formalArtifactsAndParallelSwiftPreserved": true,
     "reusedNativeBuild": "1795929615",
     "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水开发版全局走查-20261202/README.md"
+  },
+  "latestArchiveDelivery": {
+    "version": "1.0.4",
+    "build": "1796178557",
+    "archive": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/安装包/喝水开发版-1.0.4-1796178557-20261202/球球喝水开发版-1.0.4-1796178557.zip",
+    "archiveBytes": 235775598,
+    "archiveSha256": "18d19ad798ed71fe188d47b2e323a4e7a33dccd9d50e69f8f8e0757ca8306222",
+    "extractedSignatureVerified": true,
+    "filesSymlinksAndModesMatched": true,
+    "sourceAppUnchanged": true,
+    "codeRebuilt": false,
+    "recycledItems": 7,
+    "recycledLogicalBytes": 293419844,
+    "trashEmptied": false,
+    "sourceAndParallelSwiftPreserved": true,
+    "formalArtifactsPreserved": true,
+    "entryCount": 53,
+    "personalDataMatches": {
+      "hydration.json": true,
+      "settings.json": true
+    },
+    "evidence": "/Users/owen/Documents/ChatGPT/F03｜球球桌面宠物/验收记录/喝水新包与历史清理-20261202/README.md",
+    "manifestEntriesMatched": 135
   }
 }
