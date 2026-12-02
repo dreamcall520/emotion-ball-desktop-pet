@@ -68,6 +68,7 @@
     '天气': ['M5 16a4 4 0 0 1 1-7.9A6 6 0 0 1 18 10a3 3 0 0 1 0 6H5Z', 'M18 3v2M22 7h-2M14 3l1 2'],
     '常用设置': ['m12 3 2.6 5.6 6.1.8-4.5 4.3 1.1 6.1-5.3-3-5.3 3 1.1-6.1-4.5-4.3 6.1-.8Z'],
     '番茄钟': ['M9 3h6M12 3v3M18 7l2-2', 'M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 10v4l-2 2'],
+    '日历': ['M7 3v4M17 3v4M4 9h16', 'M6 5h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z', 'M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01'],
     '喝水': ['M12 3C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-12Z', 'M8 14a4 4 0 0 0 1 4'],
     '快捷键': ['M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z', 'M7 9h.01M12 9h.01M17 9h.01M7 12h.01M12 12h.01M17 12h.01M8 16h8'],
     '球球与互动': ['M8 4h8a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5h-5l-5 3v-4a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5Z', 'M8 10h.01M16 10h.01M9 13q3 3 6 0'],
@@ -244,7 +245,13 @@
     const focusId = document.activeElement?.dataset?.action;
     $('version').textContent = `球球 v${snapshot.version} · 本地设置`;
     const categories = groups();
-    const nav = [{ id: 'common', label: '常用设置' }, ...categories.map(category => category.id === '/zcode-menu' ? { ...category, label: 'ZCode' } : category),
+    const nav = [{ id: 'common', label: '常用设置' }, ...categories.flatMap(category => {
+      if (category.id === '/calendar-menu') {
+        const settings = category.children.find(item => item.id === '/calendar-menu/calendar-settings' && item.actionable);
+        return settings ? [{ ...settings, label: '日历', external: true }] : [];
+      }
+      return category.id === '/zcode-menu' ? { ...category, label: 'ZCode' } : category;
+    }),
       { id: 'shortcuts', label: '快捷键' }, { id: 'quota-cards', label: '联动样式管理' }, { id: 'feedback', label: '意见反馈' },
       ...snapshot.entries.filter(entry => externalIds.has(entry.id)).map(entry => ({ ...entry,
         label: ({ '/chat-open': '和球球聊聊', '/customize-open': '定制球球' })[entry.id] || entry.label, external: true }))];
@@ -256,7 +263,7 @@
     };
     const navigationGroups = [
       ['', ['常用设置']],
-      ['日常陪伴', ['球球与互动', '和球球聊聊', '便签与待办', '番茄钟', '喝水']],
+      ['日常陪伴', ['球球与互动', '和球球聊聊', '便签与待办', '番茄钟', '日历', '喝水']],
       ['外观与显示', ['定制球球', '球球尺寸', '贴边与显示', '界面配色']],
       ['应用与联动', ['天气', 'Codex', 'ZCode', 'WorkBuddy', 'API 余额', '联动样式管理']],
       ['快捷与常规', ['快捷键', '常规设置', '意见反馈']]
