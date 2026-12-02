@@ -247,7 +247,7 @@
       const value = element('span'); value.dataset.hydrationTotal = '';
       const unit = element('small', 'mL'); unit.dataset.hydrationUnit = '';
       total.append(value, unit); title.append(total); common.append(title);
-      for (const [key, label, summary] of [['reminders', '球球提醒', 'reminder'], ['card', '桌面小组件', 'widget']]) {
+      for (const [key, label, summary] of [['reminders', '球球提醒', 'reminder'], ['card', 'App 桌面卡片', 'widget']]) {
         const row = element('div', '', 'row'); const text = element('div'); text.append(element('div', label, 'row-title'));
         const description = element('p', '', 'description'); description.dataset[`hydration${summary[0].toUpperCase() + summary.slice(1)}Summary`] = ''; text.append(description);
         const button = element('button', '', 'toggle'); button.type = 'button'; button.dataset.hydrationToggle = key;

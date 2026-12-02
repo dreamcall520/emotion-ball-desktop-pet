@@ -34,12 +34,12 @@
     const state = ui.getState();
     if (!state) return;
     for (const card of cards) {
-      const selected = card.dataset.shape === state.style && (widget || state.card);
+      // Preview the selected style even when the separate App card is hidden.
+      const selected = card.dataset.shape === state.style;
       card.classList.toggle('is-selected', selected);
       card.setAttribute('aria-hidden', String(!selected));
       card.inert = !selected;
     }
-    byId('show-widget').hidden = widget || state.card;
     toggle.hidden = !widget && !state.card;
     byId('reminders-toggle').setAttribute('aria-checked', String(state.reminders));
     byId('widget-toggle').setAttribute('aria-checked', String(state.card));
@@ -59,7 +59,7 @@
     const color = state.colors?.[state.style] || state.color || 'original';
     for (const button of document.querySelectorAll('[data-settings-color]')) button.setAttribute('aria-pressed', String(button.dataset.settingsColor === color));
     const disabled = ui.isBusy() || recordActionPending || state.readError;
-    for (const control of document.querySelectorAll('.add, .water-color-option, #settings-restore, .setting-switch, .settings-panel select, .settings-panel input, [data-style], [data-settings-color], button[data-card-size], [data-interval], #show-widget, [data-menu-action="add"], [data-menu-action="undo"], [data-menu-action="snooze"]')) control.disabled = disabled;
+    for (const control of document.querySelectorAll('.add, .water-color-option, #settings-restore, .setting-switch, .settings-panel select, .settings-panel input, [data-style], [data-settings-color], button[data-card-size], [data-interval], [data-menu-action="add"], [data-menu-action="undo"], [data-menu-action="snooze"]')) control.disabled = disabled;
     for (const button of recordActions) button.disabled = disabled || state.total <= 0 || (button.dataset.recordAction === 'undo-confirm' && !state.lastId);
     byId('try-reminder').disabled = disabled || state.bubblesEnabled === false;
     byId('try-reminder').title = state.bubblesEnabled === false ? '请先在常用设置开启互动气泡' : '通过球球气泡试一下喝水提醒';
@@ -172,7 +172,6 @@
 
   byId('reminders-toggle').addEventListener('click', () => ui.action('configure', { reminders: !ui.getState().reminders }));
   byId('widget-toggle').addEventListener('click', () => ui.action('configure', { card: !ui.getState().card }));
-  byId('show-widget').addEventListener('click', () => ui.action('configure', { card: true }));
   byId('try-reminder').addEventListener('click', async () => { const result = await ui.action('try-reminder'); if (result.ok) ui.notice('已向球球发送提醒'); });
   for (const button of recordActions) button.addEventListener('click', async () => {
     const state = ui.getState();

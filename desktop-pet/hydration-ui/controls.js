@@ -171,7 +171,26 @@
       card.querySelector('.water-color-trigger').setAttribute('aria-label', `更换水色，当前${palette.name}`);
     }
   }
+
+  function synchronizeSamples(state) {
+    if (!state) return;
+    const selectedCard = [...document.querySelectorAll('.card')].find(card => card.dataset.shape === state.style);
+    if (selectedCard) {
+      const original = getComputedStyle(selectedCard);
+      const defaults = ['--original-water-start', '--original-water-end'].map(property => original.getPropertyValue(property).trim());
+      for (const palette of palettes) {
+        const sample = document.querySelector(`[data-settings-color="${palette.id}"] .color-sample`);
+        const colors = palette.colors || defaults;
+        if (sample) sample.style.backgroundImage = `linear-gradient(145deg, ${colors[0]}, ${colors[colors.length - 1]})`;
+      }
+    }
+  }
   window.HydrationUI.onState(applyState);
+  // Gallery applies each card's light/dark class in its state listener. Resolve
+  // the original swatch after all listeners, so a theme change cannot lag.
+  document.addEventListener('hydration:state', event => synchronizeSamples(event.detail));
+  if (document.readyState === 'complete') synchronizeSamples(window.HydrationUI.getState());
+  else document.addEventListener('DOMContentLoaded', () => synchronizeSamples(window.HydrationUI.getState()), { once: true });
 
   document.addEventListener('pointerdown', event => {
     if (opened && !opened.heading.contains(event.target)) closePalette();
