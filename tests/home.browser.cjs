@@ -74,14 +74,8 @@ fs.mkdirSync(out, { recursive: true });
     await page.goto(base);
     // Pausing during entry must leave all primary content fully visible.
     await page.locator('[data-motion-control]').click();
-    await page.locator('[data-interface-open]').click();
-    const preview = page.getByRole('dialog', { name: '桌面便签实拍' });
-    await preview.locator('img').evaluate(image => image.decode());
-    assert.equal(await preview.locator('img').evaluate(image => image.naturalWidth), 760);
-    await page.screenshot({ path: path.join(out, 'interface-desktop.png') });
-    await page.keyboard.press('Escape');
-    assert.ok(await page.locator('[data-interface-open]').evaluate(e => e === document.activeElement));
-    checks.push('actual notes screenshot opens, decodes and returns focus');
+    assert.equal(await page.locator('.hero-lead').textContent(), '一个安静陪你的桌面伙伴。');
+    assert.equal(await page.locator('.hero-lead a, [data-interface-open], #interface-dialog').count(), 0);
     await page.waitForTimeout(1400);
     assert.equal(await page.locator('.hero-copy').evaluate(e => getComputedStyle(e).opacity), '1');
     assert.equal(await page.locator('.scene-material').getAttribute('data-state'), 'paused');

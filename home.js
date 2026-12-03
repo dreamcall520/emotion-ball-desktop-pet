@@ -93,19 +93,10 @@
 
   const licenseDialog = document.querySelector('#license-dialog');
   document.querySelector('[data-license-open]').addEventListener('click', () => licenseDialog.showModal());
-  const interfaceDialog = document.querySelector('#interface-dialog');
-  document.querySelector('[data-interface-open]').addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !interfaceDialog.showModal) return;
-    event.preventDefault();
-    interfaceDialog.querySelector('img').loading = 'eager';
-    interfaceDialog.showModal();
+  licenseDialog.addEventListener('click', event => {
+    const rect = licenseDialog.getBoundingClientRect();
+    if (event.target === licenseDialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) licenseDialog.close();
   });
-  for (const dialog of [licenseDialog, interfaceDialog]) {
-    dialog.addEventListener('click', event => {
-      const rect = dialog.getBoundingClientRect();
-      if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
-    });
-  }
 
   // Preserve existing section URLs when the long page moves into product/.
   const oldSections = ['features', 'codex', 'chat', 'customize', 'notes', 'appearance', 'download', 'install', 'privacy', 'license'];
