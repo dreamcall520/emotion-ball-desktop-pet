@@ -10,7 +10,8 @@ const allBlocks = html.match(/<article[^>]*data-release-panel[^>]*>[\s\S]*?<\/ar
 const latestBlock = allBlocks.find(block => block.includes('id="v0.4.16-apple"'));
 const milestoneBlock = allBlocks.find(block => block.includes('id="v1.0.0-app-store"'));
 const milestone = milestoneBlock.match(/<article[^>]*>([\s\S]*?)<\/article>/)[1];
-const articleBlocks = allBlocks.filter(block => block !== milestoneBlock && block !== latestBlock);
+const storeBlocks = allBlocks.filter(block => /id="v1\.0\.[1-4]-app-store"/.test(block));
+const articleBlocks = allBlocks.filter(block => block !== milestoneBlock && block !== latestBlock && !storeBlocks.includes(block));
 const articles = articleBlocks.map(block => block.match(/<article[^>]*>([\s\S]*?)<\/article>/)[1]);
 const downloads = [...html.matchAll(/class="release-download [^"]+" href="([^"]+)"/g)].map(m => m[1]);
 
@@ -18,6 +19,29 @@ const storeURL = 'https://apps.apple.com/cn/app/%E7%90%83%E7%90%83%E6%A1%8C%E5%A
 
 const globalArticles = articles.slice(4), globalBlocks = articleBlocks.slice(4);
 const oldArticles = articles.slice(6), oldBlocks = articleBlocks.slice(6);
+
+test('published App Store releases lead in date order and retain the full history', () => {
+  assert.equal(storeBlocks.length, 4);
+  assert.match(allBlocks[0], /id="v1\.0\.4-app-store"/);
+  for (const [version, date, feature] of [
+    ['1.0.4', '2026-12-03', '球球日历'],
+    ['1.0.3', '2026-12-01', 'ZCode 联动'],
+    ['1.0.2', '2026-11-22', 'WorkBuddy 联动'],
+    ['1.0.1', '2026-11-21', '贴边体验'],
+  ]) {
+    const id = `v${version}-app-store`;
+    const block = storeBlocks.find(item => item.includes(`id="${id}"`));
+    assert.ok(block.includes(`datetime="${date}"`));
+    assert.ok(block.includes(`${version} App Store 版`));
+    assert.ok(block.includes(feature));
+    assert.ok(block.includes(`href="${storeURL}"`));
+    assert.ok(html.includes(`<option value="${id}">${date} · ${version} App Store 版</option>`));
+    assert.ok(html.includes(`href="#${id}" data-release-link`));
+  }
+  const dates = allBlocks.map(block => block.match(/datetime="([^"]+)"/)[1]);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  assert.doesNotMatch(html, /v1\.0\.5-app-store/);
+});
 
 test('Mac App Store 1.0.0 milestone stays available and links to the listing', () => {
   assert.match(milestoneBlock, /id="v1\.0\.0-app-store"/);
@@ -29,8 +53,7 @@ test('Mac App Store 1.0.0 milestone stays available and links to the listing', (
   assert.match(html, /href="#v1\.0\.0-app-store" data-release-link>[^\n]*<span>1\.0\.0 App Store 版<\/span>/);
 });
 
-test('0.4.16 leads with companion improvements while retaining 0.4.15 and store-first downloads', () => {
-  assert.equal(allBlocks[0], latestBlock);
+test('0.4.16 retains companion improvements, 0.4.15 and store-first downloads', () => {
   assert.match(latestBlock, /datetime="2026-11-21"/);
   for (const text of ['让桌面陪伴更自然一点。','导入的伙伴左右贴边更自然，收起、拖出更顺手。','简短对白使用更小巧的气泡，减少留白。','优化天气加载、城市切换和异常恢复体验。']) assert.ok(latestBlock.includes(text));
   assert.match(latestBlock, /v0\.4\.16\/Qiuqiu-0\.4\.16-macOS-arm64\.dmg/);
@@ -86,8 +109,8 @@ test('0.4.05 and sixteen earlier historical blocks retain their content with num
   assert.match(html, /<title>球球桌宠 · 更新日志<\/title>/);
   assert.match(html, /rel="canonical" href="https:\/\/qiuqiu.pet\/updates\/"/);
   assert.equal(articles.length, 17);
-  assert.equal((html.match(/data-release-link/g) || []).length, 25);
-  assert.equal((html.match(/<option /g) || []).length, 25);
+  assert.equal((html.match(/data-release-link/g) || []).length, 29);
+  assert.equal((html.match(/<option /g) || []).length, 29);
   assert.doesNotMatch(html, /v0\.4\.03-apple|本次更新仅适用于 Apple 芯片；Intel x64 最新公开构建/);
   assert.match(articleBlocks[0], /id="v0\.4\.05-apple"/);
   assert.deepEqual([...articles[0].matchAll(/<h4>(.*?)<\/h4>/g)].map(m => m[1].replace(/^\d+\.\s*/, '')), ['【新增】悬浮快捷面板', '【新增】番茄钟', '【新增】额度展示定制', '【新增】球球守护战', '【优化】额度预估', '【优化】使用体验']);
@@ -119,7 +142,8 @@ test('0.4.05 and sixteen earlier historical blocks retain their content with num
 });
 
 test('platform installer links and historical downloads stay accurate', () => {
-  assert.equal(downloads.length, 28);
+  assert.equal(downloads.length, 32);
+  assert.equal(downloads.filter(url => url === storeURL).length, 5);
   assert.equal(new Set(downloads).size, 28);
   assert.doesNotMatch(html, /release-source|查看 GitHub Release/);
   assert.ok(downloads.every(url => [storeURL, 'https://share.weiyun.com/6WH6LkRl', 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.4.9-windows/Qiuqiu-0.4.09-Windows-x64-Setup.exe'].includes(url) || /^https:\/\/github\.com\/dreamcall520\/emotion-ball-desktop-pet\/releases\/download\/v[\d.]+\/.+\.(?:zip|dmg)$/.test(url)));
