@@ -35,7 +35,7 @@
     </script>
     <link rel="stylesheet" href="../styles.css?v=20261127-menu-anchor">
     <link rel="stylesheet" href="../dark-theme.css?v=20261006-native">
-    <link rel="stylesheet" href="../updates.css?v=20261101-compact-notes">
+    <link rel="stylesheet" href="../updates.css?v=20261203-platform-filter">
     <link rel="stylesheet" href="../feedback-entry.css?v=20261011-refine">
 
   </head>
@@ -68,7 +68,11 @@
     <main class="updates-layout" id="main" data-protect-copy>
       <aside class="versions-sidebar" aria-labelledby="versions-title">
         <h1 id="versions-title">版本日志</h1>
-        <p class="versions-platform">macOS · Windows</p>
+        <div class="platform-filter" role="group" aria-label="按平台筛选版本" data-platform-filter hidden>
+          <button type="button" data-platform-filter-value="all" aria-pressed="true" aria-controls="release-versions version-select">全部</button>
+          <button type="button" data-platform-filter-value="macos" aria-pressed="false" aria-controls="release-versions version-select">macOS</button>
+          <button type="button" data-platform-filter-value="windows" aria-pressed="false" aria-controls="release-versions version-select">Windows</button>
+        </div>
         <div class="version-picker">
           <label for="version-select">选择版本</label>
           <select id="version-select" data-release-select>
@@ -103,7 +107,7 @@
 <option value="v0.3.10">2026-08-30 · 0.3.10 发布</option>
           </select>
         </div>
-        <nav class="versions-list" aria-label="版本列表">
+        <nav class="versions-list" id="release-versions" aria-label="版本列表">
 <a class="version-link" href="#v1.0.4-app-store" data-release-link><time datetime="2026-12-03">2026-12-03</time><span>1.0.4 App Store 版</span></a>
 <a class="version-link" href="#v1.0.3-app-store" data-release-link><time datetime="2026-12-01">2026-12-01</time><span>1.0.3 App Store 版</span></a>
 <a class="version-link" href="#v1.0.2-app-store" data-release-link><time datetime="2026-11-22">2026-11-22</time><span>1.0.2 App Store 版</span></a>
@@ -136,6 +140,7 @@
         </nav>
       </aside>
       <div class="release-content" id="updates">
+        <p class="release-empty" data-release-empty hidden>这个平台还没有更新记录。</p>
 <article class="release-panel release-panel-compact" id="v1.0.4-app-store" aria-labelledby="v1.0.4-app-store-title" data-release-panel>
 <time datetime="2026-12-03">2026-12-03</time><div><h3 id="v1.0.4-app-store-title">1.0.4 App Store 版</h3>
 <div class="release-downloads" aria-label="本版本下载"><div class="release-download-group"><a class="release-download release-download-primary" href="https://apps.apple.com/cn/app/%E7%90%83%E7%90%83%E6%A1%8C%E5%AE%A0/id6829348954?mt=12">App Store 下载</a></div></div>
@@ -205,8 +210,8 @@
             <div>
               <h3 id="v0.4.09-apple-title">0.4.09</h3>
               <div class="release-downloads" aria-label="本版本下载"><div class="release-download-group"><a class="release-download release-download-primary" href="https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.4.9/Qiuqiu-0.4.09-macOS-arm64.dmg">Apple 芯片 · DMG</a></div><div class="release-download-group"><a class="release-download release-download-primary" href="https://share.weiyun.com/6WH6LkRl" target="_blank" rel="noopener" aria-label="Intel 芯片版 0.4.09 DMG，国内下载">Intel 芯片 · DMG</a></div><div class="release-download-group"><a class="release-download release-download-primary" href="https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.4.9-windows/Qiuqiu-0.4.09-Windows-x64-Setup.exe" aria-label="Windows 0.4.09 x64 试用安装包，EXE">Windows · EXE</a></div></div>
-              <p class="release-download-note">Windows 试用版 · Windows 10/11 x64。天气需手动选城，部分联动暂不支持，详见<a href="../product/#install" target="_blank" rel="noopener">安装说明</a>。</p>
-              <div class="update-group"><h4>1.新增天气卡</h4><ul><li>支持当前位置和手动选城。</li><li>查看当天逐小时天气及未来7天预报。</li><li>七天预报可切换高低温折线和温度区间视图。</li></ul></div>
+              <p class="release-download-note" data-release-platform="windows">Windows 试用版 · Windows 10/11 x64。天气需手动选城，部分联动暂不支持，详见<a href="../product/#install" target="_blank" rel="noopener">安装说明</a>。</p>
+              <div class="update-group"><h4>1.新增天气卡</h4><ul><li data-release-platform="macos">支持当前位置和手动选城。</li><li>查看当天逐小时天气及未来7天预报。</li><li>七天预报可切换高低温折线和温度区间视图。</li></ul></div>
               <div class="update-group"><h4>2.云朵感知天气</h4><ul><li>新增晴雨雪、雾霾等天气联动动画。</li><li>搭配日常互动与贴边天气提醒。</li></ul></div>
               <div class="update-group"><h4>3.额度卡交互更顺滑</h4><ul><li>优化展开、收起和收纳动画。</li><li>减少跳位与文字缩放。</li><li>修复拖动时卡片异常隐藏及多余蓝框。</li></ul></div>
               <div class="update-group"><h4>4.使用体验更稳定</h4><ul><li>修复部分窗口关闭后的报错。</li></ul></div>
@@ -506,7 +511,7 @@
     </footer>
     <a class="feedback-entry" href="../feedback/" aria-label="意见反馈"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H9l-5 3v-6.5A7.5 7.5 0 0 1 4 8a7.5 7.5 0 0 1 7.5-4H13a7.5 7.5 0 0 1 7 7.5Z"/><path d="M8 10h8M8 14h5"/></svg><span>反馈</span></a>
     <script src="../app.js?v=20260928-release"></script>
-    <script src="../updates.js?v=20261006"></script>
+    <script src="../updates.js?v=20261203-platform-filter"></script>
     <script src="../analytics.js?v=20261016-ga4" data-website-id="fe855bb0-9000-49aa-820b-baa55887bd11" data-ga4-id="G-4SKBHMHFLJ"></script>
   </body>
 </html>
