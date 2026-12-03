@@ -2,22 +2,24 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
+const { createSelectedDirectoryAccess } = require('./selected-directory-access');
 const KIND = 'installed-codex-account-client-v1';
 const fail = code => Object.assign(new Error(code), { code });
 
 // Separate storage from task-read grants. A single atomic save commits both
 // selections, so cancellation/failure never replaces an already usable pair.
-function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas === true, home = () => process.mas === true ? os.userInfo().homedir : app.getPath('home') } = {}) {
+function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas === true, directDistribution = false, home = () => process.mas === true ? os.userInfo().homedir : app.getPath('home') } = {}) {
   if (!app || !dialog || !storage) throw new TypeError('app, dialog and storage are required');
-  const supported = mas === true && typeof app.startAccessingSecurityScopedResource === 'function';
-  let pending = Promise.resolve(), pendingApp;
+  const authority = createSelectedDirectoryAccess({ app, mas, directDistribution });
+  const supported = authority.supported;
+  let pending = Promise.resolve(), pendingApp, epoch = 0, selectionEpoch = 0;
   function valid(record) { return record?.kind === KIND && record.app?.purpose === 'installed-app' && record.account?.purpose === 'codex-account-client'; }
   async function lease(grant, kind) {
-    if (!supported || !grant || typeof grant.bookmark !== 'string' || !grant.bookmark ||
+    if (!supported || !authority.matches(grant) ||
       typeof grant.directory !== 'string' || !path.isAbsolute(grant.directory) || grant.directory.includes('\0') ||
       (kind === 'app' ? !['Codex.app','ChatGPT.app'].includes(path.basename(grant.directory)) : path.basename(grant.directory) !== '.codex')) throw fail('DIRECTORY_ACCESS_REQUIRED');
     let stop;
-    try { stop = app.startAccessingSecurityScopedResource(grant.bookmark); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
+    try { stop = authority.start(grant); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
     if (typeof stop !== 'function') throw fail('DIRECTORY_ACCESS_REQUIRED');
     let done = false;
     const release = () => { if (!done) { done = true; stop(); } };
@@ -25,29 +27,37 @@ function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas
       const stat = await fs.lstat(grant.directory);
       if (!stat.isDirectory() || stat.isSymbolicLink() || await fs.realpath(grant.directory) !== path.resolve(grant.directory)) throw fail('DIRECTORY_ACCESS_REQUIRED');
     } catch { release(); throw fail('DIRECTORY_ACCESS_REQUIRED'); }
-    return { directory: grant.directory, release };
+    const owner = epoch;
+    return { directory: grant.directory, release, isCurrent: () => owner === epoch };
   }
   async function acquire(kind) {
+    const owner = epoch;
     await pending;
+    if (owner !== epoch) throw fail('CANCELLED');
     const stored = await storage.load('codex');
     if (!valid(stored)) throw fail('DIRECTORY_ACCESS_REQUIRED');
-    return lease(stored[kind], kind);
+    const value = await lease(stored[kind], kind);
+    if (owner !== epoch) { value.release(); throw fail('CANCELLED'); }
+    return value;
   }
   async function usable(grant, kind) {
     try { const value = await lease(grant, kind); value.release(); return true; } catch { return false; }
   }
   function ensure({ interactive = false, signal, step } = {}) {
+    const requested = selectionEpoch;
     const current = pending.catch(() => {}).then(async () => {
-      const check = () => { if(signal?.aborted)throw fail('CANCELLED'); };
+      const check = () => { if (signal?.aborted || requested !== selectionEpoch) throw fail('CANCELLED'); };
       check();
       if (!supported) return { status: 'unavailable' };
+      if (step !== undefined && !['app', 'account'].includes(step)) throw fail('INVALID_REQUEST');
       const before = await storage.load('codex');
       const next = valid(before) ? structuredClone(before) : { kind: KIND };
       if (step === 'app') pendingApp = undefined;
       if (step === 'account' && pendingApp) next.app = pendingApp;
       for (const kind of ['app','account']) {
         check();
-        if (await usable(next[kind], kind)) {
+        const authorized = await usable(next[kind], kind); check();
+        if (authorized) {
           if (step === 'app' && kind === 'app') return { status: 'app-authorized' };
           continue;
         }
@@ -62,12 +72,13 @@ function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas
             '官方组件可能更新目录中的日志、会话或缓存。任务日志只读同步是独立授权。' } : {}),
           properties: isApp ? ['openFile'] : ['openDirectory','showHiddenFiles'],
           ...(isApp?{filters:[{name:'应用程序',extensions:['app']}]}:{}),
-          securityScopedBookmarks: true
+          ...authority.dialogOptions
         });
         check();
         if (selected?.canceled) return { status: 'cancelled' };
-        if (selected?.filePaths?.length !== 1 || selected?.bookmarks?.length !== 1) throw fail('DIRECTORY_ACCESS_REQUIRED');
-        const grant = { directory: selected.filePaths[0], bookmark: selected.bookmarks[0], purpose: isApp ? 'installed-app' : 'codex-account-client' };
+        const selectedGrant = authority.fromSelection(selected);
+        if (!selectedGrant) throw fail('DIRECTORY_ACCESS_REQUIRED');
+        const grant = { ...selectedGrant, purpose: isApp ? 'installed-app' : 'codex-account-client' };
         let verification;
         try { verification = await lease(grant, kind); }
         catch (error) {
@@ -84,7 +95,14 @@ function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas
       }
       check();
       const changed=JSON.stringify(before)!==JSON.stringify(next);
-      if(changed)await storage.save('codex',next);
+      if (changed) {
+        await storage.save('codex', next);
+        try { check(); } catch (error) {
+          if (before) await storage.save('codex', before); else await storage.remove('codex');
+          throw error;
+        }
+        epoch++;
+      }
       if (step === 'account') pendingApp = undefined;
       return {status:'stored',...(changed?{changed:true}:{})};
     });
@@ -95,9 +113,10 @@ function createMasInstalledCodexAccess({ app, dialog, storage, mas = process.mas
     installedAppAccess: { acquire: provider => { if (provider !== 'codex') throw fail('INVALID_PROVIDER'); return acquire('app'); } },
     directoryAccess: { acquire: provider => { if (provider !== 'codex') throw fail('INVALID_PROVIDER'); return acquire('account'); } },
     async getStatus() { const value = await ensure(); return { status: value.status }; },
-    clearPendingApp() { pendingApp = undefined; },
+    clearPendingApp() { pendingApp = undefined; selectionEpoch++; },
     revoke() {
-      const current=pending.catch(()=>{}).then(async()=>{pendingApp=undefined;await storage.remove('codex');return{status:'needs-authorization'};});
+      epoch++; selectionEpoch++; pendingApp = undefined;
+      const current=pending.catch(()=>{}).then(async()=>{await storage.remove('codex');return{status:'needs-authorization'};});
       pending=current.then(()=>{},()=>{});return current;
     }
   };

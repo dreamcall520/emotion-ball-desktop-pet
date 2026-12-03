@@ -13,6 +13,7 @@ function harness(overrides = {}) {
     ...overrides.storage
   };
   const deps = {
+    mas: true,
     app: { getPath: name => { assert.equal(name, 'home'); return '/synthetic/home'; }, startAccessingSecurityScopedResource: bookmark => {
       calls.push(['start', bookmark]); return () => calls.push('stop');
     }, ...overrides.app },

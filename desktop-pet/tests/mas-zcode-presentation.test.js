@@ -147,13 +147,17 @@ test('actual first-release chat projection offers authorized official ZCode alon
   assert.equal(sourceMenu.children.find(option => option.value === 'workbuddy').disabled, false);
 });
 
-test('actual first-release native ZCode toggle opens settings without changing the existing connection', () => {
-  for (const enabled of [false, true]) {
+test('actual first-release native ZCode toggle opens settings without changing the existing connection for MAS and website', () => {
+  for (const profile of [
+    { mas: true, appStore: true, direct: false },
+    { mas: false, appStore: false, direct: true }
+  ]) for (const enabled of [false, true]) {
     const destinations = [], directToggles = [], original = { id: 'zcode-enabled', type: 'checkbox', checked: enabled,
       click: item => directToggles.push(item.checked) };
     const noop = () => {};
     const items = vm.runInNewContext(declaration(main, 'menuTemplate') + '\nmenuTemplate();', {
-      FIRST_RELEASE: true, IS_STORE_BUILD: true, FirstRelease: require('../lib/mas-first-release'), process: { mas: true },
+      FIRST_RELEASE: true, IS_STORE_BUILD: true, IS_APP_STORE_BUILD: profile.appStore, IS_DIRECT_BUILD: profile.direct,
+      FirstRelease: require('../lib/mas-first-release'), process: { mas: profile.mas },
       availableUpdate: null, updateCheck: false, settings: normalizeSettings({}), app: { isPackaged: false, quit: noop },
       calendarWindow: { menu: () => ({ id: 'calendar-menu', label: '日历', submenu: [] }) },
       zcodeLink: { isEnabled: () => enabled, menu: () => ({ id: 'zcode-menu', submenu: [original] }) },

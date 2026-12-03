@@ -2,26 +2,28 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
+const { createSelectedDirectoryAccess } = require('./selected-directory-access');
 const KIND = 'installed-workbuddy-quota-account-v1';
 const AUTH_SUFFIX = path.join('CodeBuddyExtension', 'Data', 'Public', 'auth');
 const fail = code => Object.assign(new Error(code), { code });
 
 // The caller supplies the dedicated WorkBuddy grant store. Neither task grants nor
 // a Codex selection can supply quota authority. Both choices commit in one save.
-function createMasInstalledWorkBuddyAccess({ app, dialog, storage, mas = process.mas === true,
+function createMasInstalledWorkBuddyAccess({ app, dialog, storage, mas = process.mas === true, directDistribution = false,
   home = () => process.mas === true ? os.userInfo().homedir : app.getPath('home') } = {}) {
   if (!app || !dialog || !storage) throw new TypeError('app, dialog and storage are required');
-  const supported = mas === true && typeof app.startAccessingSecurityScopedResource === 'function';
+  const authority = createSelectedDirectoryAccess({ app, mas, directDistribution });
+  const supported = authority.supported;
   let pending = Promise.resolve(), pendingApp, epoch = 0, selectionEpoch = 0;
   const valid = record => record?.kind === KIND && record.app?.purpose === 'installed-app' &&
     record.account?.purpose === 'workbuddy-quota-account';
   async function lease(grant, kind) {
-    if (!supported || !grant || typeof grant.bookmark !== 'string' || !grant.bookmark ||
+    if (!supported || !authority.matches(grant) ||
       typeof grant.directory !== 'string' || !path.isAbsolute(grant.directory) || grant.directory.includes('\0') ||
       (kind === 'app' ? path.basename(grant.directory) !== 'WorkBuddy.app' :
         !path.resolve(grant.directory).endsWith(path.sep + AUTH_SUFFIX))) throw fail('DIRECTORY_ACCESS_REQUIRED');
     let stop;
-    try { stop = app.startAccessingSecurityScopedResource(grant.bookmark); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
+    try { stop = authority.start(grant); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
     if (typeof stop !== 'function') throw fail('DIRECTORY_ACCESS_REQUIRED');
     let released = false;
     const release = () => { if (!released) { released = true; try { stop(); } catch {} } };
@@ -74,12 +76,13 @@ function createMasInstalledWorkBuddyAccess({ app, dialog, storage, mas = process
           defaultPath: isApp ? '/Applications/WorkBuddy.app' : path.join(home(), 'Library/Application Support', AUTH_SUFFIX),
           properties: isApp ? ['openFile'] : ['openDirectory', 'showHiddenFiles'],
           ...(isApp ? { filters: [{ name: '应用程序', extensions: ['app'] }] } : {}),
-          securityScopedBookmarks: true
+          ...authority.dialogOptions
         });
         check();
         if (selected?.canceled) return { status: 'cancelled' };
-        if (selected?.filePaths?.length !== 1 || selected?.bookmarks?.length !== 1) throw fail('DIRECTORY_ACCESS_REQUIRED');
-        const grant = { directory: selected.filePaths[0], bookmark: selected.bookmarks[0],
+        const selectedGrant = authority.fromSelection(selected);
+        if (!selectedGrant) throw fail('DIRECTORY_ACCESS_REQUIRED');
+        const grant = { ...selectedGrant,
           purpose: isApp ? 'installed-app' : 'workbuddy-quota-account' };
         try { const verification = await lease(grant, kind); verification.release(); }
         catch (error) {
@@ -92,7 +95,14 @@ function createMasInstalledWorkBuddyAccess({ app, dialog, storage, mas = process
       }
       check();
       const changed = JSON.stringify(before) !== JSON.stringify(next);
-      if (changed) { await storage.save('workbuddy', next); check(); epoch++; }
+      if (changed) {
+        await storage.save('workbuddy', next);
+        try { check(); } catch (error) {
+          if (before) await storage.save('workbuddy', before); else await storage.remove('workbuddy');
+          throw error;
+        }
+        epoch++;
+      }
       if (step === 'account') pendingApp = undefined;
       return { status: 'stored', ...(changed ? { changed: true } : {}) };
     });

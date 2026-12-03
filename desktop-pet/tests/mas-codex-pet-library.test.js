@@ -20,7 +20,7 @@ function setup(t){
  const app={getPath:()=>root,startAccessingSecurityScopedResource:bookmark=>{scopes.push(bookmark);if(expired)throw Error('expired');return()=>{stops++;};}};
  const dialog={showOpenDialog:async options=>{pickers.push(options);return selections.shift()||{canceled:true};}};
  const store=createCodexPetStore({sourceRoot:own,importRoot:own});
- const make=()=>createMasCodexPetLibrary({app,dialog,store,stateFile});const library=make();
+ const make=()=>createMasCodexPetLibrary({app,dialog,store,stateFile,mas:true});const library=make();
  function add(name){const folder=path.join(source,name);fs.mkdirSync(folder);fs.writeFileSync(path.join(folder,'pet.json'),JSON.stringify({displayName:name,spritesheetPath:'sheet.png'}));fs.writeFileSync(path.join(folder,'sheet.png'),png);return folder;}
  const select=()=>selections.push({canceled:false,filePaths:[source],bookmarks:['synthetic-pets-only']});
  return{root,source,own,stateFile,selections,pickers,scopes,store,library,make,add,select,setExpired:v=>expired=v,get stops(){return stops;}};
@@ -50,7 +50,7 @@ test('只接收pets目录，拒绝父目录及缺书签，取消迟到选择不�
 });
 
 
-test('目录书签入口只对真实MAS及原生API开放，普通Electron候选不构造原生库',()=>{
+test('目录入口只对原生MAS或显式官网授权开放，普通Electron候选不构造原生库',()=>{
  const {supportsMasCodexPetLibrary}=require('../lib/mas-codex-pet-library');
  const native={startAccessingSecurityScopedResource:()=>{throw Error('capability detection must not open a scope');}};
  assert.equal(supportsMasCodexPetLibrary({app:native,mas:true}),true);
@@ -58,6 +58,7 @@ test('目录书签入口只对真实MAS及原生API开放，普通Electron候选
  assert.equal(supportsMasCodexPetLibrary({app:{},mas:true}),false);
  assert.equal(supportsMasCodexPetLibrary({mas:true}),false);
  assert.equal(supportsMasCodexPetLibrary(),false);
+ assert.equal(supportsMasCodexPetLibrary({app:{},mas:false,directDistribution:true}),true);
  const main=fs.readFileSync(path.join(__dirname,'../main.js'),'utf8');
- assert.match(main,/if\(IS_STORE_BUILD&&require\('\.\/lib\/mas-codex-pet-library'\)\.supportsMasCodexPetLibrary\(\{app,mas:process\.mas\}\)\)masCodexPetLibrary=/);
+ assert.match(main,/if\(IS_STORE_BUILD&&require\('\.\/lib\/mas-codex-pet-library'\)\.supportsMasCodexPetLibrary\(\{app,mas:process\.mas,directDistribution:IS_DIRECT_BUILD\}\)\)masCodexPetLibrary=/);
 });

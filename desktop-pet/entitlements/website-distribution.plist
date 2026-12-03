@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Modern Electron JIT; CoreLocation is used by the weather feature. -->
+  <key>com.apple.security.cs.allow-jit</key><true/>
+  <key>com.apple.security.personal-information.location</key><true/>
+  <key>com.apple.security.personal-information.calendars</key><true/>
+  <key>com.apple.security.application-groups</key>
+  <array><string>SUUX53KQQV.local.xiaokun.emotionball.pet</string></array>
+</dict>
+</plist>

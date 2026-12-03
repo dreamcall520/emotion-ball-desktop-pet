@@ -127,12 +127,16 @@ function handleNativeWidgetURL(value) {
 const SoftOrbModel = require('./lib/soft-orb-model');
 const APP_NAME = '球球桌宠';
 const ACCEPTANCE_KIND = require('../package.json').qiuqiuAcceptance;
-const IS_STORE_BUILD = process.mas === true || ['mas', 'calendar'].includes(ACCEPTANCE_KIND) || process.argv.includes('--mas-candidate');
-const FIRST_RELEASE = IS_STORE_BUILD && require('../package.json').qiuqiuReleaseProfile === 'mas-first';
+const IS_APP_STORE_BUILD = process.mas === true || ['mas', 'calendar'].includes(ACCEPTANCE_KIND) || process.argv.includes('--mas-candidate');
+const IS_DIRECT_BUILD = !IS_APP_STORE_BUILD && process.platform === 'darwin' &&
+  require('../package.json').qiuqiuDistribution === 'website' && require('../package.json').qiuqiuReleaseProfile === 'website-current';
+// Unified connection behavior is shared; distribution-specific behavior stays separate.
+const IS_STORE_BUILD = IS_APP_STORE_BUILD || IS_DIRECT_BUILD;
+const FIRST_RELEASE = IS_STORE_BUILD && (IS_DIRECT_BUILD || require('../package.json').qiuqiuReleaseProfile === 'mas-first');
 const STORE_PROVIDERS = ['codex','zcode','workbuddy'];
 const STORE_CONNECTIONS_PAGE = 'store-connections.html';
 const FirstRelease = require('./lib/mas-first-release');
-const IS_ACCEPTANCE = ['zcode', 'combined', 'weather','soft-orb','edge-peek','bubble','feedback','mas'].includes(ACCEPTANCE_KIND) || (IS_STORE_BUILD && process.mas !== true);
+const IS_ACCEPTANCE = ['zcode', 'combined', 'weather','soft-orb','edge-peek','bubble','feedback','mas'].includes(ACCEPTANCE_KIND) || (IS_APP_STORE_BUILD && process.mas !== true);
 const ACCEPTANCE_NAME = ACCEPTANCE_KIND === 'calendar' ? '球球桌宠-日历开发候选' : IS_STORE_BUILD ? '球球桌宠-商店联调候选' : ACCEPTANCE_KIND === 'feedback' ? '球球桌宠-反馈验收' : ACCEPTANCE_KIND === 'edge-peek' ? '球球桌宠-贴边候选' : ACCEPTANCE_KIND === 'bubble' ? '球球桌宠-气泡验收' : ACCEPTANCE_KIND === 'soft-orb' ? '球球桌宠-柔光团候选' : ACCEPTANCE_KIND === 'weather' ? '球球桌宠-天气验收' : ACCEPTANCE_KIND === 'combined' ? '球球桌宠-联动整合验收' : '球球桌宠-ZCode验收';
 const APP_WEBSITE = 'https://qiuqiu.pet/';
 const UPDATE_INTERVAL_MS = 6 * 60 * 60 * 1000;
@@ -974,7 +978,7 @@ function setAboutUpdate(state) {
 }
 
 function aboutReleaseState(result) {
-  if (IS_STORE_BUILD) return { state: 'ready', currentVersion: result.currentVersion,
+  if (IS_APP_STORE_BUILD) return { state: 'ready', currentVersion: result.currentVersion,
     latestVersion: result.latestVersion, hasUpdate: result.hasUpdate, downloadAvailable: false };
   const fallbacks = getDownloadFallbacks(result);
   return { state: 'ready', currentVersion: result.currentVersion, latestVersion: result.latestVersion,
@@ -1202,7 +1206,7 @@ function showUpdateBubble(result) {
 }
 
 function checkForUpdates(manual = false) {
-  if (IS_ACCEPTANCE && !IS_SMOKE_TEST && (!IS_STORE_BUILD || process.mas !== true)) {
+  if (IS_ACCEPTANCE && !IS_SMOKE_TEST && (!IS_APP_STORE_BUILD || process.mas !== true)) {
     if (manual) { openAbout(); setAboutUpdate({ state: 'error', message: '独立验收版通过本次提供的安装包更新。' }); }
     return Promise.resolve();
   }
@@ -1222,7 +1226,7 @@ function checkForUpdates(manual = false) {
   updateCheckManual = manual;
   if (!cached) { lastUpdateCheckAt = Date.now(); lastUpdateResult = null; }
   // shortcut: use macOS region for lookup until the actual App Store storefront is available.
-  updateCheck = Promise.resolve().then(() => cached || (IS_STORE_BUILD ? checkMacStoreRelease(app.getVersion(), app.getLocaleCountryCode()) : checkLatestRelease(app.getVersion(),
+  updateCheck = Promise.resolve().then(() => cached || (IS_APP_STORE_BUILD ? checkMacStoreRelease(app.getVersion(), app.getLocaleCountryCode()) : checkLatestRelease(app.getVersion(),
     IS_SMOKE_TEST && process.env.PET_SMOKE_CHAT_ONLY === '1'
       ? { get: require('./scripts/verify-chat-integration').getSmokeRelease } : undefined))).then(async result => {
     lastUpdateResult = result;
@@ -1233,27 +1237,27 @@ function checkForUpdates(manual = false) {
     else if (settings.autoUpdateCheck !== false && result.hasUpdate &&
       settings.lastUpdateNotifiedVersion !== result.latestVersion) {
       const quiet = pomodoroQuiet || chatWindow?.isVisible();
-      const handled = quiet ? !IS_STORE_BUILD : showUpdateBubble(result) || await showUpdateResult(result);
+      const handled = quiet ? !IS_APP_STORE_BUILD : showUpdateBubble(result) || await showUpdateResult(result);
       if (handled && settings.autoUpdateCheck !== false && !isQuitting) {
         settings.lastUpdateNotifiedVersion = result.latestVersion;
         persistSettings();
       }
     }
-    if (IS_STORE_BUILD && !result.hasUpdate && !updateCheckManual && aboutUpdateState.hasUpdate) {
+    if (IS_APP_STORE_BUILD && !result.hasUpdate && !updateCheckManual && aboutUpdateState.hasUpdate) {
       setAboutUpdate({ state: 'idle' });
     }
-    if ((!IS_STORE_BUILD || result.hasUpdate) && !isQuitting && !screenLocked && (aboutUpdateState.latestVersion !== result.latestVersion ||
+    if ((!IS_APP_STORE_BUILD || result.hasUpdate) && !isQuitting && !screenLocked && (aboutUpdateState.latestVersion !== result.latestVersion ||
       aboutUpdateState.hasUpdate !== result.hasUpdate)) {
       setAboutUpdate(aboutReleaseState(result));
     }
   }).catch(error => {
-    if (IS_STORE_BUILD && !isQuitting && !screenLocked && availableUpdate) {
+    if (IS_APP_STORE_BUILD && !isQuitting && !screenLocked && availableUpdate) {
       availableUpdate = null;
       chatWindow?.update(chatSnapshot());
       setAboutUpdate({ state: 'idle' });
     }
     if (updateCheckManual && !isQuitting && !screenLocked)
-      setAboutUpdate({ state: 'error', message: IS_STORE_BUILD && error?.publicMessage
+      setAboutUpdate({ state: 'error', message: IS_APP_STORE_BUILD && error?.publicMessage
         ? error.publicMessage : '暂时无法检查更新，请检查网络后重试。' });
   }).finally(() => {
     updateCheck = null; updateCheckManual = false;
@@ -1267,7 +1271,7 @@ function checkForUpdates(manual = false) {
 }
 
 function scheduleUpdateCheck(delay = 30000) {
-  if (IS_ACCEPTANCE && (!IS_STORE_BUILD || process.mas !== true)) return;
+  if (IS_ACCEPTANCE && (!IS_APP_STORE_BUILD || process.mas !== true)) return;
   clearTimeout(updateTimer);
   updateTimer = null;
   if (isQuitting || !app.isPackaged || IS_SMOKE_TEST || settings?.autoUpdateCheck === false) return;
@@ -3306,11 +3310,11 @@ function storeLoginItems() {
   return storeLoginItemController ||= require('./lib/login-item-controller').createLoginItemController({app});
 }
 function loginItemEnabled() {
-  return IS_STORE_BUILD ? storeLoginItems().getState().enabled : app.isPackaged && app.getLoginItemSettings().openAtLogin;
+  return IS_APP_STORE_BUILD ? storeLoginItems().getState().enabled : app.isPackaged && app.getLoginItemSettings().openAtLogin;
 }
 
 function setOpenAtLogin(enabled) {
-  if (IS_STORE_BUILD) {
+  if (IS_APP_STORE_BUILD) {
     const result=storeLoginItems().setEnabled(Boolean(enabled),{userInitiated:true});
     refreshTrayMenu();
     if(!result.accepted)void electronDialog.showMessageBox({type:'info',title:'开机自动启动',message:result.message,buttons:['知道了']});
@@ -3546,16 +3550,16 @@ function menuTemplate() {
       { label: '始终置顶', type: 'checkbox', checked: settings.alwaysOnTop,
         click: item => setAlwaysOnTop(item.checked) },
       { label: app.isPackaged ? '开机自动启动' : '开机自动启动（打包后可用）',
-        type: 'checkbox', enabled: IS_STORE_BUILD ? storeLoginItems().getState().supported : app.isPackaged, checked: loginItemEnabled(),
+        type: 'checkbox', enabled: IS_APP_STORE_BUILD ? storeLoginItems().getState().supported : app.isPackaged, checked: loginItemEnabled(),
         click: item => setOpenAtLogin(item.checked) },
       { type: 'separator' },
       { label: '恢复默认位置', click: resetPosition },
-      { id: 'update-auto', label: '自动提醒新版本', type: 'checkbox', enabled: !IS_STORE_BUILD || process.mas === true, checked: settings.autoUpdateCheck !== false,
+      { id: 'update-auto', label: '自动提醒新版本', type: 'checkbox', enabled: !IS_APP_STORE_BUILD || process.mas === true, checked: settings.autoUpdateCheck !== false,
         click: item => setAutoUpdateCheck(item.checked) }
     ] },
     { type: 'separator' },
     { id: 'about-open', label: '关于球球', click: () => { void openAbout(); } },
-    ...(!availableUpdate && !IS_STORE_BUILD ? [updateEntry] : []),
+    ...(!availableUpdate && !IS_APP_STORE_BUILD ? [updateEntry] : []),
     {
       label: '退出球球',
       click: () => app.quit()
@@ -4618,7 +4622,7 @@ function registerIpc() {
     return finishCodexConsent(accepted);
   });
   ipcMain.handle('pet:about-get', event => fromAboutWindow(event)
-    ? { version: app.getVersion(), website: APP_WEBSITE, developer: '春野', ...(IS_STORE_BUILD ? { storeBuild: true } : {}), update: aboutUpdateState } : null);
+    ? { version: app.getVersion(), website: APP_WEBSITE, developer: '春野', ...(IS_APP_STORE_BUILD ? { storeBuild: true } : {}), update: aboutUpdateState } : null);
   ipcMain.handle('pet:about-website', event => {
     if (!fromAboutWindow(event, true)) return false;
     return shell.openExternal(APP_WEBSITE).then(() => true, () => false);
@@ -4626,7 +4630,7 @@ function registerIpc() {
   ipcMain.handle('pet:about-privacy', event => {
     if(!fromAboutWindow(event,true)||!event.sender.mainFrame||event.senderFrame!==event.sender.mainFrame||
       event.sender.getURL()!==pathToFileURL(path.join(__dirname,'about.html')).href)return false;
-    return shell.openExternal(FIRST_RELEASE ? 'https://qiuqiu.pet/privacy/mac-app-store/' : 'https://qiuqiu.pet/privacy/').then(()=>true,()=>false);
+    return shell.openExternal(IS_APP_STORE_BUILD && FIRST_RELEASE ? 'https://qiuqiu.pet/privacy/mac-app-store/' : 'https://qiuqiu.pet/privacy/').then(()=>true,()=>false);
   });
   ipcMain.handle('pet:about-update', async event => {
     if (!fromAboutWindow(event, true)) return false;
@@ -4635,7 +4639,7 @@ function registerIpc() {
   });
   ipcMain.handle('pet:about-release', async event => {
     if (!fromAboutWindow(event, true)) return false;
-    if (IS_STORE_BUILD) {
+    if (IS_APP_STORE_BUILD) {
       if (aboutUpdateState.state !== 'ready' || !availableUpdate?.hasUpdate || aboutUpdateState.latestVersion !== availableUpdate.latestVersion) return false;
       return shell.openExternal(STORE_URL).then(() => true, () => false);
     }
@@ -4672,7 +4676,7 @@ function registerIpc() {
     } finally { downloadFlight = null; }
   });
   ipcMain.handle('pet:about-download-alternative', async (event, source) => {
-    if (IS_STORE_BUILD) return false;
+    if (IS_APP_STORE_BUILD) return false;
     if (!fromAboutWindow(event, true) || !['browser', 'domestic'].includes(source)) return false;
     if (downloadFlight) return { ok: false, message: '安装包正在下载，请等待当前下载完成。' };
     if (aboutUpdateState.state !== 'ready' || !availableUpdate || aboutUpdateState.latestVersion !== availableUpdate.latestVersion)
@@ -5213,10 +5217,10 @@ async function bootstrap() {
   if(IS_STORE_BUILD){const applicationMenu=Menu.getApplicationMenu()||Menu.buildFromTemplate([{role:'appMenu'},{role:'editMenu'},{role:'windowMenu'}]);if(!applicationMenu.items.some(item=>item.id==='qiuqiu-store-tools'))applicationMenu.insert(1,new MenuItem({id:'qiuqiu-store-tools',label:'球球工具',submenu:[{label:FIRST_RELEASE?'Codex 设置':'工具连接',accelerator:'CommandOrControl+Shift+K',click:()=>openStoreConnections()},{label:'便签与待办',click:()=>notesCompanion?.openPanel()},{label:'番茄钟',click:()=>openPomodoro()},...(!FIRST_RELEASE&&process.mas===true&&process.qiuqiuMasDevelopmentCandidate===true?[{label:'验证插件安装（仅空测试目录）',click:async()=>{const result=await require('./lib/mas-plugin-install-probe').probePluginInstallation({app,dialog});fs.writeFileSync(path.join(app.getPath('userData'),'mas-installer-probe-result.json'),JSON.stringify(result),{mode:0o600});await dialog.showMessageBox({type:result.passed?'info':'warning',message:result.passed?'空测试目录插件安装验证通过':'空测试目录验证未通过',detail:'仅测试目录，不代表原软件任务已接通或商店审核通过。'});}}]:[])]}));Menu.setApplicationMenu(applicationMenu);}
   settingsFile = path.join(app.getPath('userData'), 'settings.json');
   if (IS_STORE_BUILD) storeRuntime = require('./lib/mas-provider-runtime').createMasProviderRuntime({
-    firstRelease:FIRST_RELEASE, installedCodex:FIRST_RELEASE, app, dialog: {showOpenDialog: options => {
+    firstRelease:FIRST_RELEASE, installedCodex:FIRST_RELEASE, directDistribution:IS_DIRECT_BUILD, app, dialog: {showOpenDialog: options => {
       const owner = FIRST_RELEASE ? globalSettingsWindow : storeConnectionsWindow;
       return owner && !owner.isDestroyed() ? dialog.showOpenDialog(owner, options) : dialog.showOpenDialog(options);
-    }}, BrowserWindow, session, shell, fetch: (url, options) => net.fetch(url, options), diagnostic: process.mas !== true,
+    }}, BrowserWindow, session, shell, fetch: (url, options) => net.fetch(url, options), diagnostic: process.mas !== true && !IS_DIRECT_BUILD,
     onChange: () => { notifyStoreConnections(); chat?.sourceChanged?.('workbuddy'); if (settings) syncWorkBuddyLabel(); },
     onManagedReady:provider=>{void storeEnableFlow?.restore(provider).catch(()=>{});} });
   codexPets = createCodexPetStore({
@@ -5225,7 +5229,7 @@ async function bootstrap() {
     importRoot: path.join(app.getPath('userData'), 'codex-pets'),
     readImageSize: (buffer, extension, size) => extension === '.png' ? nativeImage.createFromBuffer(buffer).getSize() : size
   });
-  if(IS_STORE_BUILD&&require('./lib/mas-codex-pet-library').supportsMasCodexPetLibrary({app,mas:process.mas}))masCodexPetLibrary=require('./lib/mas-codex-pet-library').createMasCodexPetLibrary({app,
+  if(IS_STORE_BUILD&&require('./lib/mas-codex-pet-library').supportsMasCodexPetLibrary({app,mas:process.mas,directDistribution:IS_DIRECT_BUILD}))masCodexPetLibrary=require('./lib/mas-codex-pet-library').createMasCodexPetLibrary({app,directDistribution:IS_DIRECT_BUILD,
     dialog:{showOpenDialog:options=>dialog.showOpenDialog(customizationWindow,options)},store:codexPets,
     stateFile:path.join(app.getPath('userData'),'codex-pet-library-grant.json')});
   localPetStore=createCodexPetStore({namespace:'local',canPublishImport:localPetImportIsCurrent,sourceRoot:path.join(app.getPath('userData'),'local-pets'),importRoot:path.join(app.getPath('userData'),'local-pets'),
@@ -5366,7 +5370,7 @@ async function bootstrap() {
     const { createDirectoryStorage } = require('./lib/mas-provider-runtime');
     const nativeZcodeDialog = { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed()
       ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) };
-    zcodeInstalledAccess = require('./lib/mas-installed-zcode-access').createMasInstalledZcodeAccess({app,dialog:nativeZcodeDialog,
+    zcodeInstalledAccess = require('./lib/mas-installed-zcode-access').createMasInstalledZcodeAccess({app,directDistribution:IS_DIRECT_BUILD,dialog:nativeZcodeDialog,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-installed-zcode-grants'))});
     zcodeRun = require('./lib/mas-installed-zcode').createMasInstalledZcodeRunner({access:zcodeInstalledAccess});
     masZcodeProvider = require('./lib/mas-zcode-provider').createMasZcodeProvider({run:zcodeRun,directoryAccess:zcodeInstalledAccess.directoryAccess,
@@ -5382,7 +5386,7 @@ async function bootstrap() {
       getAccountKey:()=>zcodeQuotaConnection.getAccountKey(),
       onChange:()=>{void selectDefaultStoreChatSource();notifyStoreConnections();if(!screenLocked)chatWindow?.update(chatSnapshot());},
       onDisable:()=>{if(!isQuitting&&chat?.zcodeDisabled)void chat.zcodeDisabled().catch(()=>{});}});
-    const zcodeInstaller = require('./lib/mas-zcode-event-installation').createMasZcodeEventInstallation({app,dialog:nativeZcodeDialog,
+    const zcodeInstaller = require('./lib/mas-zcode-event-installation').createMasZcodeEventInstallation({app,directDistribution:IS_DIRECT_BUILD,dialog:nativeZcodeDialog,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-zcode-event-grants')),assetRoot:path.join(__dirname,'assets/zcode-desktop-hook')});
     zcodeNotifications = require('./lib/mas-zcode-task-notifications').createMasZcodeTaskNotifications({installer:zcodeInstaller,
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-zcode-event-pairing')),
@@ -5391,10 +5395,10 @@ async function bootstrap() {
       onChange:()=>syncZcodeAnimationSettings(),onAlert:enqueueZcodeAlert,onClear:()=>syncZcodeAnimationSettings()});
     zcodeNotificationTimer=setInterval(()=>{void zcodeQuotaConnection.refreshAccount();void zcodeChatConnection.refreshAccount();void zcodeNotifications.refreshAccount();pumpZcodePresentation();void selectDefaultStoreChatSource();},3000);
     zcodeNotificationTimer.unref?.();
-    workbuddyInstalledAccess = require('./lib/mas-installed-workbuddy-access').createMasInstalledWorkBuddyAccess({ app,
+    workbuddyInstalledAccess = require('./lib/mas-installed-workbuddy-access').createMasInstalledWorkBuddyAccess({ app, directDistribution:IS_DIRECT_BUILD,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed() ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-installed-workbuddy-grants')) });
-    workbuddyTaskAccess = require('./lib/mas-workbuddy-task-access').createMasWorkBuddyTaskAccess({ app,
+    workbuddyTaskAccess = require('./lib/mas-workbuddy-task-access').createMasWorkBuddyTaskAccess({ app, directDistribution:IS_DIRECT_BUILD,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed() ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-workbuddy-task-grants')) });
     workbuddyRun = require('./lib/mas-installed-workbuddy').createMasInstalledWorkBuddyRunner({ access: workbuddyInstalledAccess, taskAccess: workbuddyTaskAccess,
@@ -5478,7 +5482,7 @@ async function bootstrap() {
       onDisable: () => { if (!isQuitting && chat?.workbuddyDisabled) void chat.workbuddyDisabled().catch(() => {}); }
     });
     const restoreWorkBuddyChat = workbuddyChatConnection.restore().catch(() => writeError('WorkBuddy 聊天恢复', { code: 'CHAT_RESTORE_FAILED' }));
-    const eventInstaller = require('./lib/mas-workbuddy-event-installation').createMasWorkBuddyEventInstallation({ app,
+    const eventInstaller = require('./lib/mas-workbuddy-event-installation').createMasWorkBuddyEventInstallation({ app, directDistribution:IS_DIRECT_BUILD,
       dialog: { showOpenDialog: options => globalSettingsWindow && !globalSettingsWindow.isDestroyed()
         ? dialog.showOpenDialog(globalSettingsWindow, options) : dialog.showOpenDialog(options) },
       storage: createDirectoryStorage(path.join(app.getPath('userData'), 'store-workbuddy-event-grants')),
@@ -5833,7 +5837,8 @@ async function bootstrap() {
     onLayout: () => { syncQuotaLabel(codexCompanion?.getSnapshot()); syncApiBalanceLabel(); syncQuotaFreeStack(); },
     onChange: packet => { calendarWindow?.updateWeather(); syncQuotaCardGroup(); syncQuotaFreeStack(); if (petWindow && !petWindow.isDestroyed()) petWindow.webContents.send('pet:weather', packet); },
     onError: (error, context) => writeError('天气', error, context) });
-  if (process.platform === 'darwin' && app.isPackaged && process.mas === true) {
+  if (process.platform === 'darwin' && app.isPackaged && (process.mas === true ||
+      IS_DIRECT_BUILD && require('../package.json').qiuqiuNativeWidgets === true)) {
     nativeWidgetSync = require('./lib/native-widget-sync').createNativeWidgetSync({
       userData: app.getPath('userData'), resourcesPath: process.resourcesPath,
       onPublished: report => require('./lib/native-widget-reload').reloadNativeWidgetChanges(report),

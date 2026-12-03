@@ -7,6 +7,7 @@ const { packager } = require('@electron/packager');
 const { makeIcon } = require('./make-icon');
 const { buildWeatherLocation } = require('./build-weather-location');
 const { buildCalendarEvents } = require('./build-calendar-events');
+const nativeWidgets = require('./package-native-widgets');
 
 const ELECTRON_ZIP = 'electron-v43.4.1-darwin-arm64.zip';
 
@@ -17,7 +18,8 @@ function copyFile(root, staging, relativePath) {
   fs.copyFileSync(source, destination);
 }
 
-function prepareStaging(root, staging = path.join(root, 'desktop-pet/build/staging'), { weatherNative = true, calendarNative = weatherNative, pluginNative = false } = {}) {
+function prepareStaging(root, staging = path.join(root, 'desktop-pet/build/staging'), { weatherNative = true, calendarNative = weatherNative, pluginNative = false, websiteVersion = null } = {}) {
+  if (websiteVersion !== null && !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(websiteVersion)) throw new TypeError('A stable website version is required');
   const rootPackage = JSON.parse(
     fs.readFileSync(path.join(root, 'package.json'), 'utf8')
   );
@@ -38,6 +40,7 @@ function prepareStaging(root, staging = path.join(root, 'desktop-pet/build/stagi
     ...(weatherNative ? ['desktop-pet/native/weather-location.node'] : []),
     ...(calendarNative ? ['desktop-pet/native/calendar-events.node'] : []),
     ...(pluginNative ? ['desktop-pet/native/plugin-host.node'] : []),
+    'desktop-pet/lib/selected-directory-access.js',
     'desktop-pet/main.js',
     'desktop-pet/lib/native-widget-sync.js',
     'desktop-pet/lib/native-widget-links.js',
@@ -438,11 +441,16 @@ function prepareStaging(root, staging = path.join(root, 'desktop-pet/build/stagi
   const packageJson = {
     name: 'emotion-ball-desktop-pet',
     productName: '球球桌宠',
-    version: rootPackage.version,
+    version: websiteVersion || rootPackage.version,
     private: true,
     main: 'desktop-pet/main.js',
     dependencies: { ws: rootPackage.dependencies.ws }
   };
+  if (websiteVersion !== null) {
+    packageJson.qiuqiuDistribution = 'website';
+    packageJson.qiuqiuReleaseProfile = 'website-current';
+    packageJson.qiuqiuNativeWidgets = rootPackage.qiuqiuNativeWidgets === true;
+  }
   fs.writeFileSync(
     path.join(staging, 'package.json'),
     `${JSON.stringify(packageJson, null, 2)}\n`,
@@ -519,12 +527,25 @@ function signWeatherApp(appPath) {
   adhocSign(appPath);
 }
 
-async function packageMac(root = path.resolve(__dirname, '../..'), { website = false, nativeIcon = false, softOrb = false, edgePeek = false, masCandidate = false, candidateBundleId = null } = {}) {
+function websiteConfiguration(rootPackage, { version, teamId, buildVersion } = {}) {
+  if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version || '') || version !== rootPackage.version) throw new TypeError('Website version must match the frozen source version');
+  if (!/^[A-Z0-9]{10}$/.test(teamId || '')) throw new TypeError('Website Developer ID team is required');
+  const build = String(buildVersion || version);
+  if (!/^\d+(?:\.\d+){0,2}$/.test(build)) throw new TypeError('Invalid website build version');
+  return { bundleId: 'local.xiaokun.emotionball.pet', teamId, marketingVersion: version, buildVersion: build, arch: 'arm64', nativeWidgetsEnabled: rootPackage.qiuqiuNativeWidgets === true };
+}
+
+async function packageMac(root = path.resolve(__dirname, '../..'), { website = false, websiteVersion = null, websiteTeamId = null, websiteBuild = null, nativeIcon = false, softOrb = false, edgePeek = false, masCandidate = false, candidateBundleId = null } = {}) {
+  if (website && (masCandidate || softOrb || edgePeek || candidateBundleId !== null)) throw new TypeError('Website distribution cannot use an acceptance profile');
+  const rootPackage = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const websiteConfig = website ? websiteConfiguration(rootPackage, { version: websiteVersion, teamId: websiteTeamId, buildVersion: websiteBuild }) : null;
   buildWeatherLocation(root);
   buildCalendarEvents(root);
-  if(masCandidate)require('./build-plugin-host').buildPluginHost(root);
+  if(masCandidate || website)require('./build-plugin-host').buildPluginHost(root);
+  const widgetArtifacts = website ? await nativeWidgets.prepareNativeWidgets(root, rootPackage, websiteConfig) : null;
   const icon = makeIcon(root);
-  const staging = prepareStaging(root, website ? path.join(root, 'desktop-pet/build/website-staging') : undefined,{pluginNative:masCandidate});
+  const staging = prepareStaging(root, website ? path.join(root, 'desktop-pet/build/website-staging') : undefined,{pluginNative:masCandidate || website, websiteVersion:website ? websiteVersion : null});
+  nativeWidgets.stageWidgetModule(staging, widgetArtifacts);
   const electronZipDir = findElectronZipDir();
   const options = buildPackagerOptions(root, icon, electronZipDir);
   if(candidateBundleId!==null){if(!/^local\.xiaokun\.emotionball\.pet\.chuge\.v[0-9]+$/.test(candidateBundleId))throw new TypeError('Invalid isolated candidate bundle identity');options.appBundleId=candidateBundleId;}
@@ -557,7 +578,14 @@ async function packageMac(root = path.resolve(__dirname, '../..'), { website = f
     options.extraResource = [...(options.extraResource||[]),path.join(root, 'desktop-pet/assets/app-icon-native/Assets.car')];
     options.extendInfo = { ...options.extendInfo, CFBundleIconName: 'QiuqiuA1' };
   }
-  if (website) options.out = path.join(root, 'dist/website');
+  if (website) {
+    options.out = path.join(root, 'dist/website');
+    options.appVersion = websiteVersion;
+    options.buildVersion = websiteConfig.buildVersion;
+    options.extendInfo = { ...options.extendInfo, ElectronTeamID: websiteConfig.teamId };
+    options.asar = { unpack: '{**/*.node,**/desktop-pet/assets/workbuddy-desktop-hook/plugins/qiuqiu-task-events/scripts/emit-metadata.sh,**/desktop-pet/assets/zcode-desktop-hook/plugins/qiuqiu-zcode-task-events/scripts/emit-metadata.sh}' };
+    options.osxSign = false;
+  }
   const paths = await packager(options);
   if (!paths.length) throw new Error('未生成 macOS 应用');
   const appPath = path.join(paths[0], options.name+'.app');
@@ -569,7 +597,12 @@ async function packageMac(root = path.resolve(__dirname, '../..'), { website = f
     manifest.binarySha256=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(dir,'codex'))).digest('hex');
     fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   }
-  signWeatherApp(appPath);
+  if (website && widgetArtifacts) {
+    const signingDirectory = path.join(root, 'dist/website/signing');
+    fs.mkdirSync(signingDirectory, { recursive: true });
+    nativeWidgets.embedNativeWidgets(appPath, widgetArtifacts, signingDirectory);
+  }
+  if (!website) signWeatherApp(appPath);
   if(masCandidate){
     const resources=path.join(appPath,'Contents/Resources'),hash=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync(file)).digest('hex');
     const codexDir=path.join(resources,'qiuqiu-codex/darwin-arm64'),codexManifest=path.join(codexDir,'manifest.json'),cm=JSON.parse(fs.readFileSync(codexManifest,'utf8'));
@@ -585,7 +618,8 @@ async function packageMac(root = path.resolve(__dirname, '../..'), { website = f
 }
 
 if (require.main === module) {
-  packageMac(undefined, { website: process.argv.includes('--website'), nativeIcon: process.argv.includes('--local-native-icon'), softOrb:process.argv.includes('--soft-orb'), edgePeek:process.argv.includes('--edge-peek'), masCandidate:process.argv.includes('--mas-candidate') }).catch(error => {
+  const value = flag => { const index = process.argv.indexOf(flag); return index < 0 ? null : process.argv[index + 1]; };
+  packageMac(undefined, { website: process.argv.includes('--website'), websiteVersion: value('--website-version'), websiteTeamId: value('--website-team-id'), websiteBuild: value('--website-build'), nativeIcon: process.argv.includes('--local-native-icon'), softOrb:process.argv.includes('--soft-orb'), edgePeek:process.argv.includes('--edge-peek'), masCandidate:process.argv.includes('--mas-candidate') }).catch(error => {
     process.stderr.write(`${error.stack || error.message}\n`);
     process.exitCode = 1;
   });
@@ -593,6 +627,7 @@ if (require.main === module) {
 
 module.exports = {
   buildPackagerOptions,
+  websiteConfiguration,
   signWeatherApp,
   adhocSign,
   findElectronZipDir,

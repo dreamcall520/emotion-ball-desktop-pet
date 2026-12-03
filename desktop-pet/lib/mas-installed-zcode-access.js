@@ -2,26 +2,28 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
+const { createSelectedDirectoryAccess } = require('./selected-directory-access');
 const KIND = 'installed-zcode-official-account-v1';
 const fail = code => Object.assign(new Error(code), { code });
 
 // Only this pair authorizes the installed ZCode component and official account.
 // Task-read grants and another provider never supply this authority. Both native
 // choices commit atomically; cancellation preserves a previous usable pair.
-function createMasInstalledZcodeAccess({ app, dialog, storage, mas = process.mas === true,
+function createMasInstalledZcodeAccess({ app, dialog, storage, mas = process.mas === true, directDistribution = false,
   home = () => process.mas === true ? os.userInfo().homedir : app.getPath('home') } = {}) {
   if (!app || !dialog || !storage) throw new TypeError('app, dialog and storage are required');
-  const supported = mas === true && typeof app.startAccessingSecurityScopedResource === 'function';
+  const authority = createSelectedDirectoryAccess({ app, mas, directDistribution });
+  const supported = authority.supported;
   let pending = Promise.resolve(), pendingApp, epoch = 0, selectionEpoch = 0;
   const valid = record => record?.kind === KIND && record.app?.purpose === 'installed-app' &&
     record.account?.purpose === 'zcode-official-account';
   async function lease(grant, kind) {
-    if (!supported || !grant || typeof grant.bookmark !== 'string' || !grant.bookmark ||
+    if (!supported || !authority.matches(grant) ||
       typeof grant.directory !== 'string' || !path.isAbsolute(grant.directory) || grant.directory.includes('\0') ||
       (kind === 'app' ? path.basename(grant.directory) !== 'ZCode.app' :
         path.basename(grant.directory) !== '.zcode')) throw fail('DIRECTORY_ACCESS_REQUIRED');
     let stop;
-    try { stop = app.startAccessingSecurityScopedResource(grant.bookmark); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
+    try { stop = authority.start(grant); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
     if (typeof stop !== 'function') throw fail('DIRECTORY_ACCESS_REQUIRED');
     let released = false;
     const release = () => { if (!released) { released = true; try { stop(); } catch {} } };
@@ -74,12 +76,13 @@ function createMasInstalledZcodeAccess({ app, dialog, storage, mas = process.mas
           defaultPath: isApp ? '/Applications/ZCode.app' : path.join(home(), '.zcode'),
           properties: isApp ? ['openFile'] : ['openDirectory', 'showHiddenFiles'],
           ...(isApp ? { filters: [{ name: '应用程序', extensions: ['app'] }] } : {}),
-          securityScopedBookmarks: true
+          ...authority.dialogOptions
         });
         check();
         if (selected?.canceled) return { status: 'cancelled' };
-        if (selected?.filePaths?.length !== 1 || selected?.bookmarks?.length !== 1) throw fail('DIRECTORY_ACCESS_REQUIRED');
-        const grant = { directory: selected.filePaths[0], bookmark: selected.bookmarks[0],
+        const selectedGrant = authority.fromSelection(selected);
+        if (!selectedGrant) throw fail('DIRECTORY_ACCESS_REQUIRED');
+        const grant = { ...selectedGrant,
           purpose: isApp ? 'installed-app' : 'zcode-official-account' };
         try { const verification = await lease(grant, kind); verification.release(); }
         catch (error) {
@@ -92,7 +95,14 @@ function createMasInstalledZcodeAccess({ app, dialog, storage, mas = process.mas
       }
       check();
       const changed = JSON.stringify(before) !== JSON.stringify(next);
-      if (changed) { await storage.save('zcode', next); check(); epoch++; }
+      if (changed) {
+        await storage.save('zcode', next);
+        try { check(); } catch (error) {
+          if (before) await storage.save('zcode', before); else await storage.remove('zcode');
+          throw error;
+        }
+        epoch++;
+      }
       if (step === 'account') pendingApp = undefined;
       return { status: 'stored', ...(changed ? { changed: true } : {}) };
     });
