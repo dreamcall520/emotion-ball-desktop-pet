@@ -213,7 +213,7 @@ test('GA4 sends one sanitized page view and only a known source/medium pair, eve
 
 test('current downloads reach GA4 without changing Umami; history, arbitrary links and failures never block navigation', async () => {
   const state = page({ configure(c) { c.document.currentScript.dataset.ga4Id = ga4Id; } });
-  const link = { href: 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.4.13/Qiuqiu-0.4.13-macOS-arm64.dmg',
+  const link = { href: 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-arm64.dmg',
     dataset: { downloadArch: 'arm64', downloadPosition: 'hero', email: 'private@example.test' }, closest: () => null };
   let prevented = false;
   const event = { type: 'click', button: 0, target: { closest: () => link }, preventDefault: () => { prevented = true; } };
@@ -222,7 +222,7 @@ test('current downloads reach GA4 without changing Umami; history, arbitrary lin
   assert.equal(state.calls.length, 1);
   assert.equal(downloads().length, 1);
   assert.equal(downloads()[0][2].architecture, 'arm64');
-  assert.equal(downloads()[0][2].version, '0.4.13');
+  assert.equal(downloads()[0][2].version, '1.0.4');
   assert.equal(downloads()[0][2].download_source, 'github');
   assert.doesNotMatch(JSON.stringify(downloads()), /private|github\.com|\.dmg/);
   link.dataset = {}; // Historical release links have no current-download markers.

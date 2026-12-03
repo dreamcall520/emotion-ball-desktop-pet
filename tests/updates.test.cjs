@@ -142,9 +142,10 @@ test('0.4.05 and sixteen earlier historical blocks retain their content with num
 });
 
 test('platform installer links and historical downloads stay accurate', () => {
-  assert.equal(downloads.length, 32);
+  assert.equal(downloads.length, 33);
+  assert.ok(storeBlocks[0].includes('href="https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-arm64.dmg"'));
   assert.equal(downloads.filter(url => url === storeURL).length, 5);
-  assert.equal(new Set(downloads).size, 28);
+  assert.equal(new Set(downloads).size, 29);
   assert.doesNotMatch(html, /release-source|查看 GitHub Release/);
   assert.ok(downloads.every(url => [storeURL, 'https://share.weiyun.com/6WH6LkRl', 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.4.9-windows/Qiuqiu-0.4.09-Windows-x64-Setup.exe'].includes(url) || /^https:\/\/github\.com\/dreamcall520\/emotion-ball-desktop-pet\/releases\/download\/v[\d.]+\/.+\.(?:zip|dmg)$/.test(url)));
   for (const article of articles) {
