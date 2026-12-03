@@ -2,6 +2,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const os = require('node:os');
+const { createSelectedDirectoryAccess } = require('./selected-directory-access');
 const KIND = 'installed-zcode-official-account-v1';
 const DIAGNOSTIC_KIND = 'installed-zcode-official-account-diagnostic-v1';
 const fail = code => Object.assign(new Error(code), { code });
@@ -9,28 +10,32 @@ const fail = code => Object.assign(new Error(code), { code });
 // Only this pair authorizes the installed ZCode component and official account.
 // Task-read grants and another provider never supply this authority. Both
 // choices commit atomically; cancellation preserves a previous usable pair.
-function createMasInstalledZcodeAccess({ app, dialog, storage, mas = process.mas === true, diagnostic = false,
+function createMasInstalledZcodeAccess({ app, dialog, storage, mas = process.mas === true, diagnostic = false, directDistribution = false,
   home = () => process.mas === true ? os.userInfo().homedir : app.getPath('home') } = {}) {
   if (!app || !dialog || !storage) throw new TypeError('app, dialog and storage are required');
-  // Explicit local consent is separate from security-scoped MAS bookmarks.
-  // A sandboxed process never falls back to these diagnostic grants.
+  if (directDistribution && diagnostic) throw new TypeError('Website and diagnostic directory authority must stay separate');
   const diagnosticProcess = diagnostic === true && mas !== true;
+  const selectedAuthority = createSelectedDirectoryAccess({ app, mas, directDistribution });
+  const authority = diagnosticProcess ? {
+    supported: true, dialogOptions: {},
+    matches: grant => grant?.kind === 'diagnostic-user-selected' && !Object.hasOwn(grant, 'bookmark') && !Object.hasOwn(grant, 'accessKind'),
+    start: () => () => {},
+    fromSelection: picked => picked?.filePaths?.length === 1 && !picked.bookmarks?.length
+      ? { directory: picked.filePaths[0], kind: 'diagnostic-user-selected' } : null
+  } : selectedAuthority;
+  const supported = authority.supported;
   const recordKind = diagnosticProcess ? DIAGNOSTIC_KIND : KIND;
-  const supported = diagnosticProcess || mas === true && typeof app.startAccessingSecurityScopedResource === 'function';
   let pending = Promise.resolve(), pendingApp, epoch = 0, selectionEpoch = 0;
   const valid = record => record?.kind === recordKind && record.app?.purpose === 'installed-app' &&
     record.account?.purpose === 'zcode-official-account';
   async function lease(grant, kind) {
-    if (!supported || !grant ||
-      (diagnosticProcess ? grant.kind !== 'diagnostic-user-selected' : typeof grant.bookmark !== 'string' || !grant.bookmark) ||
+    if (!supported || !authority.matches(grant) ||
       typeof grant.directory !== 'string' || !path.isAbsolute(grant.directory) || grant.directory.includes('\0') ||
       (kind === 'app' ? path.basename(grant.directory) !== 'ZCode.app' :
         path.basename(grant.directory) !== '.zcode')) throw fail('DIRECTORY_ACCESS_REQUIRED');
-    let stop = () => {};
-    if (!diagnosticProcess) {
-      try { stop = app.startAccessingSecurityScopedResource(grant.bookmark); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
-      if (typeof stop !== 'function') throw fail('DIRECTORY_ACCESS_REQUIRED');
-    }
+    let stop;
+    try { stop = authority.start(grant); } catch { throw fail('DIRECTORY_ACCESS_REQUIRED'); }
+    if (typeof stop !== 'function') throw fail('DIRECTORY_ACCESS_REQUIRED');
     let released = false;
     const release = () => { if (!released) { released = true; try { stop(); } catch {} } };
     try {
@@ -82,13 +87,14 @@ function createMasInstalledZcodeAccess({ app, dialog, storage, mas = process.mas
           defaultPath: isApp ? '/Applications/ZCode.app' : path.join(home(), '.zcode'),
           properties: isApp ? ['openFile'] : ['openDirectory', 'showHiddenFiles'],
           ...(isApp ? { filters: [{ name: '应用程序', extensions: ['app'] }] } : {}),
-          ...(!diagnosticProcess ? { securityScopedBookmarks: true } : {})
+          ...authority.dialogOptions
         });
         check();
         if (selected?.canceled) return { status: 'cancelled' };
-        if (selected?.filePaths?.length !== 1 || !diagnosticProcess && selected?.bookmarks?.length !== 1) throw fail('DIRECTORY_ACCESS_REQUIRED');
-        const grant = { directory: selected.filePaths[0], purpose: isApp ? 'installed-app' : 'zcode-official-account',
-          ...(diagnosticProcess ? { kind: 'diagnostic-user-selected' } : { bookmark: selected.bookmarks[0] }) };
+        const selectedGrant = authority.fromSelection(selected);
+        if (!selectedGrant) throw fail('DIRECTORY_ACCESS_REQUIRED');
+        const grant = { ...selectedGrant,
+          purpose: isApp ? 'installed-app' : 'zcode-official-account' };
         try { const verification = await lease(grant, kind); verification.release(); }
         catch (error) {
           if (step && error.code === 'DIRECTORY_ACCESS_REQUIRED') return { status: isApp ? 'invalid-app' : 'invalid-directory' };
@@ -100,7 +106,14 @@ function createMasInstalledZcodeAccess({ app, dialog, storage, mas = process.mas
       }
       check();
       const changed = JSON.stringify(before) !== JSON.stringify(next);
-      if (changed) { await storage.save('zcode', next); check(); epoch++; }
+      if (changed) {
+        await storage.save('zcode', next);
+        try { check(); } catch (error) {
+          if (before) await storage.save('zcode', before); else await storage.remove('zcode');
+          throw error;
+        }
+        epoch++;
+      }
       if (step === 'account') pendingApp = undefined;
       return { status: 'stored', ...(changed ? { changed: true } : {}) };
     });

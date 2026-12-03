@@ -63,9 +63,10 @@ function createWorkbuddyConversationStore(root){
   return{read:key=>storeFor(key).read(),write:value=>storeFor(value.accountKey).write(value)};
 }
 function createMasProviderRuntime({ app, dialog, BrowserWindow, session, shell, fetch,
-  diagnostic = false, firstRelease = false, installedCodex = false, onChange = () => {}, onManagedReady = () => {}, resourcesPath = process.resourcesPath,
+  diagnostic = false, directDistribution = false, firstRelease = false, installedCodex = false, onChange = () => {}, onManagedReady = () => {}, resourcesPath = process.resourcesPath,
   createInstalledCodexRpc=options=>require('./mas-installed-codex').createInstalledCodexChatRpc(options), installedCodexAccess,
   createManagedCodexRpc=options=>require('./mas-bundled-codex').createBundledCodexChatRpc(options), startWorkbuddyHost=options=>require('./mas-bundled-workbuddy').startBundledWorkBuddy(options), createWorkbuddyAuthClient=options=>require('./workbuddy-local-cli-client').createWorkBuddyLocalCliClient(options),createPluginInstaller=options=>require('./managed-plugin-installer').createManagedPluginInstaller(options),createPluginHost=()=>require('./plugin-host').createPluginHost() } = {}) {
+  if (directDistribution && diagnostic) throw new TypeError('Website and diagnostic directory authority must stay separate');
   const allowedProviders = firstRelease ? new Set(['codex']) : PROVIDERS;
   const assertProvider = provider => { if (!allowedProviders.has(provider)) throw failure('INVALID_PROVIDER'); };
   // First-release ports expose observations only: no disabled provider factories,
@@ -82,7 +83,7 @@ function createMasProviderRuntime({ app, dialog, BrowserWindow, session, shell, 
   const managedAbort=new AbortController();
   const managedProfile=path.join(app.getPath('userData'),'store-codex-profile');
   const managedWorkspace=path.join(app.getPath('userData'),'store-codex-chat-workspace');
-  const installedAccess = installedCodex ? installedCodexAccess || require('./mas-installed-codex-access').createMasInstalledCodexAccess({app,dialog,mas:!diagnostic,diagnostic,storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-installed-codex-grants'))}) : null;
+  const installedAccess = installedCodex ? installedCodexAccess || require('./mas-installed-codex-access').createMasInstalledCodexAccess({app,dialog,mas:directDistribution?false:!diagnostic,diagnostic,directDistribution,storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-installed-codex-grants'))}) : null;
   const installedRpcs=new Set();
   async function codexRuntimeRpc(options={}) {
     if(!installedCodex)return createManagedCodexRpc({resourcesPath,profileHome:managedProfile,workspaceDir:managedWorkspace,...options});
@@ -114,10 +115,10 @@ function createMasProviderRuntime({ app, dialog, BrowserWindow, session, shell, 
   const chatEnabled={codex:false,zcode:false,workbuddy:false};
   const storage = createDirectoryStorage(path.join(app.getPath('userData'), 'store-directory-grants'));
   const directoryPurpose=firstRelease?'codex-task-logs':'read-data';
-  const access = diagnostic ? createDiagnosticDirectoryAccess({ dialog, storage, home:app.getPath('home'),purpose:directoryPurpose }) : createMasDirectoryAccess({ app, dialog, storage,purpose:directoryPurpose });
+  const access = diagnostic ? createDiagnosticDirectoryAccess({ dialog, storage, home:app.getPath('home'),purpose:directoryPurpose }) : createMasDirectoryAccess({ app, dialog, storage,purpose:directoryPurpose,mas:!diagnostic&&!directDistribution,directDistribution });
   const pluginStorage=createDirectoryStorage(path.join(app.getPath('userData'),'store-plugin-directory-grants'));
-  const pluginAccess=diagnostic?createDiagnosticDirectoryAccess({dialog,storage:pluginStorage,home:app.getPath('home'),purpose:'plugin-installation'}):createMasDirectoryAccess({app,dialog,storage:pluginStorage,purpose:'plugin-installation'});
-  const pairingAccess=diagnostic?pluginAccess:createMasDirectoryAccess({app,dialog,storage:pluginStorage,purpose:'receiver-pairing'});
+  const pluginAccess=diagnostic?createDiagnosticDirectoryAccess({dialog,storage:pluginStorage,home:app.getPath('home'),purpose:'plugin-installation'}):createMasDirectoryAccess({app,dialog,storage:pluginStorage,purpose:'plugin-installation',mas:!diagnostic&&!directDistribution,directDistribution});
+  const pairingAccess=diagnostic?pluginAccess:createMasDirectoryAccess({app,dialog,storage:pluginStorage,purpose:'receiver-pairing',mas:!diagnostic&&!directDistribution,directDistribution});
   const pluginFlights=new Map(),pluginAborts=new Map(),pluginWaitStates=new Map();const pluginHost=firstRelease?disabledPort():createPluginHost();
   let sandboxCapabilities={known:false};try{sandboxCapabilities=pluginHost.getSandboxCapabilities?.()||sandboxCapabilities;}catch{}
   const scopedWrite=sandboxCapabilities.known===true&&sandboxCapabilities.sandbox===true&&sandboxCapabilities.userSelectedReadWrite===true&&sandboxCapabilities.appScopeBookmarks===true;
@@ -209,7 +210,7 @@ function createMasProviderRuntime({ app, dialog, BrowserWindow, session, shell, 
     const codex = await access.getStatus('codex');
     const zcodeDirectory = firstRelease ? {status:'unavailable'} : await access.getStatus('zcode');
     const service = chatServices.codex.service, zcodeService = chatServices.zcode.service;
-    return { providerLoginPending:{codex:Boolean(managedLogin&&managedLoginUrl),workbuddy:Boolean(workbuddyLoginPending&&workbuddyAuthFlight)},pluginInstallationPolicy:{...pluginInstallationPolicy},pluginInstallations:Object.fromEntries(Object.keys(pluginInstallers).map(provider=>[provider,pluginInstallationState(provider)])),mode: diagnostic ? 'diagnostic-unsandboxed' : 'mas-sandbox',
+    return { providerLoginPending:{codex:Boolean(managedLogin&&managedLoginUrl),workbuddy:Boolean(workbuddyLoginPending&&workbuddyAuthFlight)},pluginInstallationPolicy:{...pluginInstallationPolicy},pluginInstallations:Object.fromEntries(Object.keys(pluginInstallers).map(provider=>[provider,pluginInstallationState(provider)])),mode: directDistribution ? 'website-selected-directories' : diagnostic ? 'diagnostic-unsandboxed' : 'mas-sandbox',
       managedCodexQuota:structuredClone(managedCodexQuota),
       codex: { directory: codex.status, serviceConfigured: Boolean(service), endpoint: service?.endpoint || null,
         tasks: 'authorized-session-logs', chat: service ? 'configured-unverified' : installedCodex?'installed-codex-runtime':'managed-bundled-runtime' },

@@ -13,7 +13,7 @@ function normalizeNativeWidgetOptions(options = {}) {
   if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Invalid native widget version');
   const build = String(buildVersion ?? '');
   if (!/^\d+(?:\.\d+){0,2}$/.test(build)) throw new Error('Invalid native widget build version');
-  if (targetArch !== 'arm64') throw new Error('Native widgets currently require arm64');
+  if (!['arm64', 'x64'].includes(targetArch)) throw new Error('Native widgets support only arm64 and x64');
   const appGroup = options.appGroup ?? `${teamId}.${bundleId}`;
   if (typeof appGroup !== 'string' || !appGroup.startsWith(`${teamId}.`) || !/^[A-Z0-9]{10}\.[A-Za-z0-9][A-Za-z0-9.-]{1,200}$/.test(appGroup)) throw new Error('Invalid native widget app group');
   if (options.hydrationOnly !== undefined && typeof options.hydrationOnly !== 'boolean') throw new Error('Invalid hydration-only widget mode');
@@ -30,7 +30,8 @@ function plist(values) {
 function buildWidgetCenter(root, { targetArch = 'arm64', hydrationOnly = false } = {}) {
   if (process.platform !== 'darwin') throw new Error('The widget refresh module must be built on macOS.');
   if (!path.isAbsolute(root)) throw new Error('Native widget root must be absolute');
-  if (targetArch !== 'arm64') throw new Error('Native widgets currently require arm64');
+  if (!['arm64', 'x64'].includes(targetArch)) throw new Error('Native widgets support only arm64 and x64');
+  const target = `${targetArch === 'x64' ? 'x86_64' : 'arm64'}-apple-macosx14.0`;
   const source = path.join(root, 'desktop-pet', 'native-widgets');
   const outputDirectory = path.join(root, 'desktop-pet', 'build', hydrationOnly ? 'native-widgets-hydration' : 'native-widgets');
   fs.mkdirSync(outputDirectory, { recursive: true });
@@ -44,9 +45,9 @@ function buildWidgetCenter(root, { targetArch = 'arm64', hydrationOnly = false }
   const temporary = output + '.tmp-' + process.pid;
   try {
     childProcess.execFileSync('/usr/bin/xcrun', ['clang++', '-std=c++17', '-fobjc-arc', '-fblocks',
-      '-target', 'arm64-apple-macosx14.0', '-isysroot', sdk, '-DNAPI_VERSION=8', '-DNODE_GYP_MODULE_NAME=widget_center',
+      '-target', target, '-isysroot', sdk, '-DNAPI_VERSION=8', '-DNODE_GYP_MODULE_NAME=widget_center',
       '-I', include, '-c', path.join(source, 'widget-center.mm'), '-o', object], { stdio: 'inherit' });
-    childProcess.execFileSync('/usr/bin/xcrun', ['swiftc', '-O', '-target', 'arm64-apple-macosx14.0', '-emit-library',
+    childProcess.execFileSync('/usr/bin/xcrun', ['swiftc', '-O', '-target', target, '-emit-library',
       path.join(source, 'WidgetCenter.swift'), object, '-lc++', '-Xlinker', '-undefined', '-Xlinker', 'dynamic_lookup',
       '-Xlinker', '-install_name', '-Xlinker', '@rpath/widget-center.node', '-o', temporary], { stdio: 'inherit' });
     fs.renameSync(temporary, output);
@@ -74,7 +75,8 @@ function buildNativeWidgets(root, options) {
   const shared = ['Shared.swift', 'TodoModel.swift', 'WeatherModel.swift', 'HydrationModel.swift'];
   const widget = ['AccentModel.swift', 'MonthWidget.swift', 'TodoWidgets.swift', 'AccentWidgets.swift', 'WeatherWeekWidget.swift', 'DualClockWidget.swift', 'BrandedCalendarWidgets.swift', 'HydrationWidget.swift', 'HydrationShapes.swift'];
   const run = args => childProcess.execFileSync('xcrun', args, { cwd: source, stdio: 'inherit' });
-  const flags = ['swiftc', '-parse-as-library', '-O', '-target', 'arm64-apple-macosx14.0'];
+  const target = `${config.targetArch === 'x64' ? 'x86_64' : 'arm64'}-apple-macosx14.0`;
+  const flags = ['swiftc', '-parse-as-library', '-O', '-target', target];
   if (config.hydrationOnly) flags.push('-D', 'QIUQIU_HYDRATION_ONLY');
   run([...flags, '-application-extension', '-Xlinker', '-e', '-Xlinker', '_NSExtensionMain', ...shared, ...widget, '-o', path.join(executableDirectory, WIDGET_EXTENSION_NAME)]);
   const helperPath = path.join(outputDirectory, 'QiuqiuWidgetBridge');

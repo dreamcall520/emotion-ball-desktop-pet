@@ -2,15 +2,17 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {randomUUID} = require('node:crypto');
+const {createSelectedDirectoryAccess}=require('./selected-directory-access');
 const fail = code => Object.assign(new Error(code), {code});
-function supportsMasCodexPetLibrary({app,mas=false}={}) {
-  return mas===true && typeof app?.startAccessingSecurityScopedResource==='function';
+function supportsMasCodexPetLibrary({app,mas=false,directDistribution=false}={}) {
+  return Boolean(app)&&createSelectedDirectoryAccess({app,mas,directDistribution}).supported;
 }
 
 // A separate, purpose-specific bookmark grants only the selected pet library.
 // We never inspect the enclosing Codex directory or retain a native scope.
-function createMasCodexPetLibrary({app,dialog,store,stateFile}={}) {
-  if(!app || typeof app.startAccessingSecurityScopedResource!=='function' || !dialog || typeof dialog.showOpenDialog!=='function' || !store || typeof store.importDirectory!=='function' || !path.isAbsolute(stateFile||''))throw TypeError('Pet library dependencies required');
+function createMasCodexPetLibrary({app,dialog,store,stateFile,mas=process.mas===true,directDistribution=false}={}) {
+  const authority=createSelectedDirectoryAccess({app,mas,directDistribution});
+  if(!app || !authority.supported || !dialog || typeof dialog.showOpenDialog!=='function' || !store || typeof store.importDirectory!=='function' || !path.isAbsolute(stateFile||''))throw TypeError('Pet library dependencies required');
   let flight=null;
   function load(){
     let fd;
@@ -18,7 +20,7 @@ function createMasCodexPetLibrary({app,dialog,store,stateFile}={}) {
       fd=fs.openSync(stateFile,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW);
       const st=fs.fstatSync(fd);if(!st.isFile()||st.size>256*1024)throw fail('PET_LIBRARY_GRANT_INVALID');
       const grant=JSON.parse(fs.readFileSync(fd,'utf8'));
-      if(grant.version!==1||!path.isAbsolute(grant.directory||'')||path.basename(grant.directory)!=='pets'||typeof grant.bookmark!=='string'||!grant.bookmark)throw fail('PET_LIBRARY_GRANT_INVALID');
+      if(grant.version!==1||!path.isAbsolute(grant.directory||'')||path.basename(grant.directory)!=='pets'||!authority.matches(grant))throw fail('PET_LIBRARY_GRANT_INVALID');
       return grant;
     }catch(e){if(e.code==='ENOENT')return null;throw fail('PET_LIBRARY_GRANT_INVALID');}
     finally{if(fd!==undefined)fs.closeSync(fd);}
@@ -32,7 +34,7 @@ function createMasCodexPetLibrary({app,dialog,store,stateFile}={}) {
   async function synchronize(grant,isCurrent){
     let release;
     try{
-      release=app.startAccessingSecurityScopedResource(grant.bookmark);
+      release=authority.start(grant);
       if(typeof release!=='function')throw fail('PET_LIBRARY_ACCESS_REQUIRED');
       const root=fs.lstatSync(grant.directory);
       if(!root.isDirectory()||root.isSymbolicLink())throw fail('PET_LIBRARY_ACCESS_REQUIRED');
@@ -60,10 +62,11 @@ function createMasCodexPetLibrary({app,dialog,store,stateFile}={}) {
     }
     // Opening the explicit connect button always permits choosing/replacing a
     // library. Normal Refresh reuses the saved grant without a system picker.
-    const selected=await dialog.showOpenDialog({title:'连接 Codex 宠物目录',buttonLabel:'允许读取宠物素材',defaultPath:path.join(app.getPath('home'),'.codex','pets'),message:'只读取所选 pets 目录中的宠物素材，并复制到球球。不会读取聊天记录或登录凭据，也不会修改原目录。',properties:['openDirectory','showHiddenFiles'],securityScopedBookmarks:true});
+    const selected=await dialog.showOpenDialog({title:'连接 Codex 宠物目录',buttonLabel:'允许读取宠物素材',defaultPath:path.join(app.getPath('home'),'.codex','pets'),message:'只读取所选 pets 目录中的宠物素材，并复制到球球。不会读取聊天记录或登录凭据，也不会修改原目录。',properties:['openDirectory','showHiddenFiles'],...authority.dialogOptions});
     if(selected?.canceled||!isCurrent())return{status:'cancelled'};
-    if(selected?.filePaths?.length!==1||selected?.bookmarks?.length!==1||typeof selected.bookmarks[0]!=='string'||!selected.bookmarks[0]||!path.isAbsolute(selected.filePaths[0]||'')||path.basename(selected.filePaths[0])!=='pets')return{status:'invalid-directory'};
-    const next={version:1,directory:selected.filePaths[0],bookmark:selected.bookmarks[0]};
+    const selectedGrant=authority.fromSelection(selected);
+    if(!selectedGrant||!path.isAbsolute(selectedGrant.directory||'')||path.basename(selectedGrant.directory)!=='pets')return{status:'invalid-directory'};
+    const next={version:1,...selectedGrant};
     const result=await synchronize(next,isCurrent);
     if(!isCurrent())return{status:'cancelled'};
     save(next);

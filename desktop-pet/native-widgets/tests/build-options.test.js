@@ -2,10 +2,11 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { normalizeNativeWidgetOptions } = require('../../scripts/build-native-widgets');
-const options = { bundleId:'local.example.qiuqiu',teamId:'SUUX53KQQV',version:'1.0.4',buildVersion:1795434099 };
-test('inherits containing app identity and version',()=>assert.deepEqual(normalizeNativeWidgetOptions(options), {...options,buildVersion:'1795434099',targetArch:'arm64',appGroup:'SUUX53KQQV.local.example.qiuqiu',widgetBundleId:'local.example.qiuqiu.widgets',urlScheme:'qiuqiu-widget',hydrationOnly:false}));
-for (const [key,value] of [['bundleId','../bad'],['teamId','bad'],['version','1.0'],['buildVersion','1;rm'],['targetArch','x64'],['appGroup','OTHERTEAM0.other']]) test(`reject invalid ${key}`,()=>assert.throws(()=>normalizeNativeWidgetOptions({...options,[key]:value})));
-for (const hydrationOnly of [false, true]) test(`compiler and plist keep the extension basename aligned (${hydrationOnly ? 'hydration-only' : 'full'})`, t => {
+const options = { bundleId:'local.example.qiuqiu',teamId:'SUUX53KQQV',version:'1.0.5',buildVersion:1796253776 };
+test('inherits containing app identity and version',()=>assert.deepEqual(normalizeNativeWidgetOptions(options), {...options,buildVersion:'1796253776',targetArch:'arm64',appGroup:'SUUX53KQQV.local.example.qiuqiu',widgetBundleId:'local.example.qiuqiu.widgets',urlScheme:'qiuqiu-widget',hydrationOnly:false}));
+test('accepts an explicit Intel target without enabling hydration-only development mode',()=>assert.deepEqual(normalizeNativeWidgetOptions({...options,targetArch:'x64'}), {...options,buildVersion:'1796253776',targetArch:'x64',appGroup:'SUUX53KQQV.local.example.qiuqiu',widgetBundleId:'local.example.qiuqiu.widgets',urlScheme:'qiuqiu-widget',hydrationOnly:false}));
+for (const [key,value] of [['bundleId','../bad'],['teamId','bad'],['version','1.0'],['buildVersion','1;rm'],['targetArch','ia32'],['appGroup','OTHERTEAM0.other']]) test(`reject invalid ${key}`,()=>assert.throws(()=>normalizeNativeWidgetOptions({...options,[key]:value})));
+for (const targetArch of ['arm64', 'x64']) for (const hydrationOnly of [false, true]) test(`compiler and plist keep complete release inputs and isolated development mode (${targetArch}, ${hydrationOnly ? 'hydration-only' : 'full'})`, t => {
   const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
   const childProcess = require('node:child_process'), plist = require('plist');
   const { buildNativeWidgets } = require('../../scripts/build-native-widgets');
@@ -21,7 +22,7 @@ for (const hydrationOnly of [false, true]) test(`compiler and plist keep the ext
     if (output >= 0) { fs.writeFileSync(args[output + 1], 'synthetic compiled code'); fs.chmodSync(args[output + 1], 0o755); }
     return '';
   });
-  const artifact = buildNativeWidgets(root, { ...options, hydrationOnly });
+  const artifact = buildNativeWidgets(root, { ...options, hydrationOnly, targetArch });
   const info = plist.parse(fs.readFileSync(path.join(artifact.extensionPath, 'Contents/Info.plist'), 'utf8'));
   assert.equal(path.basename(artifact.extensionPath), 'QiuqiuCalendarWidgets.appex');
   assert.equal(path.basename(path.dirname(artifact.extensionPath)), hydrationOnly ? 'native-widgets-hydration' : 'native-widgets');
@@ -29,10 +30,23 @@ for (const hydrationOnly of [false, true]) test(`compiler and plist keep the ext
   assert.equal(info.CFBundleDisplayName, hydrationOnly ? '球球喝水开发版' : '球球');
   assert.equal(info.CFBundleExecutable, path.basename(artifact.extensionPath, '.appex'));
   assert.equal(info.CFBundleIdentifier, options.bundleId + '.widgets');
+  assert.equal(info.CFBundleShortVersionString, '1.0.5');
+  assert.equal(info.CFBundleVersion, '1796253776');
+  assert.equal(info.LSMinimumSystemVersion, '14.0');
   const binary = path.join(artifact.extensionPath, 'Contents/MacOS', info.CFBundleExecutable);
   assert.equal(fs.readFileSync(binary, 'utf8'), 'synthetic compiled code');
   assert(calls.some(args => args.includes('-application-extension') && args[args.indexOf('-o') + 1] === binary));
   assert.equal(calls.filter(args => args.includes('QIUQIU_HYDRATION_ONLY')).length, hydrationOnly ? 2 : 0);
+  const compiling = calls.filter(args => ['swiftc', 'clang++'].includes(args[0]));
+  assert.equal(compiling.length, 4);
+  for (const args of compiling) assert.equal(args[args.indexOf('-target') + 1], `${targetArch === 'x64' ? 'x86_64' : 'arm64'}-apple-macosx14.0`);
+  const extension = compiling.find(args => args.includes('-application-extension'));
+  for (const input of ['HydrationModel.swift', 'HydrationWidget.swift', 'HydrationShapes.swift']) assert(extension.includes(input));
+  const helper = compiling.find(args => args.includes('WidgetBridgeMain.swift'));
+  assert(helper.includes('HydrationModel.swift'));
+  const config = JSON.parse(fs.readFileSync(artifact.helperConfigPath, 'utf8'));
+  assert.equal(config.hydrationOnly, hydrationOnly);
+  assert.equal(config.urlScheme, hydrationOnly ? 'qiuqiu-hydration-development-widget' : 'qiuqiu-widget');
 });
 
 test('hydration-only builds have an isolated scheme, bundle identity and mode',()=>{

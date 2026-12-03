@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {createHash,randomUUID}=require('node:crypto');
 const {resolveBundledEventScript}=require('./mas-bundled-event-script');
+const {createSelectedDirectoryAccess}=require('./selected-directory-access');
 const PURPOSE='zcode-animation-hook-install-v1',KIND='qiuqiu-zcode-animation-reminders-v1';
 const EVENTS=new Set(['SessionStart','UserPromptSubmit','PreToolUse','PostToolUse','PostToolUseFailure','PermissionRequest','Stop']);
 const fail=code=>Object.assign(new Error(code),{code});
@@ -34,24 +35,32 @@ function patchHooks(bytes,hooks){
 // This is a separate installation purpose. Read-only task-cache grants cannot
 // authorize its writes. External changes are JSON configuration and pairing
 // only. The fixed source-side filter remains inside the signed App bundle.
-function createMasZcodeEventInstallation({app,dialog,storage,assetRoot,mas=process.mas===true,diagnostic=false,
+function createMasZcodeEventInstallation({app,dialog,storage,assetRoot,mas=process.mas===true,diagnostic=false,directDistribution=false,
  home=()=>process.mas===true?os.userInfo().homedir:app.getPath('home'),io=fs}={}){
  if(!app||!dialog||!storage||!path.isAbsolute(assetRoot||''))throw new TypeError('app, dialog, dedicated storage and assetRoot required');
- const diagnosticProcess=diagnostic===true&&mas!==true;
- const supported=diagnosticProcess||mas===true&&typeof app.startAccessingSecurityScopedResource==='function';
+ if (directDistribution && diagnostic) throw new TypeError('Website and diagnostic directory authority must stay separate');
+ const diagnosticProcess = diagnostic === true && mas !== true;
+ const selectedAuthority = createSelectedDirectoryAccess({ app, mas, directDistribution });
+ const authority = diagnosticProcess ? {
+   supported: true, dialogOptions: {},
+   matches: grant => grant?.kind === 'diagnostic-user-selected' && !Object.hasOwn(grant, 'bookmark') && !Object.hasOwn(grant, 'accessKind'),
+   start: () => () => {},
+   fromSelection: picked => picked?.filePaths?.length === 1 && !picked.bookmarks?.length
+     ? { directory: picked.filePaths[0], kind: 'diagnostic-user-selected' } : null
+ } : selectedAuthority;
+ const supported = authority.supported;
  let pending=Promise.resolve(),epoch=0,selectionEpoch=0,closed=false;
  let state={authorized:false,installed:false,status:'idle',requiresNewSession:true,eventVerified:false};
  const getState=()=>({...state});
  function queue(operation){const current=pending.catch(()=>{}).then(operation);pending=current.then(()=>{},()=>{});return current;}
  function check(signal,owner){if(closed||signal?.aborted||owner!==epoch)throw fail('CANCELLED');}
  const valid=grant=>grant?.purpose===PURPOSE&&typeof grant.directory==='string'&&path.isAbsolute(grant.directory)&&
-  !grant.directory.includes('\0')&&path.basename(grant.directory)==='.zcode'&&
-  (diagnosticProcess?grant.kind==='diagnostic-user-selected':grant.kind===undefined&&typeof grant.bookmark==='string'&&grant.bookmark.length>0);
+  !grant.directory.includes('\0')&&path.basename(grant.directory)==='.zcode'&&(diagnosticProcess||grant.kind===undefined)&&authority.matches(grant);
  async function lease(grant){
   if(!supported||closed||!valid(grant))throw fail('DIRECTORY_ACCESS_REQUIRED');
-  const owner=epoch;let stop=()=>{};
-  if(!diagnosticProcess){try{stop=app.startAccessingSecurityScopedResource(grant.bookmark);}catch{throw fail('DIRECTORY_ACCESS_REQUIRED');}
-   if(typeof stop!=='function')throw fail('DIRECTORY_ACCESS_REQUIRED');}let released=false;
+  const owner=epoch;let stop;
+  try{stop=authority.start(grant);}catch{throw fail('DIRECTORY_ACCESS_REQUIRED');}
+  if(typeof stop!=='function')throw fail('DIRECTORY_ACCESS_REQUIRED');let released=false;
   const release=()=>{if(!released){released=true;try{stop();}catch{}}};
   try{const stat=io.lstatSync(grant.directory);if(!stat.isDirectory()||stat.isSymbolicLink()||io.realpathSync(grant.directory)!==path.resolve(grant.directory))throw fail('DIRECTORY_ACCESS_REQUIRED');check(null,owner);}
   catch(error){release();throw fail(error.code==='CANCELLED'?'CANCELLED':'DIRECTORY_ACCESS_REQUIRED');}
@@ -129,10 +138,10 @@ function createMasZcodeEventInstallation({app,dialog,storage,assetRoot,mas=proce
   const before=await storage.load('zcode');current();try{const scope=await lease(before);scope.release();current();state.authorized=true;return{status:'stored'};}catch(error){if(error.code==='CANCELLED')throw error;}
   state.authorized=false;if(!interactive)return{status:'needs-authorization'};
   const picked=await dialog.showOpenDialog({title:'允许安装 ZCode 动画提醒',buttonLabel:'允许安装提醒',defaultPath:path.join(home(),'.zcode'),
-   properties:['openDirectory','showHiddenFiles'],...(!diagnosticProcess?{securityScopedBookmarks:true}:{})});current();
+   properties:['openDirectory','showHiddenFiles'],...authority.dialogOptions});current();
   if(picked?.canceled)return{status:'cancelled'};
-  if(picked?.filePaths?.length!==1||!diagnosticProcess&&picked?.bookmarks?.length!==1)throw fail('DIRECTORY_ACCESS_REQUIRED');
-  const grant={purpose:PURPOSE,directory:picked.filePaths[0],...(diagnosticProcess?{kind:'diagnostic-user-selected'}:{bookmark:picked.bookmarks[0]})};try{const scope=await lease(grant);scope.release();}catch(error){if(error.code==='CANCELLED')throw error;return{status:'invalid-directory'};}current();
+  const selectedGrant=authority.fromSelection(picked);if(!selectedGrant)throw fail('DIRECTORY_ACCESS_REQUIRED');
+  const grant={purpose:PURPOSE,...selectedGrant};try{const scope=await lease(grant);scope.release();}catch(error){if(error.code==='CANCELLED')throw error;return{status:'invalid-directory'};}current();
   await storage.save('zcode',grant);try{current();}catch(error){if(before)await storage.save('zcode',before);else await storage.remove('zcode');throw error;}
   epoch++;state.authorized=true;return{status:'stored'};
  });}
