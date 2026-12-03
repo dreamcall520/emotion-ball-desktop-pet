@@ -9,7 +9,10 @@ const { buildWeatherLocation } = require('./build-weather-location');
 const { buildCalendarEvents } = require('./build-calendar-events');
 const nativeWidgets = require('./package-native-widgets');
 
-const ELECTRON_ZIP = 'electron-v43.4.1-darwin-arm64.zip';
+function electronZipName(targetArch = 'arm64') {
+  if (!['arm64', 'x64'].includes(targetArch)) throw new TypeError('Unsupported macOS target architecture');
+  return `electron-v43.4.1-darwin-${targetArch}.zip`;
+}
 
 function copyFile(root, staging, relativePath) {
   const source = path.join(root, relativePath);
@@ -460,25 +463,27 @@ function prepareStaging(root, staging = path.join(root, 'desktop-pet/build/stagi
 }
 
 function findElectronZipDir(
-  cacheRoot = path.join(os.homedir(), 'Library/Caches/electron')
+  cacheRoot = path.join(os.homedir(), 'Library/Caches/electron'), targetArch = 'arm64'
 ) {
+  const archive = electronZipName(targetArch);
   if (!fs.existsSync(cacheRoot)) return null;
-  if (fs.existsSync(path.join(cacheRoot, ELECTRON_ZIP))) return cacheRoot;
+  if (fs.existsSync(path.join(cacheRoot, archive))) return cacheRoot;
 
   for (const entry of fs.readdirSync(cacheRoot, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     const candidate = path.join(cacheRoot, entry.name);
-    if (fs.existsSync(path.join(candidate, ELECTRON_ZIP))) return candidate;
+    if (fs.existsSync(path.join(candidate, archive))) return candidate;
   }
   return null;
 }
 
-function buildPackagerOptions(root, icon, electronZipDir = null) {
+function buildPackagerOptions(root, icon, electronZipDir = null, { targetArch = 'arm64' } = {}) {
+  electronZipName(targetArch);
   const options = {
     dir: path.join(root, 'desktop-pet/build/staging'),
     out: path.join(root, 'dist'),
     platform: 'darwin',
-    arch: 'arm64',
+    arch: targetArch,
     electronVersion: '43.4.1',
     name: '球球桌宠',
     appBundleId: 'local.xiaokun.emotionball.pet',
@@ -527,27 +532,30 @@ function signWeatherApp(appPath) {
   adhocSign(appPath);
 }
 
-function websiteConfiguration(rootPackage, { version, teamId, buildVersion } = {}) {
+function websiteConfiguration(rootPackage, { version, teamId, buildVersion, targetArch = 'arm64' } = {}) {
+  electronZipName(targetArch);
   if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version || '') || version !== rootPackage.version) throw new TypeError('Website version must match the frozen source version');
   if (!/^[A-Z0-9]{10}$/.test(teamId || '')) throw new TypeError('Website Developer ID team is required');
   const build = String(buildVersion || version);
   if (!/^\d+(?:\.\d+){0,2}$/.test(build)) throw new TypeError('Invalid website build version');
-  return { bundleId: 'local.xiaokun.emotionball.pet', teamId, marketingVersion: version, buildVersion: build, arch: 'arm64', nativeWidgetsEnabled: rootPackage.qiuqiuNativeWidgets === true };
+  return { bundleId: 'local.xiaokun.emotionball.pet', teamId, marketingVersion: version, buildVersion: build, arch: targetArch, nativeWidgetsEnabled: rootPackage.qiuqiuNativeWidgets === true };
 }
 
-async function packageMac(root = path.resolve(__dirname, '../..'), { website = false, websiteVersion = null, websiteTeamId = null, websiteBuild = null, nativeIcon = false, softOrb = false, edgePeek = false, masCandidate = false, candidateBundleId = null } = {}) {
+async function packageMac(root = path.resolve(__dirname, '../..'), { website = false, websiteVersion = null, websiteTeamId = null, websiteBuild = null, targetArch = 'arm64', nativeIcon = false, softOrb = false, edgePeek = false, masCandidate = false, candidateBundleId = null } = {}) {
+  electronZipName(targetArch);
+  if (!website && targetArch !== 'arm64') throw new TypeError('Explicit Intel builds require the website distribution profile');
   if (website && (masCandidate || softOrb || edgePeek || candidateBundleId !== null)) throw new TypeError('Website distribution cannot use an acceptance profile');
   const rootPackage = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-  const websiteConfig = website ? websiteConfiguration(rootPackage, { version: websiteVersion, teamId: websiteTeamId, buildVersion: websiteBuild }) : null;
-  buildWeatherLocation(root);
-  buildCalendarEvents(root);
-  if(masCandidate || website)require('./build-plugin-host').buildPluginHost(root);
+  const websiteConfig = website ? websiteConfiguration(rootPackage, { version: websiteVersion, teamId: websiteTeamId, buildVersion: websiteBuild, targetArch }) : null;
+  buildWeatherLocation(root, { targetArch });
+  buildCalendarEvents(root, { targetArch });
+  if(masCandidate || website)require('./build-plugin-host').buildPluginHost(root, { targetArch });
   const widgetArtifacts = website ? await nativeWidgets.prepareNativeWidgets(root, rootPackage, websiteConfig) : null;
   const icon = makeIcon(root);
   const staging = prepareStaging(root, website ? path.join(root, 'desktop-pet/build/website-staging') : undefined,{pluginNative:masCandidate || website, websiteVersion:website ? websiteVersion : null});
   nativeWidgets.stageWidgetModule(staging, widgetArtifacts);
-  const electronZipDir = findElectronZipDir();
-  const options = buildPackagerOptions(root, icon, electronZipDir);
+  const electronZipDir = findElectronZipDir(undefined, targetArch);
+  const options = buildPackagerOptions(root, icon, electronZipDir, { targetArch });
   if(candidateBundleId!==null){if(!/^local\.xiaokun\.emotionball\.pet\.chuge\.v[0-9]+$/.test(candidateBundleId))throw new TypeError('Invalid isolated candidate bundle identity');options.appBundleId=candidateBundleId;}
   options.dir = staging;
   if(softOrb){
@@ -619,7 +627,7 @@ async function packageMac(root = path.resolve(__dirname, '../..'), { website = f
 
 if (require.main === module) {
   const value = flag => { const index = process.argv.indexOf(flag); return index < 0 ? null : process.argv[index + 1]; };
-  packageMac(undefined, { website: process.argv.includes('--website'), websiteVersion: value('--website-version'), websiteTeamId: value('--website-team-id'), websiteBuild: value('--website-build'), nativeIcon: process.argv.includes('--local-native-icon'), softOrb:process.argv.includes('--soft-orb'), edgePeek:process.argv.includes('--edge-peek'), masCandidate:process.argv.includes('--mas-candidate') }).catch(error => {
+  packageMac(undefined, { website: process.argv.includes('--website'), websiteVersion: value('--website-version'), websiteTeamId: value('--website-team-id'), websiteBuild: value('--website-build'), targetArch: process.argv.includes('--arch') ? value('--arch') : 'arm64', nativeIcon: process.argv.includes('--local-native-icon'), softOrb:process.argv.includes('--soft-orb'), edgePeek:process.argv.includes('--edge-peek'), masCandidate:process.argv.includes('--mas-candidate') }).catch(error => {
     process.stderr.write(`${error.stack || error.message}\n`);
     process.exitCode = 1;
   });

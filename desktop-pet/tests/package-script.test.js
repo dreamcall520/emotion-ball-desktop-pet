@@ -10,7 +10,7 @@ const {
   prepareStaging
 } = require('../scripts/package-mac');
 
-test('只打包 Apple Silicon 本地应用并启用 asar', () => {
+test('默认打包 Apple Silicon 本地应用并启用 asar', () => {
   const options = buildPackagerOptions('/repo', '/repo/desktop-pet/build/app.icns');
   assert.equal(options.platform, 'darwin');
   assert.equal(options.arch, 'arm64');
