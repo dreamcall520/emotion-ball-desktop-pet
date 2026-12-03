@@ -252,7 +252,7 @@ test('current downloads reach GA4 without changing Umami; history, arbitrary lin
   assert.equal(prevented, false);
 });
 
-test('Intel domestic remains 0.4.09 while obsolete Apple share is not relabeled',()=>{
+test('historical Intel domestic clicks remain attributed to 0.4.09',()=>{
  const state=page({configure(c){c.document.currentScript.dataset.ga4Id=ga4Id}});
  const link={href:'https://share.weiyun.com/6WH6LkRl',dataset:{downloadArch:'x64',downloadPosition:'download'},closest:()=>null};
  const event={type:'click',button:0,target:{closest:()=>link}};
@@ -312,4 +312,16 @@ test('App Store CTA and feature demos send one GA4 event per activation with all
   assert.equal(events('download_click')[0][2].download_source, 'app_store');
   assert.equal(events('page_view').length, 1);
   assert.equal(state.calls.length, 0);
+});
+
+
+test('official Intel 1.0.4 clicks keep the correct architecture and version', () => {
+  const state = page({ configure(c) { c.document.currentScript.dataset.ga4Id = ga4Id; } });
+  const link = { href: 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-x64.dmg', dataset: { downloadArch: 'x64', downloadPosition: 'download' } };
+  state.listeners.click({type:'click',button:0,target:{closest:()=>link}});
+  const downloads = state.gaCommands().filter(args=>args[0]==='event'&&args[1]==='download_click');
+  assert.equal(downloads.length,1);
+  assert.equal(downloads[0][2].architecture,'x64');
+  assert.equal(downloads[0][2].version,'1.0.4');
+  assert.equal(downloads[0][2].download_source,'github');
 });

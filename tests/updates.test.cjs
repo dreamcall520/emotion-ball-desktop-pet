@@ -53,7 +53,7 @@ test('Mac App Store 1.0.0 milestone stays available and links to the listing', (
   assert.match(html, /href="#v1\.0\.0-app-store" data-release-link>[^\n]*<span>1\.0\.0 App Store 版<\/span>/);
 });
 
-test('0.4.16 retains companion improvements, 0.4.15 and store-first downloads', () => {
+test('0.4.16 and 0.4.15 retain their original history and downloads', () => {
   assert.match(latestBlock, /datetime="2026-11-21"/);
   for (const text of ['让桌面陪伴更自然一点。','导入的伙伴左右贴边更自然，收起、拖出更顺手。','简短对白使用更小巧的气泡，减少留白。','优化天气加载、城市切换和异常恢复体验。']) assert.ok(latestBlock.includes(text));
   assert.match(latestBlock, /v0\.4\.16\/Qiuqiu-0\.4\.16-macOS-arm64\.dmg/);
@@ -142,10 +142,11 @@ test('0.4.05 and sixteen earlier historical blocks retain their content with num
 });
 
 test('platform installer links and historical downloads stay accurate', () => {
-  assert.equal(downloads.length, 33);
+  assert.equal(downloads.length, 34);
+  assert.ok(storeBlocks[0].includes('href="https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-x64.dmg"'));
   assert.ok(storeBlocks[0].includes('href="https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-arm64.dmg"'));
   assert.equal(downloads.filter(url => url === storeURL).length, 5);
-  assert.equal(new Set(downloads).size, 29);
+  assert.equal(new Set(downloads).size, 30);
   assert.doesNotMatch(html, /release-source|查看 GitHub Release/);
   assert.ok(downloads.every(url => [storeURL, 'https://share.weiyun.com/6WH6LkRl', 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.4.9-windows/Qiuqiu-0.4.09-Windows-x64-Setup.exe'].includes(url) || /^https:\/\/github\.com\/dreamcall520\/emotion-ball-desktop-pet\/releases\/download\/v[\d.]+\/.+\.(?:zip|dmg)$/.test(url)));
   for (const article of articles) {

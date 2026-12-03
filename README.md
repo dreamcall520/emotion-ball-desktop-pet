@@ -6,7 +6,7 @@
 
 首页外观切换等待目标背景解码后，同步更新页面配色、图片与 WebGL 纹理；快速切换仅应用最后一次选择，跟随系统使用相同流程。下载按钮仅保留位移过渡，底色直接跟随外观。四页浏览器标签及 manifest 复用导航的透明圆球 `assets/brand-72.webp`，不改 App 安装图标。
 
-首页采用确认后的整屏银白/夜景玻璃主视觉，品牌语「球球-陪你自在一点」。`home.js` 复用原生 WebGL 实现自动柔光、曲面折射与鼠标水波；眼睛以2～4秒随机间隔自然眨动，约四分之一概率快速连眨两次，闭眼以像素宽度的抗锯齿圆弧收合并沿用原眼睛颜色；暂停、减少动态、页面隐藏及静态回退保持可用。主下载按钮为「App Store 下载」并使用内联 Apple 标识，下方提供正式 1.0.4「官网下载」DMG 直链；不再提供探索版当前入口。Intel 保留顶部独立说明入口。首页顶部导航叠加半透明渐变、柔和高光与背景模糊；浅深色分别处理，并支持减少透明度与无模糊能力的静态回退。
+首页采用确认后的整屏银白/夜景玻璃主视觉，品牌语「球球-陪你自在一点」。`home.js` 复用原生 WebGL 实现自动柔光、曲面折射与鼠标水波；眼睛以2～4秒随机间隔自然眨动，约四分之一概率快速连眨两次，闭眼以像素宽度的抗锯齿圆弧收合并沿用原眼睛颜色；暂停、减少动态、页面隐藏及静态回退保持可用。主下载按钮为「下载 macOS 版」并使用内联 Apple 标识，直接下载正式 Apple 芯片 DMG；下方保留适用芯片说明与 App Store 次入口。桌面及手机导航同时提供独立 Intel DMG，不再提供探索版当前入口。首页顶部导航叠加半透明渐变、柔和高光与背景模糊；浅深色分别处理，并支持减少透明度与无模糊能力的静态回退。
 
 原官网功能和演示保留在 `product/index.html`，地址为 `https://qiuqiu.pet/product/`。导航的功能介绍、安装指南与更新日志在新页签打开；旧首页功能锚点通过 `location.replace` 跳转到对应功能分区。旧 `product.html` 仅保留兼容跳转，并携带原查询参数和锚点。产品正文和演示、许可及署名保持。更新日志沿用编号小标题＋一句简短说明，直接写新增功能；不得因减轻视觉而改成无标题普通列表。标题字重、字号及间距可轻量调整，历史条目保持。0.4.10列官方皮肤小白与小宇、暮光紫配色、意见反馈、官方定制活动上线；定制活动标题下配一句“让喜欢的它，住进你的桌面。”，最新日志不附其它平台旧版本的说明段落，不写沟通过程、排序和技术返修细节。日志位于 `updates/index.html`（`https://qiuqiu.pet/updates/`），按用户要求移除 0.4.03 条目，本次以 0.4.08 替换 0.4.06 日志，保留其余 17 条记录；0.4.08 与 0.4.00 在侧栏、正文及手机选择器标为「大版本更新」。0.4.09 新增天气与额度卡交互更新日志，保留 0.4.08 及更早历史。macOS 各版本下载每种架构只保留 DMG，Windows 提供 EXE，共 22 个入口（20 个 DMG、1 个 Windows EXE 与唯一无 DMG 的 0.3.10 热修复 ZIP）；重复的 Apple／Intel 版本提示已删。桌面侧栏、手机选择器、hash 直链与历史返回保持，无 JavaScript 时显示全部记录。旧 `/product/#updates` 及 `product.html#updates` 转到独立日志页。首页、功能介绍、更新日志保留独立 canonical 和分享封面；隐私说明独立位于 `https://qiuqiu.pet/privacy/`，四页均已加入 sitemap。
 
@@ -20,8 +20,8 @@
 
 - 球球桌宠保持免费下载，不售卖 App 或上游球形角色的授权。新增春野原创作品与周边展示、微信联系及自愿支持入口，不提供站内订单、结算或支付状态；周边仅使用春野形象，原 App 的许可与署名保持。
 - Apple 芯片与 Intel x64 下载信息分开维护，不用另一架构冒充。
-- 当前 Apple 芯片下载统一官方版本：App Store 优先，官网 DMG 与商店使用相同营销版本号，以同版过审源码独立构建并完成 Developer ID 签名、Apple 公证及票据装订。GitHub Release 使用 DMG 直链，大小与 SHA-256 记录在下方；历史安装包和 Intel 独立维护，不指向旧微云分享代替新包。
-- Intel 与 Apple 芯片版本按各自验收结论维护；本次用户已确认 Intel 0.4.09 验收可用，当前页面按正常 Intel 芯片版展示。
+- 当前下载优先使用正式 DMG，App Store 保留次入口。Apple 芯片与 Intel 独立 DMG 均使用与商店相同的营销版本号，以同版过审源码独立构建并完成 Developer ID 签名、Apple 公证及票据装订。GitHub Release 使用 DMG 直链，大小与 SHA-256 记录在下方；历史安装包和 Intel 独立维护，不指向旧微云分享代替新包。
+- Intel 与 Apple 芯片版本按各自构建和验收结论维护；当前正式版本均为 1.0.4。Intel 新包的公证、签名与载荷已核验，Intel 实机及组件宿主运行仍待独立验收，不把本机 ARM 测试写成 Intel 实机结果。
 - `LICENSE`、`NOTICE.md` 和原作者 `sam70361/emotion-ball` 署名不得删除。
 - 官网不使用远程字体；意见反馈仅在用户主动提交时上传填写内容和所选截图。Umami 不使用 Cookie，GA4 使用第一方 Cookie，访问统计范围见下文。
 
@@ -86,7 +86,7 @@ GA4 媒体资源“球球官网”，网站数据流“球球官网 Web”，衡
 
 ## 下载入口
 
-首页主按钮、桌面和手机导航、产品页下载区均优先 App Store；「官网下载」直接下载相同版本的官方 DMG。产品页保留 C 分体展开菜单和现有主次按钮样式。菜单使用原生 details，可用 Escape 或外部点击关闭。不再提供探索版当前入口，Intel 旧版与历史日志不冒用 arm64 正式包。
+首页主按钮、桌面和手机导航、产品页下载区均优先正式 DMG；App Store 保留次入口。Apple 芯片和 Intel 各自直接下载对应架构的同版本官方 DMG。产品页保留 C 分体展开菜单和现有主次按钮样式。菜单使用原生 details，可用 Escape 或外部点击关闭。不再提供探索版当前入口，Intel 使用独立 x64 正式包；历史日志保留对应版本的原安装包。
 
 ## 当前下载记录
 
@@ -97,8 +97,9 @@ GA4 媒体资源“球球官网”，网站数据流“球球官网 Web”，衡
 | 文件 | 精确大小（bytes） | SHA-256 |
 | --- | ---: | --- |
 | [Qiuqiu-1.0.4-macOS-arm64.dmg](https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-arm64.dmg) | 250552469 | `1e4f5c6a8602527697e01aa98e3da9e3e3fac00b7bddb210bf41abc207609a58` |
+| [Qiuqiu-1.0.4-macOS-x64.dmg](https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-x64.dmg) | 255547811 | `1a6e36fb98fcd7492f45e064345c45362bc1ebe54a4145ce62a67f04b25a4198` |
 
-正式 Developer ID 签名、Apple 公证 Accepted／无问题、票据装订及 DMG／内部 App 的 Gatekeeper 接受已核验。安装指南使用本版安装盘实拍：打开 DMG → 拖入 Applications → 从应用程序启动。Intel 历史包的未公证说明保留在独立折叠项。
+正式 Developer ID 签名、Apple 公证 Accepted／无问题、票据装订及 DMG／内部 App 的 Gatekeeper 接受已核验。安装指南使用本版安装盘实拍：打开 DMG → 拖入 Applications → 从应用程序启动。安装区仅保留三步安装与实拍，移除 Intel 旧版、Windows 安装及常用功能入口三个折叠项。Intel 正式构建源码为 `ab950b1d1ec6d0da57e6718f0c9402469518c0dc`，基于同一官网适配冻结源码；Intel 实机运行待验收。
 
 公开附件与官网入口须在每次发布后回读；本轮证据见项目 `验收记录/官网-统一正式下载-20261203/`。系统组件的实际图库添加、宿主动态刷新与回跳仍待独立实装验收；不以公证、桥接测试或官网链接核验替代。
 
@@ -279,7 +280,7 @@ Apple 芯片版 **0.4.00**，发布日期 **2026-10-05**，GitHub 兼容标签 `
 | [Qiuqiu-0.3.30-macOS-arm64-share.zip](https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.3.30/Qiuqiu-0.3.30-macOS-arm64-share.zip) | 123480684 | `78c474ec18e9b22990385bcad526b987a35ccffe8581edcdd3dc89829c264c85` |
 | [Qiuqiu-0.3.30-macOS-arm64.dmg](https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v0.3.30/Qiuqiu-0.3.30-macOS-arm64.dmg) | 137808229 | `2b38f31bf64698fc839c62965127fcbdca87f8135534fb57fe1acb2be7c78552` |
 
-官网默认提供 DMG：打开磁盘镜像，将“球球桌宠.app”拖入 Applications，完成后可推出镜像。GitHub Release 保留 ZIP 归档；历史记录仅在没有对应 DMG 时显示 ZIP。Intel x64 当前下载为 0.4.09（macOS 12+），用户已确认验收可用。该 Intel 历史包采用临时签名、未公证；当前 Apple 芯片 1.0.4 正式 DMG 已完成 Developer ID 签名和 Apple 公证。
+官网默认提供 DMG：打开磁盘镜像，将“球球桌宠.app”拖入 Applications，完成后可推出镜像。GitHub Release 保留 ZIP 归档；历史记录仅在没有对应 DMG 时显示 ZIP。Intel x64 与 Apple 芯片当前下载均为 1.0.4（macOS 12+），两个正式 DMG 均完成 Developer ID 签名和 Apple 公证。
 
 额外点数不限定 Pro；符合条件的 Plus/Pro 账号可购买点数，支持灵活计费的团队可使用工作区点数。球球仅在账号支持点数且 Codex 返回点数状态时展示，不并入套餐比例或重置机会，也不与 API 费用合并。依据：[官方点数说明](https://learn.chatgpt.com/docs/pricing)。
 

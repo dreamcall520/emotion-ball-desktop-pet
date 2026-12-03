@@ -23,10 +23,10 @@ assert.equal(demoTitles.filter(title => title.startsWith('0.4.08 多应用额度
 assert.ok(demoTitles.every(title => !title.includes('0.4.01')));
 const home = fs.readFileSync(path.join(productDir, '../index.html'), 'utf8');
 const homeDownloads = [...home.matchAll(/href="(https:\/\/github\.com\/dreamcall520\/emotion-ball-desktop-pet\/releases\/download\/[^\"]+)"/g)];
-assert.equal(homeDownloads.length, 3);
-assert.ok(homeDownloads.every(m => /\/v1\.0\.4\/Qiuqiu-1\.0\.4-macOS-arm64\.dmg$/.test(m[1])));
+assert.equal(homeDownloads.length, 5);
+assert.ok(homeDownloads.every(m => /\/v1\.0\.4\/Qiuqiu-1\.0\.4-macOS-(?:arm64|x64)\.dmg$/.test(m[1])));
 assert.match(home, /1\.0\.4 · Apple 芯片/);
-assert.match(html, /https:\/\/share\.weiyun\.com\/6WH6LkRl/);
+assert.match(html, /v1\.0\.4\/Qiuqiu-1\.0\.4-macOS-x64\.dmg/);
 assert.doesNotMatch(home + html, /探索版|v0\.4\.16\/Qiuqiu/);
 assert.match(html, /正式 DMG 已通过 Apple 公证/);
 assert.match(html, /<strong>打开「球球桌宠」<\/strong>/);
@@ -49,16 +49,19 @@ for (const page of [html,home]) {
 assert.match(html,/Intel 芯片版/);
 assert.doesNotMatch(html,/构建候选|尚未在真实 Intel Mac 上验收|尚待实机验收|检查未通过|检查超时/);
 
-// The store is the primary Mac route, with the current DMG kept as another option.
+// Primary actions download the official DMG; App Store remains a secondary route.
 for (const page of [html, home]) {
-  const primary = [...page.matchAll(/<a[^>]*class="[^"]*(?:button-primary|download-button)[^"]*"[^>]*href="(https:\/\/apps\.apple\.com[^"]*)"[^>]*>/g)];
+  const primary = [...page.matchAll(/<a[^>]*class="[^"]*(?:button-primary|download-button)[^"]*"[^>]*data-download-arch="arm64"[^>]*href="([^"]+)"[^>]*>/g)];
   assert.equal(primary.length, page === html ? 3 : 1);
-  assert.ok(primary.every(m => m[1] === 'https://apps.apple.com/cn/app/%E7%90%83%E7%90%83%E6%A1%8C%E5%AE%A0/id6829348954?mt=12' && !m[0].includes('data-download-arch')));
+  assert.ok(primary.every(m => m[1] === 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-arm64.dmg' && !m[0].includes('target="_blank"')));
+  const stores = [...page.matchAll(/<a[^>]*data-store-position="[^"]+"[^>]*href="([^"]+)"[^>]*>/g)];
+  assert.equal(stores.length, 3);
+  assert.ok(stores.every(m => m[1] === 'https://apps.apple.com/cn/app/%E7%90%83%E7%90%83%E6%A1%8C%E5%AE%A0/id6829348954?mt=12'));
   assert.match(page, /安装指南/);
   assert.doesNotMatch(page, /自动加速|免登录下载|不限速/);
 }
 
-// GitHub fallback is a native DMG download, not a new-page link.
+// Official DMG links produce native downloads.
 for (const page of [home, html]) {
   const fallback = [...page.matchAll(/<a[^>]*href="https:\/\/github\.com\/dreamcall520\/emotion-ball-desktop-pet\/releases\/download\/[^" ]+arm64\.dmg"[^>]*>[\s\S]*?<\/a>/g)];
   assert.equal(fallback.length, 3);
@@ -66,6 +69,8 @@ for (const page of [home, html]) {
   assert.doesNotMatch(page, /<span>[^<]*微云分享页/);
 }
 
-assert.match(html, /Windows 试用版安装/);
-assert.match(html, /Windows 10\/11 x64/);
-assert.match(html, /WorkBuddy 联动及 ZCode 聊天、任务实时状态暂不支持/);
+const install = html.match(/<section class="install-section[\s\S]*?<\/section>/)[0];
+assert.doesNotMatch(install, /<details|Intel 旧版安装说明|Windows 试用版安装|常用功能入口/);
+assert.doesNotMatch(html + home, /share\.weiyun\.com\/6WH6LkRl|Mac App Store 优先/);
+assert.match(home, /<a class="download-button[^>]+>[\s\S]*?下载 macOS 版<\/a>/);
+assert.match(home, /class="other-download" data-store-position="hero"/);
