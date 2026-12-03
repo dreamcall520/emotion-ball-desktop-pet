@@ -79,12 +79,14 @@ if(process.versions.electron&&process.argv.includes('--collapsed-card-child')){
   }
   assert.equal(longCases,96);console.log('LONG_CARD_DOM_OK '+longCases+' layouts');
   console.log('CAPTION_STYLE_MATRIX '+JSON.stringify(Object.fromEntries(captionStyles)));
-  assert.equal(win.isVisible(),false);console.log('COLLAPSED_CARD_DOM_OK '+cases+' layouts');win.destroy();app.exit(0);
+  assert.equal(win.isVisible(),false);win.destroy();console.log('COLLAPSED_CARD_DOM_OK '+cases+' layouts');app.exit(0);
  }catch(error){console.error(error.stack);win?.destroy();app.exit(1);}});
-}else test('Standard folded tags and legacy compact/expanded cards fit 64 theme variants and 96 long-name cases',{timeout:60000},()=>{
+}else test('Standard folded tags and legacy compact/expanded cards fit 64 theme variants and 96 long-name cases',{timeout:60000},async t=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'collapsed-card-visual-'));
  try{const env={...process.env,QIUQIU_COLLAPSED_CARD_TEST_DATA:root};delete env.ELECTRON_RUN_AS_NODE;
-  const result=require('node:child_process').spawnSync(require('electron'),[__filename,'--collapsed-card-child'],{env,encoding:'utf8',timeout:50000});
-  assert.equal(result.status,0,result.stdout+result.stderr);assert.match(result.stdout,/COLLAPSED_CARD_DOM_OK 64 layouts/);assert.match(result.stdout,/LONG_CARD_DOM_OK 96 layouts/);console.log(result.stdout.trim());
+  const result=await require('./helpers/run-electron-fixture')({executable:require('electron'),args:[__filename,'--collapsed-card-child'],env,
+    signal:t.signal,timeoutMs:50000,successMarker:'COLLAPSED_CARD_DOM_OK 64 layouts',verifiedExitGraceMs:500});
+  assert.match(result.output,/COLLAPSED_CARD_DOM_OK 64 layouts/);assert.match(result.output,/LONG_CARD_DOM_OK 96 layouts/);console.log(result.output.trim());
+  if(result.cleanupForced)console.log('Collapsed card DOM assertions passed; reaped only its stalled fixture.');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

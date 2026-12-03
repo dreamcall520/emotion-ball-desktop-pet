@@ -261,23 +261,22 @@ if (process.versions.electron && process.argv.includes('--hydration-preview-visi
   });
 } else {
   const test = require('node:test');
-  const { spawn } = require('node:child_process');
+  const runElectronFixture = require('./helpers/run-electron-fixture');
+  const sampleCounts = { panel: 48, embedded: 52, widget: 28 };
   for (const surface of ['panel', 'embedded', 'widget']) {
     test(`Hydration ${surface}: App card visibility stays separate from style preview and records`, { timeout: 45000 }, async t => {
       const directory = fs.mkdtempSync(path.join(os.tmpdir(), `qiuqiu-hydration-preview-${surface}-`));
       t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
       const env = { ...process.env, PET_HYDRATION_PREVIEW_DATA: directory, PET_HYDRATION_PREVIEW_SURFACE: surface };
       delete env.ELECTRON_RUN_AS_NODE;
-      const result = await new Promise((resolve, reject) => {
-        const child = spawn(require('electron'), [__filename, '--hydration-preview-visibility-child'], { env });
-        let log = '';
-        const timer = setTimeout(() => { child.kill(); reject(new Error(`Preview DOM timeout\n${log}`)); }, 40000);
-        child.stdout.on('data', data => { log += data; }); child.stderr.on('data', data => { log += data; });
-        child.on('error', error => { clearTimeout(timer); reject(error); });
-        child.on('exit', code => { clearTimeout(timer); resolve({ code, log }); });
+      const result = await runElectronFixture({
+        executable: require('electron'), args: [__filename, '--hydration-preview-visibility-child'], env,
+        successMarker: `HYDRATION_PREVIEW_VISIBILITY_OK surface=${surface} samples=${sampleCounts[surface]}`,
+        timeoutMs: 40000, timeoutMessage: 'Preview DOM timeout', signal: t.signal,
+        verifiedExitGraceMs: 500
       });
-      assert.equal(result.code, 0, result.log);
-      assert.match(result.log, new RegExp(`HYDRATION_PREVIEW_VISIBILITY_OK surface=${surface}`));
+      assert.match(result.output, new RegExp(`HYDRATION_PREVIEW_VISIBILITY_OK surface=${surface}`));
+      console.log(JSON.stringify({ fixture: 'hydration-preview-visibility', surface, cleanupForced: result.cleanupForced }));
     });
   }
 }

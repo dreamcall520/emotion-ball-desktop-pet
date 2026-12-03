@@ -1,10 +1,11 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const os = require('node:os');
 
 if (process.versions.electron && process.argv.includes('--feedback-dom-child')) {
   const { app, BrowserWindow } = require('electron');
+  app.setPath('userData', process.env.PET_FEEDBACK_TEST_DATA);
   app.whenReady().then(async () => {
     const win = new BrowserWindow({width:980,height:760,show:false,webPreferences:{contextIsolation:false,nodeIntegration:false,backgroundThrottling:false}});
     await win.loadFile(path.join(__dirname,'../global-settings.html'));
@@ -121,8 +122,15 @@ if (process.versions.electron && process.argv.includes('--feedback-dom-child')) 
     win.destroy();process.stdout.write('FEEDBACK_SETTINGS_OK\n');app.exit(0);
   }).catch(error=>{process.stderr.write(error.stack+'\n');app.exit(1);});
 } else {
-  require('node:test')('feedback settings preserve drafts, retry IDs, attachments and shared theme tokens in real Chromium', {timeout:30000},()=>{
-    const result=spawnSync(require('electron'),[__filename,'--feedback-dom-child'],{encoding:'utf8',timeout:25000});
-    assert.equal(result.status,0,result.stdout+result.stderr);assert.match(result.stdout,/FEEDBACK_SETTINGS_OK/);
+  require('node:test')('feedback settings preserve drafts, retry IDs, attachments and shared theme tokens in real Chromium', {timeout:30000},async t=>{
+    const data=fs.mkdtempSync(path.join(os.tmpdir(),'feedback-settings-dom-'));
+    try {
+      const env={...process.env,PET_FEEDBACK_TEST_DATA:data};delete env.ELECTRON_RUN_AS_NODE;
+      const result=await require('./helpers/run-electron-fixture')({executable:require('electron'),
+        args:[__filename,'--feedback-dom-child'],env,signal:t.signal,timeoutMs:25000,
+        successMarker:'FEEDBACK_SETTINGS_OK',verifiedExitGraceMs:500});
+      assert.match(result.output,/FEEDBACK_SETTINGS_OK/);
+      if(result.cleanupForced)console.log('Feedback DOM assertions passed; reaped only its stalled fixture.');
+    } finally {fs.rmSync(data,{recursive:true,force:true});}
   });
 }

@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 if(process.versions.electron&&process.argv.includes('--customize-scroll-child')){
- const {app,BrowserWindow,session}=require('electron');app.setPath('userData',process.env.PET_SCROLL_PROFILE);app.setActivationPolicy('accessory');
+ const {app,BrowserWindow,session}=require('electron');app.setPath('userData',process.env.PET_SCROLL_PROFILE);// A native wheel test needs an activatable foreground AppKit host.
+ if(process.platform==='darwin')app.setActivationPolicy('regular');
  app.whenReady().then(async()=>{let win;const rows=[],out=process.env.PET_SCROLL_ARTIFACT_DIR;const save=()=>{if(out){fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'scroll-dom-report.json'),JSON.stringify({rows},null,2))}};try{
   const root=process.env.PET_CUSTOMIZE_SOURCE_ROOT||path.resolve(__dirname,'../..');
   session.defaultSession.webRequest.onBeforeRequest((details,done)=>done({cancel:/^https?:/.test(details.url)||/\/(?:customize-renderer|promotion-renderer)\.js$/.test(details.url)}));
@@ -26,6 +27,15 @@ if(process.versions.electron&&process.argv.includes('--customize-scroll-child'))
     row.afterTop=await snapshot();row.wheelEvents=await run('window.__scrollWheelEvents');if(before.height>before.client+1)assert(row.wheelEvents.some(e=>e.trusted),'actual wheel events are trusted');if(['local','codex'].includes(tab)&&width===760)assert(row.wheelEvents.some(e=>e.grid&&e.trusted),'nested library receives real wheel and chains at boundary');save();
    }
   }
-  if(out)fs.writeFileSync(path.join(out,'scroll-dom-report.json'),JSON.stringify({passed:true,rows,nativeMouseWheel:true,realAccounts:false},null,2));win.destroy();app.exit(0);
+  if(out)fs.writeFileSync(path.join(out,'scroll-dom-report.json'),JSON.stringify({passed:true,rows,nativeMouseWheel:true,realAccounts:false},null,2));win.destroy();console.log('CUSTOMIZER_SCROLL_ASSERTIONS_COMPLETE');app.exit(0);
  }catch(error){save();if(out)fs.writeFileSync(path.join(out,'failure.txt'),error.stack);console.error(error.stack);win?.destroy();app.exit(1);}});
-}else require('node:test')('customizer library panels wheel to opacity and back without moving preview or footer',async()=>{const data=fs.mkdtempSync(path.join(os.tmpdir(),'customize-scroll-'));try{const env={...process.env,PET_SCROLL_PROFILE:data};delete env.ELECTRON_RUN_AS_NODE;await new Promise((resolve,reject)=>{const c=require('node:child_process').spawn(require('electron'),[__filename,'--customize-scroll-child'],{env});let output='';const timer=setTimeout(()=>c.kill('SIGTERM'),45000);c.stdout.on('data',v=>output+=v);c.stderr.on('data',v=>output+=v);c.on('error',reject);c.on('close',code=>{clearTimeout(timer);code===0?resolve():reject(Error(output))})})}finally{fs.rmSync(data,{recursive:true,force:true})}});
+}else require('node:test')('customizer library panels wheel to opacity and back without moving preview or footer',async t=>{
+ const data=fs.mkdtempSync(path.join(os.tmpdir(),'customize-scroll-'));
+ try{
+  const env={...process.env,PET_SCROLL_PROFILE:data};delete env.ELECTRON_RUN_AS_NODE;
+  const result=await require('./helpers/run-electron-fixture')({executable:require('electron'),args:[__filename,'--customize-scroll-child'],env,
+    signal:t.signal,timeoutMs:45000,successMarker:'CUSTOMIZER_SCROLL_ASSERTIONS_COMPLETE',verifiedExitGraceMs:500});
+  assert.match(result.output,/CUSTOMIZER_SCROLL_ASSERTIONS_COMPLETE/);
+  if(result.cleanupForced)console.log('Customizer native wheel assertions passed; reaped only its stalled fixture.');
+ }finally{fs.rmSync(data,{recursive:true,force:true});}
+});

@@ -400,31 +400,21 @@ if (process.versions.electron && process.argv.includes('--store-renderer-child')
       assert.equal(await calls('install-provider-plugin'),0,'Codex data path does not install other tool plugins');
       assert.equal(window.isVisible(), false);
       console.log('PASS real Chromium unified cards, guided authorization, source isolation and stale-task boundaries; synthetic state/commands only');
-      window.destroy(); app.exit(0);
+      window.destroy(); console.log('STORE_CONNECTIONS_ASSERTIONS_COMPLETE'); app.exit(0);
     } catch (error) {
       console.error(error.stack); window?.destroy(); app.exit(1);
     }
   });
 } else {
-  require('node:test')('工具连接页真实Chromium：发送/取消/未知结果/来源隔离', { timeout: 60000 }, async () => {
-    const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'store-connections-renderer-'));
+  require('node:test')('工具连接页真实Chromium：发送/取消/未知结果/来源隔离', { timeout:60000 }, async t=>{
+    const temp=fs.mkdtempSync(path.join(os.tmpdir(),'store-connections-renderer-'));
     try {
-      const env = { ...process.env, PET_STORE_RENDERER_TEST_DATA: temp,
-        ELECTRON_OVERRIDE_DIST_PATH: process.env.ELECTRON_OVERRIDE_DIST_PATH || '/Users/allan/Documents/个人创作/emotion-ball-desktop-pet/node_modules/electron/dist' };
-      delete env.ELECTRON_RUN_AS_NODE;
-      await new Promise((resolve, reject) => {
-        const executable = path.join(env.ELECTRON_OVERRIDE_DIST_PATH,
-          process.platform === 'darwin' ? 'Electron.app/Contents/MacOS/Electron' : process.platform === 'win32' ? 'electron.exe' : 'electron');
-        const child = require('node:child_process').spawn(executable, [__filename, '--store-renderer-child'], { env });
-        let output = '', finished = false;
-        const timer = setTimeout(() => { child.kill('SIGKILL'); }, 50000);
-        const finish = error => { if (finished) return; finished = true; clearTimeout(timer); error ? reject(error) : resolve(); };
-        child.stdout.on('data', value => { output = (output + value).slice(-65536); });
-        child.stderr.on('data', value => { output = (output + value).slice(-65536); });
-        child.on('error', finish);
-        child.on('exit', (code, signal) => code === 0 ? finish() : finish(new Error(output || `Chromium child exited ${code || signal}`)));
-      });
-    } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+      const env={...process.env,PET_STORE_RENDERER_TEST_DATA:temp};delete env.ELECTRON_RUN_AS_NODE;
+      const result=await require('./helpers/run-electron-fixture')({executable:require('electron'),args:[__filename,'--store-renderer-child'],env,
+        signal:t.signal,timeoutMs:50000,successMarker:'STORE_CONNECTIONS_ASSERTIONS_COMPLETE',verifiedExitGraceMs:500});
+      assert.match(result.output,/PASS real Chromium unified cards/);
+      if(result.cleanupForced)console.log('Store connection DOM assertions passed; reaped only its stalled fixture.');
+    } finally {fs.rmSync(temp,{recursive:true,force:true});}
   });
   require('node:test')('工具连接preload仅接受ZCode两种固定聊天来源', async () => {
     const calls = [], listeners = new Map(); let api;

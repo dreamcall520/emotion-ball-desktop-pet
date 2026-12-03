@@ -20,8 +20,13 @@ if(process.versions.electron&&process.argv.includes('--bar-visual-child')){
   assert.equal(await run("getComputedStyle(document.querySelector('.capsule')).visibility"),'visible','settled or canceled transition restores capsule');
   assert.equal(await run("getComputedStyle(document.querySelector('.capsule')).outlineStyle"),'none','collapsed capsule has no selected border even after keyboard focus');
   const out=process.env.PET_BAR_VISUAL_ARTIFACT_DIR||'/tmp/qiuqiu-bar-visual';fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'capsule-focus.png'),(await win.webContents.capturePage(undefined,{stayHidden:true})).toPNG());
-  assert.equal(win.isVisible(),false);console.log('PASS capsule 26x7 / hit 48x20 / labels / action / focus / hidden native');win.destroy();app.exit(0);
+  assert.equal(win.isVisible(),false);win.destroy();console.log('PASS capsule 26x7 / hit 48x20 / labels / action / focus / hidden native');app.exit(0);
  }catch(error){console.error(error);win?.destroy();app.exit(1);}});
-}else test('collection capsule keeps a small centered visual and accessible native hit area',async()=>{
- const data=fs.mkdtempSync(path.join(os.tmpdir(),'qiuqiu-bar-visual-'));try{const env={...process.env,PET_BAR_VISUAL_DATA:data};delete env.ELECTRON_RUN_AS_NODE;await new Promise((resolve,reject)=>{const child=require('node:child_process').spawn(require('electron'),[__filename,'--bar-visual-child'],{env});let output='';child.stdout.on('data',v=>output+=v);child.stderr.on('data',v=>output+=v);child.on('exit',code=>code===0?resolve():reject(Error(output)));child.on('error',reject);});}finally{fs.rmSync(data,{recursive:true,force:true});}
+}else test('collection capsule keeps a small centered visual and accessible native hit area',{timeout:45000},async t=>{
+ const data=fs.mkdtempSync(path.join(os.tmpdir(),'qiuqiu-bar-visual-'));try{const env={...process.env,PET_BAR_VISUAL_DATA:data};delete env.ELECTRON_RUN_AS_NODE;
+  const result=await require('./helpers/run-electron-fixture')({executable:require('electron'),args:[__filename,'--bar-visual-child'],env,
+   successMarker:'PASS capsule 26x7 / hit 48x20 / labels / action / focus / hidden native',timeoutMs:40000,signal:t.signal,verifiedExitGraceMs:500});
+  assert.equal(result.output.split(/\r?\n/).includes('PASS capsule 26x7 / hit 48x20 / labels / action / focus / hidden native'),true);
+  console.log(JSON.stringify({fixture:'quota-card-group-visual',cleanupForced:result.cleanupForced}));
+ }finally{fs.rmSync(data,{recursive:true,force:true});}
 });

@@ -26,13 +26,19 @@ if (process.versions.electron && process.argv.includes('--details-child')) {
     assert.equal(await run("document.getElementById('change').textContent"), '2');
     assert.equal(await run("document.getElementById('usage-empty').hidden"), true);
     assert.match(await run("document.getElementById('updated').title"), /网站消耗记录/);
-    win.destroy(); app.exit(0);
+    win.destroy();
+    console.log('MAS_WORKBUDDY_DETAILS_DOM_OK website curve / separate device-live details / no task-open actions');
+    app.exit(0);
   } catch (error) { console.error(error.stack); win?.destroy(); app.exit(1); } });
-} else require('node:test')('MAS website curve and separate device/live detail render in Chromium without task-open actions', async () => {
+} else require('node:test')('MAS website curve and separate device/live detail render in Chromium without task-open actions', { timeout: 45000 }, async t => {
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'mas-details-dom-'));
   try { const env = { ...process.env, PET_DETAILS_SCRATCH: scratch }; delete env.ELECTRON_RUN_AS_NODE;
-    await new Promise((resolve, reject) => { const child = require('node:child_process').spawn(require('electron'), [__filename, '--details-child'], { env });
-      let output = ''; child.stdout.on('data', v => output += v); child.stderr.on('data', v => output += v);
-      child.on('error', reject); child.on('exit', code => code === 0 ? resolve() : reject(Error(output))); });
+    const result = await require('./helpers/run-electron-fixture')({
+      executable: require('electron'), args: [__filename, '--details-child'], env,
+      successMarker: 'MAS_WORKBUDDY_DETAILS_DOM_OK website curve / separate device-live details / no task-open actions',
+      timeoutMs: 40000, signal: t.signal, verifiedExitGraceMs: 500
+    });
+    assert.equal(result.output.split(/\r?\n/).includes('MAS_WORKBUDDY_DETAILS_DOM_OK website curve / separate device-live details / no task-open actions'), true);
+    console.log(JSON.stringify({ fixture: 'mas-workbuddy-details-dom', cleanupForced: result.cleanupForced }));
   } finally { fs.rmSync(scratch, { recursive: true, force: true }); }
 });

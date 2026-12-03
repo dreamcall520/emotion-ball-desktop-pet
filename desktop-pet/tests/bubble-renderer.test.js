@@ -364,18 +364,20 @@ if (process.versions.electron && process.argv.includes('--bubble-dom-child')) {
       assert.deepEqual(errors, []);
       controller.destroy();
       process.stdout.write(`BUBBLE_RENDERER_DOM_OK ${checks.length} real native layouts\n`);
+      process.stdout.write('BUBBLE_RENDERER_ASSERTIONS_COMPLETE\n');
       app.exit(0);
     } catch (error) { controller?.destroy(); process.stderr.write(error.stack + '\n'); app.exit(1); }
   });
 } else {
-  require('node:test')('bubble cloud UI uses real native IPC, readable layouts, appearance and stable replies', { timeout: 45000 }, () => {
+  require('node:test')('bubble cloud UI uses real native IPC, readable layouts, appearance and stable replies', { timeout: 45000 }, async t => {
     const data = fs.mkdtempSync(path.join(os.tmpdir(), 'qiuqiu-bubble-dom-'));
     try {
-      const result = require('node:child_process').spawnSync(require('electron'), [__filename, '--bubble-dom-child'], {
-        encoding: 'utf8', timeout: 40000, env: { ...process.env, PET_BUBBLE_USER_DATA: data }
-      });
-      assert.equal(result.status, 0, result.stdout + result.stderr);
-      assert.match(result.stdout, /BUBBLE_RENDERER_DOM_OK/);
-    } finally { fs.rmSync(data, { recursive: true, force: true }); }
+      const env = { ...process.env, PET_BUBBLE_USER_DATA: data }; delete env.ELECTRON_RUN_AS_NODE;
+      const result = await require('./helpers/run-electron-fixture')({ executable:require('electron'),
+        args:[__filename,'--bubble-dom-child'], env, signal:t.signal, timeoutMs:40000,
+        successMarker:'BUBBLE_RENDERER_ASSERTIONS_COMPLETE', verifiedExitGraceMs:500 });
+      assert.match(result.output, /BUBBLE_RENDERER_DOM_OK/);
+      if(result.cleanupForced)console.log('Bubble DOM assertions passed; reaped only its stalled fixture.');
+    } finally { fs.rmSync(data, { recursive:true, force:true }); }
   });
 }

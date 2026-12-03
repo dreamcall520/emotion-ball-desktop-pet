@@ -8,11 +8,16 @@ const { pathToFileURL } = require('node:url');
 
 if (process.versions.electron && process.argv.includes('--hydration-settings-actions-child')) {
   const { app, BrowserWindow, session } = require('electron');
+  const checkpoint = label => {
+    if (process.env.PET_HYDRATION_ACTIONS_DIAGNOSTICS === '1') process.stderr.write(`[hydration-actions checkpoint] ${label}\n`);
+  };
+  checkpoint('child-start');
   app.setPath('userData', process.env.PET_HYDRATION_ACTIONS_DATA);
   app.setActivationPolicy('accessory');
   app.on('window-all-closed', () => {});
 
   app.whenReady().then(async () => {
+    checkpoint('ready');
     const sourceRoot = process.env.PET_HYDRATION_SOURCE_ROOT || path.resolve(__dirname, '../..');
     const root = path.join(sourceRoot, 'desktop-pet');
     const errors = [];
@@ -25,14 +30,23 @@ if (process.versions.electron && process.argv.includes('--hydration-settings-act
       <script src="global-hydration.js"></script></head><body><main><header><h1>喝水</h1><span class="description">设置中心</span></header><div id="content"></div><div id="hydration-settings-content" hidden></div></main></body></html>`);
     const win = new BrowserWindow({ width: 840, height: 1040, show: false, webPreferences: { backgroundThrottling: false } });
     win.webContents.on('console-message', details => { if (details.level === 'error') errors.push(details.message); });
-    const run = code => win.webContents.executeJavaScript(code);
+    const trace = async (scope, execute, code) => {
+      const label = `${scope}: ${code.replace(/\s+/g, ' ').slice(0, 100)}`;
+      checkpoint(`start ${label}`);
+      const result = await execute(code);
+      checkpoint(`done ${label}`);
+      return result;
+    };
+    const run = code => trace('host-js', value => win.webContents.executeJavaScript(value), code);
     const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
     const until = async (predicate, label) => {
+      checkpoint(`wait ${label}`);
       const deadline = Date.now() + 5000;
       while (!await predicate()) {
         if (Date.now() >= deadline) throw new Error(`等待失败：${label}`);
         await pause(20);
       }
+      checkpoint(`settled ${label}`);
     };
     const fixture = (total, lastId = total ? 'last-cup' : null, patch = {}) => {
       const day = '2026-12-01';
@@ -42,7 +56,9 @@ if (process.versions.electron && process.argv.includes('--hydration-settings-act
         colors: { panel: 'original', ball: 'original', drop: 'original', glass: 'original', whale: 'original', sprout: 'original' },
         readError: false, appearance: 'light', bubblesEnabled: true, days: [{ date: day, goal: 2000, total, entries }], ...patch };
     };
+    checkpoint('load-file:start');
     await win.loadFile(host);
+    checkpoint('load-file:done');
     await run(`window.testState=${JSON.stringify(fixture(0))}; window.calls=[]; window.notifications=[]; window.confirmationReplies=[];
       window.section=createHydrationSettingsSection({
         api: {
@@ -61,7 +77,7 @@ if (process.versions.electron && process.argv.includes('--hydration-settings-act
       });window.section.show();`);
     await until(() => Promise.resolve(win.webContents.mainFrame.frames.some(frame => frame.url.includes('/hydration-ui/panel.html'))), '喝水内页加载');
     const frame = win.webContents.mainFrame.frames.find(value => value.url.includes('/hydration-ui/panel.html'));
-    const inner = code => frame.executeJavaScript(code);
+    const inner = code => trace('frame-js', value => frame.executeJavaScript(value), code);
     await until(() => inner('Boolean(window.HydrationUI?.getState())'), '真实嵌入桥读取状态');
     assert.match(frame.url, /\/hydration-ui\/panel\.html\?embed=1$/);
     assert.equal(await inner('document.title'), '喝水设置');
@@ -346,30 +362,36 @@ if (process.versions.electron && process.argv.includes('--hydration-settings-act
     assert.deepEqual(await run('window.notifications'), [], '离开页面、close与卸载继续静默');
     assert.deepEqual(errors, [], '完整DOM交互无控制台错误');
     assert.equal(win.isVisible(), false, '所有检查窗口始终隐藏');
+    checkpoint('all-assertions-complete');
     if (evidence) fs.writeFileSync(path.join(evidence, 'report.json'), JSON.stringify({ passed: true, sourceRoot, isolatedSyntheticState: true, hiddenWindow: true,
       normalQuickUndo: true, cancellationSilent: true, confirmationWaitMs: 15200, pagehideSettled: true, parentModal: true,
       defaultCancel: true, focusTrap: true, focusRestored: true, replyOnce: true, backdropCancel: true, mainCloseDoesNotReply: true,
       noSecondAction: true, literalPacketText: true, dynamicAppearance: true, consoleErrors: errors, geometries, confirmationGeometries }, null, 2));
+    checkpoint('window-destroy:start');
     win.destroy();
+    checkpoint('window-destroy:done');
     process.stdout.write('PET_HYDRATION_SETTINGS_ACTIONS_OK\n');
+    checkpoint('app-exit:requested');
     app.exit(0);
   }).catch(error => { process.stderr.write(error.stack + '\n'); app.exit(1); });
 } else {
   const test = require('node:test');
-  const { spawn } = require('node:child_process');
+  const runElectronFixture = require('./helpers/run-electron-fixture');
   test('喝水设置确认入口在嵌入桥中等待、父页面玻璃确认、取消静默、状态同步及浅深窄宽布局', { timeout: 90000 }, async t => {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'qiuqiu-hydration-actions-'));
-    t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
-    const env = { ...process.env, PET_HYDRATION_ACTIONS_DATA: directory }; delete env.ELECTRON_RUN_AS_NODE;
-    const output = await new Promise((resolve, reject) => {
-      const child = spawn(require('electron'), [__filename, '--hydration-settings-actions-child'], { env });
-      let log = '';
-      const timeout = setTimeout(() => { child.kill(); reject(new Error(`隔离DOM检查超时\n${log}`)); }, 85000);
-      child.stdout.on('data', data => { log += data; });
-      child.stderr.on('data', data => { log += data; });
-      child.on('error', error => { clearTimeout(timeout); reject(error); });
-      child.on('exit', code => { clearTimeout(timeout); code === 0 ? resolve(log) : reject(new Error(log)); });
+    let outputPromise;
+    t.after(async () => {
+      await outputPromise?.catch(() => {});
+      fs.rmSync(directory, { recursive: true, force: true });
     });
-    assert.match(output, /PET_HYDRATION_SETTINGS_ACTIONS_OK/);
+    const env = { ...process.env, PET_HYDRATION_ACTIONS_DATA: directory }; delete env.ELECTRON_RUN_AS_NODE;
+    outputPromise = runElectronFixture({
+      executable: require('electron'), args: [__filename, '--hydration-settings-actions-child'], env,
+      timeoutMs: 85000, timeoutMessage: '隔离DOM检查超时', signal: t.signal,
+      successMarker: 'PET_HYDRATION_SETTINGS_ACTIONS_OK', verifiedExitGraceMs: 500
+    });
+    const result = await outputPromise;
+    if (result.cleanupForced) process.stderr.write('Hydration settings DOM assertions passed; reaped the fixture after Electron shutdown stalled.\n');
+    assert.match(result.output, /PET_HYDRATION_SETTINGS_ACTIONS_OK/);
   });
 }

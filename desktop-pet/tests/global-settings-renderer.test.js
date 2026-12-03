@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const toggle = { id: '/codex-menu/codex-enabled', label: '启用 Codex 联动', type: 'checkbox', checked: true, enabled: true, actionable: true };
 const taskId = '/codex-menu/codex-tasks-open';
 const refreshId = '/codex-menu/codex-status/codex-refresh';
@@ -38,8 +39,9 @@ const snapshot = { quotaCards:{order:['codex','api','zcode','workbuddy','balance
 
 if (process.versions.electron && process.argv.includes('--settings-dom-child')) {
   const { app, BrowserWindow } = require('electron');
+  app.setPath('userData', process.env.PET_SETTINGS_TEST_DATA);
   app.whenReady().then(async () => {
-    const win = new BrowserWindow({ width: 1080, height: 820, show: false, webPreferences: { contextIsolation: false, nodeIntegration: false } });
+    const win = new BrowserWindow({ width: 1080, height: 820, show: false, webPreferences: { contextIsolation: false, nodeIntegration: false, backgroundThrottling:false } });
     const sourceRoot = process.env.PET_SETTINGS_SOURCE_ROOT || path.resolve(__dirname, '../..');
     await win.loadFile(path.join(sourceRoot, 'desktop-pet/global-settings.html'));
     const run = async code => { try { return await win.webContents.executeJavaScript(code); } catch (error) { throw new Error('Renderer test step failed: '+code.slice(0,160), {cause:error}); } };
@@ -543,7 +545,12 @@ if (process.versions.electron && process.argv.includes('--settings-dom-child')) 
 
     if(process.env.PET_SETTINGS_WORKBUDDY_PREVIEWS){await run('new Promise(resolve=>setTimeout(resolve,100))');const rect=await run("(()=>{const r=document.querySelector('dialog[open]').getBoundingClientRect();return {x:Math.floor(r.x)-12,y:Math.floor(r.y)-12,width:Math.ceil(r.width)+24,height:Math.ceil(r.height)+24}})()");fs.writeFileSync(path.join(process.env.PET_SETTINGS_WORKBUDDY_PREVIEWS,'workbuddy-account-authorization.png'),(await win.webContents.capturePage(rect)).toPNG());}
     await run("document.querySelector('dialog[open] button[value=cancel]').click()");
-    await run('new Promise(resolve=>setTimeout(resolve,30))');
+    // dialog.close delivers its result asynchronously; wait for the actual cancellation, not a 30ms timer.
+    const cancelDeadline=Date.now()+3000;
+    while(!await run("!document.querySelector('dialog[open]')&&wbLinkActions.at(-1)==='cancel'&&!document.querySelector('[data-action=store-workbuddy-connection]').disabled")){
+      if(Date.now()>cancelDeadline)throw Error('WorkBuddy authorization cancellation did not settle');
+      await new Promise(resolve=>setTimeout(resolve,20));
+    }
     assert.deepEqual(await run('wbLinkActions'),['app','cancel']);
     await run("window.qiuqiuSettings.workbuddyConnection=async action=>{wbLinkActions.push(action);return {status:action==='app'?'app-authorized':action==='account'?'invalid-directory':'cancelled'}};document.querySelector('[data-action=store-workbuddy-connection]').click()");
     await run("document.querySelector('dialog[open] button[value=confirm]').click()");
@@ -706,9 +713,15 @@ if (process.versions.electron && process.argv.includes('--settings-dom-child')) 
     writeAlignmentReport(true);win.destroy(); process.stdout.write('SETTINGS_DOM_OK\n'); app.exit(0);
   }).catch(error => { process.stderr.write(error.stack + '\n'); app.exit(1); });
 } else {
-  require('node:test')('settings renderer splits providers and preserves summary actions in real Chromium DOM', { timeout: 30000 }, () => {
-    const result = require('node:child_process').spawnSync(require('electron'), [__filename, '--settings-dom-child'], { encoding: 'utf8', timeout: 25000 });
-    if(process.env.PET_SETTINGS_MEASUREMENTS)process.stdout.write(result.stdout);
-    assert.equal(result.status, 0, result.stdout + result.stderr); assert.match(result.stdout, /SETTINGS_DOM_OK/);
+  require('node:test')('settings renderer splits providers and preserves summary actions in real Chromium DOM', {timeout:30000},async t=>{
+    const data=fs.mkdtempSync(path.join(os.tmpdir(),'global-settings-dom-'));
+    try {
+      const env={...process.env,PET_SETTINGS_TEST_DATA:data};delete env.ELECTRON_RUN_AS_NODE;
+      const result=await require('./helpers/run-electron-fixture')({executable:require('electron'),args:[__filename,'--settings-dom-child'],env,
+        signal:t.signal,timeoutMs:25000,successMarker:'SETTINGS_DOM_OK',verifiedExitGraceMs:500});
+      if(process.env.PET_SETTINGS_MEASUREMENTS)process.stdout.write(result.output);
+      assert.match(result.output,/SETTINGS_DOM_OK/);
+      if(result.cleanupForced)console.log('Settings DOM assertions passed; reaped only its stalled fixture.');
+    } finally {fs.rmSync(data,{recursive:true,force:true});}
   });
 }

@@ -130,18 +130,60 @@ test('native auth directory watcher observes atomic replacement of a temporary f
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'qiuqiu-auth-watch-'));
   const authFile = path.join(directory, 'workbuddy-desktop.info');
   fs.writeFileSync(authFile, 'fixture only');
-  let nextChange = null;
-  const stop = watchWorkBuddyAuth(() => { const next = nextChange; nextChange = null; next?.(); }, { authFile });
-  t.after(() => { stop(); fs.rmSync(directory, { recursive: true, force: true }); });
-  async function replace() {
-    let timeout;
-    const changed = new Promise((resolve, reject) => {
-      nextChange = resolve; timeout = setTimeout(() => reject(new Error('fixture watcher did not observe replacement')), 3000);
+  const rawEvents = [], changes = [], watchEvents = [], checks = new Set();
+  let generation = 0, dispatching = null;
+  const notify = () => { for (const check of [...checks]) check(); };
+  const stop = watchWorkBuddyAuth(() => {
+    changes.push({ raw: dispatching, content: fs.readFileSync(authFile, 'utf8') });
+  }, { authFile, watch(watchedDirectory, options, listener) {
+    const current = ++generation;
+    watchEvents.push({ generation: current, event: 'attached' });
+    const watcher = fs.watch(watchedDirectory, options, (event, filename) => {
+      const raw = { generation: current, event, filename: filename == null ? null : String(filename) };
+      rawEvents.push(raw); dispatching = raw;
+      try { listener(event, filename); } finally { dispatching = null; notify(); }
     });
-    fs.writeFileSync(`${authFile}.tmp`, 'replacement fixture only'); fs.renameSync(`${authFile}.tmp`, authFile);
-    try { await changed; } finally { clearTimeout(timeout); }
+    watcher.on('close', () => { watchEvents.push({ generation: current, event: 'closed' }); });
+    watcher.on('error', error => { watchEvents.push({ generation: current, event: 'error', code: error.code }); });
+    return watcher;
+  } });
+  t.after(() => { stop(); fs.rmSync(directory, { recursive: true, force: true }); });
+  function until(phase, predicate, pulse) {
+    return new Promise((resolve, reject) => {
+      let interval;
+      const finish = error => { clearTimeout(timeout); clearInterval(interval); checks.delete(check); error ? reject(error) : resolve(); };
+      const check = () => { if (predicate()) finish(); };
+      const timeout = setTimeout(() => finish(new Error('fixture watcher did not observe replacement: ' + JSON.stringify({
+        phase, generation, watches: watchEvents, rawEvents: rawEvents.slice(-12),
+        changes: changes.slice(-4).map(change => ({ generation: change.raw?.generation, event: change.raw?.event,
+          filename: change.raw?.filename, content: change.content }))
+      }))), 3000);
+      checks.add(check);
+      if (pulse) { pulse(); interval = setInterval(pulse, 25); }
+      check();
+    });
   }
-  await replace(); await replace();
+  const completed = [];
+  for (const sequence of [1, 2]) {
+    const probeName = `.ready-probe-${sequence}`, start = rawEvents.length;
+    let pulses = 0;
+    // fs.watch has no ready event. An unrelated native event proves that the
+    // current directory subscription is observable without counting as a
+    // target-file change or relying on an arbitrary sleep after reattachment.
+    await until(`ready-${sequence}`, () => rawEvents.slice(start).some(raw =>
+      raw.generation === generation && raw.filename === probeName), () => {
+      fs.writeFileSync(path.join(directory, probeName), String(++pulses));
+    });
+    const readyGeneration = generation, content = `replacement fixture ${sequence} only`;
+    const changeStart = changes.length, rawStart = rawEvents.length;
+    const changed = until(`replacement-${sequence}`, () => changes.slice(changeStart).some(change =>
+      change.content === content && change.raw?.generation === readyGeneration &&
+      change.raw.filename === path.basename(authFile) && rawEvents.slice(rawStart).includes(change.raw)));
+    fs.writeFileSync(`${authFile}.tmp`, content); fs.renameSync(`${authFile}.tmp`, authFile);
+    await changed;
+    completed.push(content);
+  }
+  assert.deepEqual(completed, ['replacement fixture 1 only', 'replacement fixture 2 only']);
 });
 
 test('quota failures retain only safe stage, status and retry policy and clear diagnostics on recovery', async () => {
