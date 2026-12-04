@@ -10,9 +10,9 @@ const arm64 = [...html.matchAll(/data-download-arch="arm64"[^>]*href="([^"]+)"/g
 assert.equal(arm64.length, 3);
 const githubArm64 = arm64.filter(m => m[1].startsWith('https://github.com/'));
 assert.equal(githubArm64.length, 3);
-assert.ok(githubArm64.every(m => /\/v1\.0\.4\/Qiuqiu-1\.0\.4-macOS-arm64\.dmg$/.test(m[1])));
-assert.match(html, /<dt>官网版<\/dt><dd>1\.0\.4<\/dd>/);
-assert.ok(html.includes('<dt>官网版发布日期</dt><dd>2026-12-03</dd>'));
+assert.ok(githubArm64.every(m => /\/v1\.0\.5\/Qiuqiu-1\.0\.5-macOS-arm64\.dmg$/.test(m[1])));
+assert.match(html, /<dt>官网版<\/dt><dd>1\.0\.5<\/dd>/);
+assert.ok(html.includes('<dt>官网版发布日期</dt><dd>2026-12-04</dd>'));
 assert.match(html, /直接选择本机 Codex 自定义宠物/);
 assert.match(html, /9 类动作/);
 assert.match(html, /保存后应用到桌面，并同步聊天头像/);
@@ -24,9 +24,9 @@ assert.ok(demoTitles.every(title => !title.includes('0.4.01')));
 const home = fs.readFileSync(path.join(productDir, '../index.html'), 'utf8');
 const homeDownloads = [...home.matchAll(/href="(https:\/\/github\.com\/dreamcall520\/emotion-ball-desktop-pet\/releases\/download\/[^\"]+)"/g)];
 assert.equal(homeDownloads.length, 5);
-assert.ok(homeDownloads.every(m => /\/v1\.0\.4\/Qiuqiu-1\.0\.4-macOS-(?:arm64|x64)\.dmg$/.test(m[1])));
-assert.match(home, /1\.0\.4 · Apple 芯片/);
-assert.match(html, /v1\.0\.4\/Qiuqiu-1\.0\.4-macOS-x64\.dmg/);
+assert.ok(homeDownloads.every(m => /\/v1\.0\.5\/Qiuqiu-1\.0\.5-macOS-(?:arm64|x64)\.dmg$/.test(m[1])));
+assert.match(home, /1\.0\.5 · Apple 芯片/);
+assert.match(html, /v1\.0\.5\/Qiuqiu-1\.0\.5-macOS-x64\.dmg/);
 assert.doesNotMatch(home + html, /探索版|v0\.4\.16\/Qiuqiu/);
 assert.match(html, /正式 DMG 已通过 Apple 公证/);
 assert.match(html, /<strong>打开「球球桌宠」<\/strong>/);
@@ -34,7 +34,7 @@ assert.match(html, /下载并打开 DMG/);
 assert.match(html, /双击挂载磁盘镜像/);
 assert.doesNotMatch(html + home, /-share\.zip|下载 ZIP/);
 assert.doesNotMatch(html, /class="install-list"|codex-pet-row|可操作演示 ·/);
-assert.match(html, /assets\/qiuqiu-installer-1\.0\.4\.png/);
+assert.match(html, /assets\/qiuqiu-installer-1\.0\.5\.png/);
 assert.doesNotMatch(html, /幻彩云|圆角方|尚不包含此功能/);
 for (const ref of html.matchAll(/(?:src|href)="([^"#][^"]+)"/g)) {
   const file = ref[1].split(/[?#]/)[0];
@@ -53,7 +53,7 @@ assert.doesNotMatch(html,/构建候选|尚未在真实 Intel Mac 上验收|尚�
 for (const page of [html, home]) {
   const primary = [...page.matchAll(/<a[^>]*class="[^"]*(?:button-primary|download-button)[^"]*"[^>]*data-download-arch="arm64"[^>]*href="([^"]+)"[^>]*>/g)];
   assert.equal(primary.length, page === html ? 3 : 1);
-  assert.ok(primary.every(m => m[1] === 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.4/Qiuqiu-1.0.4-macOS-arm64.dmg' && !m[0].includes('target="_blank"')));
+  assert.ok(primary.every(m => m[1] === 'https://github.com/dreamcall520/emotion-ball-desktop-pet/releases/download/v1.0.5/Qiuqiu-1.0.5-macOS-arm64.dmg' && !m[0].includes('target="_blank"')));
   const stores = [...page.matchAll(/<a[^>]*data-store-position="[^"]+"[^>]*href="([^"]+)"[^>]*>/g)];
   assert.equal(stores.length, 3);
   assert.ok(stores.every(m => m[1] === 'https://apps.apple.com/cn/app/%E7%90%83%E7%90%83%E6%A1%8C%E5%AE%A0/id6829348954?mt=12'));
