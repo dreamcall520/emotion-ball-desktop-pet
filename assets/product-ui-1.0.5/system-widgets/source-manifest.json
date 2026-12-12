@@ -1,0 +1,369 @@
+{
+  "sourceCommit": "276658d1f77183e27405342da112cfd660ec3d1d",
+  "sources": [
+    {
+      "file": "Shared.swift",
+      "sha256": "8807d8c9ea1ec8c3e173a121a6c62e74ada8f3e02d286358144a277a25046832",
+      "matchesFrozenCommit": true
+    },
+    {
+      "file": "TodoModel.swift",
+      "sha256": "f9986628bb5a74a7ccb697bfd874a2fa6f85db63fd64f9ef987b9d5e90dbb25c",
+      "matchesFrozenCommit": true
+    },
+    {
+      "file": "HydrationModel.swift",
+      "sha256": "9161bcfd61e27f81c8eeade7e4b2469291eda08c125aaa4205c419efc90759a3",
+      "matchesFrozenCommit": true
+    },
+    {
+      "file": "HydrationShapes.swift",
+      "sha256": "f72f9fea8b5cc1e78f412274358f84d3fe9f03c3f412c512ba0429ac92eeedc5",
+      "matchesFrozenCommit": true
+    },
+    {
+      "file": "MonthWidget.swift",
+      "sha256": "b91de8313dfe20b657867e0d88a531a518412bec0df3a97fa65516ced67118cd",
+      "matchesFrozenCommit": true
+    },
+    {
+      "file": "BrandedCalendarWidgets.swift",
+      "sha256": "e885b8544b980d06a216a1564150c3cd2fbd053cf660f1d695d772dbf322f54e",
+      "matchesFrozenCommit": true
+    },
+    {
+      "file": "HydrationWidget.swift",
+      "sha256": "4e49223df68c05d1bd44375788c339b1ef7c11f643c4838b7b63688bb63bbdef",
+      "matchesFrozenCommit": true
+    }
+  ],
+  "images": [
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "calendar-medium-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 66407,
+      "sha256": "a51f6645929d846094d7c4a32714eefbfbeb48c4542bf3f1eb55ac8110499d6b",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "calendar-medium-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 151940,
+      "sha256": "f45440c0369b8a2dddb749c47b2fb0afe94570e326a4a0d646e2bfa5e3702891",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "calendar-small-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 46628,
+      "sha256": "0f791fdb17e276247180018fe5fb21748570c08eb43a90de0ef0ae487fddad1e",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "calendar-small-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 103761,
+      "sha256": "b9141ce5bf77a2945fd22feb7590196c13cf7fd894bdc8815017f3f133662f07",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-ball-medium-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 195731,
+      "sha256": "2e03024724d4ee2a78a7ff6fd96d34a143739ffff75fcf1e6b36e81c426d5f0c",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-ball-medium-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 195268,
+      "sha256": "b536c087c8b237b7e40a5ce1d111ac97eac3cc73157edb83679d36c976332e95",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-ball-small-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 95557,
+      "sha256": "6f7511ca2971ba4030874ceabb08d8f9dde458f923837ca72df63e1a5897da4f",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-ball-small-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 94458,
+      "sha256": "350f6edcea4b6e0f30d478a0c18d975d25fa49fa4c46f8479b5ed81f8faf9cd0",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-drop-medium-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 146994,
+      "sha256": "bb882ccffcdfff37f4421046c2bcd5aa5b2eb6f7e89a4d0fc22e02e009a302b6",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-drop-medium-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 147585,
+      "sha256": "fe6ab8535dc5cd02703582f363c1aafd1dd354415adb9d88b358e52585fd4891",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-drop-small-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 84527,
+      "sha256": "1d99f85c10f2c297721ecc7c1dc045649dba99162ab6ee1090d100d53f2120e0",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-drop-small-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 83136,
+      "sha256": "5328fe6c0252549ca26a7a62ccdf6b6da4a6330c0d0e3f3f422518c81af0fc5b",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-glass-medium-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 147184,
+      "sha256": "d138cab13bf003392b829e5c8ad57c320c0c59273f2b544387004a56bdaf095b",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-glass-medium-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 147977,
+      "sha256": "85c478452604289dd4720aaf5625ae5d747c36410a8e3036bc4f6f35fbbf9ce3",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-glass-small-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 85490,
+      "sha256": "e30537c8681ab2d461d21298415080e6acaf92ecf40416cf36814d663d913d8e",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-glass-small-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 83280,
+      "sha256": "59baabb451599796d5453736495db238f3c51831bae69190c792c20fdb5da2f7",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-panel-medium-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 401127,
+      "sha256": "17ae86f55b7ceab1e76946fc836cad9c8865062295c724f950f28e401a59abc8",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-panel-medium-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 401310,
+      "sha256": "90e89d996e3fedb4f22309bb7a685176ae52e4a0cdf717b0bf3fee93c9ab2c9d",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-panel-small-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 215702,
+      "sha256": "ec475ab01929f246b4026a5ec3adb2080bd51e329990d6881ce779205809299d",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-panel-small-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 214209,
+      "sha256": "13f8b653d9fb48802ad469218102c28a99bb06390ccfbcc5670c3b98d6ed7ed0",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-sprout-medium-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 128916,
+      "sha256": "7c7dcf49447ed6ba8afe4e654bfa5be3f1032aeaa21cb4642edfc5e116467a84",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-sprout-medium-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 130242,
+      "sha256": "5e8d3206439d5e264f02a0480a0e77a67c2d0024bd28d2b02da1ef58fa4a2664",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-sprout-small-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 80566,
+      "sha256": "85eac06ba2e682500c3f841d6ff28e21804ba7e1156af02ab289cba17814ec69",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-sprout-small-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 79055,
+      "sha256": "9aa675e80b1228ac10c018ad0baaac13b4795140df463165e2c8ee3cbadb826b",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-whale-medium-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 159055,
+      "sha256": "f490f3aeee81972cda18963c4bc2c31e34acab070bed07c1bd0327e4f0996cac",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-whale-medium-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 1032,
+      "bytes": 159416,
+      "sha256": "7ad873d19c409709ab512558ab5dc7c7994f6a58ed16b985f4894faa7dec3c86",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-whale-small-dark.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 94333,
+      "sha256": "48b597b5e2d65455a020d3465f7bd50a434820621352c402e5db289e50cc7dcf",
+      "nonempty": true
+    },
+    {
+      "centerAlpha": 1,
+      "cornerAlpha": 0,
+      "file": "hydration-whale-small-light.png",
+      "hasAlpha": true,
+      "height": 492,
+      "width": 492,
+      "bytes": 92407,
+      "sha256": "bbb1e5bcab18475496a2aae3397388288717846ea044bef417b69441cea15d62",
+      "nonempty": true
+    }
+  ],
+  "method": "Original SwiftUI Views through ImageRenderer at 3x, synthetic date and example snapshot; capture-only presentation and no-IO store adapter",
+  "adaptations": [
+    "Only selected original View types and their dependencies compiled; no WidgetBundle/extension registration.",
+    "CompanionMonthView readonly widgetFamily environment changed to explicit family input.",
+    "Widget containerBackground modifier moved to external capture host background with identical original declarations; widgetURL removed because screenshots have no actions.",
+    "Capture host supplies WidgetKit standard 16pt margins for calendar, no extra margins for hydration (contentMarginsDisabled), logical sizes164/344x164 and22pt continuous-corner mask.",
+    "Shared model definitions preserved; WidgetStore is a capture-only pure URL builder and fail-fast data/IO adapter; no provider, directory, read, write, reload or group calls occurred."
+  ],
+  "input": {
+    "date": "2026-12-12T12:00:00+08:00",
+    "locale": "zh_CN",
+    "timezone": "Asia/Shanghai",
+    "waterState": "example",
+    "total": 1100,
+    "cup": 250,
+    "goal": 2000,
+    "color": "blue"
+  },
+  "boundary": "Original SwiftUI content offscreen capture; not WidgetCenter host registration, installation or interactive native desktop acceptance."
+}

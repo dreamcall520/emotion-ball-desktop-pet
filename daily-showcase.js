@@ -3879,9 +3879,9 @@ return window.EmotionBall;})();
   const styleNames={panel:'整卡水面',ball:'球球',drop:'水滴',glass:'玻璃杯',whale:'小鲸鱼',sprout:'小番茄'};
   const productionThumbs={"panel": "<svg viewBox=\"0 0 64 42\" aria-hidden=\"true\"><rect x=\"13\" y=\"3\" width=\"38\" height=\"36\" rx=\"9\" fill=\"#eef8fe\" stroke=\"#a8c6d8\"/><path d=\"M14 23q9-4 18 0t18 0v8q0 7-8 7H22q-8 0-8-7Z\" fill=\"#a2cde8\"/></svg>", "ball": "<svg viewBox=\"0 0 64 42\" aria-hidden=\"true\"><path d=\"M13 25C11 8 22 3 32 3s21 8 19 23c-1 10-11 14-20 14S14 35 13 25Z\" fill=\"#eceae4\" stroke=\"#c5c7c5\"/><path d=\"M14 25q9-3 18 0t18 0c-1 10-11 14-20 14S15 35 14 25Z\" fill=\"#91bddc\"/><path d=\"m28 12 2 5m7-6 1 5\" fill=\"none\" stroke=\"#3f4850\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>", "drop": "<svg viewBox=\"0 0 64 42\" aria-hidden=\"true\"><path d=\"M32 2C29 10 19 18 19 26a13 13 0 0 0 26 0C45 18 35 10 32 2Z\" fill=\"#d7f0fa\" stroke=\"#92bfd5\"/><path d=\"M20 26q6-2 12 0t12 0a12 12 0 0 1-24 0Z\" fill=\"#88badc\"/><path d=\"M26 18q-4 6-3 10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "glass": "<svg viewBox=\"0 0 64 42\" aria-hidden=\"true\"><path d=\"M18 7q14-3 28 0l-3 26q0 6-6 6H27q-6 0-6-6Z\" fill=\"#f7fbff\" stroke=\"#a5c3d5\"/><path d=\"M20 23q12-2 24 0l-1 10q0 5-6 5H27q-5 0-5-5Z\" fill=\"#9dcae4\"/><ellipse cx=\"32\" cy=\"7\" rx=\"14\" ry=\"2.4\" fill=\"none\" stroke=\"#a5c3d5\"/><path d=\"m24 13 2 18\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "whale": "<svg viewBox=\"0 0 64 42\" aria-hidden=\"true\"><path d=\"M9 22C12 9 32 8 41 18l7 9q8-1 10-11 7 7 0 13 6 4 1 8-7-7-13-1C31 46 5 36 9 22Z\" fill=\"#94c5d9\" stroke=\"#79afc8\"/><circle cx=\"17\" cy=\"24\" r=\"1.5\" fill=\"#416679\"/><path d=\"M23 12q-4-4-2-8m1 5q4-5 7-3\" fill=\"none\" stroke=\"#a4d9eb\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "sprout": "<svg viewBox=\"0 0 64 42\" aria-hidden=\"true\"><path d=\"M23 23q9-2 18 0l-1 13q0 3-4 3h-9q-3 0-3-3Z\" fill=\"#c6dfd8\" stroke=\"#a4c2bb\"/><path d=\"M32 35V9m0 8-8-6m8 10 7-6\" fill=\"none\" stroke=\"#6b9981\" stroke-width=\"1.4\"/><path d=\"M31 16Q19 17 19 8q10 0 12 8m2-2q0-10 9-9 1 8-9 9\" fill=\"#90b99a\"/><circle cx=\"39\" cy=\"19\" r=\"4\" fill=\"#e99e88\"/><path d=\"m36 16 3 1 2-2\" fill=\"none\" stroke=\"#709779\" stroke-width=\"1.2\"/></svg>"};
   function mountHydration(root) {
-    const state={style:'panel',goal:2000,cup:250,total:1000,added:[],range:7,chart:'bar',colors:Object.fromEntries(Object.keys(styleNames).map(k=>[k,'blue'])),message:'',selected:29};
-    root.classList.add('ds-production');root.dataset.cardSize=root.clientWidth<300?'medium':'large';
-    root.innerHTML=`<div class="ds-window"><header class="ds-topbar"><span class="ds-title">喝水</span><span class="ds-sample">演示</span></header><div class="ds-hydration-body"><div class="ds-app-preview"><span data-water-style-label hidden>整卡水面</span><div class="widget-stage" aria-label="正式喝水卡片"><figure>
+    const state={view:'desktop',systemSize:'medium',style:'panel',goal:2000,cup:250,total:1000,added:[],range:7,chart:'bar',colors:Object.fromEntries(Object.keys(styleNames).map(k=>[k,'blue'])),message:'',selected:29};
+    root.classList.add('ds-production');root.dataset.cardSize=root.clientWidth<470?'medium':'large';
+    root.innerHTML=`<div class="ds-window"><header class="ds-topbar"><span class="ds-title">喝水</span><div class="ds-segment ds-hydration-tabs" role="tablist" aria-label="喝水展示"><button type="button" role="tab" id="water-desktop-tab" data-water-view="desktop" aria-controls="water-desktop-panel" aria-selected="true" aria-pressed="true">系统小组件</button><button type="button" role="tab" id="water-settings-tab" data-water-view="settings" aria-controls="water-settings-panel" aria-selected="false" aria-pressed="false" tabindex="-1">样式与记录</button></div><span class="ds-sample">演示</span></header><div class="ds-system-view" data-water-view-panel="desktop" id="water-desktop-panel" role="tabpanel" aria-labelledby="water-desktop-tab"><div class="ds-system-size ds-segment" role="group" aria-label="系统小组件尺寸"><button type="button" data-water-system-size="small" aria-pressed="false">小号</button><button type="button" data-water-system-size="medium" aria-pressed="true">中号</button></div><div class="ds-system-previews" aria-label="正式系统喝水小组件">${[['small','小号',164],['medium','中号',344]].map(([key,label,width])=>`<figure class="ds-system-figure" data-water-system-figure="${key}"><a data-image-preview data-preview-title="喝水系统小组件 · ${label}" aria-haspopup="dialog"><img data-water-system-image="${key}" width="${width}" height="164" alt="${label}系统喝水小组件"></a><figcaption>${label}</figcaption></figure>`).join('')}</div><div class="ds-system-styles" role="group" aria-label="系统喝水小组件样式">${Object.entries(styleNames).map(([key,name])=>`<button type="button" data-water-system-style="${key}" aria-pressed="${key==='panel'}">${name}</button>`).join('')}</div></div><div data-water-view-panel="settings" id="water-settings-panel" role="tabpanel" aria-labelledby="water-settings-tab" hidden><div class="ds-hydration-body"><div class="ds-app-preview"><span data-water-style-label hidden>整卡水面</span><div class="widget-stage" aria-label="正式喝水卡片"><figure>
               <article class="card light full-card" data-shape="panel" aria-label="整卡水面喝水卡">
                 <header><h2>喝水</h2><button class="add" type="button" aria-label="记录 250 mL">+250 <small>mL</small></button></header>
                 <div class="reading"><p class="amount"><span class="value">0</span><span class="unit">mL</span></p><p class="goal">目标 2,000 mL</p></div>
@@ -3923,8 +3923,45 @@ return window.EmotionBall;})();
                 <div class="shape-stage ds-water-art" aria-hidden="true"></div>
               </article>
               <figcaption class="sr-only">水培小番茄</figcaption>
-            </figure></div><div class="record-actions"><button type="button" data-water-undo disabled>撤销上一杯</button></div></div><div class="ds-water-options"><h3 class="ds-real-settings-title">喝水设置</h3><label class="ds-field"><span>每日目标</span><select data-water-select="goal" aria-label="演示每日喝水目标">${optionsHtml([1000,1500,2000,2500],2000,'mL')}</select></label><label class="ds-field"><span>每杯容量</span><select data-water-select="cup" aria-label="演示每杯容量">${optionsHtml([150,250,350,500],250,'mL')}</select></label><p class="ds-field-label">组件样式</p><div class="ds-style-grid style-options" role="group" aria-label="喝水演示样式">${Object.entries(styleNames).map(([key,name])=>`<button class="ds-style-button" type="button" data-water-style="${key}" aria-pressed="${key==='panel'}"><span class="style-thumb">${productionThumbs[key]}</span><span>${name}</span></button>`).join('')}</div><p class="ds-water-status" data-water-status role="status" aria-live="polite"></p></div></div><details class="ds-records-disclosure" data-water-records><summary class="records-entry" data-water-records-toggle><svg class="records-entry-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15V9m6 6V4m6 11v-7"/></svg><span>喝水记录</span><svg class="records-entry-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></summary><section class="records-panel ds-trend" aria-label="喝水记录演示"><header class="records-header"><div class="records-heading"><div><h2>喝水记录</h2></div></div><div class="records-controls"><div class="records-range" role="group" aria-label="饮水趋势天数"><button type="button" data-water-range="7" aria-pressed="true">近 7 天</button><button type="button" data-water-range="30" aria-pressed="false">近 30 天</button></div><div class="records-chart-modes" role="group" aria-label="饮水趋势图形"><button type="button" data-water-chart="bar" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15V9m6 6V4m6 11V7"/></svg><span>柱状图</span></button><button type="button" data-water-chart="line" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 14 5-6 4 3 5-7"/><circle cx="3" cy="14" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="17" cy="4" r="1"/></svg><span>折线图</span></button></div></div></header><div class="records-period-row"><div class="records-section-heading"><h3>饮水趋势</h3><p data-water-period></p></div><div class="records-legend"><span class="bar-legend">饮水量（mL）</span><span class="goal-legend">当日目标</span></div></div><div data-water-chart-content></div><p class="ds-water-status" data-water-average></p></section></details></div>`;
-    const renderer=createProductionHydration(root,state);
+            </figure></div><div class="record-actions"><button type="button" data-water-undo disabled>撤销上一杯</button></div></div><div class="ds-water-options"><h3 class="ds-real-settings-title">喝水设置</h3><label class="ds-field"><span>每日目标</span><select data-water-select="goal" aria-label="演示每日喝水目标">${optionsHtml([1000,1500,2000,2500],2000,'mL')}</select></label><label class="ds-field"><span>每杯容量</span><select data-water-select="cup" aria-label="演示每杯容量">${optionsHtml([150,250,350,500],250,'mL')}</select></label><p class="ds-field-label">组件样式</p><div class="ds-style-grid style-options" role="group" aria-label="喝水演示样式">${Object.entries(styleNames).map(([key,name])=>`<button class="ds-style-button" type="button" data-water-style="${key}" aria-pressed="${key==='panel'}"><span class="style-thumb">${productionThumbs[key]}</span><span>${name}</span></button>`).join('')}</div><p class="ds-water-status" data-water-status role="status" aria-live="polite"></p></div></div><details class="ds-records-disclosure" data-water-records><summary class="records-entry" data-water-records-toggle><svg class="records-entry-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15V9m6 6V4m6 11v-7"/></svg><span>喝水记录</span><svg class="records-entry-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></summary><section class="records-panel ds-trend" aria-label="喝水记录演示"><header class="records-header"><div class="records-heading"><div><h2>喝水记录</h2></div></div><div class="records-controls"><div class="records-range" role="group" aria-label="饮水趋势天数"><button type="button" data-water-range="7" aria-pressed="true">近 7 天</button><button type="button" data-water-range="30" aria-pressed="false">近 30 天</button></div><div class="records-chart-modes" role="group" aria-label="饮水趋势图形"><button type="button" data-water-chart="bar" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 15V9m6 6V4m6 11V7"/></svg><span>柱状图</span></button><button type="button" data-water-chart="line" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 14 5-6 4 3 5-7"/><circle cx="3" cy="14" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="17" cy="4" r="1"/></svg><span>折线图</span></button></div></div></header><div class="records-period-row"><div class="records-section-heading"><h3>饮水趋势</h3><p data-water-period></p></div><div class="records-legend"><span class="bar-legend">饮水量（mL）</span><span class="goal-legend">当日目标</span></div></div><div data-water-chart-content></div><p class="ds-water-status" data-water-average></p></section></details></div></div>`;
+    // System widgets use unmodified image output from the official SwiftUI
+    // view. The interactive hydration-ui card stays in the settings tab.
+    function renderSystem(){
+      const appearance=root.dataset.appearance==='dark'?'dark':'light';
+      root.dataset.waterSystemSize=state.systemSize;
+      root.querySelectorAll('[data-water-system-image]').forEach(image=>{
+        const size=image.dataset.waterSystemImage;
+        const source=`../assets/product-ui-1.0.5/system-widgets/hydration-${state.style}-${size}-${appearance}.png`;
+        if(image.getAttribute('src')!==source)image.setAttribute('src',source);
+        image.parentElement.setAttribute('href',source);
+        image.parentElement.dataset.previewTitle=`喝水系统小组件 · ${size==='small'?'小号':'中号'} · ${styleNames[state.style]}`;
+        image.alt=`${size==='small'?'小号':'中号'}系统喝水小组件，${styleNames[state.style]}，示例外观`;
+      });
+      root.querySelectorAll('[data-water-system-style]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.waterSystemStyle===state.style)));
+      root.querySelectorAll('[data-water-system-size]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.waterSystemSize===state.systemSize)));
+    }
+    function showView(){
+      root.dataset.waterView=state.view;
+      root.querySelectorAll('[data-water-view-panel]').forEach(panel=>panel.hidden=panel.dataset.waterViewPanel!==state.view);
+      root.querySelectorAll('[data-water-view]').forEach(button=>{
+        const active=button.dataset.waterView===state.view;
+        button.setAttribute('aria-selected',String(active));
+        button.setAttribute('aria-pressed',String(active));
+        button.tabIndex=active?0:-1;
+      });
+    }
+    showView();
+    let renderer=null;
+    // SVG getBBox needs a visible settings panel. Create the original renderer
+    // on its first visit, rather than measuring a display:none pane as zero.
+    const syncSystemAppearance=()=>{
+      root.dataset.appearance=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+      renderSystem();
+    };
+    const systemAppearance=new MutationObserver(syncSystemAppearance);systemAppearance.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+    const systemColorScheme=matchMedia('(prefers-color-scheme: dark)');systemColorScheme.addEventListener('change',syncSystemAppearance);
+    window.addEventListener('pagehide',()=>{systemAppearance.disconnect();systemColorScheme.removeEventListener('change',syncSystemAppearance);},{once:true});
+    syncSystemAppearance();
     const history=Array.from({length:29},(_,i)=>[1250,1750,1500,2000,2250,1500,1750,1000,2000,2250,1500,1750,2000][i%13]);
     const calendar=index=>dateAt(today().getFullYear(),today().getMonth(),today().getDate()-29+index);
     const dateLabel=d=>`${d.getMonth()+1}月${d.getDate()}日`;
@@ -3942,20 +3979,26 @@ return window.EmotionBall;})();
       root.querySelector('[data-water-average]').textContent=`${dateLabel(calendar(state.selected))} · ${data[state.selected].toLocaleString('en-US')} mL　｜　日均 ${Math.round(values.reduce((a,b)=>a+b,0)/values.length).toLocaleString('en-US')} mL`;
     }
     function render(){
-      renderer.update();
+      if(state.view==='settings'&&!renderer)renderer=createProductionHydration(root,state);
+      renderer?.update();
+      if(renderer){
       root.querySelectorAll('.card [data-water-add],.card [data-water-art],.card [data-water-total],.card [data-water-goal],.card [data-water-check]').forEach(el=>['data-water-add','data-water-art','data-water-total','data-water-goal','data-water-check'].forEach(a=>el.removeAttribute(a)));
       const card=root.querySelector('.card.is-selected');
       card.querySelector('.add').setAttribute('data-water-add','');card.querySelector('.shape-stage').setAttribute('data-water-art','');card.querySelector('.value').setAttribute('data-water-total','');card.querySelector('.goal').setAttribute('data-water-goal','');card.querySelector('.goal-status').setAttribute('data-water-check','');
+      }
       root.querySelector('[data-water-style-label]').textContent=styleNames[state.style];root.querySelector('[data-water-undo]').disabled=!state.added.length;
       root.querySelector('[data-water-status]').textContent=state.message;
       root.querySelectorAll('[data-water-style]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.waterStyle===state.style)));
       root.querySelectorAll('[data-water-range]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.waterRange)===state.range)));
       root.querySelectorAll('[data-water-chart]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.waterChart===state.chart)));
-      root.dataset.hydrationTotal=String(state.total);root.dataset.hydrationStyle=state.style;renderChart();
+      root.dataset.hydrationTotal=String(state.total);root.dataset.hydrationStyle=state.style;renderChart();renderSystem();
     }
     root.addEventListener('click',event=>{
       const b=event.target.closest('button');if(!b||!root.contains(b))return;
-      if(b.hasAttribute('data-water-add')){state.added.push(state.cup);state.total+=state.cup;state.message=`已记录 ${state.cup} mL。`;state.selected=29;}
+      if(b.dataset.waterView){state.view=b.dataset.waterView;showView();}
+      else if(b.dataset.waterSystemStyle){state.style=b.dataset.waterSystemStyle;}
+      else if(b.dataset.waterSystemSize){state.systemSize=b.dataset.waterSystemSize;}
+      else if(b.hasAttribute('data-water-add')){state.added.push(state.cup);state.total+=state.cup;state.message=`已记录 ${state.cup} mL。`;state.selected=29;}
       else if(b.hasAttribute('data-water-undo')){if(!state.added.length)return;state.total-=state.added.pop();state.message='已撤销上一杯。';state.selected=29;}
       else if(b.dataset.waterStyle){state.style=b.dataset.waterStyle;state.message=`已切换${styleNames[state.style]}。`;}
       else if(b.dataset.waterRange)state.range=Number(b.dataset.waterRange);
@@ -3963,8 +4006,15 @@ return window.EmotionBall;})();
       else if(b.dataset.waterDay)state.selected=Number(b.dataset.waterDay);
       else return;render();
     });
+    root.addEventListener('keydown',event=>{
+      if(!event.target.matches('[data-water-view]')||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+      event.preventDefault();
+      const tabs=[...root.querySelectorAll('[data-water-view]')];
+      const index=event.key==='Home'?0:event.key==='End'?tabs.length-1:(tabs.indexOf(event.target)+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      tabs[index].focus();tabs[index].click();
+    });
     root.addEventListener('change',event=>{const field=event.target.dataset.waterSelect;if(!['goal','cup'].includes(field))return;state[field]=Number(event.target.value);state.message=field==='goal'?'每日目标已更新。':'下一杯使用新的容量。';render();});
-    const sizing=new ResizeObserver(()=>{const next=root.clientWidth<300?'medium':'large';if(root.dataset.cardSize!==next){root.dataset.cardSize=next;renderer.update();}});sizing.observe(root);window.addEventListener('pagehide',()=>sizing.disconnect(),{once:true});
+    const sizing=new ResizeObserver(()=>{const next=root.clientWidth<470?'medium':'large';if(root.dataset.cardSize!==next){root.dataset.cardSize=next;renderer?.update();}});sizing.observe(root);window.addEventListener('pagehide',()=>sizing.disconnect(),{once:true});
     render();
   }
   const roots=[...document.querySelectorAll('[data-daily-demo]')];

@@ -914,3 +914,45 @@
 @media(max-width:680px) { .daily-showcase.ds-production .ds-records-disclosure > summary { padding-inline:14px; } }
 
 .daily-showcase.ds-production .ds-water-status:empty{display:none}
+
+/* Compact system-widget images come from the official 1.0.5 SwiftUI view. */
+.daily-showcase.ds-production { max-width:720px; justify-self:center; }
+.daily-showcase.ds-production .ds-topbar { gap:12px; padding:14px 18px; }
+.daily-showcase.ds-production .ds-hydration-tabs { margin-left:auto; gap:3px; padding:3px; border:1px solid var(--records-line); border-radius:12px; background:color-mix(in srgb,var(--records-accent) 6%,transparent); }
+.daily-showcase.ds-production .ds-hydration-tabs button,
+.daily-showcase.ds-production .ds-system-size button { min-height:30px; min-width:0; padding:5px 12px; border:0; border-radius:9px; background:transparent; color:var(--records-muted); font-size:12px; line-height:1.5; white-space:nowrap; }
+.daily-showcase.ds-production .ds-hydration-tabs button[aria-selected="true"],
+.daily-showcase.ds-production .ds-system-size button[aria-pressed="true"] { color:var(--text); background:var(--surface-solid); box-shadow:0 2px 7px #283d6010; }
+.daily-showcase.ds-production .ds-system-view { padding:26px 18px 22px; }
+.daily-showcase.ds-production .ds-system-previews { display:flex; justify-content:center; align-items:flex-start; gap:24px; min-width:0; }
+.daily-showcase.ds-production .ds-system-figure { display:flex; flex-direction:column; align-items:center; min-width:0; margin:0; }
+.daily-showcase.ds-production .ds-system-figure img { display:block; height:164px; max-width:100%; object-fit:contain; }
+.daily-showcase.ds-production .ds-system-figure figcaption { margin-top:10px; color:var(--records-muted); font-size:11px; line-height:1.5; }
+.daily-showcase.ds-production .ds-system-styles { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:22px; }
+.daily-showcase.ds-production .ds-system-styles button { min-width:0; min-height:30px; padding:5px 10px; border:1px solid var(--records-line); border-radius:9px; color:var(--records-muted); background:color-mix(in srgb,var(--records-accent) 4%,transparent); font-size:11px; line-height:1.5; }
+.daily-showcase.ds-production .ds-system-styles button[aria-pressed="true"] { color:var(--records-accent); border-color:color-mix(in srgb,var(--records-accent) 50%,transparent); background:color-mix(in srgb,var(--records-accent) 9%,transparent); }
+.daily-showcase.ds-production .ds-system-size { display:none; }
+@media(max-width:680px) {
+  .daily-showcase.ds-production .ds-system-view { padding:18px 14px; }
+  .daily-showcase.ds-production .ds-system-size { display:flex; width:fit-content; margin:0 auto 18px; padding:3px; border:1px solid var(--records-line); border-radius:12px; background:color-mix(in srgb,var(--records-accent) 6%,transparent); }
+  .daily-showcase.ds-production .ds-system-figure { display:none; }
+  .daily-showcase.ds-production[data-water-system-size="small"] [data-water-system-figure="small"],
+  .daily-showcase.ds-production[data-water-system-size="medium"] [data-water-system-figure="medium"] { display:flex; }
+  .daily-showcase.ds-production .ds-system-figure img { width:auto; height:auto; max-height:164px; }
+  .daily-showcase.ds-production .ds-system-figure figcaption { display:none; }
+  .daily-showcase.ds-production .ds-system-styles { margin-top:18px; }
+}
+@media(max-width:470px) {
+  .daily-showcase.ds-production .ds-topbar { gap:8px; padding:10px 14px; }
+  .daily-showcase.ds-production .ds-topbar > .ds-title,
+  .daily-showcase.ds-production .ds-topbar > .ds-sample { display:none; }
+  .daily-showcase.ds-production .ds-hydration-tabs { width:100%; margin:0; }
+  .daily-showcase.ds-production .ds-hydration-tabs button { flex:1; }
+}
+
+.daily-showcase.ds-production .ds-system-figure > a { display:block; max-width:100%; border-radius:22px; }
+.daily-showcase.ds-production .ds-system-figure > a:focus-visible { outline:2px solid var(--records-accent); outline-offset:4px; }
+/* Official menu.css dark style-option colors (1.0.5). */
+.daily-showcase.ds-production[data-appearance="dark"] .style-options button { color:#8ca2b5; background:#ffffff04; }
+.daily-showcase.ds-production[data-appearance="dark"] .style-options button[aria-pressed="true"] { color:#bdd8ed; border-color:#7c9db54f; background:#abcbe515; }
+.daily-showcase.ds-production[data-appearance="dark"] .style-options button:hover { background:#abcbe51b; }

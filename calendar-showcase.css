@@ -1,0 +1,23 @@
+/* Site controls only; calendar images preserve the official 1.0.5 UI. */
+.calendar-showcase { width:100%; max-width:640px; min-width:0; margin-inline:auto; }
+.calendar-showcase .cs-tabs { display:flex; align-items:center; gap:4px; width:max-content; max-width:100%; margin:0 auto 16px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.calendar-showcase .cs-tabs button { appearance:none; border:0; border-radius:8px; margin:0; padding:8px 12px; color:var(--text-soft); background:transparent; font:inherit; font-size:12px; line-height:20px; cursor:pointer; white-space:nowrap; }
+.calendar-showcase .cs-tabs button[aria-selected=true] { background:var(--accent-soft); color:var(--accent); box-shadow:0 1px 4px #17283b0a; }
+.calendar-showcase .cs-tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.calendar-showcase .cs-panels { display:grid; align-items:center; min-height:516px; }
+.calendar-showcase .cs-panel { width:100%; min-width:0; }
+.calendar-showcase .cs-panel[hidden] { display:none!important; }
+.calendar-showcase .cs-menu { width:min(100%,520px); margin:0 auto; }
+.calendar-showcase .cs-menu-status { display:flex; align-items:center; justify-content:center; gap:5px; height:26px; margin-bottom:2px; color:var(--text); font:500 12px/20px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
+.calendar-showcase .cs-menu-status img { width:18px; height:18px; object-fit:contain; }
+.calendar-showcase[data-calendar-appearance=dark] .cs-menu-status img { filter:invert(1); }
+.calendar-showcase .cs-menu > a { display:block; cursor:zoom-in; }
+.calendar-showcase .cs-menu > a > img { display:block; width:100%; height:auto; }
+.calendar-showcase .cs-widget-grid { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:16px; width:100%; }
+.calendar-showcase .cs-widget { display:block; min-width:0; max-width:100%; cursor:zoom-in; }
+.calendar-showcase .cs-widget img { display:block; width:100%; height:auto; }
+.calendar-showcase .cs-widget-small { flex:0 1 164px; width:164px; }
+.calendar-showcase .cs-widget-medium { flex:0 1 344px; width:344px; }
+.calendar-showcase a:focus-visible { outline:2px solid var(--accent); outline-offset:5px; border-radius:18px; }
+@media(max-width:600px) { .calendar-showcase .cs-panels { min-height:360px; } .calendar-showcase .cs-tabs button { padding-inline:10px; } }
+@media(max-width:360px) { .calendar-showcase .cs-panels { min-height:330px; } .calendar-showcase .cs-tabs button { padding-inline:9px; } }

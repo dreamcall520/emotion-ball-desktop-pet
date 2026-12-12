@@ -1,0 +1,226 @@
+[
+  {
+    "file" : "calendar-small-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-panel-small-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-ball-small-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-drop-small-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-glass-small-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-whale-small-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-sprout-small-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "light"
+  },
+  {
+    "file" : "calendar-medium-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-panel-medium-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-ball-medium-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-drop-medium-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-glass-medium-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-whale-medium-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "light"
+  },
+  {
+    "file" : "hydration-sprout-medium-light.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "light"
+  },
+  {
+    "file" : "calendar-small-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-panel-small-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-ball-small-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-drop-small-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-glass-small-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-whale-small-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-sprout-small-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 164,
+    "pixelHeight" : 492,
+    "pixelWidth" : 492,
+    "theme" : "dark"
+  },
+  {
+    "file" : "calendar-medium-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-panel-medium-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-ball-medium-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-drop-medium-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-glass-medium-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-whale-medium-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "dark"
+  },
+  {
+    "file" : "hydration-sprout-medium-dark.png",
+    "logicalHeight" : 164,
+    "logicalWidth" : 344,
+    "pixelHeight" : 492,
+    "pixelWidth" : 1032,
+    "theme" : "dark"
+  }
+]
