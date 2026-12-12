@@ -348,7 +348,8 @@ node --test tests/*.test.cjs
 - `updates/index.html`、`updates.css`、`updates.js`：独立版本日志、响应式版本选择、真实版本下载与无脚本阅读。
 - `app.js`：主题、移动导航等原有页面操作。
 - `motion-showcase.js/css`、`assets/motion/`：复用 V5 互动、思绪游光与身体动作；支持离屏暂停、手动点选和减少动态。
-- `product-native.js/css`、`daily-showcase.js/css`、`customize-native.js/css`：产品页原生便签/额度/聊天、喝水、定制/外观交互、原角色与图集、头像同步、离屏暂停与减少动态。
+- `notes-native-real.js/css`、`quota-native-real.js/css`、`chat-native-real.js/css`：正式 1.0.5 的便签、额度、聊天 HTML/CSS/renderer，通过独立 Shadow DOM 和内存桥接在同页运行。`product-native.js/css` 只负责页面排版与可见性。
+- `daily-showcase.js/css`、`customize-native.js/css`：正式版喝水、定制/外观交互、原角色与图集、头像同步、离屏暂停与减少动态。
 - `demo-embed.js`、`demo-focus.js`、`native-demos.css`：保留历史独立演示的同源桥接及布局；产品页不再加载 iframe 桥接脚本。
 - `demos/{quota,chat,customize,notes}/`：历史独立 App 界面演示和内存桥接保留，人物图集继续按需复用。
 - `appearance-showcase.css`：保留外观控件排版，新 `customize-native.js` 接管产品页主题/色弱/明暗控制；旧 `appearance-showcase.js` 保留为历史实现。
@@ -361,6 +362,12 @@ node --test tests/*.test.cjs
 
 产品页定制演示新增第五形态“咩咩”，选中后才显示主题下拉框：自动换装（默认）、日常、万圣、圣诞、春节。使用公开0.4.06的SheepSkin、日历规则、normalizer与头像支持；共享文件和60运行资源保存在demos/sheep，保留源字节并由source-manifest逐文件记录。浏览器只按当前预览需求加载图像，不增加动画教学或桌面设置入口。羊形态隐藏颜色和轮廓五官控件，透明度仍可调整，切回原四形态恢复原控件。Codex公共示例与9动作保持。
 
-保存沿用网页内存语义：保存后同步当前产品页聊天示例头像，同一页重载聊天iframe保留已保存形象，刷新整页或定制演示后恢复示例。不会写本机App、读取访客目录或保留到浏览器存储。页面说明继续明确“仅为网页演示，刷新后恢复”。
+保存沿用网页内存语义：保存后同步当前产品页聊天示例头像，同页重新打开聊天保留已保存形象，刷新整页或定制演示后恢复示例。不会写本机App、读取访客目录或保留到浏览器存储。页面说明继续明确“仅为网页演示，刷新后恢复”。
 
 产品页原生演示核验：`NODE_PATH=<bundled node_modules> QIUQIU_SITE_URL=http://127.0.0.1:8956/product/ QIUQIU_QA_OUTPUT=/tmp/qiuqiu-native-product node tests/showcases.browser.cjs`，屏蔽所有第三方主机并禁用访问统计。浏览器加载/交互通过不等于中国大陆多运营商实网可达性已验收；本站仍需可访问。日历图来源为项目 `设计稿/AppStore105-日历喝水-20261203/assets/calendar-main.png`，逐字节复制为 `assets/calendar-ui-1.0.5.png`，SHA-256 `d2bf153a009de410d83abae2e572d2f44c77beb08a2b237d596622169bbcc746`。
+
+## 产品页正式样式（2026-12-12）
+
+便签、聊天、额度、喝水与定制直接复用冻结正式 1.0.5 的界面结构、样式及渲染代码；仅适配同页作用域、移动排版和示例内存状态。所有示例初始使用正式蓝色主题，深浅跟随页面；日历按用户要求使用真实界面原图，保留原有左文案、右展示的紧凑比例，图片上限640px，支持放大。下载区保持居中简洁，不加入球球插画或新卡片。演示不读取访客的 App 数据，不连接 AI 账号或向外部 API 发送聊天。素材和运行代码来自本站，产品页无需 iframe、外部字体或动画 CDN。
+
+展示尺度沿用原介绍页：左侧280px文案、右侧演示；日历预览限制640px并可点开原图。喝水记录默认折叠，定制窗口桌面保持520px高并使用原有面板内部滚动，不缩小真实控件或角色。

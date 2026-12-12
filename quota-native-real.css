@@ -1,0 +1,12 @@
+/* The surrounding website layout; each window uses the formal App 1.0.5 CSS. */
+[data-native-real="quota"]{min-width:0;container-type:inline-size}
+[data-native-real="quota"] [hidden]{display:none!important}
+.qr-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.qr-controls button,.qr-reopen{border:1px solid var(--line);border-radius:99px;padding:8px 13px;background:var(--surface);color:var(--text-soft);font:inherit;font-size:12px;cursor:pointer}
+.qr-controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.qr-controls span{font-size:11px;color:var(--text-faint);margin-left:6px}
+.qr-windows{display:grid;grid-template-columns:196px minmax(0,430px);gap:24px;align-items:start;justify-content:center}
+.qr-app{display:block;max-width:100%}.qr-app[hidden]{display:none!important}
+.qr-details>.qr-app{height:450px;width:100%}.qr-cards{min-height:166px}
+.qr-reopen{display:block;margin:18px auto}.qr-feedback{color:var(--text-soft);font-size:12px;text-align:center;line-height:1.7;margin:16px 0 0}
+@container(max-width:540px){.qr-windows{grid-template-columns:minmax(0,430px);gap:22px}.qr-cards{justify-self:center;min-height:0}.qr-details{min-width:0}.qr-controls{gap:5px}.qr-controls button{padding:8px 10px}.qr-controls span{flex-basis:100%;text-align:center;margin:4px 0 0}}

@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "276658d1f77183e27405342da112cfd660ec3d1d",
+  "version": "1.0.5",
+  "files": [
+    {
+      "source": "desktop-pet/notes.css",
+      "file": "notes-base.css",
+      "sourceSHA256": "6ba1b67e2e012165e2d37c552af75847aff44408e63a41b4c2ed2077e1d252d8",
+      "copiedByteIdentical": true
+    },
+    {
+      "source": "desktop-pet/color-mode.css",
+      "file": "notes-color-mode.css",
+      "sourceSHA256": "a95a637cc04ce8b51e9fe5f45fff9933112653ffc313c56725cceebbddf8f4dd",
+      "copiedByteIdentical": true
+    },
+    {
+      "source": "desktop-pet/notes-blue.css",
+      "file": "notes-blue.css",
+      "sourceSHA256": "c11b65b0924ab35bbe41d0a238bce9a5347db1e758d2be2a353b1318c8c00d43",
+      "copiedByteIdentical": true
+    },
+    {
+      "source": "desktop-pet/ui-theme-blue.css",
+      "file": "notes-ui-theme-blue.css",
+      "sourceSHA256": "92daf522f8bec4ef324abe5d1cda629da51f39dee67d3507225b96a56d0f6475",
+      "copiedByteIdentical": true
+    },
+    {
+      "source": "desktop-pet/ui-theme-purple.css",
+      "file": "notes-ui-theme-purple.css",
+      "sourceSHA256": "2cb699074f99074fd61f2710e3e5c3fa4799620d4c69a9b19f7a4cf3b433b4b2",
+      "copiedByteIdentical": true
+    },
+    {
+      "source": "desktop-pet/notes.html",
+      "sourceSHA256": "a13943c8f21b3159e52319ab7a7407dd46351db44edb968c921c7c0c52d7608c",
+      "extraction": "Original body, scripts omitted; renderer mounted as scoped static factory."
+    },
+    {
+      "source": "desktop-pet/notes-renderer.js",
+      "sourceSHA256": "e09aa6d4fb40f39701745e7612192193ee3f81dbd3949f58bc8a76c06d69cc33",
+      "transformation": "Unchanged source inside a static function with scoped window/document/location/timers arguments."
+    },
+    {
+      "source": "desktop-pet/lib/notes-model.js",
+      "sourceSHA256": "37b0cb6a9012d788283872a3c884fbb78b9bbb0fe0db2f091767dba5102922b0",
+      "transformation": "Unchanged source inside a static function with scoped globalThis argument."
+    }
+  ],
+  "cssAdaptation": [
+    ":root attribute/negation selectors become :host(...)",
+    "body becomes .nr-app-body",
+    "width media breakpoints become notes-app container queries",
+    "viewport dimensions bounded by demo pane"
+  ],
+  "dataBoundary": "Synthetic in-memory state only; no App/IPC/storage/network API"
+}
