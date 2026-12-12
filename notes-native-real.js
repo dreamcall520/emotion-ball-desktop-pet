@@ -486,7 +486,7 @@ start();
   const modelRealm={crypto:window.crypto},M=createOfficialModel(modelRealm);
   let state=makeSeed(M),activeNoteId='example-weekend',panelPinned=false,reminder={items:[]},generation=0;
   const panes=new Set();
-  root.innerHTML='<div class="nr-layout"><div class="nr-panel-column"><div class="nr-app-host nr-panel-host"></div><button type="button" class="nr-reopen nr-reopen-panel" hidden>重新打开便签与待办</button></div><div class="nr-note-column"><div class="nr-app-host nr-note-host"></div><button type="button" class="nr-reopen nr-reopen-note" hidden>重新打开桌面便签</button></div></div><div class="nr-demo-actions"><button type="button" data-real-notes-reminder>体验待办提醒</button><button type="button" data-real-notes-reset>重置演示</button><span class="nr-demo-boundary">示例仅在本页，刷新即重置；不发送系统通知。</span></div><p class="nr-status" role="status" aria-live="polite"></p>';
+  root.innerHTML='<div class="nr-layout"><div class="nr-panel-column"><div class="nr-app-host nr-panel-host"></div><button type="button" class="nr-reopen nr-reopen-panel" hidden>重新打开便签与待办</button></div><div class="nr-note-column"><div class="nr-app-host nr-note-host"></div><button type="button" class="nr-reopen nr-reopen-note" hidden>重新打开桌面便签</button></div></div><div class="nr-demo-actions"><button type="button" data-real-notes-reminder>体验待办提醒</button><button type="button" data-real-notes-reset>重置演示</button></div><p class="nr-status" role="status" aria-live="polite"></p>';
   const panelHost=root.querySelector('.nr-panel-host'),noteHost=root.querySelector('.nr-note-host'),status=root.querySelector('.nr-status');
   const say=text=>{status.textContent=text;};
   const emit=(event,value)=>{for(const pane of panes)for(const callback of pane.listeners.get(event)||[])callback(clone(value));};

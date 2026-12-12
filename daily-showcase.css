@@ -912,3 +912,5 @@
 .daily-showcase.ds-production .ds-records-disclosure[open] > summary .records-entry-chevron { transform:rotate(90deg); }
 .daily-showcase.ds-production .ds-records-disclosure .records-panel { border-top:0; }
 @media(max-width:680px) { .daily-showcase.ds-production .ds-records-disclosure > summary { padding-inline:14px; } }
+
+.daily-showcase.ds-production .ds-water-status:empty{display:none}

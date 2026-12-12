@@ -1174,7 +1174,7 @@
 
 /* Website host only: frame/height, responsive pane stacking and read-only sample positioning.
    Formal App control colours, radii, font sizes and relationships are above, unchanged. */
-.customize-native { min-width:0; width:100%; grid-column:1/-1; }
+.customize-native { min-width:0; width:100%; }
 .customize-native[data-native-customize] { position:relative; line-height:1.55; color:var(--text); overflow:hidden; border:1px solid var(--line); border-radius:12px; }
 .customize-native[data-native-customize] .studio { height:720px; min-height:580px; }
 .customize-native[data-native-customize] .cn-window-controls { position:absolute; z-index:2; top:14px; left:16px; display:flex; gap:7px; pointer-events:none; }
@@ -1189,7 +1189,7 @@
 .customize-native[data-native-customize] .shape-option[data-shape=square] .shape-art svg { transform:scale(1.14); }
 .customize-native[data-native-customize] .cn-preview-playback { display:flex; align-items:center; justify-content:flex-start; gap:16px; margin-top:16px; }
 .customize-native[data-native-customize] .cn-preview-playback select { max-width:154px; }
-.customize-native[data-native-customize] .cn-status { margin:0; padding:6px 12px; font-size:11px; color:var(--muted); text-align:center; background:var(--surface); min-height:30px; }
+.customize-native[data-native-customize] .cn-status { flex:1; min-width:0; margin:0; padding:0; font-size:11px; color:var(--muted); line-height:1.5; }
 .customize-native[data-native-customize] .cn-bridge-select { position:absolute; width:1px; height:1px; opacity:0; clip-path:inset(50%); pointer-events:none; }
 .customize-native[data-native-customize] .cn-pet-cards { grid-template-columns:repeat(2,minmax(0,1fr)); height:auto; min-height:150px; }
 .customize-native[data-native-customize] .cn-pet-card-art { display:block; width:80px; height:86px; }
@@ -1243,8 +1243,15 @@
 /* Use the formal App compact-window layout plus room for the website decorative titlebar.
    Control sizes and character size stay unchanged; the original controls pane scrolls. */
 @media (min-width:801px) {
- .customize-native[data-native-customize] .studio { height:520px; min-height:0; }
+ .customize-native[data-native-customize] .studio { height:518px; min-height:0; }
  .customize-native[data-native-customize] .studio-header { padding-top:32px; padding-bottom:18px; }
  .customize-native[data-native-customize] .workspace { overflow:hidden; }
  .customize-native[data-native-customize] .stage { min-height:210px; }
+}
+
+/* Compact in-window action feedback has no empty explanatory footer row. */
+.customize-native[data-native-customize] .cn-status:empty { display:none; }
+.customize-native[data-native-customize] .manual-tools .text-button:only-child { margin-left:auto; }
+@media(max-width:800px) {
+ .customize-native[data-native-customize] .studio-footer .cn-status:not(:empty) { display:block; flex-basis:100%; order:3; }
 }

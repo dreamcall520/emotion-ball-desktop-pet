@@ -19,3 +19,10 @@
 @media (max-width:600px) { .product-redesign .closing-compact .download-split .button { padding-inline: 20px; font-size: 15px; } }
 .product-native { color:var(--text);width:100%;min-width:0; }
 .product-native [hidden] { display:none!important; }
+
+/* Keep every introduction beside its preview; the App controls retain their size. */
+.product-redesign .customize-section { display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;align-items:center; }
+.product-redesign .customize-section > .section-heading { display:block;margin:0;text-align:left; }
+.product-redesign .customize-section .native-custom-wrap { min-width:0; }
+.product-redesign .calendar-real-image figcaption { justify-content:flex-end; }
+@media(max-width:1100px){.product-redesign .customize-section{grid-template-columns:minmax(0,1fr);gap:36px}}
