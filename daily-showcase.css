@@ -1,0 +1,149 @@
+.daily-showcase { --ds-blue: #559ee0; --ds-water: #89c9ed; color: var(--text, #171b22); font-family: var(--body-font, sans-serif); width: 100%; min-width: 0; }
+.daily-showcase *, .daily-showcase *::before, .daily-showcase *::after { box-sizing: border-box; }
+.daily-showcase [hidden] { display: none !important; }
+.daily-showcase button, .daily-showcase select { font: inherit; color: inherit; }
+.daily-showcase button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.daily-showcase button:focus-visible, .daily-showcase select:focus-visible { outline: 2px solid var(--accent, #1266d8); outline-offset: 3px; }
+.daily-showcase button:disabled { opacity: .38; cursor: default; }
+.daily-showcase .ds-window { overflow: hidden; border: 1px solid var(--line, #dbe1e9); border-radius: 25px; background: var(--surface-solid, #fbfcfe); box-shadow: var(--shadow-soft); }
+.daily-showcase .ds-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; border-bottom: 1px solid var(--line); background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 7%, transparent), color-mix(in srgb, #caa5ef 8%, transparent)); }
+.daily-showcase .ds-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 590; letter-spacing: .01em; }
+.daily-showcase .ds-symbol { width: 21px; height: 21px; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.daily-showcase .ds-sample { font-size: 11px; color: var(--text-faint); letter-spacing: .04em; white-space: nowrap; }
+.daily-showcase .ds-segment { display: inline-flex; gap: 3px; padding: 4px; border-radius: 12px; background: var(--accent-soft); }
+.daily-showcase .ds-segment button { border: 0; border-radius: 9px; min-height: 32px; min-width: 42px; padding: 4px 13px; background: transparent; color: var(--text-soft); font-size: 13px; }
+.daily-showcase .ds-segment button[aria-pressed="true"] { background: var(--surface-solid); color: var(--text); box-shadow: 0 2px 7px #283d6010; }
+.daily-showcase .ds-calendar-body { display: grid; grid-template-columns: minmax(0, 1fr) 228px; }
+.daily-showcase .ds-calendar-main { min-width: 0; padding: 22px 26px 26px; }
+.daily-showcase .ds-calendar-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 23px; }
+.daily-showcase .ds-calendar-heading { font-size: 20px; font-weight: 550; letter-spacing: -.025em; margin: 0; }
+.daily-showcase .ds-calendar-arrows { display: flex; align-items: center; gap: 3px; }
+.daily-showcase .ds-plain { border: 0; background: transparent; border-radius: 9px; min-width: 32px; min-height: 32px; padding: 4px 8px; font-size: 13px; color: var(--text-soft); }
+.daily-showcase .ds-plain:hover { color: var(--accent); background: var(--accent-soft); }
+.daily-showcase .ds-arrow { font-size: 23px; line-height: 1; }
+.daily-showcase .ds-weekdays, .daily-showcase .ds-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.daily-showcase .ds-weekdays { margin-bottom: 10px; text-align: center; color: var(--text-faint); font-size: 11px; }
+.daily-showcase .ds-date { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 49px; border: 1px solid transparent; border-radius: 12px; background: transparent; font-size: 14px; font-variant-numeric: tabular-nums; }
+.daily-showcase .ds-date small { font-size: 9px; line-height: 1; color: var(--text-faint); }
+.daily-showcase .ds-date[data-outside="true"] { color: var(--text-faint); opacity: .45; }
+.daily-showcase .ds-date[data-today="true"] { color: var(--accent); border-color: var(--line-strong); }
+.daily-showcase .ds-date[aria-pressed="true"] { background: var(--accent); color: var(--surface-solid); border-color: transparent; }
+.daily-showcase .ds-date[aria-pressed="true"] small { color: inherit; opacity: .85; }
+.daily-showcase .ds-date::after { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--accent); position: absolute; bottom: 5px; opacity: 0; }
+.daily-showcase .ds-date[data-event="true"]::after { opacity: .7; }
+.daily-showcase .ds-date[aria-pressed="true"]::after { background: currentColor; }
+.daily-showcase .ds-date:hover:not([aria-pressed="true"]) { background: var(--accent-soft); }
+.daily-showcase .ds-agenda { min-width: 0; padding: 27px 24px; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 3%, var(--surface-solid)); }
+.daily-showcase .ds-agenda-date { font-size: 13px; color: var(--text-soft); margin: 0 0 5px; }
+.daily-showcase .ds-agenda h4 { font-size: 31px; font-weight: 500; margin: 0 0 27px; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.daily-showcase .ds-agenda-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-faint); margin-bottom: 14px; }
+.daily-showcase .ds-event { display: grid; grid-template-columns: 3px 1fr; gap: 10px; margin: 0 0 20px; }
+.daily-showcase .ds-event::before { content: ""; width: 3px; border-radius: 2px; background: var(--ds-blue); }
+.daily-showcase .ds-event:nth-of-type(2)::before { background: #ac92d1; }
+.daily-showcase .ds-event strong { display: block; font-size: 13px; font-weight: 500; line-height: 1.5; }
+.daily-showcase .ds-event small { display: block; font-size: 11px; color: var(--text-faint); margin-top: 5px; }
+.daily-showcase .ds-agenda-note { font-size: 11px; color: var(--text-faint); line-height: 1.7; margin: 26px 0 0; }
+.daily-showcase .ds-day-view { min-height: 288px; display: flex; flex-direction: column; justify-content: center; gap: 17px; }
+.daily-showcase .ds-timeline-row { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 15px; align-items: start; }
+.daily-showcase .ds-timeline-row time { padding-top: 10px; color: var(--text-faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.daily-showcase .ds-timeline-card { border-left: 3px solid var(--ds-blue); border-radius: 3px 12px 12px 3px; background: var(--accent-soft); padding: 11px 14px; font-size: 13px; line-height: 1.7; }
+.daily-showcase .ds-timeline-card small { display: block; font-size: 11px; color: var(--text-soft); }
+.daily-showcase .ds-week-view { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5px; min-height: 288px; }
+.daily-showcase .ds-week-day { border: 0; border-radius: 12px; background: color-mix(in srgb, var(--line) 17%, transparent); padding: 11px 3px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.daily-showcase .ds-week-day[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.daily-showcase .ds-week-day small { font-size: 11px; color: var(--text-faint); }
+.daily-showcase .ds-week-day b { font-size: 18px; font-weight: 500; }
+.daily-showcase .ds-week-marker { display: block; margin-top: 23px; width: 5px; height: 51px; border-radius: 5px; background: color-mix(in srgb, var(--accent) 43%, transparent); }
+.daily-showcase .ds-week-day:nth-child(even) .ds-week-marker { height: 35px; margin-top: 61px; background: #b7a5d766; }
+.daily-showcase .ds-year-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; min-height: 288px; }
+.daily-showcase .ds-mini-month { border: 0; border-radius: 12px; background: transparent; padding: 10px 8px; text-align: left; }
+.daily-showcase .ds-mini-month:hover, .daily-showcase .ds-mini-month[aria-pressed="true"] { background: var(--accent-soft); }
+.daily-showcase .ds-mini-month strong { display: block; color: var(--accent); font-size: 12px; font-weight: 550; margin-bottom: 8px; }
+.daily-showcase .ds-mini-days { display: grid; grid-template-columns: repeat(7,1fr); gap: 2px; color: var(--text-soft); font-size: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.daily-showcase .ds-hydration-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .8fr); gap: 25px; padding: 25px 26px 23px; }
+.daily-showcase .ds-water-card { overflow: hidden; position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 22px; padding: 20px 23px 16px; background: linear-gradient(140deg,color-mix(in srgb,#8cd5f0 15%,var(--surface-solid)),color-mix(in srgb,#efc9e7 12%,var(--surface-solid))); }
+.daily-showcase .ds-water-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--text-soft); }
+.daily-showcase .ds-water-check { color: var(--accent); font-size: 12px; }
+.daily-showcase .ds-water-amount { margin: 13px 0 0; color: var(--text); font-size: 37px; font-weight: 530; letter-spacing: -.045em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.daily-showcase .ds-water-amount small { margin-left: 5px; font-size: 13px; font-weight: 400; color: var(--text-soft); letter-spacing: 0; }
+.daily-showcase .ds-water-goal { color: var(--text-faint); font-size: 12px; margin: 5px 0 0; }
+.daily-showcase .ds-water-art { height: 161px; display: grid; place-items: center; }
+.daily-showcase .ds-water-art svg { display: block; width: min(100%,240px); height: 180px; overflow: visible; }
+.daily-showcase .ds-wave { animation: ds-water-wave 4.5s ease-in-out infinite alternate; transform-origin: center; }
+.daily-showcase .ds-wave-secondary { animation-delay: -2.2s; animation-duration: 6s; opacity: .3; }
+.daily-showcase .ds-floating-character { animation: ds-water-float 5s ease-in-out infinite; transform-origin: center; }
+.daily-showcase .ds-eyes { animation: ds-water-blink 6s infinite; transform-box: fill-box; transform-origin: center; }
+.daily-showcase .ds-water-surface { transition: transform .65s cubic-bezier(.2,.8,.2,1); }
+.daily-showcase .ds-water-controls { display: flex; gap: 8px; margin-top: 9px; }
+.daily-showcase .ds-primary, .daily-showcase .ds-secondary { border: 1px solid var(--line); border-radius: 11px; min-height: 39px; padding: 8px 16px; font-size: 12px; background: var(--surface-solid); }
+.daily-showcase .ds-primary { flex: 1; color: #fff; background: #176be1; border-color: transparent; box-shadow: 0 6px 15px #3979db22; }
+.daily-showcase .ds-primary:hover { background: #075bcf; }
+.daily-showcase .ds-secondary:hover:enabled { background: var(--accent-soft); }
+.daily-showcase .ds-water-options { min-width: 0; }
+.daily-showcase .ds-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; font-size: 12px; color: var(--text-soft); }
+.daily-showcase .ds-field select { border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px; min-height: 34px; background: var(--surface-solid); font-size: 12px; max-width: 120px; }
+.daily-showcase .ds-field-label { font-size: 12px; color: var(--text-soft); margin: 22px 0 10px; }
+.daily-showcase .ds-style-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+.daily-showcase .ds-style-button { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; min-height: 64px; padding: 6px 2px; background: transparent; border: 1px solid var(--line); border-radius: 11px; font-size: 10px; color: var(--text-soft); }
+.daily-showcase .ds-style-button svg { display: block; width: 37px; height: 30px; }
+.daily-showcase .ds-style-button svg * { animation: none !important; }
+.daily-showcase .ds-style-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.daily-showcase .ds-water-status { min-height: 20px; margin: 12px 0 0; color: var(--text-faint); font-size: 11px; line-height: 1.6; }
+.daily-showcase .ds-trend { padding: 20px 26px 23px; border-top: 1px solid var(--line); }
+.daily-showcase .ds-trend-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 13px; }
+.daily-showcase .ds-trend-heading { margin: 0; font-size: 13px; font-weight: 500; }
+.daily-showcase .ds-trend-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.daily-showcase .ds-trend .ds-segment { padding: 2px; border-radius: 9px; }
+.daily-showcase .ds-trend .ds-segment button { min-width: 30px; min-height: 27px; padding: 3px 8px; border-radius: 7px; font-size: 10px; }
+.daily-showcase .ds-chart { height: 126px; width: 100%; display: block; margin-top: 12px; overflow: visible; }
+.daily-showcase .ds-chart-grid { stroke: var(--line); stroke-dasharray: 3 5; }
+.daily-showcase .ds-chart-label { fill: var(--text-faint); font-size: 9px; }
+.daily-showcase .ds-chart-bar { fill: var(--ds-blue); opacity: .67; }
+.daily-showcase .ds-chart-bar:last-of-type { opacity: 1; fill: var(--accent); }
+.daily-showcase .ds-trend-footer { display: flex; justify-content: space-between; gap: 12px; color: var(--text-faint); font-size: 10px; margin-top: 6px; }
+.daily-showcase [aria-live] { font-variant-numeric: tabular-nums; }
+.daily-showcase[data-motion="paused"] *, .daily-showcase[data-motion="paused"] *::before, .daily-showcase[data-motion="paused"] *::after { animation-play-state: paused !important; }
+@keyframes ds-water-wave { from { transform: translateX(-9px) translateY(-1px); } to { transform: translateX(9px) translateY(1px); } }
+@keyframes ds-water-float { 0%,100% { transform: translateY(1px) rotate(-.8deg); } 50% { transform: translateY(-3px) rotate(.8deg); } }
+@keyframes ds-water-blink { 0%,45%,49%,100% { transform: scaleY(1); } 47% { transform: scaleY(.1); } }
+@media (max-width: 760px) {
+  .daily-showcase .ds-calendar-body { grid-template-columns: minmax(0,1fr); }
+  .daily-showcase .ds-agenda { border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(90px,.5fr) 1fr; gap: 0 22px; padding: 21px 24px; }
+  .daily-showcase .ds-agenda h4 { margin-bottom: 0; grid-column: 1; }
+  .daily-showcase .ds-agenda-label { grid-column: 2; grid-row: 1; }
+  .daily-showcase .ds-event { grid-column: 2; margin-bottom: 13px; }
+  .daily-showcase .ds-event-first { grid-row: 2 / 4; }
+  .daily-showcase .ds-agenda-note { grid-column: 1 / -1; margin-top: 5px; }
+  .daily-showcase .ds-hydration-body { grid-template-columns: minmax(0,1fr) minmax(200px,.8fr); gap: 18px; }
+}
+@media (max-width: 540px) {
+  .daily-showcase .ds-window { border-radius: 20px; }
+  .daily-showcase .ds-topbar { padding: 17px 16px; gap: 12px; }
+  .daily-showcase .ds-title { font-size: 15px; }
+  .daily-showcase .ds-segment button { min-width: 35px; padding-inline: 10px; }
+  .daily-showcase .ds-calendar-main { padding: 19px 14px 21px; }
+  .daily-showcase .ds-calendar-heading { font-size: 18px; }
+  .daily-showcase .ds-calendar-toolbar { margin-bottom: 19px; }
+  .daily-showcase .ds-weekdays, .daily-showcase .ds-month-grid { gap: 3px; }
+  .daily-showcase .ds-date { height: 43px; border-radius: 10px; font-size: 12px; }
+  .daily-showcase .ds-date small { font-size: 8px; }
+  .daily-showcase .ds-calendar-arrows .ds-plain { min-width: 27px; padding-inline: 5px; }
+  .daily-showcase .ds-year-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }
+  .daily-showcase .ds-agenda { padding: 20px 18px; gap: 0 14px; }
+  .daily-showcase .ds-agenda h4 { font-size: 28px; }
+  .daily-showcase .ds-week-day b { font-size: 15px; }
+  .daily-showcase .ds-hydration-body { grid-template-columns: minmax(0,1fr); padding: 18px 16px; gap: 18px; }
+  .daily-showcase .ds-water-card { padding: 17px 20px 16px; }
+  .daily-showcase .ds-water-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 15px; }
+  .daily-showcase .ds-field { gap: 5px; font-size: 11px; }
+  .daily-showcase .ds-field select { max-width: 87px; padding-inline: 5px; font-size: 11px; }
+  .daily-showcase .ds-field-label, .daily-showcase .ds-style-grid, .daily-showcase .ds-water-status { grid-column: 1 / -1; }
+  .daily-showcase .ds-field-label { margin-top: 5px; }
+  .daily-showcase .ds-style-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .daily-showcase .ds-style-button { min-height: 61px; }
+  .daily-showcase .ds-trend { padding: 18px 16px; }
+  .daily-showcase .ds-trend-header { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .daily-showcase *, .daily-showcase *::before, .daily-showcase *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

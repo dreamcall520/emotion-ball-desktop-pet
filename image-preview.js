@@ -24,6 +24,7 @@
     if (!source || !source.querySelector('img')) return;
     event.preventDefault();
     trigger = source;
+    dialog.querySelector('#image-preview-title').textContent = source.dataset.previewTitle || '首次打开球球';
     stage.replaceChildren(...Array.from(source.children)
       .filter(child => ['IMG', 'SVG', 'SPAN'].includes(child.tagName.toUpperCase()))
       .map(child => child.cloneNode(true)));

@@ -102,8 +102,11 @@ const { randomUUID } = require('node:crypto');
 const candidate = path.resolve(__dirname, '..');
 const code = fs.readFileSync(path.join(candidate, 'demos/notes/embed.js'), 'utf8');
 const html = fs.readFileSync(path.join(candidate, 'product/index.html'), 'utf8');
-const tags = [...html.matchAll(/<iframe\b[^>]*data-notes-frame="(?:panel|desktop)"[^>]*>/g)].map(match => Object.fromEntries([...match[0].matchAll(/([\w-]+)="([^"]*)"/g)].map(attr => [attr[1], attr[2]])));
-assert.equal(tags.length, 2, 'Both notes frames must exist');
+// The product page no longer launches legacy App frames. Keep the legacy bridge's
+// isolation checks with explicit standalone fixture destinations.
+assert.doesNotMatch(html, /<iframe\b/);
+const tags = ['panel', 'desktop'].map(kind => ({ 'data-src': `../demos/notes/${kind}.html?v=20261007-blue`, 'data-notes-frame': kind }));
+assert.equal(tags.length, 2, 'Both legacy fixture roles are covered');
 tags.forEach(attrs => { assert.ok(attrs['data-src']); assert.equal(attrs.src, undefined, 'HTML must not launch an unscoped notes URL'); });
 const location = { href: 'https://qiuqiu.pet/product/', origin: 'https://qiuqiu.pet' };
 function element() { return { hidden: false, textContent: '', handlers: {}, addEventListener(name, fn) { this.handlers[name] = fn; } }; }
