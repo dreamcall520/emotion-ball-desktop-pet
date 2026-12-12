@@ -21,3 +21,5 @@
 .calendar-showcase a:focus-visible { outline:2px solid var(--accent); outline-offset:5px; border-radius:18px; }
 @media(max-width:600px) { .calendar-showcase .cs-panels { min-height:360px; } .calendar-showcase .cs-tabs button { padding-inline:10px; } }
 @media(max-width:360px) { .calendar-showcase .cs-panels { min-height:330px; } .calendar-showcase .cs-tabs button { padding-inline:9px; } }
+
+.calendar-showcase[data-calendar-view="widgets"] .cs-panels { min-height:244px; }
