@@ -5,10 +5,13 @@ const Player = require('../lib/codex-pet-player');
 const descriptor = { id: 'imported-hash', name: '测试宠物', version: 1, rows: 9, imageURL: 'file:///tmp/test-sprite.webp' };
 function harness() {
   let now = 0, sequence = 0;
-  const requests = new Map(), images = [], draws = [], listeners = new Map(), changes = new Set();
+  const timers = new Map(), requests = new Map(), images = [], draws = [], listeners = new Map(), changes = new Set();
   const media = { matches: false,
     addEventListener(_name, fn) { changes.add(fn); }, removeEventListener(_name, fn) { changes.delete(fn); } };
   const view = {
+    performance: { now: () => now },
+    setTimeout(fn, ms) { const id = ++sequence; timers.set(id, { at: now + ms, fn }); return id; },
+    clearTimeout(id) { timers.delete(id); },
     requestAnimationFrame(fn) { const id = ++sequence; requests.set(id, fn); return id; },
     cancelAnimationFrame(id) { requests.delete(id); }, matchMedia: () => media,
     Image: class { constructor() { images.push(this); } }
@@ -22,13 +25,52 @@ function harness() {
       remove() { container.children = container.children.filter(child => child !== this); } }; }
   };
   const container = { ownerDocument: document, children: [], appendChild(child) { this.children.push(child); } };
-  return { container, document, media, requests, listeners, changes, images, draws,
+  return { container, document, media, timers, requests, listeners, changes, images, draws,
     load(rows = 9, scale = 1) { const image = images.at(-1); image.naturalWidth = 1536 * scale; image.naturalHeight = rows * 208 * scale; image.onload?.(); },
-    step(ms) { now += ms; const callbacks = [...requests.values()]; requests.clear(); callbacks.forEach(fn => fn(now)); },
+    step(ms) {
+      now += ms;
+      const callbacks = [...requests.values()];
+      requests.clear();
+      for (const [id, timer] of timers) if (timer.at <= now) {
+        timers.delete(id);
+        callbacks.push(timer.fn);
+      }
+      callbacks.forEach(fn => fn(now));
+    },
     hidden(value) { document.hidden = value; listeners.get('visibilitychange')?.(); },
     reduce(value) { media.matches = value; changes.forEach(fn => fn()); }
   };
 }
+
+test('resting sprites sleep until due, compensate late wakeups and yield immediately to interaction', () => {
+  const h = harness(), p = Player.create(h.container, { descriptor });
+  h.load(); h.step(0);
+  const deadlines = () => [...h.timers.values()].map(timer => timer.at);
+  assert.deepEqual(deadlines(), [1680]);
+  assert.equal(h.requests.size, 0);
+  h.step(1700);
+  assert.equal(p.element.dataset.codexFrame, '1');
+  assert.deepEqual(deadlines(), [2340]);
+  p.setAction('wave');
+  assert.equal(p.element.dataset.codexAction, 'wave');
+  assert.equal(h.requests.size, 1);
+  assert.deepEqual(deadlines(), []);
+  for (const block of [v => p.pause(v), h.hidden, h.reduce]) {
+    p.setAction('idle'); h.step(0);
+    assert.equal(h.timers.size, 1);
+    block(true); assert.equal(h.timers.size, 0);
+    block(false);
+  }
+  h.step(0); p.destroy(); assert.equal(h.timers.size, 0);
+});
+
+test('a variation wakes a sleeping sprite before its next base frame', () => {
+  const h = harness(), p = Player.create(h.container, { descriptor: variedDescriptor(), random: () => 0 });
+  h.load(); p.setAction('sleep'); h.step(0); h.step(800);
+  assert.deepEqual([...h.timers.values()].map(timer => timer.at), [1000]);
+  h.step(200); assert.equal(p.element.dataset.codexVariant, '0');
+  p.destroy();
+});
 
 test('nine original actions crop their real rows, skip unused columns, and retain per-frame timing', () => {
   const h = harness(), player = Player.create(h.container, { descriptor, size: 120, opacity: 0.58 });
@@ -221,7 +263,7 @@ test('generic uploaded interaction choices exclude idle aliases and duplicated r
  assert.deepEqual(Player.getInteractionActions({...descriptor,version:3,rows:1,sheets:{base:{rows:1},motion:{rows:1}},frameMap:map}),['wave','groom']);
 });
 test('a generic one-shot request completes legacy row animations once without changing default looping',()=>{
- const h=harness(),done=[],p=Player.create(h.container,{descriptor,onActionComplete:id=>done.push(id)});h.load();p.setAction('wave',{once:true});h.step(0);h.step(2000);assert.deepEqual(done,['wave']);assert.equal(h.requests.size,0);p.setAction('idle');h.step(0);h.step(12000);assert.equal(h.requests.size,1);assert.deepEqual(done,['wave']);p.destroy();
+ const h=harness(),done=[],p=Player.create(h.container,{descriptor,onActionComplete:id=>done.push(id)});h.load();p.setAction('wave',{once:true});h.step(0);h.step(2000);assert.deepEqual(done,['wave']);assert.equal(h.requests.size,0);p.setAction('idle');h.step(0);h.step(12000);assert.equal(h.timers.size,1);assert.deepEqual(done,['wave']);p.destroy();
 });
 
 function variedDescriptor(){return {...descriptor,frameMap:{sleep:{start:40,count:8,durations:Array(8).fill(400),variation:{initialDelayMs:[1000,3000],intervalMs:[45000,75000],clips:[{start:48,count:8,durations:Array(8).fill(375)},{start:56,count:8,durations:Array(8).fill(375)},{start:64,count:8,durations:Array(8).fill(375)}]}}}};}

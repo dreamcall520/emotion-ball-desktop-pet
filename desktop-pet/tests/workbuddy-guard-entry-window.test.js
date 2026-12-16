@@ -13,10 +13,7 @@ test('practice entry uses only nearby free side, respects screen and obstacles',
 });
 test('entry stays lazy, sends only practice model, validates IPC and closes cleanly', async () => {
   const windows=[];let opened=0;
-  class Window extends EventEmitter {
-    constructor(){super();this.visible=false;this.dead=false;this.bounds={x:0,y:0,width:48,height:44};this.sent=[];this.webContents=Object.assign(new EventEmitter(),{isDestroyed:()=>false,mainFrame:{},setWindowOpenHandler:fn=>{this.open=fn;},send:(_channel,value)=>this.sent.push(value),getURL:()=>this.url});windows.push(this);}
-    isDestroyed(){return this.dead;} isVisible(){return this.visible;} getBounds(){return this.bounds;} setBounds(b){this.bounds=b;} setAlwaysOnTop(){} setVisibleOnAllWorkspaces(){} setHiddenInMissionControl(){} showInactive(){this.visible=true;} hide(){this.visible=false;} destroy(){this.dead=true;this.emit('closed');} loadFile(file){this.url=pathToFileURL(file).href;return Promise.resolve();}
-  }
+  const Window = fakeWindow(windows);
   const entry=createWorkBuddyGuardEntryWindow({BrowserWindow:Window,onGuard:()=>opened++});
   assert.equal(windows.length,0);
   entry.show({x:400,y:300,width:128,height:32},{x:0,y:0,width:1000,height:700},[]);
@@ -42,3 +39,90 @@ test('shared entry projects a real Codex percentage while WorkBuddy/API keep pra
  entry.show(card,area,[],null,{sourceId:'codex',state:'ready',items:[{remaining:200,windowMinutes:300}]});assert.equal(win.isVisible(),false);
  entry.show(card,area,[],null,{sourceId:'codex',state:'stale',items:[{remaining:10,windowMinutes:300}]});assert.equal(win.isVisible(),false);entry.destroy();
 });
+
+function fakeWindow(windows) {
+  return class Window extends EventEmitter {
+    constructor(){super();this.visible=false;this.dead=false;this.bounds={x:0,y:0,width:48,height:44};this.sent=[];this.mouse=[];this.webContents=Object.assign(new EventEmitter(),{isDestroyed:()=>false,mainFrame:{},setWindowOpenHandler:fn=>{this.open=fn;},send:(_channel,value)=>this.sent.push(value),getURL:()=>this.url});windows.push(this);}
+    setIgnoreMouseEvents(value){this.mouse.push(value);}
+    isDestroyed(){return this.dead;} isVisible(){return this.visible;} getBounds(){return this.bounds;} setBounds(b){this.bounds=b;} setAlwaysOnTop(){} setVisibleOnAllWorkspaces(){} setHiddenInMissionControl(){} showInactive(){this.visible=true;} hide(){this.visible=false;} destroy(){this.dead=true;this.emit('closed');} loadFile(file){this.url=pathToFileURL(file).href;return Promise.resolve();}
+  }
+}
+
+test('unchanged guard stays quiet and recovers after movement, transitions, reload and failure', async () => {
+  const windows = [], errors = [];
+  const entry = createWorkBuddyGuardEntryWindow({BrowserWindow:fakeWindow(windows), onError:e=>errors.push(e)});
+  const card = {x:400,y:300,width:128,height:32}, area = {x:0,y:0,width:1000,height:700};
+  const obstacle = {x:20,y:300,width:48,height:44};
+  const show = () => entry.show(card, {...area}, [obstacle]);
+  show();
+  await Promise.resolve();
+  const win = windows[0];
+  for (let i=0; i<100; i++) show();
+  assert.equal(win.sent.length, 1);
+  assert.deepEqual(win.mouse, [false]);
+  card.x += 10;
+  show();
+  assert.equal(win.bounds.x, 546);
+  assert.equal(win.sent.length, 1);
+  obstacle.x = 546;
+  show();
+  assert.equal(win.sent.at(-1).guardSide, 'left');
+  assert.equal(win.bounds.x, 354);
+  win.bounds = {...win.bounds, x:0};
+  show();
+  assert.equal(win.bounds.x, 354);
+  for (const mode of ['hold','stage','masked',null]) {
+    entry.setGroupTransitionMode(mode);
+    show();
+  }
+  assert.deepEqual(win.mouse, [false,true,false]);
+  assert.equal(win.visible, true);
+  assert.equal(win.sent.length, 2);
+  entry.hide();
+  show();
+  assert.equal(win.sent.length, 3);
+  win.webContents.emit('did-start-loading');
+  show();
+  assert.equal(win.sent.length, 3);
+  win.webContents.emit('did-finish-load');
+  assert.equal(win.sent.length, 4);
+  const send = win.webContents.send;
+  win.webContents.send = () => { throw new Error('transient'); };
+  obstacle.x = 20;
+  show();
+  assert.equal(errors.length, 1);
+  assert.equal(win.visible, false);
+  win.webContents.send = send;
+  show();
+  assert.equal(win.sent.length, 5);
+  assert.equal(win.visible, true);
+  win.webContents.emit('render-process-gone');
+  show();
+  await Promise.resolve();
+  assert.equal(windows[1].sent.length, 1);
+  assert.deepEqual(windows[1].mouse, [false]);
+  entry.destroy();
+});
+
+for (const sourceId of ['codex', 'zcode']) {
+  test(sourceId + ' 同位置入口在归零、重置、仅重置时间变化时立即更新', async () => {
+    const windows = [], entry = createWorkBuddyGuardEntryWindow({BrowserWindow:fakeWindow(windows)});
+    const card = {x:300,y:300,width:128,height:32}, area = {x:0,y:0,width:900,height:700};
+    const show = (remaining, resetsAt) => entry.show(card,area,[],null,{
+      sourceId,state:'ready',items:[{remaining,resetsAt,windowMinutes:300,bucketId:'zcode:test'}]
+    });
+    const t = 1800000000000;
+    show(1,t);
+    await Promise.resolve();
+    const sent = windows[0].sent;
+    for (const [index, [remaining, reset]] of [[0,t],[100,t+18000000],[100,t+36000000]].entries()) {
+      show(remaining,reset);
+      assert.equal(sent.length,index+2);
+      assert.equal(primary(sent.at(-1)).remaining,remaining);
+      assert.equal(sent.at(-1).items[0].resetsAt,reset);
+      show(remaining,reset);
+      assert.equal(sent.length,index+2);
+    }
+    entry.destroy();
+  });
+}

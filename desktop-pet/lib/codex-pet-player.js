@@ -178,7 +178,10 @@
       action = { ...variationBase, start: clip.start, frameDurations: clip.durations, durationMs: clip.durations.reduce((sum, ms) => sum + ms, 0), loop: false };
       frame = elapsed = 0; paint();
     }
+    let wakeTimer = null;
     function stop() {
+      if (wakeTimer !== null) view.clearTimeout(wakeTimer);
+      wakeTimer = null;
       if (request !== null) view.cancelAnimationFrame(request);
       request = null; previous = null;
     }
@@ -232,6 +235,25 @@
       options.onFrame?.(action.id, frame);
     }
     function canPlay() { return !destroyed && loaded && !paused && !completed && !document.hidden && !media?.matches; }
+    function scheduleNext() {
+      if (!canPlay() || request !== null || wakeTimer !== null) return;
+      const resting = action.id === 'idle' || action.id === 'sleep' || action.id === 'sleep-lying';
+      // Xiaobai interpolates eyelids within a single sprite frame.
+      if (!resting || continuousIdleBlink() || !view.setTimeout || !view.performance || previous === null) {
+        request = view.requestAnimationFrame(tick);
+        return;
+      }
+      let remaining = action.frameDurations[frame] - elapsed;
+      if (variationBase && variationIndex === null) {
+        remaining = Math.min(remaining, variationDue - variationWait);
+      }
+      // Keep the original timeline even when drawing or a late timer took time.
+      const wait = Math.max(1, Math.ceil(previous + remaining - view.performance.now()));
+      wakeTimer = view.setTimeout(() => {
+        wakeTimer = null;
+        tick(view.performance.now());
+      }, wait);
+    }
     function tick(now) {
       request = null;
       if (!canPlay()) { previous = null; return; }
@@ -251,7 +273,7 @@
           if (variationIndex !== null) {
             action = variationBase; variationIndex = null; frame = elapsed = variationWait = 0;
             variationDue = delay(variationBase.variation.intervalMs); paint();
-            request = view.requestAnimationFrame(tick); return;
+            scheduleNext(); return;
           }
           completed = true; paint(); options.onActionComplete?.(action.id); return;
         }
@@ -259,7 +281,7 @@
         changed = true;
       }
       if (changed || continuousIdleBlink()) paint();
-      request = view.requestAnimationFrame(tick);
+      scheduleNext();
     }
     function syncPlayback() {
       stop();

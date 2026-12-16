@@ -796,6 +796,12 @@ test('免打扰继续轮询、完成历史、手动刷新和阈值观察，已�
   assert.equal(snapshot.enabled, true);
   assert.equal(snapshot.quota.windows[0].remaining, 9);
   assert.deepEqual(snapshot.history.results.map(row => row.state), ['completed', 'failed']);
+  const { buildQuotaLabelModel } = require('../lib/codex-quota-view');
+  const card = f.companion.getSnapshot({ includeTrends: false });
+  assert.ok(snapshot.history.windows.length > 0);
+  assert.deepEqual(card.history, { ...snapshot.history, windows: [], resetHistory: [] });
+  assert.deepEqual(buildQuotaLabelModel(card, {}, f.time), buildQuotaLabelModel(snapshot, {}, f.time));
+  assert.deepEqual(f.companion.getSnapshot(), snapshot);
   assert.equal(f.companion.markRead(taskId(1), 'turn-1'), true);
   assert.equal(f.calls.some(call => call.kind === 'refresh' && call.tasks), true);
   assert.equal(f.connections[0].closed, false);

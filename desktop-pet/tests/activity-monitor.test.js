@@ -119,3 +119,15 @@ test('空闲检测失败时用未知值，不误判长时间离开', () => {
   assert.equal(packet.sameDisplay, false);
   assert.deepEqual(packet.workArea, { x: -500, y: 0, width: 500, height: 600 });
 });
+
+test('收纳条与宠物仅共享相隔不到 8ms 的鼠标读取，强制采样立即更新', () => {
+  const { createCursorReader } = require('../lib/activity-monitor');
+  let now = 0, calls = 0;
+  const read = createCursorReader({ getCursorScreenPoint: () => ({ x: ++calls, y: 0 }) }, () => now);
+  read().x = 99;
+  now = 7;
+  assert.equal(read().x, 1);
+  now = 8;
+  assert.equal(read().x, 2);
+  assert.equal(read(true).x, 3);
+});

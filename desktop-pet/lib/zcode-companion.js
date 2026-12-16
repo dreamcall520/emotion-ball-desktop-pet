@@ -16,8 +16,8 @@ function createZcodeCompanion({ filePath, onChange = () => {}, now = Date.now, r
   let tasks = { state: 'disabled', items: [], results: [], updatedAt: null, code: null };
   const history = createZcodeQuotaHistory({ filePath, now }); const timers = new Map(); const flights = {}; const observedLive = new Set();
   const stale = () => Boolean(quota.code) || quota.updatedAt === null || now() < quota.updatedAt || now() - quota.updatedAt >= 300000;
-  function getSnapshot() {
-    const stored = history.getState(); const known = ['connected', 'active', 'idle'].includes(tasks.state);
+  function getSnapshot({ includeTrends = true } = {}) {
+    const stored = history.getState({ includeTrends }); const known = ['connected', 'active', 'idle'].includes(tasks.state);
     return clone({ sourceId: 'zcode', enabled, generation, state: quota.state, accountKey, family, hasCustomProviders,
       quotaUpdatedAt: quota.updatedAt, buckets: quota.windows,
       quota: { ...quota, buckets: quota.windows, stale: stale() }, tasks, history: stored,

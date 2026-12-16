@@ -1,5 +1,18 @@
+// Share only near-simultaneous passive polls. Explicit samples always read the OS.
+function createCursorReader(screen, clock = () => performance.now()) {
+  let point, at = -Infinity;
+  return (force = false) => {
+    const now = clock();
+    if (force || now < at || now - at >= 8) {
+      point = screen.getCursorScreenPoint();
+      at = now;
+    }
+    return { ...point };
+  };
+}
+
 function createActivityMonitor({
-  screen, powerMonitor, getWindow, onSample,
+  screen, readCursor = () => screen.getCursorScreenPoint(), powerMonitor, getWindow, onSample,
   onError = () => {}, clock = () => performance.now()
 }) {
   let timer = null;
@@ -33,7 +46,7 @@ function createActivityMonitor({
       }
     }
     try {
-      const cursor = screen.getCursorScreenPoint();
+      const cursor = readCursor(force);
       const petBounds = win.getBounds();
       const petDisplay = screen.getDisplayMatching(petBounds);
       const sameDisplay = screen.getDisplayNearestPoint(cursor).id === petDisplay.id;
@@ -92,4 +105,4 @@ function createPowerGuard({ pause, resume }) {
   };
 }
 
-module.exports = { createActivityMonitor, createPowerGuard };
+module.exports = { createCursorReader, createActivityMonitor, createPowerGuard };

@@ -68,7 +68,10 @@ function createWorkBuddyQuota({ run = runWorkBuddy, onChange = () => {}, now = D
   let state = emptyState(false);
   let timer = null, controller = null, generation = 0, closed = false, failures = 0;
   let unwatch = null, pendingRecovery = false, lastRecoveryAt = -Infinity;
-  const getState = () => structuredClone(state);
+  // Account checks and edge notices run even while idle. Exclude the week's
+  // samples before cloning, while keeping the current report isolated.
+  const getState = ({ includeHistory = true } = {}) =>
+    structuredClone(includeHistory ? state : { ...state, history: [] });
   const notify = () => onChange(getState());
   function stop() {
     generation++;

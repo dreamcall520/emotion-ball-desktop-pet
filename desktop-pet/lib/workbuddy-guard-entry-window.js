@@ -3,6 +3,8 @@ const { pathToFileURL } = require('node:url');
 const CHANNEL = 'pet:workbuddy-guard-entry';
 const validBounds = value => value && ['x','y','width','height'].every(key => Number.isFinite(value[key])) && value.width > 0 && value.height > 0;
 const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+const sameBounds = (a, b) => a === b || Boolean(a && b && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height);
+const copyBounds = b => b && ({ x:b.x, y:b.y, width:b.width, height:b.height });
 function entryBounds(card, area, obstacles = [], side = null) {
   if (!validBounds(card) || !validBounds(area) || area.width < 48 || area.height < 44) return null;
   const width = 48, height = 44, y = Math.max(area.y, Math.min(card.y + (card.height - height) / 2, area.y + area.height - height));
@@ -34,6 +36,7 @@ function safeGuardEntryModel(value) {
   } else {
     if (!Number.isSafeInteger(first.windowMinutes) || first.windowMinutes <= 0) return null;
     item = { remaining:first.remaining, windowMinutes:first.windowMinutes };
+    if (Number.isSafeInteger(first.resetsAt) && first.resetsAt > 0) item.resetsAt = first.resetsAt;
   }
   return { sourceId, state:'ready', practice:false, items:[item] };
 }
@@ -43,7 +46,21 @@ function createWorkBuddyGuardEntryWindow({ BrowserWindow, onGuard = () => {}, on
   const file = path.join(__dirname, '../workbuddy-guard-entry.html'), url = pathToFileURL(file).href;
   const live = target => target && !target.isDestroyed() && !target.webContents.isDestroyed?.();
   const report = error => { try { onError(error); } catch (_) {} };
-  function hide({safety=false}={}) { if(safety)groupTransitionMode=null; visible = false; if (live(win) && win.isVisible()) win.hide(); }
+  let geometry = null, lastPayload = null, ignoringMouse = null;
+  function updateLayout(card, area, obstacles = [], side) {
+    if (geometry && geometry.side === side && sameBounds(geometry.card, card) && sameBounds(geometry.area, area) &&
+        geometry.obstacles.length === obstacles.length && geometry.obstacles.every((b, i) => sameBounds(b, obstacles[i]))) return;
+    // Callers may reuse and mutate their rectangles.
+    layout = entryBounds(card, area, obstacles, side);
+    geometry = layout ? { card:copyBounds(card), area:copyBounds(area), obstacles:Array.from(obstacles, copyBounds), side } : null;
+  }
+  function setIgnoringMouse(value) {
+    if (ignoringMouse === value) return;
+    win.setIgnoreMouseEvents?.(value, {forward:true});
+    ignoringMouse = value;
+  }
+  function resetPresentation() { lastPayload = ignoringMouse = null; }
+  function hide({safety=false}={}) { resetPresentation(); if(safety)groupTransitionMode=null; visible = false; if (live(win) && win.isVisible()) win.hide(); }
   function destroy() { groupTransitionMode=null; const old = win; win = null; ready = visible = false; if (live(old)) old.destroy(); }
   function present() {
     if (groupTransitionMode==='hold'||groupTransitionMode==='masked')return;
@@ -51,10 +68,15 @@ function createWorkBuddyGuardEntryWindow({ BrowserWindow, onGuard = () => {}, on
     presenting = true;
     try {
       const previous = win.getBounds();
-      if (Object.keys(layout.bounds).some(k => previous[k] !== layout.bounds[k])) win.setBounds(layout.bounds, false);
-      win.webContents.send(CHANNEL, { ...model, guardEntry: true, expanded: false, visible: true, size: 'compact', guardSide: layout.side, guardTargetWidth: 48 });
-      win.setIgnoreMouseEvents?.(groupTransitionMode!==null,{forward:true});
-      if(groupTransitionMode==='stage')win.hide();else if (!win.isVisible()) win.showInactive();
+      if (!sameBounds(previous, layout.bounds)) win.setBounds(layout.bounds, false);
+      const payload = JSON.stringify([layout.side, model]);
+      if (lastPayload !== payload) {
+        win.webContents.send(CHANNEL, { ...model, guardEntry: true, expanded: false, visible: true, size: 'compact', guardSide: layout.side, guardTargetWidth: 48 });
+        lastPayload = payload;
+      }
+      setIgnoringMouse(groupTransitionMode !== null);
+      if (groupTransitionMode === 'stage') { if (win.isVisible()) win.hide(); }
+      else if (!win.isVisible()) win.showInactive();
     } catch (error) { hide(); report(error); }
     finally { presenting = false; }
   }
@@ -63,11 +85,11 @@ function createWorkBuddyGuardEntryWindow({ BrowserWindow, onGuard = () => {}, on
     const target = new BrowserWindow({ width: 48, height: 44, title: '球球守护战', show: false, frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false, resizable: false,
       fullscreenable: false, minimizable: false, maximizable: false, skipTaskbar: true,
       webPreferences: { preload: path.join(__dirname, '../workbuddy-guard-entry-preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: false } });
-    win = target; ready = false;
+    win = target; ready = false; resetPresentation();
     target.setAlwaysOnTop(top, 'floating'); target.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true }); target.setHiddenInMissionControl(true);
     target.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     for (const event of ['will-navigate', 'will-attach-webview']) target.webContents.on(event, e => e.preventDefault());
-    target.webContents.on('did-start-loading',()=>{if(win===target)ready=false;});
+    target.webContents.on('did-start-loading',()=>{if(win===target){ready=false;resetPresentation();}});
     target.webContents.on('ipc-message', (event, channel) => {
       if (groupTransitionMode || channel !== `${CHANNEL}-open` || win !== target || !ready || !visible || !target.isVisible() || event.sender !== target.webContents || event.senderFrame !== target.webContents.mainFrame || event.sender.getURL() !== url) return;
       try { onGuard(); } catch (error) { report(error); }
@@ -80,12 +102,22 @@ function createWorkBuddyGuardEntryWindow({ BrowserWindow, onGuard = () => {}, on
   }
   return { show(card, area, obstacles, side, value) {
       if (side && typeof side === 'object' && value === undefined) { value=side;side=null; }
-      model=safeGuardEntryModel(value);layout = entryBounds(card, area, obstacles, side); if (!layout || !model) { hide(); return; } visible = true; try { ensure(); present(); } catch (error) { destroy(); report(error); }
+      model=safeGuardEntryModel(value);updateLayout(card, area, obstacles, side); if (!layout || !model) { hide(); return; } visible = true; try { ensure(); present(); } catch (error) { destroy(); report(error); }
     }, hide, destroy,
     getWindow: () => live(win) ? win : null,
     getCaptureWindow: () => visible&&ready&&live(win)?win:null,
     isCaptureReady: () => !visible || ready&&live(win),
-    setGroupTransitionMode(mode) {if(![null,'hold','stage','masked'].includes(mode))return;groupTransitionMode=mode;if(live(win)){win.setIgnoreMouseEvents?.(true,{forward:true});if(mode==='stage'||mode==='masked')win.hide();}if(mode===null||mode==='stage')present();},
+    setGroupTransitionMode(mode) {
+      if (![null,'hold','stage','masked'].includes(mode)) return;
+      groupTransitionMode = mode;
+      try {
+        if (live(win) && mode !== null) {
+          setIgnoringMouse(true);
+          if ((mode === 'stage' || mode === 'masked') && win.isVisible()) win.hide();
+        }
+        if (mode === null || mode === 'stage') present();
+      } catch (error) { hide(); report(error); }
+    },
     setAlwaysOnTop(value) { top = Boolean(value); try { if (live(win)) win.setAlwaysOnTop(top, 'floating'); } catch (error) { report(error); } } };
 }
 module.exports = { createWorkBuddyGuardEntryWindow, entryBounds, safeGuardEntryModel };

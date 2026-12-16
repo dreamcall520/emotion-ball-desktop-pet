@@ -82,6 +82,9 @@ body {
 #quota-beam:has(#quota-label[data-expanded="true"]) { border-radius: 17px; }
 
 /* The orbit follows the visible face; the transparent gutter preserves formal dimensions. */
+/* Offset each animated card without separating its two glow layers. */
+#quota-beam:has(#quota-label[data-source="zcode"]) { --quota-beam-delay: -3s; }
+
 #quota-beam::before,
 #quota-beam::after {
   content: "";
@@ -110,6 +113,7 @@ body {
   mask-composite: exclude;
   opacity: .84;
   animation: quotaBeamOrbit 4.5s linear infinite;
+  animation-delay: var(--quota-beam-delay, 0s);
 }
 
 #quota-beam::after {

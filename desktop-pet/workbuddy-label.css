@@ -42,3 +42,5 @@
 #quota-label[data-scope="enterprise"] #expiry { min-width: 0; text-align: right; }
 #quota-label[data-scope="enterprise"] #auxiliary { margin-top: 5px; }
 #quota-label[data-scope="enterprise"] #links { border-top: 0; }
+
+#quota-beam { --quota-beam-delay: -1.5s; }

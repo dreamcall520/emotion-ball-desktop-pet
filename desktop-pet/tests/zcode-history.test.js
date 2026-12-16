@@ -105,14 +105,20 @@ test('only observed live-to-terminal transitions become unread; old results are 
   let phase = 'old';
   const terminal = { id: 'zcode:task1', turnId: 'turn1', title: 'done', state: 'completed', updatedAt: initialNow };
   const companion = createZcodeCompanion({ now: () => initialNow,
-    readAccount: () => ({ accountKey: 'a' }), fetchUsage: async () => ({ buckets: [], updatedAt: initialNow }),
+    readAccount: () => ({ accountKey: 'a' }), fetchUsage: async () => ({ buckets: normalizeZcodeBalance(fixture, initialNow), updatedAt: initialNow }),
     readTasks: async () => ({ state: 'unknown', items: phase === 'live' ? [{ ...terminal, state: 'active', liveVerified: true }] : [],
       results: phase === 'live' ? [] : [terminal] }) });
   await companion.setEnabled(true); assert.equal(companion.getSnapshot().activity.unreadCount, 0);
   assert.equal(companion.getSnapshot().tasks.results.length, 1, 'terminal observations may remain in the snapshot');
   await companion.refresh(); assert.equal(companion.getSnapshot().activity.unreadCount, 0);
   phase = 'live'; await companion.refresh(); phase = 'terminal'; await companion.refresh();
-  assert.equal(companion.getSnapshot().activity.unreadCount, 1);
+  const snapshot = companion.getSnapshot();
+  const card = companion.getSnapshot({ includeTrends: false });
+  assert.equal(card.activity.unreadCount, 1);
+  assert.ok(snapshot.history.windows.length > 0);
+  assert.deepEqual(card.history, { ...snapshot.history, windows: [] });
+  assert.deepEqual(buildZcodeQuotaLabelModel(card, {}, initialNow), buildZcodeQuotaLabelModel(snapshot, {}, initialNow));
+  assert.deepEqual(companion.getSnapshot(), snapshot);
   companion.markAllRead(); await companion.refresh(); assert.equal(companion.getSnapshot().activity.unreadCount, 0); companion.close();
 });
 test('an account switch during an outstanding quota request discards the old result', async () => {

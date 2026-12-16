@@ -100,3 +100,19 @@ test('enterprise report rejects missing balances and inconsistent unlimited valu
   assert.equal(clean.total, null); assert.equal(clean.limit, null); assert.deepEqual(clean.expires, []);
   assert.doesNotMatch(JSON.stringify(clean), /secret|tenantToken/);
 });
+
+test('idle account and edge checks preserve current state without copying trend samples', async t => {
+  const f = fixture(t);
+  f.quota.setEnabled(true);
+  await tick();
+  const full = f.quota.getState();
+  assert.equal(full.history.length, 1);
+  const current = f.quota.getState({ includeHistory: false });
+  assert.deepEqual(current, { ...full, history: [] });
+  current.report.total = 0;
+  assert.deepEqual(f.quota.getState(), full);
+  f.outcome({ accountKey: b, report: { total: 500 } });
+  await f.quota.refresh();
+  assert.equal(f.quota.getState({ includeHistory: false }).accountKey, b);
+  assert.deepEqual(f.quota.getState().history.map(p => p.total), [500]);
+});

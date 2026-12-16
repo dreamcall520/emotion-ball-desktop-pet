@@ -5,7 +5,7 @@
 function createMasWorkBuddyQuotaConnection({ access, quota, usage, taskAccess, tasks, saveEnabled, onChange = () => {} }) {
   let enabled = false, authorized = false, epoch = 0, closed = false, tasksAuthorized = false, tasksAllowed = true, taskEpoch = 0;
   function getState() {
-    const state = quota.getState();
+    const state = quota.getState({ includeHistory: false });
     const connected = enabled && authorized && !closed;
     const status = !enabled ? 'disconnected' : !authorized ? 'needs-authorization'
       : state.errorCode === 'DIRECTORY_ACCESS_REQUIRED' ? 'needs-authorization'

@@ -55,7 +55,7 @@ function createCodexCompanion({ createConnection = createCodexConnection, onChan
   function quotaStale() {
     return quota.updatedAt === null || quota.updatedAt > now() || now() - quota.updatedAt >= STALE_MS;
   }
-  function getSnapshot() {
+  function getSnapshot({ includeTrends = true } = {}) {
     return {
       enabled, generation,
       quota: { state: channels.quota.state, code: channels.quota.code,
@@ -65,7 +65,7 @@ function createCodexCompanion({ createConnection = createCodexConnection, onChan
           ? { accountResetHistory: accountResetHistoryDetails(quota.accountResetHistory) } : {}) },
       tasks: { state: channels.tasks.state, code: channels.tasks.code, partial: true,
         items: [...tasks.values()].map(task => ({ ...task })) },
-      history: quotaHistory.getState(),
+      history: quotaHistory.getState({ includeTrends }),
       currentAlert: eventValid(currentAlert) ? publicAlert(currentAlert) : null
     };
   }

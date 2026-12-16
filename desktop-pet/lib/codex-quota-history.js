@@ -120,9 +120,10 @@ function createQuotaHistory({ filePath, now = Date.now, onError = () => {} } = {
     accountKey = !closed && typeof value === 'string' && value.length > 0 && value.length <= 128
       ? createHash('sha256').update(value).digest('hex') : null;
   }
-  function getState() {
+  function getState({ includeTrends = true } = {}) {
     const account = accountKey ? accounts[accountKey] : null;
-    return clone(account ? { available: true, windows: account.windows, results: account.results, resetHistory: account.resetHistory }
+    return clone(account ? { available: true, windows: includeTrends ? account.windows : [],
+      results: account.results, resetHistory: includeTrends ? account.resetHistory : [] }
       : { available: accountKey !== null, windows: [], results: [], resetHistory: [] });
   }
   function saveAccount(account, time) {

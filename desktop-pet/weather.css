@@ -68,3 +68,5 @@ footer{justify-content:space-between}.footer-meta{flex:none}.footer-actions{flex
 
 #location-disclosure { margin:0 20px 8px; color:var(--detail-subtle); font-size:10px; line-height:1.7; }
 :root[data-color-mode=accessible] #location-disclosure { color:var(--accessible-text); }
+
+#quota-beam { --quota-beam-delay: -2.25s; }

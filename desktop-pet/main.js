@@ -44,7 +44,7 @@ const {
   BOUNCE_TOTAL_MS,
   bounceOffset
 } = require('./lib/window-bounce');
-const { createActivityMonitor, createPowerGuard } = require('./lib/activity-monitor');
+const { createCursorReader, createActivityMonitor, createPowerGuard } = require('./lib/activity-monitor');
 const { createHydration, formatCup } = require('./lib/hydration');
 const { createHydrationWindow } = require('./lib/hydration-window');
 const { DialogueDirector } = require('./lib/dialogue');
@@ -410,7 +410,7 @@ function openShortcuts(showSettings = false) {
   stopMotion();
   quotaLabel?.hide();
   quotaGuard?.close();
-  if (!shortcutWindow?.open({ settings: showSettings })) syncQuotaLabel(codexCompanion?.getSnapshot());
+  if (!shortcutWindow?.open({ settings: showSettings })) syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
 }
 
 function openShortcutAction(id) {
@@ -459,7 +459,7 @@ function initializeShortcuts() {
       // The controller keeps its presentation pin through the closing animation.
       // Apply the shared visibility rule before edge expansion can re-enter sync.
       if (!value) { edgeTuck?.pin(false, 'shortcuts'); return; }
-      syncQuotaLabel(codexCompanion?.getSnapshot());
+      syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
       if (value) {
         dialogue?.dismiss(); hideBubble();
         dismissCodexPresentation();
@@ -549,7 +549,7 @@ let globalSettingsBusy = false;
 let globalSettingsInitialView = 'common';
 
 function codexIconSystemDark() { return codexIconPreference?.getSystemDark() === true; }
-function refreshCodexIcon() { if (!screenLocked && !isQuitting) syncQuotaLabel(codexCompanion?.getSnapshot()); }
+function refreshCodexIcon() { if (!screenLocked && !isQuitting) syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })); }
 
 let dogDreamShowUntil=0,dogDreamNextShowAt=0,dogDreamTimer=null,dogDreamCycleToken=0;
 let petSleepState = 'unknown';
@@ -746,9 +746,9 @@ function openApiUsage() {
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', event => event.preventDefault());
   win.webContents.on('will-attach-webview', event => event.preventDefault());
-  win.on('show',()=>syncQuotaLabel(codexCompanion?.getSnapshot()));
-  win.on('hide',()=>syncQuotaLabel(codexCompanion?.getSnapshot()));
-  win.on('closed', () => { if (apiUsageWindow === win) apiUsageWindow = null; syncQuotaLabel(codexCompanion?.getSnapshot()); });
+  win.on('show',()=>syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })));
+  win.on('hide',()=>syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })));
+  win.on('closed', () => { if (apiUsageWindow === win) apiUsageWindow = null; syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })); });
   win.once('ready-to-show', () => {
     if (!isQuitting && !win.isDestroyed() && !screenLocked) { positionFunctionWindow(win); win.show(); }
   });
@@ -1095,7 +1095,7 @@ function requestStoreNotesConsent({win,noteId,contentRevision,getAccountIdentity
 
 function storeChatReady(provider){const state=chat?.getSourceState?.(provider);return Boolean(state?.connection==='ready'&&!state.accountMismatch&&['ready','provider-managed'].includes(state.modelsStatus));}
 function currentWorkBuddyAccountKey() {
-  const state = workbuddyQuota?.getState();
+  const state = workbuddyQuota?.getState({ includeHistory: false });
   if (!workbuddyQuotaConnection?.getState().connected || !state?.enabled) return null;
   if (['ACCOUNT_CHANGED', 'LOGIN_REQUIRED', 'DIRECTORY_ACCESS_REQUIRED'].includes(state.errorCode)) return null;
   // A local account check can finish before the independent first balance query.
@@ -1618,13 +1618,13 @@ function tickEdgeNotice(force = false) {
     && settings.zcodeQuotaAlwaysVisible === true && !shortcutWindow?.isPresenting();
   edgeNotice?.tick({ presentation, visible, locked: screenLocked,
     bubblesEnabled: settings?.bubblesEnabled === true, quotaEnabled, zcodeQuotaEnabled,
-    workbuddyEnabled: settings?.workbuddyEnabled === true && settings.workbuddyQuotaAlwaysVisible !== false, workbuddyState: workbuddyQuota?.getState(),
+    workbuddyEnabled: settings?.workbuddyEnabled === true && settings.workbuddyQuotaAlwaysVisible !== false, workbuddyState: workbuddyQuota?.getState({ includeHistory: false }),
     appearance: settings?.codexQuotaAppearance,
     quotaModel: visible && quotaEnabled && presentation?.mode === 'tucked'
-      ? buildQuotaLabelModel(codexCompanion?.getSnapshot(), { period: settings.codexQuotaPeriod, size: 'compact',
+      ? buildQuotaLabelModel(codexCompanion?.getSnapshot({ includeTrends: false }), { period: settings.codexQuotaPeriod, size: 'compact',
         showExtraCredits: settings.codexShowExtraCredits }, codexNow()) : null,
     zcodeQuotaModel: visible && !screenLocked && zcodeQuotaEnabled && presentation?.mode === 'tucked'
-      ? buildZcodeQuotaLabelModel(zcodeLink.getSnapshot(), { size: 'compact' }) : null
+      ? buildZcodeQuotaLabelModel(zcodeLink.getSnapshot({ includeTrends: false }), { size: 'compact' }) : null
   });
 }
 
@@ -1646,7 +1646,7 @@ function applyPresentation(packet) {
     safelyInvokeWindow('收起时守护战隐藏', () => quotaGuard?.close());
     safelyInvokeWindow('收起时 API 卡片隐藏', () => apiUsageLabel?.hide({ animate: quotaEdgeFadeOut }));
     zcodeLink?.hide({ animate: quotaEdgeFadeOut });
-  } else syncQuotaLabel(codexCompanion?.getSnapshot());
+  } else syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
   syncWorkBuddyLabel();
   syncQuotaFreeStack();
   tickEdgeNotice(true);
@@ -1682,7 +1682,7 @@ function restorePet() {
   makeWindowVisible();
   petWindow.showInactive();
   petWindow.moveTop();
-  syncQuotaLabel(codexCompanion?.getSnapshot());
+  syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
   refreshTrayMenu();
 }
 
@@ -1820,8 +1820,10 @@ function acceptSheepCapsuleInk(value,context=sheepCapsuleContext()) {
   sheepCapsuleInk={key:context.key,theme:context.theme,facing:context.facing,ink:{x:b.x,y:b.y,width:b.width,height:b.height}};return true;
 }
 function refreshSheepCapsuleInk() {
-  const context=sheepCapsuleContext(),state=quotaCardGroup?.getState();
-  if(!context||currentSheepCapsuleInk()||sheepCapsuleRead||!state?.bar||state.expanded||quotaCardGroupTransition?.isActive()||Date.now()-sheepCapsuleReadAt<600)return;
+  const context=sheepCapsuleContext();
+  if (!context) return;
+  const state=quotaCardGroup?.getState();
+  if(currentSheepCapsuleInk()||sheepCapsuleRead||!state?.bar||state.expanded||quotaCardGroupTransition?.isActive()||Date.now()-sheepCapsuleReadAt<600)return;
   if(sheepCapsuleReadKey!==context.key){sheepCapsuleReadKey=context.key;sheepCapsuleReadCount=0;}if(sheepCapsuleReadCount>=8)return;sheepCapsuleReadCount++;
   const owner=petWindow;if(typeof owner.webContents.executeJavaScriptInIsolatedWorld!=='function')return;
   sheepCapsuleReadAt=Date.now();
@@ -1870,7 +1872,7 @@ function syncQuotaCardGroup() {
   if(quotaCardGroupTransition?.isActive()&&quotaGroupTransitionContext()!==quotaTransitionContext)quotaCardGroupTransition.cancel();
   const state=quotaCardGroup?.sync();if(state?.bar)showQuotaCardBar(state);else quotaCardGroupWindow?.hide();
 }
-function prepareQuotaCardGroup() { edgeTuck?.pin(quotaCardGroup?.getState().expanded===true||quotaCardGroupTransition?.isActive()===true,'quota-card-group');syncQuotaLabel(codexCompanion?.getSnapshot());syncQuotaFreeStack(); }
+function prepareQuotaCardGroup() { edgeTuck?.pin(quotaCardGroup?.getState().expanded===true||quotaCardGroupTransition?.isActive()===true,'quota-card-group');syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));syncQuotaFreeStack(); }
 function quotaCardGroupChanged(state) {
   const previousExpanded=quotaGroupWasExpanded,changedCollection=state.bar||quotaGroupLastActive;
   quotaGroupWasExpanded=state.expanded;quotaGroupLastActive=state.bar;
@@ -1955,7 +1957,7 @@ function syncPopupQuotaCards(blocked) {
         let restored = false;
         try { syncQuotaCardGroup(); restored = !wasCollectionActive && quotaGroupLastActive; }
         catch (error) { reportQuotaError('弹窗关闭额度区同步', error); }
-        if (!restored) syncQuotaLabel(codexCompanion?.getSnapshot());
+        if (!restored) syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
         weatherWindow?.reposition();
       };
       if (quotaCardGroupWindow?.batchCollapsedLayout) quotaCardGroupWindow.batchCollapsedLayout(refresh);
@@ -2009,11 +2011,11 @@ function workBuddyDetailsState(action = workbuddyDetails?.getAction?.() || 'tren
 }
 async function openWorkBuddyTask(id) {
   if (!settings?.workbuddyEnabled || screenLocked || isQuitting || typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(id)) return false;
-  const accountKey = workbuddyQuota?.getState().accountKey;
+  const accountKey = workbuddyQuota?.getState({ includeHistory: false }).accountKey;
   if (!accountKey || !workbuddyTasks?.getState().report?.items.some(item => item.id === id)) return false;
   try {
     const result = await workbuddyRun('task-open', { expectedAccountKey: accountKey, id });
-    if (!settings.workbuddyEnabled || screenLocked || isQuitting || workbuddyQuota?.getState().accountKey !== accountKey ||
+    if (!settings.workbuddyEnabled || screenLocked || isQuitting || workbuddyQuota?.getState({ includeHistory: false }).accountKey !== accountKey ||
         result?.accountKey !== accountKey || result?.id !== id || result?.url !== `workbuddy://chat/${encodeURIComponent(id)}`) return false;
     await workbuddyTaskOpener(result.url);
     workbuddyTasks.dismiss(id);
@@ -2059,7 +2061,7 @@ function setApiBalancePreference(name, value) {
   if (isQuitting || typeof value !== 'boolean' || !['apiBalanceEnabled', 'apiBalanceAlwaysVisible'].includes(name)) return false;
   try { settings = saveSettings(settingsFile, { ...settings, [name]: value }); } catch (_) { return false; }
   if (name === 'apiBalanceEnabled') apiBalance?.setEnabled(value);
-  syncQuotaLabel(codexCompanion?.getSnapshot()); syncApiBalanceLabel(); syncQuotaFreeStack(); refreshTrayMenu();
+  syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })); syncApiBalanceLabel(); syncQuotaFreeStack(); refreshTrayMenu();
   return true;
 }
 function initializeApiBalance() {
@@ -2087,7 +2089,7 @@ function initializeApiBalance() {
   apiBalanceDetails = createApiBalanceDetailsWindow({ BrowserWindow, screen,
     getAnchor: () => apiBalanceLabel?.getVisibleBounds() || petWindow?.getBounds(),
     getAppearance: () => settings.codexQuotaAppearance, alwaysOnTop: settings.alwaysOnTop,
-    onVisibilityChange: () => { syncQuotaLabel(codexCompanion?.getSnapshot()); syncApiUsageLabel(); syncWorkBuddyLabel(); zcodeLink?.sync(); },
+    onVisibilityChange: () => { syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })); syncApiUsageLabel(); syncWorkBuddyLabel(); zcodeLink?.sync(); },
     onError: () => writeError('API 余额趋势', {code:'BALANCE_DETAILS_WINDOW_FAILED'}) });
 }
 
@@ -2313,11 +2315,11 @@ function quotaDisplayConfig({ fallback = true } = {}) {
     cardSize: settings?.codexQuotaLabelSize || 'compact' } : config;
 }
 
-function quotaDisplayModel(snapshot = codexCompanion?.getSnapshot()) {
+function quotaDisplayModel(snapshot = codexCompanion?.getSnapshot({ includeTrends: false })) {
   return buildQuotaLabelModel(snapshot, { period: 'auto', size: 'standard', showExtraCredits: false }, codexNow());
 }
 
-function quotaLabelModel(snapshot = codexCompanion?.getSnapshot()) {
+function quotaLabelModel(snapshot = codexCompanion?.getSnapshot({ includeTrends: false })) {
   const display = quotaDisplayConfig();
   const model = buildQuotaLabelModel(snapshot, {
     period: display.style === 'card' ? settings.codexQuotaPeriod : 'auto',
@@ -2359,7 +2361,7 @@ function syncQuotaLabel(snapshot = null) {
       } catch (error) {
         reportQuotaError('额度标签状态', error);
       }
-      const current = requestedSnapshot || codexCompanion?.getSnapshot();
+      const current = requestedSnapshot || codexCompanion?.getSnapshot({ includeTrends: false });
       const display = quotaDisplayConfig();
       publishQuotaDisplay(current, Boolean(visible));
       if (shortcutWindow?.isPresenting() || weatherWindow?.isExpanded?.()) visible = false;
@@ -2401,7 +2403,7 @@ function syncQuotaLabel(snapshot = null) {
 }
 
 function dismissCodexPresentation() {
-  const alert = codexCompanion?.getSnapshot().currentAlert;
+  const alert = codexCompanion?.getSnapshot({ includeTrends: false }).currentAlert;
   if (!alert || !codexCompanion.dismiss(alert.id, alert.generation)) clearCodexPresentation();
 }
 
@@ -2435,7 +2437,7 @@ function recordWorkBuddyReminder(phase, details = {}) {
 
 function workBuddyActiveCount() { return workbuddyNotifications?.getState().activeCount || 0; }
 function anyCompanionTaskActive() {
-  return workBuddyActiveCount() > 0 || (zcodeNotifications?.getState().activeCount || 0) > 0 || Boolean(codexCompanion?.getSnapshot().tasks?.items.some(task => task.state === 'active'));
+  return workBuddyActiveCount() > 0 || (zcodeNotifications?.getState().activeCount || 0) > 0 || Boolean(codexCompanion?.getSnapshot({ includeTrends: false }).tasks?.items.some(task => task.state === 'active'));
 }
 function syncWorkBuddyAnimationSettings(force = false) {
   const state = workbuddyNotifications?.getState();
@@ -2673,7 +2675,7 @@ function syncCodexSettings(snapshot, force = false) {
 }
 
 function presentCodexAlert(alert) {
-  const current = codexCompanion?.getSnapshot().currentAlert;
+  const current = codexCompanion?.getSnapshot({ includeTrends: false }).currentAlert;
   if (!canPresentCodex() || current?.id !== alert.id || current.generation !== alert.generation) return;
   codexPresentation = { ...current, pageEpoch: codexPageEpoch };
   sendCodexCommand({ command: 'codex', alertId: current.id, generation: current.generation, pageEpoch: codexPageEpoch, motion: current.motion, kind: current.kind });
@@ -2697,7 +2699,7 @@ function initializeCodexCompanion(options = {}) {
       if (payload) showBubble(payload);
     },
     onClear: clearCodexPresentation,
-    onChange: snapshot => { notifyStoreConnections(); syncCodexSettings(snapshot); syncQuotaLabel(snapshot); syncCodexDetails(snapshot); refreshTrayMenu(); }
+    onChange: snapshot => { notifyStoreConnections(); syncCodexSettings(snapshot); syncQuotaLabel(snapshot); syncQuotaFunEntry(); syncCodexDetails(snapshot); refreshTrayMenu(); }
   });
   codexCompanion.setPreferences({
     taskNameInAlerts: settings?.codexTaskNameInAlerts === true,
@@ -2781,7 +2783,7 @@ function syncQuotaFunEntry() {
     if (!bounds || quotaCardCollected(source)) continue;
     visible[source] = bounds;
     const model = safeGuardEntryModel(source === 'codex' ? { ...quotaLabelModel(), sourceId: 'codex' }
-      : source === 'zcode' ? { ...buildZcodeQuotaLabelModel(zcodeLink.getSnapshot(), { size: settings.zcodeQuotaLabelSize }), sourceId: 'zcode' }
+      : source === 'zcode' ? { ...buildZcodeQuotaLabelModel(zcodeLink.getSnapshot({ includeTrends: false }), { size: settings.zcodeQuotaLabelSize }), sourceId: 'zcode' }
       : { state: 'ready', items: [], practice: true, sourceId: source });
     if (!model) continue;
     eligible[source] = bounds; models[source] = model;
@@ -2808,7 +2810,7 @@ function closeCodexQuotaGuard() { if (quotaGuardSource === 'codex') quotaGuard?.
 function syncZcodeQuotaGuard() {
   if (quotaGuardSource !== 'zcode' || !quotaGuard?.isVisible()) return;
   if (!canShowQuotaGuard()) quotaGuard.close();
-  else quotaGuard.update(buildZcodeQuotaLabelModel(zcodeLink.getSnapshot(), { size: settings.zcodeQuotaLabelSize }));
+  else quotaGuard.update(buildZcodeQuotaLabelModel(zcodeLink.getSnapshot({ includeTrends: false }), { size: settings.zcodeQuotaLabelSize }));
 }
 
 function openQuotaGuard(source = 'codex') {
@@ -2819,7 +2821,7 @@ function openQuotaGuard(source = 'codex') {
   if (!canShowQuotaGuard() || !quotaGuard) { quotaGuardSource = previous; return false; }
   const requestedSource = quotaGuardSource;
   const model = ['workbuddy','api','balance'].includes(requestedSource) ? { state: 'ready', items: [], practice: true }
-    : requestedSource === 'zcode' ? buildZcodeQuotaLabelModel(zcodeLink.getSnapshot(), { size: settings.zcodeQuotaLabelSize }) : quotaLabelModel();
+    : requestedSource === 'zcode' ? buildZcodeQuotaLabelModel(zcodeLink.getSnapshot({ includeTrends: false }), { size: settings.zcodeQuotaLabelSize }) : quotaLabelModel();
   // Reused game windows have no loading/pending blocker. Suppress cards before
   // open's synchronous visibility callbacks can restore or rearrange siblings.
   const release = quotaPopups.acquire();
@@ -3069,7 +3071,7 @@ function setInterfaceAppearance(value) {
   colorModes.sync();
   syncHydrationState();
   notesCompanion?.syncAppearance();
-  syncQuotaLabel(codexCompanion?.getSnapshot());
+  syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
   syncCodexDetails();
   refreshTrayMenu();
   return true;
@@ -4549,7 +4551,7 @@ function createPetWindow() {
     if (!isCurrentPetWindow() || createdPetWindow.isDestroyed()) return;
     createdPetWindow.showInactive();
     if (!isCurrentPetWindow()) return;
-    syncQuotaLabel(codexCompanion?.getSnapshot());
+    syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
     pomodoroWindows?.sync();
   });
   createdPetWindow.webContents.on('did-finish-load', () => {
@@ -4713,7 +4715,7 @@ function registerIpc() {
     if(!fromGlobalSettings(event))return {ok:false};
     const config=normalizeQuotaCards(value);
     try { settings=saveSettings(settingsFile,{...settings,quotaCardOrder:config.order,quotaCardPinned:config.pinned});
-      syncQuotaLabel(codexCompanion?.getSnapshot());syncQuotaFreeStack();
+      syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));syncQuotaFreeStack();
       return {ok:true,config:quotaCardConfig(),snapshot:globalSettingsSnapshot()};
     } catch (_) {return {ok:false,error:'保存未完成，请重试。',config:quotaCardConfig(),snapshot:globalSettingsSnapshot()};}
   });
@@ -5264,7 +5266,7 @@ function registerIpc() {
     const [x, y] = petWindow.getPosition();
     dragState = { pointer: point, window: { x, y }, moved: false };
     quotaCardGroupTransition?.cancel();
-    quotaCardGroup?.dismiss();syncQuotaLabel(codexCompanion?.getSnapshot());
+    quotaCardGroup?.dismiss();syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
   });
 
   ipcMain.on('pet:drag-move', (event, rawPoint) => {
@@ -5624,7 +5626,7 @@ async function bootstrap() {
       // Native visibility must reach the uploaded-action gate before the next
       // command; an unchanged cursor can otherwise defer activity for 1 second.
       if (visible) activityMonitor?.sampleNow(true);
-      syncQuotaLabel(codexCompanion?.getSnapshot());
+      syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false }));
     },
     onError: error => writeError('聊天面板', error) });
   chat = createChatCompanion({ store: createChatStore(path.join(app.getPath('userData'), 'chat.json')),
@@ -5662,7 +5664,7 @@ async function bootstrap() {
       fetch:(url,options)=>net.fetch(url,options)});
     zcodeQuotaConnection = require('./lib/mas-zcode-quota-connection').createMasZcodeQuotaConnection({access:zcodeInstalledAccess,readAccount:()=>masZcodeProvider.readAccount(),
       storage:createDirectoryStorage(path.join(app.getPath('userData'),'store-zcode-purpose')),
-      link:{getSnapshot:()=>zcodeLink?.getSnapshot(),suspend:()=>zcodeLink?.suspend(),setEnabled:value=>value&&zcodeLink?.isEnabled()?zcodeLink.start():zcodeLink?.setEnabled(value),refresh:()=>zcodeLink?.refresh()},
+      link:{getSnapshot:()=>zcodeLink?.getSnapshot({ includeTrends: false }),suspend:()=>zcodeLink?.suspend(),setEnabled:value=>value&&zcodeLink?.isEnabled()?zcodeLink.start():zcodeLink?.setEnabled(value),refresh:()=>zcodeLink?.refresh()},
       onAccountChanged:()=>{void zcodeNotifications?.disable();void zcodeChatConnection?.disable();clearZcodePresentation();},
       onChange:()=>{notifyStoreConnections();zcodeLink?.sync();syncQuotaCardGroup();}});
     zcodeChatConnection = require('./lib/mas-zcode-chat-connection').createMasZcodeChatConnection({
@@ -5703,9 +5705,9 @@ async function bootstrap() {
     getInfo: codexConsentInfo, getAppearance: getNotesAppearance, isPackaged: app.isPackaged,
     canRequest: () => !isQuitting && !screenLocked });
   }
-  workbuddyUsage = (IS_STORE_BUILD && !FIRST_RELEASE ? storeRuntime.createWorkBuddyUsagePort : createWorkBuddyUsage)({ run: workbuddyRun, getAccountKey: () => workbuddyQuota?.getState().accountKey,
+  workbuddyUsage = (IS_STORE_BUILD && !FIRST_RELEASE ? storeRuntime.createWorkBuddyUsagePort : createWorkBuddyUsage)({ run: workbuddyRun, getAccountKey: () => workbuddyQuota?.getState({ includeHistory: false }).accountKey,
     onChange: () => workbuddyDetails?.update(workBuddyDetailsState()) });
-  workbuddyTasks = (IS_STORE_BUILD && !FIRST_RELEASE ? storeRuntime.createWorkBuddyTasksPort : createWorkBuddyTasks)({ run: workbuddyRun, stateFile: path.join(app.getPath('userData'), 'workbuddy-task-state.json'), getAccountKey: () => workbuddyQuota?.getState().accountKey,
+  workbuddyTasks = (IS_STORE_BUILD && !FIRST_RELEASE ? storeRuntime.createWorkBuddyTasksPort : createWorkBuddyTasks)({ run: workbuddyRun, stateFile: path.join(app.getPath('userData'), 'workbuddy-task-state.json'), getAccountKey: () => workbuddyQuota?.getState({ includeHistory: false }).accountKey,
     onChange: () => { syncWorkBuddyLabel(); workbuddyDetails?.update(workBuddyDetailsState()); } });
   workbuddyQuota = (IS_STORE_BUILD && !FIRST_RELEASE ? storeRuntime.createWorkBuddyQuotaPort : createWorkBuddyQuota)({ run: workbuddyRun, ...(FIRST_RELEASE ? { watchAuth: () => () => {} } : {}), historyFile: path.join(app.getPath('userData'), 'workbuddy-quota-history.json'), onChange: state => {
     if (FIRST_RELEASE && (!state.enabled || ['ACCOUNT_CHANGED', 'LOGIN_REQUIRED', 'DIRECTORY_ACCESS_REQUIRED'].includes(state.errorCode))) workbuddyVerifiedAccountKey = null;
@@ -5745,7 +5747,7 @@ async function bootstrap() {
     onRefreshTasks: () => { void workbuddyTasks?.refresh(); },
     onOpenTask: id => { void openWorkBuddyTask(id); },
     onClearTasks: () => { workbuddyTasks?.dismissAll(); },
-    onVisibilityChange: () => { syncQuotaLabel(codexCompanion?.getSnapshot()); syncApiUsageLabel(); syncWorkBuddyLabel(); },
+    onVisibilityChange: () => { syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })); syncApiUsageLabel(); syncWorkBuddyLabel(); },
     onError: error => writeError('WorkBuddy 趋势窗口', error) });
   app.on('browser-window-created', (_event, win) => {
     for (const event of ['move', 'resize', 'show', 'hide', 'closed']) win.on(event, () => {
@@ -5785,7 +5787,6 @@ async function bootstrap() {
       void workbuddyChatConnection.refreshAccount().catch(() => {});
       pumpWorkBuddyPresentation();
       syncQuotaFunEntry();
-      void selectDefaultStoreChatSource();
     }, 500);
     workbuddyNotificationTimer.unref?.();
     void (async () => {
@@ -5805,6 +5806,7 @@ async function bootstrap() {
     })();
   } else workbuddyQuota.setEnabled(settings.workbuddyEnabled);
   }
+  let lastChatAvailability;
   chat = createChatSources({ codex: chat, createWorkbuddy: IS_STORE_BUILD && !FIRST_RELEASE ? ()=>require('./lib/workbuddy-cli-chat-companion').createWorkBuddyCliChatCompanion({connection:storeRuntime.workbuddyCli,prepare:options=>storeRuntime.prepareWorkbuddyChat(options),onChange:()=>chat?.sourceChanged('workbuddy')}) : makeWorkbuddyChat,
     isWorkbuddyEnabled: () => FIRST_RELEASE ? workbuddyChatConnection?.getState().authorized === true
       : (IS_STORE_BUILD ? storeRuntime.isChatEnabled('workbuddy') : settings.workbuddyEnabled === true),
@@ -5814,7 +5816,17 @@ async function bootstrap() {
       if (FIRST_RELEASE && change?.reason === 'disabled') return;
       settings = saveSettings(settingsFile, { ...settings, chatSource, chatProvider: chatSource === 'workbuddy' ? 'workbuddy' : 'codex' });
     },
-    onChange: state => { notifyStoreConnections(); if (!screenLocked) chatWindow.update(chatSnapshot(state)); },
+    onChange: state => {
+      if (FIRST_RELEASE) {
+        const availability = [state.source, state.busy, state.sourceChanging, state.connection, state.modelsStatus, state.accountMismatch].join('|');
+        if (availability !== lastChatAvailability) {
+          lastChatAvailability = availability;
+          void selectDefaultStoreChatSource();
+        }
+      }
+      notifyStoreConnections();
+      if (!screenLocked) chatWindow.update(chatSnapshot(state));
+    },
     createZcode: () => createChatCompanion({
       store: createChatStore(path.join(app.getPath('userData'), 'zcode-chat.json')),
       workspaceDir: path.join(app.getPath('userData'), 'zcode-chat-workspace'),
@@ -5874,6 +5886,7 @@ async function bootstrap() {
         else {await setWorkBuddyEnabled(false);await storeRuntime.disconnectWorkbuddyChat();await storeRuntime.desktopIntegration.revoke();}
         await storeRuntime.revoke(provider);
       },onChange:()=>{
+        void selectDefaultStoreChatSource();
         notifyStoreConnections();
         if(FIRST_RELEASE&&!screenLocked)chatWindow?.update(chatSnapshot());
       }
@@ -5981,7 +5994,7 @@ async function bootstrap() {
       const service = require('./lib/zcode-companion').createZcodeCompanion({ ...options, ...provider.companionOptions,
         ...(FIRST_RELEASE ? { readTasks: args => zcodeQuotaConnection?.isTasksAuthorized() ? provider.readTasks(args)
           : Promise.resolve({state:'unknown',items:[],results:[],activity:{runningCount:null,unreadCount:null}}) } : {}) });
-      return FIRST_RELEASE ? { ...service, getSnapshot: () => require('./lib/mas-zcode-quota-connection').projectMasZcodeSnapshot(service.getSnapshot(), zcodeQuotaConnection?.isTasksAuthorized(), zcodeQuotaConnection?.getAccountKey()) } : service;
+      return FIRST_RELEASE ? { ...service, getSnapshot: options => require('./lib/mas-zcode-quota-connection').projectMasZcodeSnapshot(service.getSnapshot(options), zcodeQuotaConnection?.isTasksAuthorized(), zcodeQuotaConnection?.getAccountKey()) } : service;
     } } : {}),
     getSettings: () => settings,
     save: patch => { settings = saveSettings(settingsFile, { ...settings, ...patch }); },
@@ -5994,7 +6007,7 @@ async function bootstrap() {
       quotaStyle: quotaDisplayConfig().style, sheepTheme: settings?.customization?.appearance?.sheepTheme,
       quotaGroupHidden: quotaCardCollected('zcode') || quotaFreeStackPlan()?.hidden?.includes('zcode'), quotaGroupLayout: quotaFreeStackPlan()?.cards.zcode }),
     getSuppressed: () => isQuitting || screenLocked || chatWindow?.isVisible() || shortcutWindow?.isPresenting() || workbuddyDetails?.isVisible() || apiBalanceDetails?.isVisible() || codexDetails?.isVisible() || presentationSuppressed(),
-    onChange: () => { notifyStoreConnections(); refreshTrayMenu(); tickEdgeNotice(true); syncZcodeQuotaGuard(); syncQuotaLabel(codexCompanion?.getSnapshot()); },
+    onChange: () => { notifyStoreConnections(); refreshTrayMenu(); tickEdgeNotice(true); syncZcodeQuotaGuard(); syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })); syncQuotaFunEntry(); },
     getGuardEntry: () => !FIRST_RELEASE && zcodeGuardEntryAvailable(),
     getCardSuppressed: () => quotaPopups.isBlocked() || quotaGuard?.isVisible() === true,
     onOpenGuard: () => openQuotaGuard('zcode'),
@@ -6039,7 +6052,8 @@ async function bootstrap() {
     onSettled:({expanded,canceled})=>{if(canceled){if(!expanded&&!quotaCardGroup?.getState().expanded)resetQuotaCardDetails();void Promise.resolve().then(()=>{if(!quotaCardGroupTransition?.isActive()){quotaCardBarTransitioning=false;edgeTuck?.pin(quotaCardGroup?.getState().expanded===true,'quota-card-group');syncQuotaCardGroup();}});return;}quotaCardBarTransitioning=false;if(!expanded)resetQuotaCardDetails();prepareQuotaCardGroup();},
     onError:error=>reportQuotaError('额度区整体过渡',error)});
   void quotaCardGroupTransition.warm?.();
-  quotaCardGroup = createQuotaCardGroup({schedule:setTimeout,cancel:clearTimeout,now:()=>Date.now(),getState:quotaCardGroupInput,getCursor:()=>{refreshSheepCapsuleInk();return screen.getCursorScreenPoint();},
+  const readCursor = createCursorReader(screen, () => Date.now());
+  quotaCardGroup = createQuotaCardGroup({schedule:setTimeout,cancel:clearTimeout,now:()=>Date.now(),getState:quotaCardGroupInput,getCursor:()=>{refreshSheepCapsuleInk();return readCursor(true);},
     getBounds:expanded=>[quotaCardGroupWindow?.getBounds(),...quotaCardGroupTransition.getRetentionBounds(),...(expanded?[quotaLabel?.getVisibleBounds(),apiUsageLabel?.getVisibleBounds(),zcodeLink?.getVisibleBounds(),workbuddyLabel?.getVisibleBounds(),apiBalanceLabel?.getVisibleBounds(),weatherWindow?.getVisibleBounds?.()]:[])].filter(Boolean),
     onChange:quotaCardGroupChanged});
   quotaCardGroup.start();
@@ -6048,7 +6062,7 @@ async function bootstrap() {
     ...(IS_STORE_BUILD ? { read: async () => 'codex-system', readDark: async () => nativeTheme.shouldUseDarkColors } : IS_SMOKE_TEST ? { read: async () => 'codex-system', readDark: async () => false } : {}) });
   void codexIconPreference.start();
   activityMonitor = createActivityMonitor({
-    screen, powerMonitor, getWindow: () => petWindow,
+    screen, readCursor, powerMonitor, getWindow: () => petWindow,
     onSample: packet => {
       if (!packet.locked) { edgeTuck?.sampleCursor(packet.cursor); shortcutWindow?.sampleCursor(packet.cursor); }
       if (petWindow && !petWindow.isDestroyed()) petWindow.webContents.send('pet:activity', {...packet,chatVisible:chatWindow?.isVisible()===true});
@@ -6096,7 +6110,7 @@ async function bootstrap() {
     safelyInvokeWindow('锁屏时 ZCode 窗口隐藏', () => zcodeLink?.hide());
     safelyInvokeWindow('锁屏时对白清理', () => dialogue.dismiss());
   };
-  const resume = () => { screenLocked = false; hydration?.resetReminder(); syncHydrationState(); syncDogDream(); weatherWindow?.resume(); calendarWindow?.resume(); void codexIconPreference?.start(); notesCompanion?.resume(); edgeTuck?.resume(); activityMonitor.resume(); syncQuotaLabel(codexCompanion?.getSnapshot()); syncPomodoro(); scheduleUpdateCheck(); void calendarHolidayReminders?.resume(); void calendarTimeReminders?.resume(); };
+  const resume = () => { screenLocked = false; hydration?.resetReminder(); syncHydrationState(); syncDogDream(); weatherWindow?.resume(); calendarWindow?.resume(); void codexIconPreference?.start(); notesCompanion?.resume(); edgeTuck?.resume(); activityMonitor.resume(); syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })); syncPomodoro(); scheduleUpdateCheck(); void calendarHolidayReminders?.resume(); void calendarTimeReminders?.resume(); };
   const powerGuard = createPowerGuard({ pause, resume });
   powerMonitor.on('lock-screen', () => powerGuard.setLocked(true));
   powerMonitor.on('suspend', () => powerGuard.setSuspended(true));
@@ -6119,7 +6133,7 @@ async function bootstrap() {
     getSuppressed: () => quotaCardGroupInput().suppressed,
     getCityPickerSuppressed: () => isQuitting || screenLocked,
     getAppearance: () => settings.codexQuotaAppearance,
-    onLayout: () => { syncQuotaLabel(codexCompanion?.getSnapshot()); syncApiBalanceLabel(); syncQuotaFreeStack(); },
+    onLayout: () => { syncQuotaLabel(codexCompanion?.getSnapshot({ includeTrends: false })); syncApiBalanceLabel(); syncQuotaFreeStack(); },
     onChange: packet => { calendarWindow?.updateWeather(); syncQuotaCardGroup(); syncQuotaFreeStack(); if (petWindow && !petWindow.isDestroyed()) petWindow.webContents.send('pet:weather', packet); },
     onError: (error, context) => writeError('天气', error, context) });
   if (process.platform === 'darwin' && app.isPackaged && (process.mas === true || IS_HYDRATION_DEV ||

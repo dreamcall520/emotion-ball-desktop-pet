@@ -72,8 +72,11 @@ function createZcodeQuotaHistory({ filePath, now = Date.now, onError = () => {} 
     accountKey = !closed && typeof value === 'string' && value.length > 0 && value.length <= 256
       ? createHash('sha256').update(value).digest('hex') : null;
   }
-  function getState() { return clone({ available: accountKey !== null,
-    windows: accounts[accountKey]?.windows || [], results: accounts[accountKey]?.results || [] }); }
+  function getState({ includeTrends = true } = {}) {
+    const account = accounts[accountKey];
+    return clone({ available: accountKey !== null,
+      windows: includeTrends ? account?.windows || [] : [], results: account?.results || [] });
+  }
   function record(snapshot) {
     const at = now(); if (closed || !accountKey || snapshot?.enabled !== true || !validTime(at)) return false;
     const account = accounts[accountKey] || blank(); const before = JSON.stringify(account);

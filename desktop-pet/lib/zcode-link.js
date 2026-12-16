@@ -47,7 +47,7 @@ function createZcodeLink({ BrowserWindow, screen, ipcMain, getSettings, save, fi
       const prefs = getSettings(), pet = getPetWindow();
       const visible = enabled && prefs.zcodeQuotaAlwaysVisible && !getSuppressed()
         && pet && !pet.isDestroyed() && pet.isVisible();
-      if (visible) card.show(buildCard(service.getSnapshot(), { size: prefs.zcodeQuotaLabelSize }));
+      if (visible) card.show(buildCard(service.getSnapshot({ includeTrends: false }), { size: prefs.zcodeQuotaLabelSize }));
       else card.hide({ animate: enabled && prefs.zcodeQuotaAlwaysVisible && getPresentation()?.quotaAnimateHide === true });
       if (details.isVisible()) {
         if (!enabled || getSuppressed()) details.close();
@@ -158,7 +158,7 @@ function createZcodeLink({ BrowserWindow, screen, ipcMain, getSettings, save, fi
       const pet = getPetWindow();
       return Boolean(!closed && enabled && getSettings().zcodeQuotaAlwaysVisible && !getSuppressed()
         && !details.isVisible() && pet && !pet.isDestroyed() && pet.isVisible()
-        && buildCard(service.getSnapshot(), { size: getSettings().zcodeQuotaLabelSize }).state === 'ready');
+        && buildCard(service.getSnapshot({ includeTrends: false }), { size: getSettings().zcodeQuotaLabelSize }).state === 'ready');
     },
     setGroupTransitionMode: card.setGroupTransitionMode, captureGroupTransitionFrames: card.captureGroupTransitionFrames,
     resetExpanded: card.resetExpanded, getWindow: card.getWindow, getVisibleBounds: card.getVisibleBounds, getLayoutMetrics: card.getLayoutMetrics,

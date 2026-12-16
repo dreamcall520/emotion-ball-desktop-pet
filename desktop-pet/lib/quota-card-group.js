@@ -14,13 +14,14 @@ function createQuotaCardGroup({ getState, getCursor, getBounds, onChange, schedu
     if(!bar||!expanded){interactionBridge=null;interactionTargets=[];}
     return { eligible, order:config.order, bar, expanded:bar && expanded, visible:active ? eligible.filter(id=>eligible.length<=1 || config.pinned.includes(id) || expanded) : [] };
   }
-  function sync() { const value=state(), key=JSON.stringify(value);if(key!==previous){previous=key;onChange(value);}if(!value.bar){cancel(timer);timer=null;}else if(timer===null&&!stopped)timer=schedule(tick,80);return value; }
+  function sync() { return publish(state()); }
+  function publish(value) { const key=JSON.stringify(value);if(key!==previous){previous=key;onChange(value);}if(!value.bar){cancel(timer);timer=null;}else if(timer===null&&!stopped)timer=schedule(tick,80);return value; }
   function tick(){timer=null;if(stopped)return;const current=state(), point=getCursor();
     if(interactionBridge&&interactionTargets.some(b=>contains(b,point))){interactionBridge=null;interactionTargets=[];}
     const inside=current.bar && ([...getBounds(current.expanded),...(current.expanded&&interactionBridge?[interactionBridge]:[])].some(b=>contains(b,point)));
     if(!inside)blocked=false;
     if(inside&&!blocked){expanded=true;outsideAt=null;}else if(!keyboard && expanded){outsideAt ??= now();if(now()-outsideAt>=220){expanded=false;outsideAt=null;}}
-    sync();
+    publish(expanded === current.expanded ? current : state());
   }
   function retainLayout(previous,next,context) {
     if(context!==layoutContext){layoutContext=context;interactionBridge=null;interactionTargets=[];return;}
