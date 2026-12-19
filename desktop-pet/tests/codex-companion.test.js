@@ -1854,3 +1854,82 @@ test('素材完成截止经过任务刷新仍有效，旧代次不能延长且�
   assert.equal(f.companion.getSnapshot().currentAlert, null);
   f.companion.close();
 });
+
+test('未登录仅每两分钟重试额度，恢复后回到正常轮询且不重建任务连接', async t => {
+  const f = fixture({ retry(cb) {
+    if (f.calls.filter(c => c.kind === 'retry').length === 2) {
+      f.quota(84); cb.onStatus({channel:'quota',state:'connected'});
+    } else cb.onStatus({channel:'quota',state:'unauthenticated'});
+  } });
+  t.after(()=>f.companion.close());
+  await f.companion.setEnabled(true);
+  f.callbacks.onStatus({channel:'quota',state:'unauthenticated'});
+  await f.tick(119999);
+  assert.equal(f.calls.filter(c=>c.quota).length,0);
+  await f.tick(120001);
+  assert.equal(f.companion.getSnapshot().quota.windows[0].remaining,84);
+  await f.tick(120000);
+  assert.deepEqual(f.calls.filter(c=>c.quota).map(c=>[c.kind,c.tasks]),[['retry',false],['retry',false],['refresh',false]]);
+  assert.equal(f.connections.length,1);
+  assert.equal(f.calls.filter(c=>c.tasks).length,24);
+});
+
+test('唤醒和恢复网络立即检查额度，合并重复通知，保留缺授权与停用边界', async t => {
+  const wait = deferred();
+  const f = fixture({async retry(cb) {
+    await wait.promise;
+    cb.onStatus({channel:'quota',state:'connected'});
+  }});
+  t.after(()=>f.companion.close());
+  await f.companion.setEnabled(true);
+  for(const state of ['missing','unsupported']) {
+    f.callbacks.onStatus({channel:'quota',state});
+    await f.companion.recover('resume');
+  }
+  f.callbacks.onStatus({channel:'quota',state:'unauthenticated'});
+  const first=f.companion.recover('resume');
+  await f.companion.recover('online');
+  assert.equal(f.calls.filter(c=>c.quota).length,1);
+  wait.resolve(); await first;
+  await f.companion.recover('online');
+  assert.equal(f.calls.filter(c=>c.quota).length,1);
+  await f.tick(11000);
+  await f.companion.recover('online');
+  assert.equal(f.calls.filter(c=>c.quota).length,2);
+  await f.companion.setEnabled(false);
+  await f.tick(250000); await f.companion.recover('resume');
+  assert.equal(f.calls.filter(c=>c.quota).length,2);
+});
+
+test('唤醒后查询失败，1 秒内联网绕过冷却，成功后再去重', async t => {
+  for (const state of ['disconnected','unauthenticated']) {
+    const f = fixture({
+      refresh(cb) { cb.onStatus({channel:'quota',state}); },
+      retry(cb) { f.quota(83); cb.onStatus({channel:'quota',state:'connected'}); }
+    });
+    t.after(()=>f.companion.close());
+    await f.companion.setEnabled(true);
+    await f.companion.recover('resume');
+    await f.tick(1000);
+    await f.companion.recover('online');
+    await f.companion.recover('online');
+    assert.equal(f.companion.getSnapshot().quota.state,'connected');
+    assert.deepEqual(f.calls.filter(c=>c.quota).map(c=>c.kind),['refresh','retry']);
+  }
+});
+
+test('联网时唤醒查询未结束，仅在失败后补查一次，关闭时丢弃', async t => {
+  for (const outcome of ['failed','success','disabled']) {
+    const pending = deferred();
+    const f = fixture({refresh:()=>pending.promise,retry(cb){cb.onStatus({channel:'quota',state:'connected'});}});
+    t.after(()=>f.companion.close());
+    await f.companion.setEnabled(true);
+    const first=f.companion.recover('resume');
+    await f.companion.recover('online'); await f.companion.recover('online');
+    assert.equal(f.calls.filter(c=>c.quota).length,1);
+    if(outcome==='disabled') await f.companion.setEnabled(false);
+    if(outcome==='success') pending.resolve(); else pending.resolve(Promise.reject(Error('offline')));
+    await first; await settle();
+    assert.equal(f.calls.filter(c=>c.kind==='retry').length,outcome==='failed'?1:0);
+  }
+});

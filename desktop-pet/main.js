@@ -5143,7 +5143,7 @@ function registerIpc() {
   ipcMain.on('pet:chat-close', event => { if (fromChatWindow(event)) chatWindow.hide(); });
   ipcMain.on('pet:network-online', event => {
     if (!isQuitting && fromPetWindow(event) && event.senderFrame === event.sender.mainFrame && net.isOnline()) {
-      workbuddyQuota?.recover('online'); apiBalance?.recover('online');
+      void codexCompanion?.recover?.('online'); workbuddyQuota?.recover('online'); apiBalance?.recover('online');
     }
   });
   ipcMain.on('pet:dog-dream-state',(event,payload)=>{
@@ -6115,7 +6115,7 @@ async function bootstrap() {
   powerMonitor.on('lock-screen', () => powerGuard.setLocked(true));
   powerMonitor.on('suspend', () => powerGuard.setSuspended(true));
   powerMonitor.on('unlock-screen', () => powerGuard.setLocked(false));
-  powerMonitor.on('resume', () => { powerGuard.setSuspended(false); workbuddyQuota?.recover('resume'); apiBalance?.recover('resume'); });
+  powerMonitor.on('resume', () => { powerGuard.setSuspended(false); void codexCompanion?.recover?.('resume'); workbuddyQuota?.recover('resume'); apiBalance?.recover('resume'); });
   registerIpc();
   if (IS_STORE_BUILD && !FIRST_RELEASE) registerStoreConnections();
   apiBalance?.setEnabled(settings.apiBalanceEnabled);

@@ -33,6 +33,7 @@ function createCodexCompanion({ createConnection = createCodexConnection, onChan
   let connection = null;
   let accountKey;
   let lastManualAt = -Infinity;
+  let lastRecoveryAt = -Infinity;
   let quota = { windows: [], updatedAt: null };
   const quotaHistory = history || createQuotaHistory({ now });
   const tasks = new Map();
@@ -450,15 +451,34 @@ function createCodexCompanion({ createConnection = createCodexConnection, onChan
     }
   }
   function resetChannels(state) {
+    lastRecoveryAt = -Infinity;
     for (const channel of Object.values(channels)) {
       channel.state = state; channel.code = null; channel.failures = 0; channel.flight = null;
     }
+  }
+  function needsLoginCheck(name) {
+    return name === 'quota' && channels.quota.state === 'unauthenticated';
+  }
+  function recover(reason) {
+    if (reason !== 'resume' && reason !== 'online') return;
+    const channel = channels.quota;
+    if (!enabled || closed || !connection) return;
+    // A wake request may still be waiting for the network when online arrives.
+    if (channel.flight) {
+      if (reason === 'online') channel.flight.online = true;
+      return;
+    }
+    if (!['connected', 'disconnected', 'unauthenticated'].includes(channel.state)) return;
+    const at = now();
+    if (channel.state === 'connected' && at >= lastRecoveryAt && at - lastRecoveryAt < 10000) return;
+    lastRecoveryAt = at;
+    return runChannel('quota');
   }
   function armChannel(name) {
     clearTimer(name);
     const channel = channels[name];
     if (!enabled || closed || channel.flight) return;
-    const delay = channel.state === 'connected' ? POLL_MS[name]
+    const delay = channel.state === 'connected' || needsLoginCheck(name) ? POLL_MS[name]
       : channel.state === 'disconnected' ? RETRY_MS[Math.min(channel.failures, RETRY_MS.length - 1)] : null;
     if (delay !== null) setTimer(name, delay, () => { void runChannel(name); });
   }
@@ -492,9 +512,9 @@ function createCodexCompanion({ createConnection = createCodexConnection, onChan
     if (!enabled || closed || channel.flight || !connection) return;
     const epoch = connectionEpoch;
     const target = connection;
-    const retry = channel.state === 'disconnected';
+    const retry = channel.state === 'disconnected' || needsLoginCheck(name);
     if (!retry && channel.state !== 'connected') return;
-    if (retry) channel.failures++;
+    if (channel.state === 'disconnected') channel.failures++;
     const flight = {};
     channel.flight = flight;
     try {
@@ -504,7 +524,10 @@ function createCodexCompanion({ createConnection = createCodexConnection, onChan
       if (enabled && !closed && epoch === connectionEpoch) receiveStatus({ channel: name, state: 'disconnected', code: 'DISCONNECTED' });
     } finally {
       if (enabled && !closed && epoch === connectionEpoch && channel.flight === flight) {
-        channel.flight = null; armChannel(name);
+        channel.flight = null;
+        if (flight.online && (channel.state === 'disconnected' || needsLoginCheck(name))) {
+          await recover('online');
+        } else armChannel(name);
       }
     }
   }
@@ -665,7 +688,7 @@ function createCodexCompanion({ createConnection = createCodexConnection, onChan
     if (changed) notify();
     return changed;
   }
-  return { setEnabled, setPreferences, setQuietMode, refresh, getSnapshot, dismiss, extendCompletedAlert, markRead, markAllRead, close };
+  return { setEnabled, setPreferences, setQuietMode, refresh, recover, getSnapshot, dismiss, extendCompletedAlert, markRead, markAllRead, close };
 }
 
 module.exports = { createCodexCompanion };
